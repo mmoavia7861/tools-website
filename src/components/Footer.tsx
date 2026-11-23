@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Lock, Sparkles } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import type { ToolEntry } from '../data/toolCatalog';
 
 interface FooterProps {
@@ -85,16 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
                   Contact & Support
                 </a>
               </li>
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}admin/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/admin'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition flex items-center gap-1"
-                >
-                  <Lock className="h-3 w-3 text-slate-400" />
-                  <span>Admin Portal</span>
-                </a>
-              </li>
+
             </ul>
           </div>
 
