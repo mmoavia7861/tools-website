@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { INSTALLED_TOOLS } from '../data/toolCatalog';
 import type { ToolEntry } from '../data/toolCatalog';
-import { Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, Lock, ArrowRight } from 'lucide-react';
+import { Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight } from 'lucide-react';
 
 interface NavbarProps {
   currentPath: string;
@@ -80,22 +80,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
           })}
         </nav>
 
-        {/* Action Controls & Admin */}
+        {/* Public action controls */}
         <div className="hidden md:flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => handleNav('/admin')}
-            className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
-              currentPath === '/admin'
-                ? 'border-blue-600 text-blue-600 bg-blue-50'
-                : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900'
-            }`}
-            title="Owner Admin Dashboard"
-          >
-            <Lock className="h-3.5 w-3.5 text-slate-500" />
-            <span>Admin</span>
-          </button>
-
           <button
             type="button"
             onClick={() => handleNav(tools[0]?.path || '/')}
@@ -145,19 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
               </button>
             );
           })}
-          <div className="pt-3 border-t border-slate-100 mt-2">
-            <button
-              type="button"
-              onClick={() => handleNav('/admin')}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50"
-            >
-              <span className="flex items-center gap-2">
-                <Lock className="h-4 w-4 text-slate-400" />
-                <span>Admin Portal</span>
-              </span>
-              <span className="text-xs text-slate-400">Owner access</span>
-            </button>
-          </div>
+
         </div>
       )}
     </header>
