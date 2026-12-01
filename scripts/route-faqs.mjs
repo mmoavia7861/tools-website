@@ -32,6 +32,14 @@ export const routeFaqs = {
     {
       q: 'Why can I only export transparent cutouts as PNG?',
       a: 'The JPEG image standard does not support alpha channel transparency. To save an image cutout as JPEG, ToolsCresta requires flattening the subject onto a solid background color (such as white or black) to avoid black-box edge artifacts.'
+    },
+    {
+      q: 'Are there free online tools that do not upload my files?',
+      a: 'Yes. Many ToolsCresta tools process files in your browser, so the file stays on your device. Some optional services may transmit data for server-side processing, so check the privacy notice shown by each tool before uploading sensitive content.'
+    },
+    {
+      q: 'How can I use PDF tools online without signing up?',
+      a: 'The core PDF tools are available without a subscription. Open the tool, follow the on-screen steps and download the result — you do not need to create an account to use them.'
     }
   ],
   '/qr-code-generator/': [
@@ -54,6 +62,14 @@ export const routeFaqs = {
     {
       q: 'Should I test a QR code before printing it?',
       a: 'Yes. Test printed codes before using them publicly, to make sure they scan at the size you printed them.'
+    },
+    {
+      q: 'How do I create a QR code for free?',
+      a: 'Choose URL, Wi-Fi, text or contact details, enter your content and preview the static QR code. Adjust the colours and size, then download it as PNG or SVG — no subscription is needed.'
+    },
+    {
+      q: 'How do I make a QR code for my business?',
+      a: 'Create a static QR code with your website link or contact details, download it as PNG or SVG, and print it on a menu, poster, shop counter or visiting card. Test the printed code with your phone before using it publicly.'
     }
   ],
   '/compress-pdf/': [
@@ -72,6 +88,14 @@ export const routeFaqs = {
     {
       q: 'Will compression damage the text in my PDF?',
       a: 'ToolsCresta will not silently degrade your text to force a smaller file. If a document is already optimized, it reports that honestly instead of compressing it further at the cost of readability.'
+    },
+    {
+      q: 'How do I compress a PDF without losing quality?',
+      a: 'Select a PDF and let the tool optimize its structure on your device. The resulting size is measured, not estimated, and the tool will not silently degrade your text to force a smaller file — if a document is already optimized, it reports that honestly.'
+    },
+    {
+      q: 'How can I reduce PDF file size?',
+      a: 'Select a PDF, review its original byte size, and download the smaller file after processing. Some already-optimized files will not shrink further; the tool shows the real before-and-after sizes so you can see exactly what changed.'
     }
   ],
   '/image-to-pdf/': [
@@ -90,6 +114,14 @@ export const routeFaqs = {
     {
       q: 'My images are very large. Is there anything to watch out for?',
       a: 'Yes. Very large source images can exhaust memory on older devices. Preview the PDF before downloading it.'
+    },
+    {
+      q: 'How do I convert an image to PDF?',
+      a: 'Add JPG, PNG or WebP images, choose a page layout and their order, then preview the PDF and download it. The conversion runs in your browser.'
+    },
+    {
+      q: 'Can I combine multiple images into one PDF?',
+      a: 'Yes. Add several images, arrange them in the order you want, choose a page layout, and export them all as a single PDF.'
     }
   ],
   '/edit-pdf/': [
@@ -108,6 +140,14 @@ export const routeFaqs = {
     {
       q: 'Does ToolsCresta store my PDF?',
       a: 'Many ToolsCresta utilities process files in your browser. Some optional services may transmit data for server-side processing. Please check the privacy notice shown by each tool before uploading sensitive content.'
+    },
+    {
+      q: 'How do I edit a PDF online for free?',
+      a: 'Upload a PDF, arrange its pages and add text or signature annotations, then preview your edits and download the finished document. The core tool is available without a subscription.'
+    },
+    {
+      q: 'How do I sign a PDF online?',
+      a: 'Upload the PDF, add your signature as an annotation, preview the page, then download the signed document. You can also add text annotations for notes and labels.'
     }
   ],
   '/background-remover/': [
@@ -126,6 +166,14 @@ export const routeFaqs = {
     {
       q: 'What if the edges of my cutout are not clean?',
       a: 'Refine difficult edges manually if necessary. PNG supports transparency, while JPEG does not, so export as PNG to keep the transparent background.'
+    },
+    {
+      q: 'How do I remove the background from an image for free?',
+      a: 'Select a photo and let the browser process its background, then export the cutout as a transparent PNG or a solid-background JPG. The core tool is available without a subscription; the first use may download a large AI model.'
+    },
+    {
+      q: 'How do I make a transparent PNG?',
+      a: 'Remove the background from a photo and export it as PNG, which supports transparency. JPEG does not support transparency, so a JPG export flattens the subject onto a solid background.'
     }
   ],
   '/visiting-card-generator/': [
@@ -144,6 +192,14 @@ export const routeFaqs = {
     {
       q: 'What should I check before exporting my card?',
       a: 'Check the QR code, the spelling of every detail, and the print dimensions before exporting the design.'
+    },
+    {
+      q: 'How do I make a visiting card online for free?',
+      a: 'Enter your contact details, choose a layout, typography and card size, then export a print-friendly image or PDF. The core tool is available without a subscription.'
+    },
+    {
+      q: 'How do I send my visiting card to a print shop?',
+      a: 'Export the finished card as a print-friendly image or PDF file, then send that file to your print shop. Check the QR code, spelling and print dimensions before exporting.'
     }
   ],
   '/ai-card-generator/': [
@@ -162,6 +218,14 @@ export const routeFaqs = {
     {
       q: 'What format can I download my card in?',
       a: 'Download a real PNG, JPG or PDF file of your finished card.'
+    },
+    {
+      q: 'How do I make a card with AI?',
+      a: 'Pick a visiting, wedding or birthday template and follow the guided prompts to design your card. Optional AI assistance needs an available provider and is not required — the free templates work without AI.'
+    },
+    {
+      q: 'Can AI generate a wedding invitation card?',
+      a: 'You can design a wedding invitation from an editable template with guided prompts, and optional AI assistance is available when a provider is configured. The finished card downloads as a real PNG, JPG or PDF.'
     }
   ],
   '/wedding-card-maker/': [
@@ -180,6 +244,14 @@ export const routeFaqs = {
     {
       q: 'Can I preview the invitation before downloading it?',
       a: 'Yes. Preview the invitation with your names, date and venue filled in, then download it.'
+    },
+    {
+      q: 'How do I make a wedding invitation card online for free?',
+      a: 'Choose a wedding invitation design, enter the names, date, time and location, preview the result, then download the card. The core tool is available without a subscription.'
+    },
+    {
+      q: 'Can I make a wedding invitation for WhatsApp?',
+      a: 'Download the finished invitation, then share that file with your guests on WhatsApp yourself. You do not need a special WhatsApp feature in the tool to do that.'
     }
   ],
   '/birthday-card-maker/': [
@@ -198,6 +270,14 @@ export const routeFaqs = {
     {
       q: 'What format can I export my card in?',
       a: 'Export your finished invitation as JPG, PNG or PDF.'
+    },
+    {
+      q: 'How do I make a birthday invitation for WhatsApp?',
+      a: 'Design the invitation, download it as JPG, PNG or PDF, then send the file to your guests on WhatsApp yourself. You do not need a special WhatsApp feature in the tool to do that.'
+    },
+    {
+      q: 'How do I make a birthday invitation card online?',
+      a: 'Select a layout, enter the name, date, location and message, preview the card, then export it as JPG, PNG or PDF. The core tool is available without a subscription.'
     }
   ],
   '/pdf-to-word/': [
@@ -216,6 +296,14 @@ export const routeFaqs = {
     {
       q: 'Will my Word document look exactly like the PDF?',
       a: 'Not always. Scanned documents need OCR and intricate page layouts may change during extraction, so check the DOCX after converting.'
+    },
+    {
+      q: 'How do I convert PDF to Word for free?',
+      a: 'Choose a text-based PDF that contains selectable text, and the tool extracts the text into an editable DOCX file in your browser. The core tool is available without a subscription. Scanned PDFs are not supported.'
+    },
+    {
+      q: 'Can I convert PDF to Word without uploading?',
+      a: 'Yes. The conversion runs in your browser, so your PDF is not uploaded to a server. Some optional services may transmit data for server-side processing, so check the privacy notice shown by the tool before converting sensitive content.'
     }
   ],
   '/word-to-pdf/': [
@@ -234,6 +322,14 @@ export const routeFaqs = {
     {
       q: 'Do I need to upload my Word file?',
       a: 'No. The conversion works on basic Word document text without uploading files.'
+    },
+    {
+      q: 'How do I convert a Word document to PDF for free?',
+      a: 'Select a DOCX file and the tool converts the basic document text into a downloadable PDF in your browser. The core tool is available without a subscription.'
+    },
+    {
+      q: 'Can I convert Word to PDF without uploading?',
+      a: 'Yes. The conversion runs in your browser, so your Word file is not uploaded to a server. Check the resulting PDF after converting, since complex tables, fonts and some non-Latin formatting may not match the source.'
     }
   ],
   '/compress-video/': [
@@ -252,6 +348,14 @@ export const routeFaqs = {
     {
       q: 'Will every video compress by the same amount?',
       a: 'No. Compression depends on browser codecs and device memory, so results vary by video and device.'
+    },
+    {
+      q: 'How do I compress MP4 to smaller size online for free?',
+      a: 'Select a video, choose the available size or quality options, then check the real resulting file size and play the video back before saving. The core tool is available without a subscription. Compression depends on browser codecs and device memory.'
+    },
+    {
+      q: 'How do I compress a video for WhatsApp?',
+      a: 'Compress the video with the tool, verify the playback and the actual output size, then share the saved file on WhatsApp yourself.'
     }
   ]
 };
