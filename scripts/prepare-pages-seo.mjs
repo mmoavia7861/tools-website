@@ -6,6 +6,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { routeFaqs } from './route-faqs.mjs';
+import { routeCopy } from './route-copy.mjs';
 import { blogArticles } from './blog-articles.mjs';
 import { join } from 'node:path';
 
@@ -19,18 +20,18 @@ const root = 'dist';
 const homeHtml = readFileSync(join(root, 'index.html'), 'utf8');
 const routes = [
   ['/', 'ToolsCresta — Free Online QR, PDF & Image Tools', 'Free online tools for creating QR codes, compressing PDFs, converting images to PDF, editing PDFs and removing image backgrounds.', 'Choose a free browser tool below.'],
-  ['/qr-code-generator/', 'Free QR Code Generator | ToolsCresta', 'Generate URL, Wi-Fi, text and vCard QR codes in your browser. Export high-resolution PNG or SVG.', 'Generate static QR codes using custom content, then download your code.'],
-  ['/compress-pdf/', 'PDF Compressor Online | ToolsCresta', 'Try on-device PDF structure optimization, view real before-and-after file sizes and download the result.', 'Compress PDF files with actual measured results; some already-optimized files will not shrink.'],
-  ['/image-to-pdf/', 'Image to PDF Converter | ToolsCresta', 'Convert JPG, PNG and WebP images into downloadable PDFs with options for page size, rotation and order.', 'Add your images, customize the page layout, and export a PDF in your browser.'],
-  ['/edit-pdf/', 'PDF Editor and Signature Tool | ToolsCresta', 'Reorder, rotate, sign and annotate PDF pages in the browser. Preview pages and export the actual edited file.', 'Upload a PDF, add text or signature annotations, organize pages and download the edited document.'],
-  ['/background-remover/', 'Image Background Remover | ToolsCresta', 'Remove photo backgrounds with browser-based neural processing and manual refinement tools.', 'Try photo background removal with transparent PNG or solid-background JPG exports.'],
-  ['/visiting-card-generator/', 'Visiting Card Maker | ToolsCresta', 'Create personalized visiting cards, add a QR code, and export print-friendly image or PDF files.', 'Customize your business card and choose a download format.'],
-  ['/ai-card-generator/', 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta', 'Design visiting, wedding and birthday cards with free editable templates; optional Gemini AI when configured. Download real PNG JPG or PDF.', 'Create editable cards from guided prompts and download print-ready designs.'],
-  ['/wedding-card-maker/', 'Wedding Invitation Card Maker | ToolsCresta', 'Create and download elegant editable wedding invitation cards with free templates.', 'Customize names, date, time and location, then download the wedding invitation.'],
-  ['/birthday-card-maker/', 'Birthday Invitation Card Maker | ToolsCresta', 'Make birthday invitation cards with adjustable colors and layouts. Export JPG PNG or PDF.', 'Enter birthday details, preview and download an invitation.'],
-  ['/pdf-to-word/', 'PDF to Word Converter | ToolsCresta', 'Convert text-based PDF documents to editable DOCX files. Scanned PDFs require OCR and complex layouts may change.', 'Extract selectable PDF text to DOCX in your browser. Scanned PDFs and complex layouts are not supported.'],
-  ['/word-to-pdf/', 'Word to PDF Converter | ToolsCresta', 'Convert basic DOCX text to PDF in your browser. Complex formatting and some Unicode scripts are not supported.', 'Convert basic Word document text into a PDF without uploading files.'],
-  ['/compress-video/', 'Video Compressor Online | ToolsCresta', 'Compress videos in your browser with real output size feedback. Processing and format support depend on your device and browser.', 'Select a video, choose compression settings, and verify the real resulting file size before saving.'],
+  ['/qr-code-generator/', 'Free QR Code Generator | ToolsCresta', 'Free QR code generator: generate URL, Wi-Fi, text and vCard QR codes in your browser. Export high-resolution PNG or SVG.', 'Generate static QR codes using custom content, then download your code.'],
+  ['/compress-pdf/', 'PDF Compressor Online | ToolsCresta', 'Compress PDF online: try on-device PDF structure optimization, view real before-and-after file sizes and download the result.', 'Compress PDF files with actual measured results; some already-optimized files will not shrink.'],
+  ['/image-to-pdf/', 'Image to PDF Converter | ToolsCresta', 'JPG to PDF converter: convert JPG, PNG and WebP images into downloadable PDFs with options for page size, rotation and order.', 'Add your images, customize the page layout, and export a PDF in your browser.'],
+  ['/edit-pdf/', 'PDF Editor and Signature Tool | ToolsCresta', 'Edit PDF online: reorder, rotate, sign and annotate PDF pages in the browser. Preview pages and export the actual edited file.', 'Upload a PDF, add text or signature annotations, organize pages and download the edited document.'],
+  ['/background-remover/', 'Image Background Remover | ToolsCresta', 'Remove background from image: remove photo backgrounds with browser-based neural processing and manual refinement tools.', 'Try photo background removal with transparent PNG or solid-background JPG exports.'],
+  ['/visiting-card-generator/', 'Visiting Card Maker | ToolsCresta', 'Visiting card maker: create personalized visiting cards, add a QR code, and export print-friendly image or PDF files.', 'Customize your business card and choose a download format.'],
+  ['/ai-card-generator/', 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta', 'AI card generator: design visiting, wedding and birthday cards with free editable templates; optional Gemini AI when configured. Download real PNG JPG or PDF.', 'Create editable cards from guided prompts and download print-ready designs.'],
+  ['/wedding-card-maker/', 'Wedding Invitation Card Maker | ToolsCresta', 'Wedding invitation card maker: create and download elegant editable wedding invitation cards with free templates.', 'Customize names, date, time and location, then download the wedding invitation.'],
+  ['/birthday-card-maker/', 'Birthday Invitation Card Maker | ToolsCresta', 'Birthday invitation card maker: make birthday invitation cards with adjustable colors and layouts. Export JPG PNG or PDF.', 'Enter birthday details, preview and download an invitation.'],
+  ['/pdf-to-word/', 'PDF to Word Converter | ToolsCresta', 'PDF to Word converter: convert text-based PDF documents to editable DOCX files. Scanned PDFs require OCR and complex layouts may change.', 'Extract selectable PDF text to DOCX in your browser. Scanned PDFs and complex layouts are not supported.'],
+  ['/word-to-pdf/', 'Word to PDF Converter | ToolsCresta', 'Word to PDF converter: convert basic DOCX text to PDF in your browser. Complex formatting and some Unicode scripts are not supported.', 'Convert basic Word document text into a PDF without uploading files.'],
+  ['/compress-video/', 'Video Compressor Online | ToolsCresta', 'Compress video online: compress videos in your browser with real output size feedback. Processing and format support depend on your device and browser.', 'Select a video, choose compression settings, and verify the real resulting file size before saving.'],
   ['/blog/', 'ToolsCresta Guides and Tutorials', 'Read guides explaining QR codes, PDF optimization, transparent images and private online tools.', 'Browse educational articles on QR codes, documents and image formats.'],
   ['/blog/how-qr-codes-work-and-when-to-use-them/', 'How QR Codes Work and When to Use Them | ToolsCresta', 'An introduction to QR codes, their uses and how to create a safe static code.', 'Learn the basics of static QR codes and everyday use cases.'],
   ['/blog/how-to-reduce-pdf-file-size-without-ruining-readability/', 'How to Reduce PDF File Size Without Ruining Readability | ToolsCresta', 'Learn why PDFs can be difficult to compress and how to preserve readable document quality.', 'Understand PDF file structure and sensible compression tradeoffs.'],
@@ -72,13 +73,22 @@ for (const [route, title, description, introduction] of routes) {
   const usefulText = help.length
     ? '<section><h2>How this works</h2>' + help.map(paragraph => '<p>' + escapeText(paragraph) + '</p>').join('') + '</section>' : '';
   const faqs = routeFaqs[route] || [];
+  // Batch 2: keyword-rich copy (intro + steps + uses) rendered right after the
+  // intro paragraph, before "How this works". Only homepage + tool pages have
+  // an entry in routeCopy; blog, about and policy pages render nothing here.
+  const copy = routeCopy[route] || null;
+  const copyHtml = copy
+    ? '<section><p>' + escapeText(copy.intro) + '</p></section>' +
+      '<section><h2>How to use</h2><ol>' + copy.steps.map(step => '<li>' + escapeText(step) + '</li>').join('') + '</ol></section>' +
+      '<section><h2>What you can use it for</h2><ul>' + copy.uses.map(use => '<li>' + escapeText(use) + '</li>').join('') + '</ul></section>'
+    : '';
   const faqHtml = faqs.length
     ? '<section><h2>Frequently asked questions</h2>' + faqs.map(({ q, a }) =>
       '<h3>' + escapeText(q) + '</h3><p>' + escapeText(a) + '</p>').join('') + '</section>' : '';
   const article = blogArticles[route];
   const articleHtml = article ? '<article>' + article.html + '</article>' : '';
   const fallback = '<div id="root"><main><h1>' + escapeText(title.split(' | ')[0]) +
-    '</h1><p>' + escapeText(introduction) + '</p>' + usefulText + articleHtml + faqHtml +
+    '</h1><p>' + escapeText(introduction) + '</p>' + copyHtml + usefulText + articleHtml + faqHtml +
     '<nav aria-label="ToolsCresta pages"><h2>More tools and guides</h2><ul>' + navigation + '</ul></nav></main></div>';
   // The schema mirrors visible page content. No review counts or fictitious ratings.
   const webPageSchema = {
