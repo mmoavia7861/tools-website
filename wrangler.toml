@@ -1,6 +1,6 @@
-# Cloudflare preview Worker for the ToolsCresta static React website.
+# Cloudflare Worker for the ToolsCresta static React website.
 # The production custom domain remains on GitHub Pages until separately tested.
-name = "toolcresta-preview"
+name = "toolscresta"
 compatibility_date = "2026-11-14"
 workers_dev = true
 main = "./worker/api.mjs"
@@ -16,4 +16,8 @@ html_handling = "auto-trailing-slash"
 
 # Free Workers AI binding for wedding, birthday and visiting-card backgrounds.
 [ai]
+binding = "AI"
+
+# Branch Previews do not inherit production AI bindings.
+[previews.ai]
 binding = "AI"
