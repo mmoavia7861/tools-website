@@ -4,7 +4,9 @@
  * These generated directories return HTTP 200 and expose meaningful page
  * titles, descriptions and crawlable links even before React loads.
  */
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { routeFaqs } from './route-faqs.mjs';
+import { blogArticles } from './blog-articles.mjs';
 import { join } from 'node:path';
 
 // The publishing workflow sets these only after the Pages custom domain is configured.
@@ -60,7 +62,6 @@ const routeGuidance = {
   '/pdf-to-word/': ['Convert text-based PDFs to editable DOCX files; the source PDF should contain selectable text.', 'Scanned documents need OCR and intricate page layouts may change during extraction.'],
   '/word-to-pdf/': ['Convert basic Word document text into a downloadable PDF.', 'Complex tables, fonts and some non-Latin formatting are not guaranteed to match the source.'],
   '/compress-video/': ['Choose a supported video and set the available size or quality options.', 'Compression depends on browser codecs and device memory. Verify playback and actual output size.'],
-  '/blog/': ['Read practical tutorials about QR codes, PDF compression and image formats.', 'Browse guides for real scenarios and follow links to related online tools.']
 };
 const navigation = routes.filter(([path]) => !path.startsWith('/blog/')).map(([path, title]) =>
   '<li><a href="' + escapeText(absoluteUrl(path)) + '">' + escapeText(title.split(' | ')[0]) + '</a></li>').join('\n');
@@ -70,8 +71,14 @@ for (const [route, title, description, introduction] of routes) {
   const help = routeGuidance[route] || [];
   const usefulText = help.length
     ? '<section><h2>How this works</h2>' + help.map(paragraph => '<p>' + escapeText(paragraph) + '</p>').join('') + '</section>' : '';
+  const faqs = routeFaqs[route] || [];
+  const faqHtml = faqs.length
+    ? '<section><h2>Frequently asked questions</h2>' + faqs.map(({ q, a }) =>
+      '<h3>' + escapeText(q) + '</h3><p>' + escapeText(a) + '</p>').join('') + '</section>' : '';
+  const article = blogArticles[route];
+  const articleHtml = article ? '<article>' + article.html + '</article>' : '';
   const fallback = '<div id="root"><main><h1>' + escapeText(title.split(' | ')[0]) +
-    '</h1><p>' + escapeText(introduction) + '</p>' + usefulText +
+    '</h1><p>' + escapeText(introduction) + '</p>' + usefulText + articleHtml + faqHtml +
     '<nav aria-label="ToolsCresta pages"><h2>More tools and guides</h2><ul>' + navigation + '</ul></nav></main></div>';
   // The schema mirrors visible page content. No review counts or fictitious ratings.
   const webPageSchema = {
@@ -88,6 +95,26 @@ for (const [route, title, description, introduction] of routes) {
         '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(path)
       }))
     }).replace(/</g, '\\u003c') + '</script>';
+  const faqSchema = faqs.length ? '<script type="application/ld+json">' +
+    JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a } }))
+    }).replace(/</g, '\\u003c') + '</script>' : '';
+  const articleSchema = article ? '<script type="application/ld+json">' +
+    JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article',
+      headline: article.title, author: { '@type': 'Organization', name: article.author },
+      datePublished: article.datePublished, dateModified: article.dateModified, url: loc,
+      isPartOf: { '@type': 'WebSite', name: 'ToolsCresta', url: canonicalOrigin + '/' }
+    }).replace(/</g, '\\u003c') + '</script>' : '';
+  // og:image is added only when a 1200x630 branded image exists at public/og-image.jpg
+  // (copied to dist by the build). Until then, no image tag is emitted — never a broken one.
+  const hasOgImage = existsSync(join(root, 'og-image.jpg'));
+  const ogImageTags = hasOgImage ? [
+    '<meta property="og:image" content="' + canonicalOrigin + '/og-image.jpg" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta name="twitter:card" content="summary_large_image" />'
+  ] : [];
   const tags = [
     '<link rel="canonical" href="' + escapeText(loc) + '" />',
     '<meta property="og:title" content="' + escapeText(title) + '" />',
@@ -98,8 +125,11 @@ for (const [route, title, description, introduction] of routes) {
     '<meta name="twitter:card" content="summary" />',
     '<meta name="twitter:title" content="' + escapeText(title) + '" />',
     '<meta name="twitter:description" content="' + escapeText(description) + '" />',
+    ...ogImageTags,
     '<script type="application/ld+json">' + JSON.stringify(webPageSchema).replace(/</g, '\\u003c') + '</script>',
-    crumbSchema
+    crumbSchema,
+    faqSchema,
+    articleSchema
   ].join('\n');
   const htmlWithoutOldSocialTags = homeHtml
     .replace(/<meta property="og:(?:title|description|type)"[^>]*>\s*/gi, '')
@@ -137,7 +167,8 @@ writeFileSync(join(root, '404.html'), notFoundHtml);
 
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc></url>').join('\n') +
+  routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc>' +
+    (blogArticles[route] ? '<lastmod>' + blogArticles[route].dateModified + '</lastmod>' : '') + '</url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 // Allow crawlers to read the admin page's noindex header; do not index API routes.
