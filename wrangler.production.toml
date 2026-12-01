@@ -42,3 +42,17 @@ new_sqlite_classes = ["AdminOtpState"]
 #   FIREBASE_SERVICE_ACCOUNT_EMAIL, FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY
 # Non-secret runtime variable (from an email address on a verified sending domain):
 #   OTP_FROM_EMAIL = security@toolscresta.com
+
+# Isolated branch Previews. Do not copy production secrets into Preview Base.
+[previews.vars]
+ADOBE_OAUTH_SCOPES = "openid,AdobeID,DCAPI,additional_info.projectedProductContext"
+# Non-deliverable sender: production OTP email must not be sent from a preview.
+OTP_FROM_EMAIL = "preview@example.invalid"
+
+[previews.ai]
+binding = "AI"
+
+# Same-Worker class: Cloudflare provisions separate storage for each Preview.
+[[previews.durable_objects.bindings]]
+name = "ADMIN_OTP"
+class_name = "AdminOtpState"
