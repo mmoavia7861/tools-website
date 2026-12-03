@@ -21,6 +21,15 @@ import { usePublicBlogPosts } from '../services/blogContent';
 import type { ToolEntry } from '../data/toolCatalog';
 import { usePublicHomeSettings } from '../services/siteContent';
 
+const TOOL_GROUPS = [
+  { title: 'PDF & document tools', paths: ['/compress-pdf', '/image-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
+  { title: 'QR, image & video tools', paths: ['/qr-code-generator', '/background-remover', '/compress-video'] },
+  { title: 'Card & invitation tools', paths: ['/visiting-card-generator', '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker'] }
+] as const;
+
+const groupedPaths = new Set<string>(TOOL_GROUPS.flatMap(group => [...group.paths]));
+const isDocumentConverter = (path: string) => path === '/pdf-to-word' || path === '/word-to-pdf';
+
 interface HomeViewProps {
   navigate: (path: string) => void;
   tools: ToolEntry[];
@@ -28,6 +37,13 @@ interface HomeViewProps {
 
 export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   const home = usePublicHomeSettings();
+  const toolGroups = [
+    ...TOOL_GROUPS.map(group => ({
+      title: group.title,
+      tools: tools.filter(tool => group.paths.some(path => path === tool.path))
+    })),
+    { title: 'More tools', tools: tools.filter(tool => !groupedPaths.has(tool.path)) }
+  ].filter(group => group.tools.length > 0);
   const { posts: blogPosts, loading: blogLoading } = usePublicBlogPosts();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -130,12 +146,31 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="all-tools-heading" className="text-2xl font-bold text-slate-900 mb-2">Browse all online tools</h2>
           <p className="text-sm text-slate-600 mb-5">Choose a tool to open its dedicated page. Features depend on your browser and device.</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {tools.map(tool => (
-              <button key={tool.path} type="button" onClick={() => navigate(tool.path)}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-sm font-semibold text-blue-700 hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                {tool.title} <span aria-hidden="true">→</span>
-              </button>
+          <div className="space-y-6">
+            {toolGroups.map(group => (
+              <div key={group.title}>
+                <h3 className="mb-2 text-sm font-semibold text-slate-900">{group.title}</h3>
+                <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+                  {group.tools.map(tool => (
+                    <li key={tool.path}>
+                      <a
+                        href={import.meta.env.BASE_URL + tool.path.slice(1) + '/'}
+                        onClick={event => {
+                          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                          event.preventDefault();
+                          navigate(tool.path);
+                        }}
+                        className="block h-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-sm font-semibold text-blue-700 hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                      >
+                        {tool.title} <span aria-hidden="true">→</span>
+                        {isDocumentConverter(tool.path) && (
+                          <span className="mt-1 block text-xs font-normal text-slate-600">Browser mode or optional cloud upload</span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
