@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
@@ -16,9 +17,14 @@ import mammoth from 'mammoth';
 
 const base = 'http://127.0.0.1:4173';
 const temp = await mkdtemp(join(tmpdir(), 'toolscresta-converters-'));
-const server = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', [
-  'run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'
+// Launch Vite directly. Killing npm would leave its Vite child and pipe handles alive.
+const viteCli = fileURLToPath(new URL('../node_modules/vite/bin/vite.js', import.meta.url));
+const server = spawn(process.execPath, [
+  viteCli, 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'
 ], { stdio: ['ignore', 'pipe', 'pipe'] });
+const serverClosed = new Promise(resolve => server.once('close', resolve));
+let serverError;
+server.on('error', error => { serverError = error; });
 let serverOutput = '';
 for (const stream of [server.stdout, server.stderr]) {
   stream.on('data', chunk => { serverOutput += String(chunk).slice(-4000); });
@@ -27,7 +33,8 @@ for (const stream of [server.stdout, server.stderr]) {
 let browser;
 async function waitForServer() {
   for (let i = 0; i < 100; i++) {
-    if (server.exitCode !== null) throw new Error('Preview server exited early: ' + serverOutput);
+    if (serverError) throw serverError;
+    if (server.exitCode !== null || server.signalCode !== null) throw new Error('Preview server exited early: ' + serverOutput);
     try {
       const res = await fetch(base + '/pdf-to-word/');
       if (res.ok) return;
@@ -82,7 +89,11 @@ try {
 
   console.log('PASS: PDF to Word and Word to PDF downloaded valid files in Chromium.');
 } finally {
-  await browser?.close();
-  server.kill('SIGTERM');
-  await rm(temp, { recursive: true, force: true });
+  try {
+    await browser?.close();
+  } finally {
+    server.kill('SIGTERM');
+    await serverClosed;
+    await rm(temp, { recursive: true, force: true });
+  }
 }
