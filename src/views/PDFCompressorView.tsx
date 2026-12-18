@@ -8,8 +8,7 @@ import {
   ShieldCheck,
   RotateCcw,
   Sliders,
-  Cpu,
-  Server
+  Cpu
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { AdSlot } from '../components/AdSlot';
@@ -25,9 +24,6 @@ export const PDFCompressorView: React.FC = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileBuffer, setFileBuffer] = useState<Uint8Array | null>(null);
   const [preset, setPreset] = useState<CompressionPreset>('balanced');
-  const [processingMode, setProcessingMode] = useState<'on-device' | 'server'>('on-device');
-  // GitHub Pages hosts static files and cannot serve /api/compress-pdf.
-  const serverAvailable = false; // No /api/compress-pdf handler exists on any deployed origin yet. Do not offer a broken upload path.
 
   // Execution states
   const [isProcessing, setIsProcessing] = useState(false);
@@ -77,58 +73,18 @@ export const PDFCompressorView: React.FC = () => {
     if (!fileBuffer || !selectedFile) return;
 
     setIsProcessing(true);
-    setProgress(15);
+    setProgress(5);
     setErrorMessage(null);
     setCompressionResult(null);
 
     try {
-      if (processingMode === 'on-device' || !serverAvailable) {
-        setProgress(40);
-        // On-device optimization
-        const result = await optimizePdfLocally(fileBuffer, preset);
-        setProgress(100);
-        setCompressionResult(result);
-      } else {
-        // Server-side fallback optimization route
-        setProgress(30);
-        const base64Data = btoa(
-          new Uint8Array(fileBuffer).reduce((data, byte) => data + String.fromCharCode(byte), '')
-        );
-
-        setProgress(60);
-        const response = await fetch('/api/compress-pdf', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fileBase64: base64Data,
-            preset
-          })
-        });
-
-        if (!response.ok) {
-          const errorJson = await response.json();
-          throw new Error(errorJson.error || 'Server-side compression failed.');
-        }
-
-        const data = await response.json();
-        const binaryString = atob(data.outputBase64);
-        const outputBytes = new Uint8Array(binaryString.length);
-        for (let i = 0; i < binaryString.length; i++) {
-          outputBytes[i] = binaryString.charCodeAt(i);
-        }
-
-        setProgress(100);
-        setCompressionResult({
-          success: true,
-          originalSize: data.originalSize,
-          compressedSize: data.compressedSize,
-          reductionPercentage: data.reductionPercentage,
-          outputData: outputBytes,
-          method: 'server',
-          message: data.message,
-          isReduced: data.isReduced
-        });
-      }
+      // Compression runs entirely on-device; progress follows the real
+      // per-image recompression count reported by the optimizer.
+      const result = await optimizePdfLocally(fileBuffer, preset, (done, total) => {
+        setProgress(total ? 10 + Math.round((done / total) * 85) : 50);
+      });
+      setProgress(100);
+      setCompressionResult(result);
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : 'An error occurred during compression.');
     } finally {
@@ -165,7 +121,7 @@ export const PDFCompressorView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Compress PDF Online — Reduce PDF File Size | ToolsCresta"
+        title="PDF Compressor Online | ToolsCresta"
         description="Compress PDF files online with adjustable quality settings. See real before-and-after file sizes and download the smaller PDF securely. On-device privacy first."
         canonicalPath="/compress-pdf"
         jsonLd={{
@@ -270,7 +226,7 @@ export const PDFCompressorView: React.FC = () => {
                     >
                       <span className="block font-bold text-sm text-slate-900">Light Compression</span>
                       <span className="block text-xs text-slate-500 mt-1">
-                        Compacts cross-reference tables and retains complete image fidelity.
+                        Re-encodes embedded images at high quality (max 2000px). Smallest quality change, modest size saving.
                       </span>
                     </button>
 
@@ -290,7 +246,7 @@ export const PDFCompressorView: React.FC = () => {
                         </span>
                       </div>
                       <span className="block text-xs text-slate-500 mt-1">
-                        Prunes redundant metadata and optimizes stream dictionaries.
+                        Downscales embedded images to max 1500px and recompresses them. Text stays selectable.
                       </span>
                     </button>
 
@@ -305,43 +261,18 @@ export const PDFCompressorView: React.FC = () => {
                     >
                       <span className="block font-bold text-sm text-slate-900">Strong Compression</span>
                       <span className="block text-xs text-slate-500 mt-1">
-                        Aggressively strips unreferenced objects and cleans dictionary tables.
+                        Downscales embedded images to max 1000px at lower quality for the smallest file. Images will look softer.
                       </span>
                     </button>
                   </div>
                 </div>
 
-                {/* Processing Mode Selection */}
+                {/* Processing note: on-device only, no server option exists */}
                 <div className="pt-2 border-t border-slate-100">
-                  <label className="block text-xs font-semibold text-slate-700 mb-2">
-                    Processing Pipeline
-                  </label>
-                  <div className="flex flex-wrap gap-4 text-xs">
-                    <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
-                      <input
-                        type="radio"
-                        name="procMode"
-                        checked={processingMode === 'on-device'}
-                        onChange={() => setProcessingMode('on-device')}
-                        className="text-blue-600 focus:ring-blue-500"
-                      />
-                      <Cpu className="h-4 w-4 text-emerald-600" />
-                      <span>On-Device Browser Optimization (Private, file never leaves device)</span>
-                    </label>
-
-                    <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
-                      <input
-                        type="radio"
-                        name="procMode"
-                        checked={processingMode === 'server'}
-                        disabled={!serverAvailable}
-                        onChange={() => setProcessingMode('server')}
-                        className="text-blue-600 focus:ring-blue-500"
-                      />
-                      <Server className="h-4 w-4 text-indigo-600" />
-                      <span>{serverAvailable ? 'Secure Server Worker (Isolated memory, immediate deletion)' : 'Server processing is not configured — use private on-device mode'}</span>
-                    </label>
-                  </div>
+                  <p className="flex items-center gap-2 text-xs text-slate-700 font-medium">
+                    <Cpu className="h-4 w-4 text-emerald-600" />
+                    <span>On-device browser compression — your file never leaves this device, and text stays selectable.</span>
+                  </p>
                 </div>
 
                 {/* Action Button */}
@@ -454,32 +385,35 @@ export const PDFCompressorView: React.FC = () => {
                 How PDF Compression Actually Works
               </h2>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                PDF documents are compound binary containers. Rather than rasterizing entire pages into blurry images,
-                ToolsCresta uses mathematical optimization to compress document structure without compromising text clarity.
+                In most large PDFs, embedded images take up nearly all of the file size. ToolsCresta downscales and
+                re-encodes those images in your browser and compacts the document structure, without rasterizing
+                pages — so text stays selectable and sharp. If a file cannot be made smaller, your original is
+                returned unchanged.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
               <div>
-                <h3 className="font-semibold text-slate-900 text-sm">Object Stream Compaction</h3>
+                <h3 className="font-semibold text-slate-900 text-sm">Image Recompression</h3>
                 <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                  In unoptimized PDFs, cross-reference tables and font descriptors exist as uncompressed ASCII strings.
-                  Packaging these dictionaries into FlateDecode object streams saves substantial space without loss.
+                  Embedded photos are downscaled to the preset's maximum dimension and re-encoded as JPEG.
+                  An image is only replaced when the new version is actually smaller, so well-compressed
+                  images are left alone.
                 </p>
               </div>
 
               <div>
-                <h3 className="font-semibold text-slate-900 text-sm">Pruning Duplicate Metadata</h3>
+                <h3 className="font-semibold text-slate-900 text-sm">Structure Compaction</h3>
                 <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                  Editing software often leaves behind invisible XML packets, thumbnail caches, and redundant font subsets.
-                  Cleaning these unused pointers reduces file footprint cleanly.
+                  Cross-reference tables and object dictionaries are packed into compressed object streams.
+                  On image-heavy files this is a small saving; the images are where the real size is.
                 </p>
               </div>
 
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm">Why We Report Honestly</h3>
                 <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                  If a document is already compressed, attempting further lossy degradation ruins legibility.
+                  Some images cannot be recompressed in the browser (for example scanned JBIG2 or transparent images); those are left unchanged and counted in the result message.
                   ToolsCresta reports real before-and-after byte counts honestly and never fabricates artificial savings percentages.
                 </p>
               </div>

@@ -67,8 +67,8 @@ export async function convertImagesToPdf(
   } = options;
 
   const pdfDoc = await PDFDocument.create();
-  pdfDoc.setProducer('RankNova Image to PDF Converter & Editor');
-  pdfDoc.setCreator('RankNova');
+  pdfDoc.setProducer('ToolsCresta Image to PDF Converter');
+  pdfDoc.setCreator('ToolsCresta');
 
   const font = (addPageNumbers || watermarkText)
     ? await pdfDoc.embedFont(StandardFonts.Helvetica)

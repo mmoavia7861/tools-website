@@ -220,7 +220,7 @@ export const QRGeneratorView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Free QR Code Generator — PNG & SVG | ToolsCresta"
+        title="Free QR Code Generator | ToolsCresta"
         description="Create QR codes for URLs, text, Wi-Fi, and vCards. Customize size and colors, then download your QR code as PNG or SVG for free. 100% on-device privacy."
         canonicalPath="/qr-code-generator"
         jsonLd={{
@@ -620,8 +620,10 @@ export const QRGeneratorView: React.FC = () => {
                 </span>
 
                 {/* Canvas Container */}
-                <div className="relative rounded-2xl p-4 border border-slate-200 bg-slate-50/50 flex items-center justify-center min-h-[300px]">
-                  <canvas ref={canvasRef} className="rounded-lg shadow-2xs max-w-full h-auto" />
+                {/* Reserve the final 320px canvas box up front so the preview
+                    does not shift the page when the QR first draws (CLS). */}
+                <div className="relative rounded-2xl p-4 border border-slate-200 bg-slate-50/50 flex items-center justify-center min-h-[352px]">
+                  <canvas ref={canvasRef} width={320} height={320} className="rounded-lg shadow-2xs w-[320px] max-w-full aspect-square h-auto" />
                 </div>
 
                 {errorMessage && (

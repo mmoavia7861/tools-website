@@ -27,7 +27,7 @@ export const routeFaqs = {
     },
     {
       q: "Why didn't my PDF compress to a smaller size?",
-      a: 'Some PDF documents are already compressed using modern object streams or contain low-resolution vector graphics with no redundant metadata. ToolsCresta reports genuine before-and-after byte counts honestly and will inform you when further compression is not possible without compromising text readability.'
+      a: 'Compression mainly works by downscaling and re-encoding embedded images. A PDF with no images, or with images that are already well compressed, may not get smaller; some scanned image formats also cannot be recompressed in the browser. ToolsCresta reports genuine before-and-after byte counts and returns your original file unchanged when no reduction is possible.'
     },
     {
       q: 'Why can I only export transparent cutouts as PNG?',
@@ -79,7 +79,7 @@ export const routeFaqs = {
     },
     {
       q: "Why didn't my PDF compress to a smaller size?",
-      a: 'Some PDF documents are already compressed using modern object streams or contain low-resolution vector graphics with no redundant metadata. ToolsCresta reports genuine before-and-after byte counts honestly and will inform you when further compression is not possible without compromising text readability.'
+      a: 'Compression mainly works by downscaling and re-encoding embedded images. A PDF with no images, or with images that are already well compressed, may not get smaller; some scanned image formats also cannot be recompressed in the browser. ToolsCresta reports genuine before-and-after byte counts and returns your original file unchanged when no reduction is possible.'
     },
     {
       q: 'How do I know how much my PDF shrank?',

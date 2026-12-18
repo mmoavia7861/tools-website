@@ -1,19 +1,22 @@
 import { useEffect, useState } from 'react';
+import { PUBLIC_CMS_ENABLED } from './publicCms';
 import {
   DEFAULT_TOOLS, DEFAULT_HOME_SETTINGS, validateToolCatalog, readHomeSettings,
   type ToolEntry, type HomeSettings
 } from '../data/toolCatalog';
 
 /**
- * Firebase is intentionally imported AFTER the first paint.
- * The home shell, labels and default cards must never load the entire
- * Firebase Auth + Firestore SDK in their critical JavaScript bundle.
+ * Public CMS overrides are gated by PUBLIC_CMS_ENABLED (see publicCms.ts).
+ * When enabled, Firebase is still imported only AFTER the first paint so
+ * the home shell never loads the Auth + Firestore SDK in its critical
+ * JavaScript bundle.
  */
 export function usePublicToolCatalog(): { tools: ToolEntry[]; loading: boolean; error: boolean } {
   const [tools, setTools] = useState<ToolEntry[]>(DEFAULT_TOOLS);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(PUBLIC_CMS_ENABLED);
   const [error, setError] = useState(false);
   useEffect(() => {
+    if (!PUBLIC_CMS_ENABLED) return;
     let disposed = false;
     let unsubscribe = () => {};
     void import('./firebase').then(({ db, doc, onSnapshot }) => {
@@ -40,6 +43,7 @@ export function usePublicToolCatalog(): { tools: ToolEntry[]; loading: boolean; 
 export function usePublicHomeSettings(): HomeSettings {
   const [settings, setSettings] = useState<HomeSettings>(DEFAULT_HOME_SETTINGS);
   useEffect(() => {
+    if (!PUBLIC_CMS_ENABLED) return;
     let disposed = false;
     let unsubscribe = () => {};
     void import('./firebase').then(({ db, doc, onSnapshot }) => {

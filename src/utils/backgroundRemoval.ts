@@ -1,14 +1,14 @@
 /**
  * Intelligent Client-Side Background Removal Engine.
  * Provides on-device foreground extraction with:
- * 1. Deep Learning Neural Model (@imgly/background-removal) when available.
+ * 1. ISNet neural model (@imgly/background-removal, quantized ~44MB download
+ *    on first use, then browser-cached) when the user selects it.
  * 2. High-performance Connected-Component & Saliency Smart Vision Canvas Algorithm.
  * 3. Interactive Eyedropper / Color Keying.
  * 4. Interactive Manual Erase & Restore Brush.
  * 5. Edge Defringing (anti-halo color decontamination).
  */
 
-import { removeBackground as imglyRemoveBackground } from '@imgly/background-removal';
 
 export interface SegmentationOptions {
   tolerance?: number; // 5 to 90 (default 32)
@@ -243,21 +243,28 @@ export function removeBackgroundFromImageData(
 }
 
 /**
- * Executes Neural Network AI background removal using @imgly/background-removal.
- * Falls back cleanly to Smart Vision canvas segmentation if WASM/network fails.
+ * Executes ISNet neural background removal using @imgly/background-removal.
+ * The library (and ONNX Runtime) is imported dynamically so visitors who
+ * only use Smart Vision never download it. The quantized model
+ * (isnet_quint8, about 44MB) downloads from the library CDN on first use
+ * and is then cached by the browser; the photo itself is never uploaded.
+ * Throws on failure — the caller decides how to fall back and must tell
+ * the user which engine actually produced the result.
  */
 export async function executeNeuralBackgroundRemoval(
   imageSource: File | Blob | string,
   onProgress?: (stage: string, percent: number) => void
 ): Promise<string> {
   try {
-    if (onProgress) onProgress('Initializing AI Vision Model...', 15);
+    if (onProgress) onProgress('Loading AI model (first use downloads about 44MB)...', 15);
+    const { removeBackground: imglyRemoveBackground } = await import('@imgly/background-removal');
 
     const blob = await imglyRemoveBackground(imageSource, {
+      model: 'isnet_quint8',
       progress: (key: string, current: number, total: number) => {
         const percent = total > 0 ? Math.min(95, Math.round((current / total) * 100)) : 50;
         const stageLabel = key.includes('fetch')
-          ? 'Downloading Neural Weights...'
+          ? 'Downloading AI model (about 44MB, first use only)...'
           : 'Segmenting Foreground...';
         if (onProgress) onProgress(stageLabel, percent);
       }
@@ -266,7 +273,7 @@ export async function executeNeuralBackgroundRemoval(
     if (onProgress) onProgress('Finalizing transparent cutout...', 100);
     return URL.createObjectURL(blob);
   } catch (err) {
-    console.warn('Neural network model fallback to Smart Vision:', err);
+    console.warn('ISNet model failed; caller will fall back to Smart Vision:', err);
     throw err;
   }
 }

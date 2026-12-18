@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blankCard, cardSize, draftFromPrompt, sanitizeCardDraft, PALETTES, EXAMPLES } from './aiCard';
+import { blankCard, cardSize, draftFromPrompt, mergeCardDraft, sanitizeCardDraft, PALETTES, EXAMPLES } from './aiCard';
 
 test('all three card kinds have local prompt examples and correct output dimensions', () => {
   for (const kind of ['visiting', 'wedding', 'birthday'] as const) {
@@ -43,4 +43,20 @@ test('AI output rejects injected image source, invalid colors and unknown keys',
 });
 test('palette list has valid colors', () => {
   for (const p of PALETTES) for (const c of [p.primary,p.accent,p.background]) assert.match(c,/^#[0-9A-Fa-f]{6}$/);
+});
+
+test('template merge never overwrites details the user typed', () => {
+  const current = { ...blankCard('wedding'), headline: 'Fatima & Ahmed', venue: 'Lahore', imageData: 'data:image/png;base64,logo' };
+  const suggested = draftFromPrompt('wedding', EXAMPLES.wedding);
+  const { draft, keptUserContent } = mergeCardDraft(current, suggested);
+  assert.equal(keptUserContent, true);
+  assert.equal(draft.headline, 'Fatima & Ahmed');
+  assert.equal(draft.venue, 'Lahore');
+  assert.equal(draft.imageData, 'data:image/png;base64,logo');
+  assert.equal(draft.date, suggested.date); // empty field still gets filled
+  assert.equal(draft.primary, current.primary); // custom design survives
+  const fresh = mergeCardDraft(blankCard('wedding'), suggested);
+  assert.equal(fresh.keptUserContent, false);
+  assert.equal(fresh.draft.headline, suggested.headline);
+  assert.equal(fresh.draft.primary, suggested.primary);
 });

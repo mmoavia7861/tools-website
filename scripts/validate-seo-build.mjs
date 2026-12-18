@@ -25,6 +25,9 @@ for (const url of urls) {
   const html = read(entry);
   assert.match(html, /<meta name="description" content="[^"]+"/, route + ' lacks a description');
   assert.match(html, /<meta property="og:url" content="https:\/\/toolscresta\.com\//, route + ' lacks primary OG URL');
+  assert.match(html, /<meta property="og:image" content="https:\/\/toolscresta\.com\/og-image\.jpg"/, route + ' lacks og:image');
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/toolscresta\.com\/og-image\.jpg"/, route + ' lacks twitter:image');
+  assert.equal([...html.matchAll(/<meta name="twitter:card"/g)].length, 1, route + ' must have exactly one twitter:card');
   assert.match(html, /"@type":"WebPage"/, route + ' lacks WebPage structured data');
   const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
   assert.equal(canonical.length, 1, route + ' must have exactly one canonical');
@@ -38,6 +41,8 @@ for (const url of urls) {
 for (const path of ['admin/index.html', '404.html']) {
   assert.match(read(path), /<meta name="robots" content="noindex/i, path + ' must not be indexed');
 }
+assert.ok(existsSync(join(root, 'og-image.jpg')), 'dist/og-image.jpg missing — run the full build so scripts/generate-og-image.mjs writes it');
+assert.ok(existsSync(join(root, 'llms.txt')), 'dist/llms.txt missing');
 const homepage = read('index.html');
 const entryJs = [...homepage.matchAll(/<script[^>]+src="([^"]+)"/g)]
   .map(match => match[1])

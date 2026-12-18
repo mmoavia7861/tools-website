@@ -90,10 +90,12 @@ export default function App() {
     const path = currentPath.replace(/\/+$/, '') || '/';
 
     // Directory settings are presentation controls, not a code execution engine.
-    // Disabled built-in tools are unlisted and blocked from client-side routes.
+    // Render the tool immediately from the built-in catalog; only block the
+    // route once a loaded catalog confirms the tool is disabled. Blocking on
+    // the catalog fetch caused a "Loading tool availability…" flash and a
+    // large layout shift on every tool page.
     if (INSTALLED_TOOLS.some(tool => tool.path === canonicalToolPath(path))) {
-      if (catalogLoading) return <div role="status" className="px-6 py-16 text-center">Loading tool availability…</div>;
-      if (!canVisitTool(catalog, path)) return <NotFoundView navigate={navigate} />;
+      if (!catalogLoading && !canVisitTool(catalog, path)) return <NotFoundView navigate={navigate} />;
     }
 
     if (path === '/') {
@@ -179,7 +181,18 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
       <Navbar currentPath={currentPath} navigate={navigate} tools={liveTools} />
       <main className="flex-1">
-        <React.Suspense fallback={<div role="status" aria-live="polite" className="mx-auto max-w-7xl px-6 py-16 text-center text-slate-600">Loading tool…</div>}>
+        <React.Suspense fallback={(
+          <div role="status" aria-live="polite" aria-label="Loading tool" className="mx-auto max-w-7xl px-6 py-10 min-h-[70vh]">
+            <div className="mx-auto max-w-2xl text-center">
+              <div className="mx-auto h-9 w-64 max-w-full rounded-lg bg-slate-200/80 animate-pulse" />
+              <div className="mx-auto mt-4 h-4 w-96 max-w-full rounded bg-slate-200/60 animate-pulse" />
+            </div>
+            <div className="mx-auto mt-10 max-w-5xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-10">
+              <div className="h-56 rounded-2xl bg-slate-100 animate-pulse" />
+              <div className="mt-6 h-12 rounded-xl bg-slate-200/70 animate-pulse" />
+            </div>
+          </div>
+        )}>
           {renderCurrentRoute()}
         </React.Suspense>
       </main>

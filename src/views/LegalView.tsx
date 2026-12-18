@@ -28,7 +28,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
     },
     'copyright-dmca': {
       title: 'Copyright & DMCA Notice',
-      metaTitle: 'Copyright & DMCA Takedown Procedure | ToolsCresta',
+      metaTitle: 'Copyright and DMCA Information | ToolsCresta',
       metaDesc: 'ToolsCresta copyright policies and instructions for submitting digital millennium copyright act takedown notices.'
     }
   };

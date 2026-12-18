@@ -24,7 +24,7 @@ const routes = [
   ['/compress-pdf/', 'PDF Compressor Online | ToolsCresta', 'Compress PDF online: try on-device PDF structure optimization, view real before-and-after file sizes and download the result.', 'Compress PDF files with actual measured results; some already-optimized files will not shrink.'],
   ['/image-to-pdf/', 'Image to PDF Converter | ToolsCresta', 'JPG to PDF converter: convert JPG, PNG and WebP images into downloadable PDFs with options for page size, rotation and order.', 'Add your images, customize the page layout, and export a PDF in your browser.'],
   ['/edit-pdf/', 'PDF Editor and Signature Tool | ToolsCresta', 'Edit PDF online: reorder, rotate, sign and annotate PDF pages in the browser. Preview pages and export the actual edited file.', 'Upload a PDF, add text or signature annotations, organize pages and download the edited document.'],
-  ['/background-remover/', 'Image Background Remover | ToolsCresta', 'Remove background from image: remove photo backgrounds with browser-based neural processing and manual refinement tools.', 'Try photo background removal with transparent PNG or solid-background JPG exports.'],
+  ['/background-remover/', 'Image Background Remover | ToolsCresta', 'Remove background from image: remove photo backgrounds with browser-based AI processing (about 44MB model download on first use) or instant color-key, with manual refinement tools.', 'Try photo background removal with transparent PNG or solid-background JPG exports.'],
   ['/visiting-card-generator/', 'Visiting Card Maker | ToolsCresta', 'Visiting card maker: create personalized visiting cards, add a QR code, and export print-friendly image or PDF files.', 'Customize your business card and choose a download format.'],
   ['/ai-card-generator/', 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta', 'AI card generator: design visiting, wedding and birthday cards with free editable templates; optional Gemini AI when configured. Download real PNG JPG or PDF.', 'Create editable cards from guided prompts and download print-ready designs.'],
   ['/wedding-card-maker/', 'Wedding Invitation Card Maker | ToolsCresta', 'Wedding invitation card maker: create and download elegant editable wedding invitation cards with free templates.', 'Customize names, date, time and location, then download the wedding invitation.'],
@@ -123,7 +123,8 @@ for (const [route, title, description, introduction] of routes) {
     '<meta property="og:image" content="' + canonicalOrigin + '/og-image.jpg" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta name="twitter:card" content="summary_large_image" />'
+    '<meta property="og:image:alt" content="ToolsCresta — free online QR, PDF, image and video tools" />',
+    '<meta name="twitter:image" content="' + canonicalOrigin + '/og-image.jpg" />'
   ] : [];
   const tags = [
     '<link rel="canonical" href="' + escapeText(loc) + '" />',
@@ -132,7 +133,7 @@ for (const [route, title, description, introduction] of routes) {
     '<meta property="og:url" content="' + escapeText(loc) + '" />',
     '<meta property="og:site_name" content="ToolsCresta" />',
     '<meta property="og:type" content="' + (route.startsWith('/blog/') && route !== '/blog/' ? 'article' : 'website') + '" />',
-    '<meta name="twitter:card" content="summary" />',
+    '<meta name="twitter:card" content="' + (hasOgImage ? 'summary_large_image' : 'summary') + '" />',
     '<meta name="twitter:title" content="' + escapeText(title) + '" />',
     '<meta name="twitter:description" content="' + escapeText(description) + '" />',
     ...ogImageTags,

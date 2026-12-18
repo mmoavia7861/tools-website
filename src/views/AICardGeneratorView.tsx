@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, Sparkles, WandSparkles, RefreshCcw, Image as ImageIcon, Palette, ShieldCheck, AlertCircle, CheckCircle2, CreditCard, Heart, Cake, Lock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
-import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, EXAMPLES, exportCardFile, PALETTES, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont } from '../utils/aiCard';
+import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, EXAMPLES, mergeCardDraft, exportCardFile, PALETTES, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont } from '../utils/aiCard';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
 const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
@@ -162,9 +162,13 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
 
   const createTemplate = () => {
     if (prompt.trim().length < 8) { setPreviewError('Describe your card in at least 8 characters.'); return; }
-    const result = draftFromPrompt(kind, prompt);
-    setDraft(result);
-    setNotice('Local template created from recognized details. Review and fill missing fields; Gemini AI was not used.');
+    // Never silently overwrite details the user typed: the template only
+    // fills fields that are still empty (see mergeCardDraft).
+    const { draft: merged, keptUserContent } = mergeCardDraft(draft, draftFromPrompt(kind, prompt));
+    setDraft(merged);
+    setNotice(keptUserContent
+      ? 'Template details were added to empty fields only — your entered details were kept. Use Reset first if you want to start over from the prompt.'
+      : 'Local template created from recognized details. Review and fill missing fields; Gemini AI was not used.');
     setPreviewError('');
   };
 
@@ -188,8 +192,11 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
       if (!response.ok || !json?.success || !json?.design) {
         throw new Error(typeof json?.error === 'string' ? json.error : 'AI generation failed. Try again later.');
       }
-      setDraft(sanitizeCardDraft(json.design,kind));
-      setNotice('Gemini suggested the design. Review all details before sharing or printing.');
+      const { draft: merged, keptUserContent } = mergeCardDraft(draft, sanitizeCardDraft(json.design,kind));
+      setDraft(merged);
+      setNotice(keptUserContent
+        ? 'Gemini suggested the design. Your entered details were kept; suggestions filled empty fields only. Review all details before sharing or printing.'
+        : 'Gemini suggested the design. Review all details before sharing or printing.');
       setActivePanel('content');
     } catch (err) {
       setPreviewError(err instanceof Error && err.name === 'AbortError'
@@ -310,7 +317,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
   );
 
   return <div className="bg-slate-50 min-h-screen pb-20">
-    <SEOHead title={title + ' | ToolsCresta'} description={description} canonicalPath={kind==='wedding'?'/wedding-card-maker':kind==='birthday'?'/birthday-card-maker':'/ai-card-generator'}/>
+    <SEOHead title={kind==='wedding' ? 'Wedding Invitation Card Maker | ToolsCresta' : kind==='birthday' ? 'Birthday Invitation Card Maker | ToolsCresta' : 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta'} description={description} canonicalPath={kind==='wedding'?'/wedding-card-maker':kind==='birthday'?'/birthday-card-maker':'/ai-card-generator'}/>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
       <div className="flex items-center gap-2 text-blue-700 text-xs font-bold tracking-wide uppercase"><Sparkles className="w-4 h-4"/> ToolsCresta Creative Tools</div>
       <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">AI Card Generator & Invitation Maker</h1>
