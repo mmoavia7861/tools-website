@@ -1,12 +1,15 @@
 /**
- * Writes public/og-image.jpg (1200x630 social share image) before the build.
+ * Writes public/assets/og-image.jpg (1200x630 social share image) before the build.
  *
  * The image is embedded as base64 because the repository is updated through
  * an API that only accepts UTF-8 text files, so the JPEG binary itself
  * cannot be committed directly. The artwork is flat brand design (slate
  * background #F8FAFC, ink #0F172A, blue #2563EB logo/wordmark) — regenerate
  * and replace the base64 below if the branding ever changes.
- * public/og-image.jpg is gitignored; Vite copies it to dist/og-image.jpg,
+ * public/assets/og-image.jpg is gitignored; Vite copies it to dist/assets/og-image.jpg,
+ * which the legacy GitHub Pages publish step already copies to the site root
+ * under /assets/ (it does not copy new root files, and the GitHub App used
+ * for these changes has no workflows permission to extend that list).
  * which is what scripts/prepare-pages-seo.mjs checks before emitting
  * og:image / twitter:image tags.
  */
@@ -15,7 +18,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const target = join(root, 'public', 'og-image.jpg');
+const target = join(root, 'public', 'assets', 'og-image.jpg');
 
 const base64 =
   '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYn' +
@@ -793,4 +796,4 @@ const base64 =
 
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, Buffer.from(base64, 'base64'));
-console.log('Wrote public/og-image.jpg (' + Buffer.from(base64, 'base64').length + ' bytes).');
+console.log('Wrote public/assets/og-image.jpg (' + Buffer.from(base64, 'base64').length + ' bytes).');

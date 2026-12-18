@@ -9,4 +9,4 @@ coverage/
 .aistudio/
 .playwright-cli/
 # Generated at build time by scripts/generate-og-image.mjs
-public/og-image.jpg
+public/assets/og-image.jpg

@@ -49,14 +49,14 @@ export const SEOHead: React.FC<SEOProps> = ({
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:site_name', 'ToolsCresta');
     upsertMeta('property', 'og:type', normalized.startsWith('/blog/') ? 'article' : 'website');
-    upsertMeta('property', 'og:image', `${PRIMARY_ORIGIN}/og-image.jpg`);
+    upsertMeta('property', 'og:image', `${PRIMARY_ORIGIN}/assets/og-image.jpg`);
     upsertMeta('property', 'og:image:width', '1200');
     upsertMeta('property', 'og:image:height', '630');
     upsertMeta('property', 'og:image:alt', 'ToolsCresta — free online QR, PDF, image and video tools');
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
-    upsertMeta('name', 'twitter:image', `${PRIMARY_ORIGIN}/og-image.jpg`);
+    upsertMeta('name', 'twitter:image', `${PRIMARY_ORIGIN}/assets/og-image.jpg`);
 
     // React renders plain text content; never inject user-supplied HTML as structured data.
     let scriptTag = document.getElementById('toolscresta-jsonld') as HTMLScriptElement | null;

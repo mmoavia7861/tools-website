@@ -116,15 +116,15 @@ for (const [route, title, description, introduction] of routes) {
       datePublished: article.datePublished, dateModified: article.dateModified, url: loc,
       isPartOf: { '@type': 'WebSite', name: 'ToolsCresta', url: canonicalOrigin + '/' }
     }).replace(/</g, '\\u003c') + '</script>' : '';
-  // og:image is added only when a 1200x630 branded image exists at public/og-image.jpg
+  // og:image is added only when a 1200x630 branded image exists at public/assets/assets/og-image.jpg
   // (copied to dist by the build). Until then, no image tag is emitted — never a broken one.
-  const hasOgImage = existsSync(join(root, 'og-image.jpg'));
+  const hasOgImage = existsSync(join(root, 'assets', 'og-image.jpg'));
   const ogImageTags = hasOgImage ? [
-    '<meta property="og:image" content="' + canonicalOrigin + '/og-image.jpg" />',
+    '<meta property="og:image" content="' + canonicalOrigin + '/assets/og-image.jpg" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     '<meta property="og:image:alt" content="ToolsCresta — free online QR, PDF, image and video tools" />',
-    '<meta name="twitter:image" content="' + canonicalOrigin + '/og-image.jpg" />'
+    '<meta name="twitter:image" content="' + canonicalOrigin + '/assets/og-image.jpg" />'
   ] : [];
   const tags = [
     '<link rel="canonical" href="' + escapeText(loc) + '" />',
