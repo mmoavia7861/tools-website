@@ -883,7 +883,7 @@ export const PDFEditorView: React.FC = () => {
   };
 
   // Export as Word: bake edits first, then extract the edited document's
-  // selectable text into an editable .docx with the shared PDF to Word logic.
+  // layout-preserving editable .docx with the shared PDF to Word logic.
   const handleExportWord = async () => {
     if (!sourcePdfBytes || pages.length === 0) return;
     setIsExportingWord(true);
@@ -1887,7 +1887,7 @@ export const PDFEditorView: React.FC = () => {
                       )}
                     </button>
                     <p className="text-[11px] leading-relaxed text-slate-500">
-                      Word export carries the edited document's selectable text (including added text, stamps and dates) as editable paragraphs. Exact layout, images, highlights and margin lines do not carry over, and scanned PDFs need OCR, so they cannot be read as Word text.
+                      Word export keeps the edited document's layout: text stays in its place with its size, bold and colour, and images and lines are placed where they were. Scanned PDFs need OCR, so they cannot be read as Word text, and complex artwork may differ slightly.
                     </p>
                     {editedWordBlob && (
                       <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-3 animate-in fade-in">
