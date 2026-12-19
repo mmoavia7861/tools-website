@@ -98,3 +98,61 @@ test('sanitizeExportFilename strips path and illegal characters', () => {
   assert.equal(sanitizeExportFilename('   '), 'edited-document');
   assert.equal(sanitizeExportFilename('Report 2026'), 'Report 2026');
 });
+
+import {
+  isBoldFontFamily,
+  toggleBoldFontFamily,
+  matchPdfFontFamily,
+  estimateBackgroundColor,
+  estimateInkColor,
+  computePreviewRenderScale
+} from './pdfEditorUtils.ts';
+
+test('matchPdfFontFamily keeps bold/serif/mono character of original text', () => {
+  assert.equal(matchPdfFontFamily({ bold: true }), 'HelveticaBold');
+  assert.equal(matchPdfFontFamily({ bold: false }), 'Helvetica');
+  assert.equal(matchPdfFontFamily({ bold: true, serif: true }), 'TimesRomanBold');
+  assert.equal(matchPdfFontFamily({ serif: true }), 'TimesRoman');
+  assert.equal(matchPdfFontFamily({ bold: true, monospace: true }), 'CourierBold');
+  assert.equal(matchPdfFontFamily({ monospace: true }), 'Courier');
+});
+
+test('toggleBoldFontFamily flips weight without changing character', () => {
+  assert.equal(toggleBoldFontFamily('Helvetica'), 'HelveticaBold');
+  assert.equal(toggleBoldFontFamily('HelveticaBold'), 'Helvetica');
+  assert.equal(toggleBoldFontFamily('TimesRomanBold'), 'TimesRoman');
+  assert.equal(toggleBoldFontFamily('Courier'), 'CourierBold');
+  assert.equal(isBoldFontFamily('TimesRomanBold'), true);
+  assert.equal(isBoldFontFamily('TimesRoman'), false);
+});
+
+test('estimateBackgroundColor returns the tinted paper colour, not white', () => {
+  const beige = Array.from({ length: 20 }, () => ({ r: 245, g: 237, b: 217 }));
+  assert.equal(estimateBackgroundColor(beige), '#F5EDD9');
+  assert.equal(estimateBackgroundColor([]), '#FFFFFF');
+});
+
+test('estimateInkColor finds red label ink and black ink on tinted paper', () => {
+  const paper = { r: 245, g: 237, b: 217 };
+  const redRun = [...Array.from({ length: 60 }, () => paper),
+    ...Array.from({ length: 20 }, () => ({ r: 204, g: 0, b: 0 })),
+    ...Array.from({ length: 10 }, () => ({ r: 224, g: 120, b: 110 }))];
+  assert.equal(estimateInkColor(redRun, '#F5EDD9'), '#CC0000');
+  const blackRun = [...Array.from({ length: 60 }, () => ({ r: 255, g: 255, b: 255 })),
+    ...Array.from({ length: 20 }, () => ({ r: 0, g: 0, b: 0 }))];
+  assert.equal(estimateInkColor(blackRun, '#FFFFFF'), '#000000');
+  assert.equal(estimateInkColor([{ r: 255, g: 255, b: 255 }], '#FFFFFF'), '#000000');
+});
+
+test('computePreviewRenderScale covers zoom and devicePixelRatio, capped', () => {
+  // A4 at fit width on a retina display: bitmap must be >= 560*2 px wide.
+  const fit = computePreviewRenderScale({ pageWidth: 595, pageHeight: 842, displayWidthCss: 560, devicePixelRatio: 2 });
+  assert.ok(fit * 595 >= 1120, 'fit render covers retina display width');
+  // Zooming to 200% must raise the scale instead of stretching the bitmap.
+  const zoomed = computePreviewRenderScale({ pageWidth: 595, pageHeight: 842, displayWidthCss: 1120, devicePixelRatio: 2 });
+  assert.ok(zoomed > fit, 'zoom increases render scale');
+  assert.ok(zoomed * 595 >= 2240, 'zoom render covers displayed pixels');
+  // Huge pages stay under the pixel cap.
+  const huge = computePreviewRenderScale({ pageWidth: 2400, pageHeight: 3400, displayWidthCss: 1120, devicePixelRatio: 3 });
+  assert.ok(2400 * huge * 3400 * huge <= 16000001, 'pixel cap respected');
+});
