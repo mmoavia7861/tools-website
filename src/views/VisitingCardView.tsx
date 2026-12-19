@@ -81,7 +81,7 @@ const QUICK_AI_PROMPTS = [
   { label: 'Organic Coffee Roaster', prompt: 'Artisan Specialty Coffee Roaster with warm terracotta and espresso tones' }
 ];
 
-export const VisitingCardView: React.FC = () => {
+export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [cardData, setCardData] = useState<VisitingCardData>(() => ({
     ...BLANK_CARD_DATA
   }));
@@ -1302,9 +1302,9 @@ export const VisitingCardView: React.FC = () => {
 
   return (
     <>
-      <SEOHead
+      {!embedded && <SEOHead
         title="Visiting Card Maker | ToolsCresta"
-        description="Design professional modern visiting cards with 18+ luxury styles, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads."
+        description="Design professional visiting cards with 18 themes, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads."
         canonicalPath="/visiting-card-generator"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -1314,7 +1314,7 @@ export const VisitingCardView: React.FC = () => {
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
         }}
-      />
+      />}
 
       {/* Hidden file input for importing JSON */}
       <input
@@ -1325,25 +1325,22 @@ export const VisitingCardView: React.FC = () => {
         onChange={handleImportJson}
       />
 
-      <div className="py-8 sm:py-12 bg-slate-50 min-h-screen">
+      <div className={embedded ? "py-2" : "py-8 sm:py-12 bg-slate-50 min-h-screen"}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            {!embedded && <>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 border border-blue-200/80 mb-3 shadow-xs">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>18+ Modern Aesthetic Themes • QR Codes • 300 DPI Print Ready</span>
+              <span>18 Modern Themes • QR Codes • 300 DPI Print Ready</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-              Modern Visiting Card Generator
+              Visiting Card Maker
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
-              Create ultra-modern, professional business cards with real-time 3D preview, QR vCard integration, custom branding, and print-perfect 300 DPI exports.
+              Create professional business cards with real-time preview, QR vCard integration, custom branding, and print-perfect 300 DPI exports.
             </p>
-
-            <a href={import.meta.env.BASE_URL + 'ai-card-generator/'}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-800 hover:bg-indigo-100">
-              <Sparkles className="h-4 w-4" /> Try prompt-based visiting, wedding & birthday card maker
-            </a>
+            </>}
             {/* Quick 1-Click Industry Presets Carousel */}
             <div className="mt-6 flex items-center justify-center gap-2 overflow-x-auto pb-2 scrollbar-none">
               <span className="text-xs font-semibold text-slate-500 shrink-0 flex items-center gap-1">

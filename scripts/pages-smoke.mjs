@@ -85,7 +85,7 @@ try {
   const cardResponse = await page.goto(rootUrl + 'visiting-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(cardResponse?.status(), 200, 'Visiting card deep link must be indexable');
   // Current Visiting Card Maker uses tabbed controls instead of legacy input IDs.
-  await page.getByRole('heading', { name: 'Modern Visiting Card Generator' }).waitFor();
+  await page.getByRole('heading', { name: 'Visiting Card Maker', exact: true }).waitFor();
   const selectAfterLabel = (label) => page.locator('label')
     .filter({ hasText: label }).locator('xpath=following-sibling::select[1]');
 
@@ -113,7 +113,7 @@ try {
   // Wedding Card Maker free template, field parsing and real download.
   const weddingResponse = await page.goto(rootUrl + 'wedding-card-maker/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(weddingResponse?.status(), 200, 'Wedding card route must load directly');
-  await page.getByRole('heading', { name: 'AI Card Generator & Invitation Maker' }).waitFor();
+  await page.getByRole('heading', { name: 'Wedding Card Maker', exact: true }).waitFor();
   assert.equal(await page.getByRole('tab', { name: /Wedding Card/ }).getAttribute('aria-selected'), 'true',
     'Wedding route should open the wedding editor');
   await page.getByRole('button', { name: 'Create Free Template' }).click();
@@ -138,6 +138,13 @@ try {
   await page.getByRole('button', { name: 'Create Free Template' }).click();
   assert.equal(await page.getByLabel('Birthday person').inputValue(), 'Sara',
     'Birthday example must not inherit wedding names');
+  await page.getByRole('heading', { name: 'Birthday Card Maker', exact: true }).waitFor();
+
+  const aiResponse = await page.goto(rootUrl + 'ai-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(aiResponse?.status(), 200, 'AI card route must load directly');
+  await page.getByRole('heading', { name: 'AI Card Generator', exact: true }).waitFor();
+  assert.equal(await page.getByRole('tab', { name: /AI Design/ }).getAttribute('aria-selected'), 'true',
+    'AI route should open the AI design tab');
   assert.equal(runtimeErrors.length, 0, 'Card maker JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');

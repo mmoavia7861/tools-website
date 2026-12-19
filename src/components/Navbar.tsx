@@ -19,12 +19,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
     { label: 'PDF Tools', path: '/compress-pdf', icon: FileText },
     { label: 'BG Remover', path: '/background-remover', icon: Sparkles },
-    { label: 'Visiting Card', path: '/visiting-card-generator', icon: CreditCard },
-    { label: 'AI Cards', path: '/ai-card-generator', icon: Sparkles },
+    { label: 'Card Maker', path: '/visiting-card-generator', icon: CreditCard },
     { label: 'Blog', path: '/blog' },
     { label: 'About', path: '/about' },
   ].filter(item => !INSTALLED_TOOLS.some(tool => tool.path === item.path) || available.has(item.path))
-   .map(item => ({ ...item, label: available.get(item.path)?.title || item.label }));
+   .map(item => ({ ...item, label: item.path === '/visiting-card-generator' ? item.label : available.get(item.path)?.title || item.label }));
 
   const handleNav = (path: string) => {
     navigate(path);

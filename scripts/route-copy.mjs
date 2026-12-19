@@ -105,7 +105,7 @@ export const routeCopy = {
     ]
   },
   '/visiting-card-generator/': {
-    intro: 'This visiting card maker helps you design a business card in your browser and export it as a print-friendly image or PDF. Enter your contact details, choose a layout, typography and card size, and add a QR code so people can save your number in one scan. The free business card maker is made for quick everyday cards: check the QR code, the spelling of every detail and the print dimensions before exporting, then send the finished file to your print shop or print it yourself.',
+    intro: 'This visiting card maker is the business-card tab of the ToolsCresta Card Maker. Design front and back in your browser with 18 themes, layouts and typography, add a QR code so people can save your number in one scan, and export print-ready 300 DPI PNG, JPG or PDF. The same Card Maker also makes wedding, birthday and AI-designed cards from the tabs at the top. Check the QR code, spelling and print dimensions before exporting, then send the finished file to your print shop or print it yourself.',
     steps: [
       'Enter your name, phone, email and business details.',
       'Choose a layout, typography and card size, and add a QR code if you like.',
@@ -119,7 +119,7 @@ export const routeCopy = {
     ]
   },
   '/ai-card-generator/': {
-    intro: 'The AI card generator offers free editable templates for visiting, wedding and birthday cards, with guided prompts to help you design. Use this AI invitation maker to build a card from a template, change the names, dates and colours, and download a real PNG, JPG or PDF. AI assistance is optional: it needs an available provider and is not required for the free templates, so you can design a complete card without AI at all. Preview your card before downloading to check every detail.',
+    intro: 'The AI card generator is the AI Design tab of the ToolsCresta Card Maker. Describe your visiting, wedding or birthday card, start from a free editable template or one of 12 ready designs per card type, and download a real PNG, JPG or PDF. Optional Gemini editable design and Cloudflare AI backgrounds need verification and are rate-limited, so they are never required: you can design a complete card free without AI. Your typed details are never overwritten by a template or AI suggestion.',
     steps: [
       'Pick a visiting, wedding or birthday card template.',
       'Follow the guided prompts and edit the names, dates and colours.',
@@ -133,7 +133,7 @@ export const routeCopy = {
     ]
   },
   '/wedding-card-maker/': {
-    intro: 'This wedding invitation card maker lets you design an elegant wedding invitation online, free, and download it when it is ready. Choose from wedding invitation templates, enter the names, date, time and location, then preview the invitation before you share it. The wedding card maker is made for quick, personal invitations: check the event details and print dimensions first, then download the card and send the file to your guests yourself. No design experience is needed — the templates do the styling for you.',
+    intro: 'This wedding card maker lets you make a wedding invitation online free from 12 ready designs. Add your photo, names, date, time and venue, preview the invitation, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card to send to guests. It is the wedding tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template. No design experience is needed.',
     steps: [
       'Choose a wedding invitation design from the templates.',
       'Enter the names, date, time and location.',
@@ -147,10 +147,10 @@ export const routeCopy = {
     ]
   },
   '/birthday-card-maker/': {
-    intro: 'This birthday invitation card maker lets you design a birthday invitation online for free, then download it as JPG, PNG or PDF. Pick from birthday invitation templates, enter the name, date, location and message, and preview the card before you export it. The birthday card maker keeps it simple: choose a layout, adjust the colours, and check the date, location and message so nothing is wrong on the day. Download the finished invitation and send the file to your guests yourself.',
+    intro: 'This birthday card maker lets you make a birthday invitation online free from 12 ready designs. Add the age and a photo, enter the name, date, venue and message, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card. It is the birthday tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template.',
     steps: [
-      'Select a birthday invitation layout.',
-      'Enter the name, date, location and message.',
+      'Select one of the 12 birthday designs.',
+      'Enter the name, age, date and venue, and add a photo if you like.',
       'Adjust the colours and preview the card.',
       'Export as JPG, PNG or PDF and share the file with your guests.'
     ],
