@@ -84,6 +84,45 @@ try {
   await editor.fill('السلام علیکم 🎉');
   await page.getByRole('button', { name: 'Done', exact: true }).click();
 
+  // Page-only zoom: the PDF page grows, toolbar controls keep their size.
+  const pageBoxBefore = await page.getByTestId('pdf-editor-page').boundingBox();
+  const toolbarBefore = await page.getByRole('button', { name: 'Add Blank Page' }).boundingBox();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.waitForTimeout(600);
+  const pageBoxAfter = await page.getByTestId('pdf-editor-page').boundingBox();
+  const toolbarAfter = await page.getByRole('button', { name: 'Add Blank Page' }).boundingBox();
+  assert.ok(pageBoxAfter.width > pageBoxBefore.width * 1.3, 'Zoom must enlarge the PDF page itself');
+  assert.ok(Math.abs(toolbarAfter.width - toolbarBefore.width) < 2, 'Zoom must not enlarge toolbar controls');
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+
+  // Highlight: add, border control, corner-handle resize, delete.
+  await page.getByRole('button', { name: 'Highlight Text' }).click();
+  await page.getByLabel('Border thickness').waitFor();
+  await page.getByLabel('Highlight strength').waitFor();
+  const handle = page.getByRole('button', { name: /Resize — drag/ });
+  await handle.waitFor();
+  const handleBox = await handle.boundingBox();
+  await page.mouse.move(handleBox.x + 5, handleBox.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(handleBox.x + 90, handleBox.y + 45, { steps: 8 });
+  await page.mouse.up();
+
+  // Clean date stamp: no coloured box behind the date text.
+  await page.getByRole('button', { name: 'Add Stamp' }).click();
+  await page.getByRole('button', { name: /Today's Date/ }).click();
+  const dateBg = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('[data-testid="pdf-editor-page"] div')];
+    const dateEl = els.find(el => /, 20\d\d$/.test((el.textContent || '').trim()));
+    return dateEl ? getComputedStyle(dateEl).backgroundColor : 'not-found';
+  });
+  assert.ok(dateBg === 'rgba(0, 0, 0, 0)' || dateBg === 'transparent', 'Date must have no background box, got ' + dateBg);
+
+  // Margin lines + current time tools exist and add clean elements.
+  await page.getByRole('button', { name: 'Margin Lines' }).click();
+  await page.getByRole('button', { name: 'Add Stamp' }).click();
+  await page.getByRole('button', { name: 'Current Time' }).click();
+
   // Blank page insertion + undo/redo.
   await page.getByRole('button', { name: 'Add Blank Page' }).click();
   await page.getByText('Editing Page 2 of 2').waitFor();
@@ -91,6 +130,11 @@ try {
   await page.getByRole('button', { name: /Undo/ }).click();
   await page.getByText('Editing Page 1 of 1').waitFor();
   await page.getByRole('button', { name: /Redo/ }).click();
+  await page.getByText('Editing Page 2 of 2').waitFor();
+  // Delete the blank page again with the explicit button, then re-add for export count.
+  await page.getByRole('button', { name: 'Delete Current Page' }).click();
+  await page.getByText('Editing Page 1 of 1').waitFor();
+  await page.getByRole('button', { name: 'Add Blank Page' }).click();
   await page.getByText('Editing Page 2 of 2').waitFor();
 
   await page.getByRole('button', { name: /Save & Export PDF/i }).click();

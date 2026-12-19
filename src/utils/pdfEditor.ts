@@ -195,7 +195,7 @@ export async function editExistingPdf(
             width: rect.width + 4,
             height: rect.height + 4,
             color: rgb(bgRgb.r, bgRgb.g, bgRgb.b),
-            opacity: 0.85
+            opacity: 1
           });
         }
 
@@ -217,19 +217,27 @@ export async function editExistingPdf(
             color: rgb(colorRgb.r, colorRgb.g, colorRgb.b)
           });
         });
-      } else if (ann.type === 'highlight' || ann.type === 'whiteout' || ann.type === 'rectangle') {
+      } else if (ann.type === 'highlight' || ann.type === 'whiteout' || ann.type === 'rectangle' || ann.type === 'line') {
         const c = hexToRgb01(ann.color || '#FACC15');
-        if (ann.type === 'rectangle') {
+        if (ann.type === 'line') {
+          page.drawRectangle({
+            x: rect.x, y: rect.y, width: Math.max(1, rect.width), height: rect.height,
+            color: rgb(c.r, c.g, c.b), opacity: 0.9
+          });
+        } else if (ann.type === 'rectangle') {
           page.drawRectangle({
             x: rect.x, y: rect.y, width: rect.width, height: rect.height,
-            borderColor: rgb(c.r, c.g, c.b), borderWidth: 2
+            borderColor: rgb(c.r, c.g, c.b), borderWidth: Math.max(0, Math.min(12, ann.borderWidth ?? 2))
           });
         } else {
           const shade = c;
           page.drawRectangle({
             x: rect.x, y: rect.y, width: rect.width, height: rect.height,
             color: rgb(shade.r, shade.g, shade.b),
-            opacity: ann.type === 'whiteout' ? 1 : Math.max(0.05, Math.min(0.8, ann.opacity ?? 0.28))
+            opacity: ann.type === 'whiteout' ? 1 : Math.max(0.05, Math.min(0.8, ann.opacity ?? 0.28)),
+            ...(ann.type === 'highlight' && (ann.borderWidth ?? 0) > 0
+              ? { borderColor: rgb(c.r, c.g, c.b), borderWidth: Math.min(12, ann.borderWidth as number), borderOpacity: 1 }
+              : {})
           });
         }
       } else if ((ann.type === 'signature' || ann.type === 'image') && ann.imageDataUrl) {

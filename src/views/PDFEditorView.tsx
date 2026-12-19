@@ -109,6 +109,7 @@ export const PDFEditorView: React.FC = () => {
 
   // Dragging state for elements
   const [isDraggingElement, setIsDraggingElement] = useState(false);
+  const [isResizingElement, setIsResizingElement] = useState(false);
   const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
   // Undo/redo history: debounced snapshots of the editable state, so typing
@@ -575,10 +576,24 @@ export const PDFEditorView: React.FC = () => {
       pageIndex: activePageIndex, type,
       x: 0.15, y: 0.3, width: 0.35, height: 0.08,
       color: type === 'rectangle' ? '#EF4444' : '#FACC15',
-      opacity: type === 'highlight' ? 0.28 : 1
+      opacity: type === 'highlight' ? 0.28 : 1,
+      borderWidth: type === 'rectangle' ? 2 : 0
     };
     setAnnotations(prev => [...prev, next]);
     setSelectedElementId(next.id);
+    setEditedPdfBytes(null);
+  };
+
+  // Notebook-style margin lines: two vertical rules down the page.
+  const addMarginLines = () => {
+    const mk = (x: number, color: string): NormalizedElement => ({
+      id: `line-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      pageIndex: activePageIndex, type: 'line',
+      x, y: 0.03, width: 0.0025, height: 0.94, color, opacity: 0.9
+    });
+    const lines = [mk(0.09, '#F87171'), mk(0.105, '#F87171')];
+    setAnnotations(prev => [...prev, ...lines]);
+    setSelectedElementId(lines[0].id);
     setEditedPdfBytes(null);
   };
 
@@ -624,7 +639,7 @@ export const PDFEditorView: React.FC = () => {
     }
   };
 
-  const handleAddStamp = (type: 'APPROVED' | 'CONFIDENTIAL' | 'REJECTED' | 'DATE') => {
+  const handleAddStamp = (type: 'APPROVED' | 'CONFIDENTIAL' | 'REJECTED' | 'DATE' | 'TIME') => {
     let text: string = type;
     let color = '#15803D'; // Green
     let bg = '#DCFCE7';
@@ -635,6 +650,10 @@ export const PDFEditorView: React.FC = () => {
     } else if (type === 'REJECTED') {
       color = '#B91C1C'; // Red
       bg = '#FEE2E2';
+    } else if (type === 'TIME') {
+      text = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      color = '#1D4ED8';
+      bg = 'transparent'; // clean time text — no coloured box behind it
     } else if (type === 'DATE') {
       text = new Date().toLocaleDateString('en-US', {
         month: 'short',
@@ -642,7 +661,7 @@ export const PDFEditorView: React.FC = () => {
         year: 'numeric'
       });
       color = '#1D4ED8';
-      bg = '#DBEAFE';
+      bg = 'transparent'; // clean date text — no coloured box behind it
     }
 
     const newStamp: NormalizedElement = {
@@ -704,7 +723,24 @@ export const PDFEditorView: React.FC = () => {
   };
 
   const handleContainerMouseMove = (e: React.PointerEvent) => {
-    if (!isDraggingElement || !selectedElementId || !pageSurfaceRef.current) return;
+    if ((!isDraggingElement && !isResizingElement) || !selectedElementId || !pageSurfaceRef.current) return;
+    if (isResizingElement) {
+      const rect = pageSurfaceRef.current.getBoundingClientRect();
+      const element = annotations.find(ann => ann.id === selectedElementId);
+      if (!element) return;
+      const currX = (e.clientX - rect.left) / rect.width;
+      const currY = (e.clientY - rect.top) / rect.height;
+      const width = Math.max(0.03, Math.min(1 - element.x, currX - element.x));
+      if (element.type === 'image' || element.type === 'signature') {
+        const ratio = element.height / Math.max(0.01, element.width);
+        updateSelectedElement({ width, height: Math.min(1 - element.y, width * ratio) });
+      } else if (element.type === 'text') {
+        updateSelectedElement({ width });
+      } else {
+        updateSelectedElement({ width, height: Math.max(0.015, Math.min(1 - element.y, currY - element.y)) });
+      }
+      return;
+    }
 
     const rect = pageSurfaceRef.current.getBoundingClientRect();
     const currXNorm = (e.clientX - rect.left) / rect.width;
@@ -725,6 +761,7 @@ export const PDFEditorView: React.FC = () => {
 
   const handleContainerMouseUp = () => {
     setIsDraggingElement(false);
+    setIsResizingElement(false);
   };
 
   // Text in scripts the PDF standard fonts cannot encode (Urdu, Arabic,
@@ -1093,6 +1130,13 @@ export const PDFEditorView: React.FC = () => {
                         <span>Today&apos;s Date</span>
                         <Calendar className="h-3.5 w-3.5" />
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAddStamp('TIME')}
+                        className="px-3 py-1.5 text-xs text-left font-semibold text-blue-700 hover:bg-blue-50 rounded-lg"
+                      >
+                        Current Time
+                      </button>
                     </div>
                   </div>
 
@@ -1130,18 +1174,25 @@ export const PDFEditorView: React.FC = () => {
                   className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold disabled:opacity-40 hover:bg-blue-50" title="Redo (Ctrl+Shift+Z)">
                   <Redo2 className="h-3.5 w-3.5" /> Redo
                 </button>
-                <button type="button" onClick={addBlankPage}
+                <button type="button" onClick={addBlankPage} title="Insert an empty page after the current page"
                   className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-blue-50">
                   <FilePlus2 className="h-3.5 w-3.5" /> Add Blank Page
                 </button>
+                <button type="button" onClick={() => deletePage(activePageIndex)} disabled={pages.length <= 1}
+                  title="Remove the current page from the document"
+                  className="flex items-center gap-1 rounded-lg border border-red-300 px-3 py-2 text-xs font-semibold text-red-700 disabled:opacity-40 hover:bg-red-50">
+                  <Trash2 className="h-3.5 w-3.5" /> Delete Current Page
+                </button>
                 <button type="button" onClick={() => imageInputRef.current?.click()} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-blue-50">+ Add Image / Logo</button>
-                <button type="button" onClick={() => addMarkup('highlight')} className="rounded-lg border border-yellow-300 bg-yellow-50 px-3 py-2 text-xs font-semibold text-yellow-900">Highlight</button>
-                <button type="button" onClick={() => addMarkup('rectangle')} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Rectangle</button>
-                <button type="button" onClick={() => addMarkup('whiteout')} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Cover Text (Visual)</button>
+                <button type="button" onClick={() => addMarkup('highlight')} title="Add a translucent highlight box — drag it over text, resize with the corner handle, adjust colour, strength and border" className="rounded-lg border border-yellow-300 bg-yellow-50 px-3 py-2 text-xs font-semibold text-yellow-900">Highlight Text</button>
+                <button type="button" onClick={() => addMarkup('rectangle')} title="Draw an outline box around anything — resize with the corner handle, adjust border thickness and colour" className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Rectangle Outline</button>
+                <button type="button" onClick={addMarginLines} title="Add notebook margin lines down the page — drag to position, resize or delete each line" className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Margin Lines</button>
+                <button type="button" onClick={() => addMarkup('whiteout')} title="Cover text visually with a solid box (not secure redaction)" className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Cover Text (Visual)</button>
                 <button type="button" onClick={() => { setWriteOnPageMode(value => !value); setInlineEditingId(null); setReplaceMode(false); }}
                   aria-pressed={writeOnPageMode} className={writeOnPageMode ? "rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white" : "rounded-lg border border-blue-300 px-3 py-2 text-xs font-semibold text-blue-700"}>
                   Write Anywhere (Click PDF)
                 </button>
+                <p className="basis-full text-[11px] text-slate-500">Tools: <strong>Add Words</strong> types new text · <strong>Highlight Text</strong> marks text with a see-through colour box · <strong>Rectangle Outline</strong> draws a border box · <strong>Cover Text</strong> hides text visually · <strong>Add Signature</strong> (top) signs the page · <strong>Add Stamp → Today&apos;s Date / Current Time</strong> adds a clean date or time with no coloured box behind it · <strong>Margin Lines</strong> adds notebook margin rules. Drag any item to move it, drag its bottom-right corner to resize, select it to change colour/size, or delete it.</p>
                 {writeOnPageMode && <p role="status" className="basis-full text-sm font-semibold text-blue-700">Click anywhere on the PDF page to add a text box and start typing.</p>}
                 <button type="button" onClick={() => { setReplaceMode(value => !value); setWriteOnPageMode(false); }} aria-pressed={replaceMode} className={replaceMode ? "rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white" : "rounded-lg border border-blue-300 px-3 py-2 text-xs font-semibold text-blue-700"}>Edit Existing Page Text (Visual)</button>
                 {replaceMode && <p role="status" className="basis-full text-xs font-semibold text-blue-700">{pages[activePageIndex]?.originalIndex < 0 ? 'This is a blank page you added — there is no existing text to replace. Use Add Words instead.' : (pages[activePageIndex]?.originalRotation + pages[activePageIndex]?.rotation) % 360 !== 0 ? 'Reset page rotation before selecting existing text.' : textHits.length ? 'Click outlined text, then type directly over it or use the Edit Words panel.' : 'No selectable text detected yet. Scanned PDFs need OCR.'}</p>}
@@ -1317,7 +1368,7 @@ export const PDFEditorView: React.FC = () => {
                               className="w-24 accent-purple-600"
                               aria-label="Element width"
                             />
-                            {(selectedElement.type === 'highlight' || selectedElement.type === 'rectangle' || selectedElement.type === 'whiteout') && (
+                            {(selectedElement.type === 'highlight' || selectedElement.type === 'rectangle' || selectedElement.type === 'whiteout' || selectedElement.type === 'line') && (
                               <>
                                 <span className="text-xs text-slate-500">Height:</span>
                                 <input type="range" min={0.02} max={0.8} step={0.01} value={selectedElement.height}
@@ -1328,6 +1379,15 @@ export const PDFEditorView: React.FC = () => {
                                   className="h-7 w-7 rounded border border-slate-200 cursor-pointer p-0.5"
                                   title="Markup colour" aria-label="Markup colour" />
                               </>
+                            )}
+                            {(selectedElement.type === 'highlight' || selectedElement.type === 'rectangle') && (
+                              <label className="text-xs text-slate-700 flex items-center gap-1">
+                                Border
+                                <input type="range" min={0} max={8} step={1} value={selectedElement.borderWidth ?? (selectedElement.type === 'rectangle' ? 2 : 0)}
+                                  onChange={e => updateSelectedElement({ borderWidth: parseFloat(e.target.value) })}
+                                  className="w-16 accent-slate-600" aria-label="Border thickness" />
+                                <span className="tabular-nums">{selectedElement.borderWidth ?? (selectedElement.type === 'rectangle' ? 2 : 0)}pt</span>
+                              </label>
                             )}
                             {selectedElement.type === 'highlight' && (
                               <label className="text-xs text-slate-700 flex items-center gap-1">
@@ -1353,11 +1413,11 @@ export const PDFEditorView: React.FC = () => {
                   )}
 
                   <div className="flex items-center justify-between rounded-xl bg-white border border-slate-200 p-3 gap-3">
-                    <span className="text-xs font-semibold text-slate-700">Sharp PDF preview</span>
+                    <span className="text-xs font-semibold text-slate-700">PDF page zoom <span className="font-normal text-slate-500">(only the page zooms — controls stay the same size; scroll inside the grey area to pan)</span></span>
                     <div className="flex items-center gap-2">
                       <button type="button" onClick={() => setPreviewZoom(v => Math.max(60, v - 20))} className="rounded border px-2 py-1 text-xs" aria-label="Zoom out">−</button>
                       <span className="text-xs tabular-nums">{previewZoom}%</span>
-                      <button type="button" onClick={() => setPreviewZoom(v => Math.min(200, v + 20))} className="rounded border px-2 py-1 text-xs" aria-label="Zoom in">+</button>
+                      <button type="button" onClick={() => setPreviewZoom(v => Math.min(300, v + 20))} className="rounded border px-2 py-1 text-xs" aria-label="Zoom in">+</button>
                       <button type="button" onClick={() => setPreviewZoom(100)} className="rounded border px-2 py-1 text-xs">Fit</button>
                     </div>
                   </div>
@@ -1370,7 +1430,7 @@ export const PDFEditorView: React.FC = () => {
                     onClick={(event) => {
                       if (!writeOnPageMode) setSelectedElementId(null);
                     }}
-                    className="relative w-full rounded-2xl border-2 border-slate-300 bg-slate-100 shadow-inner min-h-[520px] flex items-center justify-center p-4 overflow-auto select-none"
+                    className="relative w-full rounded-2xl border-2 border-slate-300 bg-slate-100 shadow-inner max-h-[80vh] overflow-auto select-none"
                   >
                     {activePage && (
                       <div
@@ -1380,8 +1440,9 @@ export const PDFEditorView: React.FC = () => {
                         className={`relative bg-white shadow-xl rounded-lg overflow-hidden ${writeOnPageMode ? 'cursor-text ring-4 ring-blue-200' : ''}`}
                         style={{
                           containerType: 'inline-size',
-                          width: '100%',
-                          maxWidth: `${Math.round(560 * previewZoom / 100)}px`,
+                          width: `${Math.round(560 * previewZoom / 100)}px`,
+                          maxWidth: 'none',
+                          margin: '16px auto',
                           aspectRatio: (activePage.originalRotation + activePage.rotation) % 180 === 0
                             ? `${activePage.width} / ${activePage.height}`
                             : `${activePage.height} / ${activePage.width}`
@@ -1495,12 +1556,18 @@ export const PDFEditorView: React.FC = () => {
                                 />
                               )}
 
-                              {(element.type === 'highlight' || element.type === 'whiteout' || element.type === 'rectangle') && (
+                              {(element.type === 'highlight' || element.type === 'whiteout' || element.type === 'rectangle' || element.type === 'line') && (
                                 <div className="h-full w-full" style={{
-                                  backgroundColor: element.type === 'highlight' ? (element.color || '#FACC15') : element.type === 'whiteout' ? (element.color || '#fff') : 'transparent',
-                                  opacity: element.type === 'highlight' ? (element.opacity ?? 0.28) : 1,
-                                  border: element.type === 'rectangle' ? `2px solid ${element.color || '#ef4444'}` : element.type === 'whiteout' && isSelected ? '1px dashed #94a3b8' : 'none'
+                                  backgroundColor: element.type === 'highlight' ? (element.color || '#FACC15') : element.type === 'whiteout' ? (element.color || '#fff') : element.type === 'line' ? (element.color || '#F87171') : 'transparent',
+                                  opacity: element.type === 'highlight' ? (element.opacity ?? 0.28) : element.type === 'line' ? 0.9 : 1,
+                                  border: element.type === 'rectangle' ? `${element.borderWidth ?? 2}px solid ${element.color || '#ef4444'}` : element.type === 'highlight' && (element.borderWidth ?? 0) > 0 ? `${element.borderWidth}px solid ${element.color || '#FACC15'}` : element.type === 'whiteout' && isSelected ? '1px dashed #94a3b8' : 'none'
                                 }} />
+                              )}
+                              {isSelected && inlineEditingId !== element.id && (
+                                <button type="button" aria-label="Resize — drag to change size" title="Drag to resize"
+                                  onPointerDown={e => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setSelectedElementId(element.id); setIsResizingElement(true); }}
+                                  onClick={e => e.stopPropagation()}
+                                  className="absolute -bottom-2 -right-2 z-30 h-5 w-5 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-blue-600 shadow" />
                               )}
                               {isSelected && (
                                 <div className="absolute -top-3 -right-3 flex items-center gap-1 bg-white border border-slate-200 rounded-full shadow-xs px-1.5 py-0.5 text-[10px] text-slate-500 font-semibold pointer-events-none">
@@ -1593,7 +1660,8 @@ export const PDFEditorView: React.FC = () => {
                                 type="button"
                                 onClick={() => deletePage(idx)}
                                 className="p-0.5 rounded text-red-500 hover:bg-red-50"
-                                title="Delete"
+                                title="Delete this page"
+                                aria-label={`Delete page ${idx + 1}`}
                               >
                                 <Trash2 className="h-3 w-3" />
                               </button>
