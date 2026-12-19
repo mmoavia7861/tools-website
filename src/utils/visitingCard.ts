@@ -87,11 +87,20 @@ export type GraphicPatternId =
 export type VisitingCardStyleTemplate =
   | 'modern-minimalist'
   | 'professional-bold'
-  | 'creative-gradient';
+  | 'creative-gradient'
+  | 'luxe-gold'
+  | 'emerald-nature'
+  | 'art-deco'
+  | 'scandinavian-zen'
+  | 'neo-brutalist'
+  | 'sunset-aurora'
+  | 'clinical-teal'
+  | 'obsidian-gold'
+  | 'rose-champagne';
 
 export interface StyleTemplateOption {
   id: VisitingCardStyleTemplate;
-  label: 'Modern Minimalist' | 'Professional Bold' | 'Creative Gradient';
+  label: string;
   tagline: string;
   description: string;
   theme: CardThemeId;
@@ -142,6 +151,69 @@ export const STYLE_TEMPLATES: StyleTemplateOption[] = [
     finishStyle: 'glass',
     cornerRadius: 'extra',
     previewColors: ['#4C1D95', '#F43F5E', '#FFFFFF']
+  },
+  {
+    id: 'luxe-gold', label: 'Luxe Gold', tagline: 'Black tie, gold foil accents',
+    description: 'Deep charcoal with metallic gold trim for premium brands',
+    theme: 'luxe-gold', layout: 'accent-border', pattern: 'gold-border',
+    font: 'serif', finishStyle: 'metallic', cornerRadius: 'none',
+    previewColors: ['#111111', '#C9A227', '#FFFFFF']
+  },
+  {
+    id: 'emerald-nature', label: 'Emerald Nature', tagline: 'Botanical calm, organic feel',
+    description: 'Forest green palette for wellness, food and eco brands',
+    theme: 'emerald-nature', layout: 'split', pattern: 'minimal-dots',
+    font: 'sans', finishStyle: 'matte', cornerRadius: 'rounded',
+    previewColors: ['#064E3B', '#34D399', '#ECFDF5']
+  },
+  {
+    id: 'art-deco', label: 'Art Deco', tagline: 'Geometric lines, vintage glamour',
+    description: 'Deco geometry and serif type for hotels, salons and events',
+    theme: 'art-deco-luxury', layout: 'classic', pattern: 'geometric-lines',
+    font: 'serif', finishStyle: 'metallic', cornerRadius: 'none',
+    previewColors: ['#1C1917', '#D4AF37', '#FAF5EB']
+  },
+  {
+    id: 'scandinavian-zen', label: 'Scandinavian Zen', tagline: 'Soft neutrals, quiet space',
+    description: 'Pale calm tones and generous margins for studios and clinics',
+    theme: 'scandinavian-zen', layout: 'minimal-zen', pattern: 'none',
+    font: 'sans', finishStyle: 'matte', cornerRadius: 'extra',
+    previewColors: ['#F5F0E8', '#A8A29E', '#292524']
+  },
+  {
+    id: 'neo-brutalist', label: 'Neo Brutalist', tagline: 'Loud blocks, mono type',
+    description: 'High-contrast blocks for creators who want to be remembered',
+    theme: 'neo-brutalist', layout: 'neo-brutalist', pattern: 'diagonal-stripe',
+    font: 'mono', finishStyle: 'matte', cornerRadius: 'none',
+    previewColors: ['#FACC15', '#000000', '#FFFFFF']
+  },
+  {
+    id: 'sunset-aurora', label: 'Sunset Aurora', tagline: 'Warm dusk gradient',
+    description: 'Sunset tones with a soft glow for hospitality and media',
+    theme: 'sunset-aurora', layout: 'glass-card', pattern: 'radial-glow',
+    font: 'sans', finishStyle: 'glass', cornerRadius: 'extra',
+    previewColors: ['#7C2D12', '#FB923C', '#FFF7ED']
+  },
+  {
+    id: 'clinical-teal', label: 'Clinical Teal', tagline: 'Clean trust for healthcare',
+    description: 'Teal and white clarity for doctors, dentists and pharmacies',
+    theme: 'clinical-teal', layout: 'modern', pattern: 'minimal-dots',
+    font: 'sans', finishStyle: 'matte', cornerRadius: 'rounded',
+    previewColors: ['#0F766E', '#5EEAD4', '#F0FDFA']
+  },
+  {
+    id: 'obsidian-gold', label: 'Obsidian Gold', tagline: 'Matte black, 24K trim',
+    description: 'Obsidian black with a gold border for luxury services',
+    theme: 'obsidian-gold', layout: 'accent-border', pattern: 'gold-border',
+    font: 'serif', finishStyle: 'metallic', cornerRadius: 'rounded',
+    previewColors: ['#09090B', '#EAB308', '#FAFAF9']
+  },
+  {
+    id: 'rose-champagne', label: 'Rose Champagne', tagline: 'Blush elegance, soft serif',
+    description: 'Champagne rose tones for beauty, bridal and boutique brands',
+    theme: 'rose-champagne', layout: 'classic', pattern: 'minimal-dots',
+    font: 'serif', finishStyle: 'glass', cornerRadius: 'extra',
+    previewColors: ['#FFF1F2', '#E11D63', '#4C0519']
   }
 ];
 

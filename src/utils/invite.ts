@@ -40,14 +40,27 @@ export interface InviteTheme {
   accent: string;
   soft: string;
   dark: boolean;
+  /** Cover frame shape, so themes differ in structure, not only colour. */
+  frame: 'double' | 'arch' | 'minimal' | 'bold';
+  /** Names/headings typeface family for this theme. */
+  font: 'script' | 'serif' | 'sans';
 }
 
 export const INVITE_THEMES: InviteTheme[] = [
-  { id: 'gold-floral', label: 'Gold Floral', kind: 'wedding', bg: '#FBF6EC', panel: '#FFFDF7', ink: '#4A3421', accent: '#B08A3C', soft: '#E9D9B8', dark: false },
-  { id: 'minimal-ivory', label: 'Minimal Ivory', kind: 'wedding', bg: '#FAFAF7', panel: '#FFFFFF', ink: '#2B2B28', accent: '#8A7D5C', soft: '#E7E2D4', dark: false },
-  { id: 'royal-navy', label: 'Royal Navy', kind: 'wedding', bg: '#0E1E3D', panel: '#16294F', ink: '#F3EAD2', accent: '#D4AE69', soft: '#2A3F68', dark: true },
-  { id: 'confetti-pop', label: 'Confetti Pop', kind: 'birthday', bg: '#FFF6EC', panel: '#FFFFFF', ink: '#43235F', accent: '#F26D5B', soft: '#FBD9C8', dark: false },
-  { id: 'elegant-blush', label: 'Elegant Blush', kind: 'birthday', bg: '#FBF1F3', panel: '#FFF9FA', ink: '#5C2438', accent: '#C2788C', soft: '#F0D3DB', dark: false }
+  // Wedding — seven themes, each with its own palette, frame and typeface.
+  { id: 'gold-floral', label: 'Gold Floral', kind: 'wedding', bg: '#FBF6EC', panel: '#FFFDF7', ink: '#4A3421', accent: '#B08A3C', soft: '#E9D9B8', dark: false, frame: 'double', font: 'script' },
+  { id: 'minimal-ivory', label: 'Minimal Ivory', kind: 'wedding', bg: '#FAFAF7', panel: '#FFFFFF', ink: '#2B2B28', accent: '#8A7D5C', soft: '#E7E2D4', dark: false, frame: 'minimal', font: 'serif' },
+  { id: 'royal-navy', label: 'Royal Navy', kind: 'wedding', bg: '#0E1E3D', panel: '#16294F', ink: '#F3EAD2', accent: '#D4AE69', soft: '#2A3F68', dark: true, frame: 'double', font: 'script' },
+  { id: 'emerald-garden', label: 'Emerald Garden', kind: 'wedding', bg: '#EFF5EE', panel: '#FBFDF8', ink: '#1E3A2B', accent: '#2E7D5B', soft: '#CBE3D2', dark: false, frame: 'arch', font: 'serif' },
+  { id: 'burgundy-rose', label: 'Burgundy Rose', kind: 'wedding', bg: '#2A0E18', panel: '#3D1624', ink: '#F7E8EC', accent: '#D99AAB', soft: '#5C2438', dark: true, frame: 'arch', font: 'script' },
+  { id: 'blush-peach', label: 'Blush Peach', kind: 'wedding', bg: '#FFF3EA', panel: '#FFFBF6', ink: '#5C3428', accent: '#D97B54', soft: '#F6D9C6', dark: false, frame: 'minimal', font: 'script' },
+  { id: 'midnight-silver', label: 'Midnight Silver', kind: 'wedding', bg: '#101318', panel: '#1B2029', ink: '#EEF1F6', accent: '#B9C4D6', soft: '#2C3442', dark: true, frame: 'minimal', font: 'sans' },
+  // Birthday — five themes.
+  { id: 'confetti-pop', label: 'Confetti Pop', kind: 'birthday', bg: '#FFF6EC', panel: '#FFFFFF', ink: '#43235F', accent: '#F26D5B', soft: '#FBD9C8', dark: false, frame: 'bold', font: 'sans' },
+  { id: 'elegant-blush', label: 'Elegant Blush', kind: 'birthday', bg: '#FBF1F3', panel: '#FFF9FA', ink: '#5C2438', accent: '#C2788C', soft: '#F0D3DB', dark: false, frame: 'arch', font: 'script' },
+  { id: 'sunny-citrus', label: 'Sunny Citrus', kind: 'birthday', bg: '#FFF9E3', panel: '#FFFFFF', ink: '#5C4300', accent: '#E8A100', soft: '#F7E3A1', dark: false, frame: 'bold', font: 'sans' },
+  { id: 'ocean-party', label: 'Ocean Party', kind: 'birthday', bg: '#0B2A4A', panel: '#123A63', ink: '#E6F4FF', accent: '#4FC3E8', soft: '#1D4E7E', dark: true, frame: 'bold', font: 'sans' },
+  { id: 'royal-gold-party', label: 'Royal Gold Party', kind: 'birthday', bg: '#171126', panel: '#241A3D', ink: '#F5ECD7', accent: '#D4AE69', soft: '#3A2C5E', dark: true, frame: 'double', font: 'serif' }
 ];
 
 export const themesFor = (kind: InviteKind) => INVITE_THEMES.filter(t => t.kind === kind);

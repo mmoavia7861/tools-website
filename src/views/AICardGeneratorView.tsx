@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Download, Sparkles, WandSparkles, RefreshCcw, Image as ImageIcon, Palette, ShieldCheck, AlertCircle, CheckCircle2, CreditCard, Heart, Cake, Lock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { InviteLinkPanel } from '../components/InviteLinkPanel';
-import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, EXAMPLES, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
+import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, PROMPT_PLACEHOLDERS, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
 const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
@@ -23,7 +23,7 @@ function fileDownload(blob: Blob, fileName: string) {
 export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: boolean; aiMode?: boolean }> = ({ initialKind = 'visiting', embedded = false, aiMode = false }) => {
   const [exportSize, setExportSize] = useState<CardExportSize>('standard');
   const [kind, setKind] = useState<CardKind>(initialKind);
-  const [prompt, setPrompt] = useState(EXAMPLES[initialKind]);
+  const [prompt, setPrompt] = useState('');
   const [draft, setDraft] = useState<CardDraft>(() => blankCard(initialKind));
   const [previewError, setPreviewError] = useState('');
   const [notice, setNotice] = useState('');
@@ -80,7 +80,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
   }, []);
 
   const selectKind = (next: CardKind) => {
-    setKind(next); setDraft(blankCard(next)); setPrompt(EXAMPLES[next]); setPreviewError(''); setNotice(''); setAiImage(null);
+    setKind(next); setDraft(blankCard(next)); setPrompt(''); setPreviewError(''); setNotice(''); setAiImage(null);
   };
   const update = (field: keyof CardDraft, value: string) => {
     setDraft(prev => ({ ...prev, [field]: value }));
@@ -163,14 +163,24 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
   }, [AI_READY, BACKGROUND_READY]);
 
   const createTemplate = () => {
-    if (prompt.trim().length < 8) { setPreviewError('Describe your card in at least 8 characters.'); return; }
+    if (prompt.trim().length < 8) {
+      // No sample data is ever filled in: an empty prompt only means the
+      // design is ready and the user writes their own details.
+      setPreviewError('');
+      setNotice(draft.headline.trim()
+        ? 'Your details are on the card. Pick a design from Colors & Style, or describe changes in the prompt and create the template again.'
+        : 'Design is ready — now write your own name and details in the Content fields below. Nothing is pre-filled for you.');
+      setActivePanel('content');
+      return;
+    }
     // Never silently overwrite details the user typed: the template only
     // fills fields that are still empty (see mergeCardDraft).
     const { draft: merged, keptUserContent } = mergeCardDraft(draft, draftFromPrompt(kind, prompt));
     setDraft(merged);
-    setNotice(keptUserContent
+    setNotice((keptUserContent
       ? 'Template details were added to empty fields only — your entered details were kept. Use Reset first if you want to start over from the prompt.'
-      : 'Local template created from recognized details. Review and fill missing fields; Gemini AI was not used.');
+      : 'Local template created from recognized details. Review and fill missing fields; Gemini AI was not used.')
+      + (merged.headline.trim() ? '' : ' Write your own name in the Content fields — no sample name is added.'));
     setPreviewError('');
   };
 
@@ -342,10 +352,10 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
             <label className="block text-sm font-semibold text-slate-700" htmlFor="ai-card-prompt">Prompt</label>
             <textarea id="ai-card-prompt" rows={5} value={prompt} maxLength={1500} onChange={e=>setPrompt(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 leading-relaxed focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100"
-              placeholder="Describe names, date, place, colors and theme..."/>
+              placeholder={PROMPT_PLACEHOLDERS[kind]}/>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-slate-500">{prompt.length}/1500 characters</span>
-              <button type="button" onClick={()=>setPrompt(EXAMPLES[kind])} className="text-xs font-semibold text-blue-700 hover:underline">Use example prompt</button>
+              <span className="text-xs text-slate-500">Starts empty — write your own names and details.</span>
             </div>
             <div className="flex flex-wrap gap-3">
               <button type="button" onClick={createTemplate} className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-400">
@@ -383,12 +393,12 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
               <button type="button" onClick={()=>setActivePanel('design')} aria-pressed={activePanel==='design'} className={`rounded-lg px-4 py-2 text-sm font-semibold ${activePanel==='design'?'bg-slate-900 text-white':'bg-slate-100 text-slate-600'}`}>Colors & Style</button>
             </div>
             {activePanel==='content'?<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {field('headline',kind==='visiting'?'Full name':kind==='wedding'?'Couple names':'Birthday person','Enter the main name')}
-              {field('subheading',kind==='visiting'?'Designation':kind==='wedding'?'Invitation subtitle':'Celebration subtitle','Designer / Wedding celebration / Turning 10')}
+              {field('headline',kind==='visiting'?'Full name':kind==='wedding'?'Couple names':'Birthday person',kind==='visiting'?'Write your full name':kind==='wedding'?'Write both names':'Write the birthday name')}
+              {field('subheading',kind==='visiting'?'Designation':kind==='wedding'?'Invitation subtitle':'Celebration subtitle','Your title or celebration line')}
               {kind==='visiting'&&field('organization','Business / Company','Business name')}
               {kind==='birthday'&&field('age','Age (turning)','7')}
-              {kind!=='visiting'&&<>{field('date','Event date','12 December 2027')}{field('time','Event time','7:00 PM')}{field('venue','Venue','Location and address')}{field('rsvp','RSVP','Phone or email')}</>}
-              {kind==='visiting'&&<>{field('contact','Phone / WhatsApp','+92 ...')}{field('email','Email','contact@example.com')}{field('website','Website','example.com')}{field('venue','Address','City / address')}</>}
+              {kind!=='visiting'&&<>{field('date','Event date','Your event date')}{field('time','Event time','Your event time')}{field('venue','Venue','Your venue and address')}{field('rsvp','RSVP','Your phone or email')}</>}
+              {kind==='visiting'&&<>{field('contact','Phone / WhatsApp','Your phone number')}{field('email','Email','Your email address')}{field('website','Website','Your website')}{field('venue','Address','Your city / address')}</>}
               <div className="sm:col-span-2">{field('message',kind==='visiting'?'Tagline':'Personal message','Your custom message',true)}</div>
               {kind!=='visiting'&&<div className="sm:col-span-2 flex flex-wrap items-center gap-2">
                 <button type="button" onClick={()=>uploadRef.current?.click()} className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700"><ImageIcon className="w-4 h-4"/> {draft.imageData ? 'Change photo' : 'Add photo'}</button>

@@ -398,20 +398,31 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     }
   };
 
-  // Load Preset
+  // Load Preset — design only. A preset must never replace the user's own
+  // name or contact details with sample data, so personal fields are kept
+  // exactly as typed (blank stays blank until the user writes their own).
   const handleApplyPreset = (presetId: string) => {
     const preset = CARD_PRESETS.find(p => p.id === presetId);
     if (!preset) return;
+    const { theme, layout, emblemIcon, pattern, font, qrType, cornerRadius } = preset.data;
     setCardData(prev => ({
       ...prev,
-      ...preset.data,
+      ...(theme ? { theme } : {}),
+      ...(layout ? { layout } : {}),
+      ...(emblemIcon ? { emblemIcon } : {}),
+      ...(pattern ? { pattern } : {}),
+      ...(font ? { font } : {}),
+      ...(qrType ? { qrType } : {}),
+      ...(cornerRadius ? { cornerRadius } : {}),
       customAccent: undefined,
       customBgFront: undefined,
       customBgBack: undefined,
       customText: undefined,
       customPalette: null
     }));
-    setCopiedAlert(`Loaded preset: ${preset.name}`);
+    setCopiedAlert(cardData.fullName.trim()
+      ? `Design applied: ${preset.name} — your details were kept.`
+      : `Design applied: ${preset.name} — now write your own name and details.`);
     setTimeout(() => setCopiedAlert(null), 3000);
   };
 
@@ -1389,11 +1400,11 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                       </h2>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Choose between 3 signature card styles to instantly align typography, layout, and colors
+                      Choose between 12 signature card styles to instantly align typography, layout, and colors — your own details stay untouched
                     </p>
                   </div>
                   <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/60 shrink-0 self-start sm:self-auto">
-                    3 Styles Available
+                    12 Styles Available
                   </span>
                 </div>
 

@@ -112,14 +112,33 @@ export const InviteLinkPanel: React.FC<{
         itself</strong>: no account, nothing is uploaded or stored, and anyone with the link can open it.
       </p>
 
+      <div>
+        <p className="text-xs font-bold text-slate-700">
+          Invitation theme — {themes.length} {kind} templates
+        </p>
+        <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4" role="group" aria-label="Invitation theme">
+          {themes.map(t => (
+            <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => setTheme(t.id)}
+              className={`rounded-xl border p-1.5 text-left text-[11px] font-semibold ${theme === t.id ? 'border-amber-600 ring-2 ring-amber-200' : 'border-slate-200 hover:border-amber-300'}`}>
+              <span className="relative block h-16 overflow-hidden" style={{ backgroundColor: t.bg, borderRadius: t.frame === 'arch' ? '2rem 2rem 0.5rem 0.5rem' : '0.5rem' }}>
+                <span aria-hidden className="absolute inset-1.5" style={{
+                  border: `${t.frame === 'bold' ? 3 : 1}px solid ${t.accent}`,
+                  borderRadius: t.frame === 'arch' ? '1.6rem 1.6rem 0.4rem 0.4rem' : t.frame === 'minimal' ? 0 : '0.4rem',
+                  opacity: 0.75
+                }} />
+                <span aria-hidden className="absolute left-1/2 top-3 h-1 w-8 -translate-x-1/2 rounded" style={{ backgroundColor: t.accent }} />
+                <span aria-hidden className="absolute left-1/2 top-6 h-1.5 w-12 -translate-x-1/2 rounded" style={{ backgroundColor: t.ink, opacity: 0.85 }} />
+                <span aria-hidden className="absolute bottom-3 left-1/2 h-1 w-6 -translate-x-1/2 rounded" style={{ backgroundColor: t.soft }} />
+              </span>
+              <span className="mt-1 block leading-tight text-slate-700">{t.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label className={labelClass}>Countdown date &amp; time
           <input type="datetime-local" value={startsAt} onChange={e => setStartsAt(e.target.value)} className={inputClass} />
-        </label>
-        <label className={labelClass}>Theme
-          <select value={theme} onChange={e => setTheme(e.target.value)} className={inputClass}>
-            {themes.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
-          </select>
         </label>
         <label className={labelClass}>Line under the names (optional)
           <input type="text" maxLength={120} value={subtitle} onChange={e => setSubtitle(e.target.value)}
@@ -127,7 +146,7 @@ export const InviteLinkPanel: React.FC<{
         </label>
         <label className={labelClass}>WhatsApp number for replies (optional)
           <input type="tel" maxLength={20} value={whatsapp} onChange={e => setWhatsapp(e.target.value)}
-            placeholder="+92 300 1234567" className={inputClass} />
+            placeholder="Your number with country code" className={inputClass} />
         </label>
         <div className="sm:col-span-2">
           <label className={labelClass}>Opening line (optional — a verse or blessing in your own words)
@@ -149,6 +168,14 @@ export const InviteLinkPanel: React.FC<{
           </span>
         </span>
       </label>
+
+      {!names.trim() && (
+        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+          {kind === 'wedding'
+            ? 'Write both names in the Couple names field above first — the invitation uses exactly the names you write, nothing is pre-filled.'
+            : 'Write the birthday name in the Birthday person field above first — the invitation uses exactly the name you write, nothing is pre-filled.'}
+        </p>
+      )}
 
       <button type="button" onClick={() => void create()} disabled={busy}
         className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-3 text-sm font-bold text-white hover:bg-amber-700 disabled:opacity-50">
