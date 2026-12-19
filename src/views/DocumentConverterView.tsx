@@ -12,45 +12,8 @@ const FALLBACK_TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || 
 async function convertLocally(file: File, mode: Mode): Promise<Blob> {
   const bytes = await file.arrayBuffer();
   if (mode === 'pdf-to-word') {
-    if (new TextDecoder('latin1').decode(bytes.slice(0, 5)) !== '%PDF-') throw new Error('Invalid PDF file.');
-    const pdfjs = await import('pdfjs-dist');
-    // Vite must bundle the matching PDF.js worker; an unresolved bare package URL can fail in production.
-    const { default: workerUrl } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
-    pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-    const { Document, Packer, Paragraph, TextRun } = await import('docx');
-    const loadingTask = pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true, disableFontFace: true });
-    const pdf = await loadingTask.promise;
-    try {
-      if (pdf.numPages > 60) throw new Error('This free converter supports up to 60 PDF pages.');
-    const paragraphs: InstanceType<typeof Paragraph>[] = [];
-    let characters = 0;
-    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-      const page = await pdf.getPage(pageNum);
-      const content = await page.getTextContent();
-      const lines = new Map<number, { x: number; text: string }[]>();
-      for (const item of content.items) {
-        if (!('str' in item) || !item.str.trim()) continue;
-        const y = Math.round(item.transform[5] / 4) * 4;
-        const list = lines.get(y) || [];
-        list.push({ x: item.transform[4], text: item.str });
-        lines.set(y, list);
-        characters += item.str.length;
-        if (characters > 300000) throw new Error('Document contains too much text for browser conversion.');
-      }
-      paragraphs.push(new Paragraph({ children: [new TextRun({ text: 'Page ' + pageNum, bold: true })] }));
-      for (const [, words] of [...lines].sort((a, b) => b[0] - a[0])) {
-        const text = words.sort((a, b) => a.x - b.x).map(w => w.text).join(' ');
-        paragraphs.push(new Paragraph({ text }));
-      }
-    }
-    if (!characters) throw new Error('No selectable text found. Scanned PDFs require OCR.');
-    const doc = new Document({ sections: [{ children: paragraphs }] });
-      return await Packer.toBlob(doc);
-    } finally {
-      // pdfjs-dist 6 removed PDFDocumentProxy.destroy().
-      // Always terminate the loading task instead, including after a successful export.
-      await loadingTask.destroy();
-    }
+    const { convertPdfBytesToDocxBlob } = await import('../utils/pdfToWord');
+    return convertPdfBytesToDocxBlob(bytes);
   }
   if (new Uint8Array(bytes).slice(0, 2).some((n, i) => n !== [80, 75][i])) throw new Error('Invalid DOCX file.');
   const mammoth = await import('mammoth');

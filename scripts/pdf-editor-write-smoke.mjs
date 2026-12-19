@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { chromium } from 'playwright';
 
@@ -149,6 +149,18 @@ try {
   assert.equal(bytes.toString('ascii', 0, 5), '%PDF-', 'Must download a real PDF file');
   const result = await PDFDocument.load(bytes);
   assert.equal(result.getPageCount(), 2, 'Original page plus inserted blank page');
+  // Export as Word: edited text must land in a real .docx.
+  await page.getByRole('button', { name: /Export as Word/ }).click();
+  await page.getByText('Word Document Ready for Download!').waitFor({ timeout: 20000 });
+  const wordDownloadPromise = page.waitForEvent('download', { timeout: 20000 });
+  await page.getByRole('button', { name: /Download.*\.docx/ }).click();
+  const wordDownload = await wordDownloadPromise;
+  assert.match(wordDownload.suggestedFilename(), /\.docx$/);
+  const wordPath = await wordDownload.path();
+  assert.ok(wordPath);
+  const wordXml = execFileSync('unzip', ['-p', wordPath, 'word/document.xml'], { encoding: 'utf8' });
+  assert.ok(wordXml.includes('NEW BOLD VALUE'), 'Word export must contain the replaced text');
+  assert.ok(wordXml.includes('RankNova Write Test'), 'Word export must contain added text');
   assert.equal(javascriptErrors.length, 0, 'Unexpected JS errors: ' + javascriptErrors.join(' | '));
   // Zero-page PDF gets a clear error, not a broken editor.
   await page.getByRole('button', { name: 'Close PDF' }).click();
@@ -159,7 +171,7 @@ try {
   });
   await page.getByText(/has no pages/).waitFor();
 
-  console.log('PASS: upload PDF, Add Text, Write Anywhere, Urdu text, blank page, undo/redo, export, download valid edited PDF, zero-page error');
+  console.log('PASS: upload PDF, Add Text, Write Anywhere, Urdu text, blank page, undo/redo, export PDF + Word, download valid edited files, zero-page error');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');
