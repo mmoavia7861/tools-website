@@ -81,8 +81,8 @@ export async function editExistingPdf(
   }
 
   const newDoc = await PDFDocument.create();
-  newDoc.setProducer('RankNova PDF Editor (Private On-Device)');
-  newDoc.setCreator('RankNova');
+  newDoc.setProducer('ToolsCresta PDF Editor (on-device)');
+  newDoc.setCreator('ToolsCresta');
 
   // Embed standard fonts once
   const helveticaFont = await newDoc.embedFont(StandardFonts.Helvetica);

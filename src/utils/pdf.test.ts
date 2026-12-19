@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validatePdfBytes, formatBytes, calculateReduction } from './pdf';
+import { validatePdfBytes, formatBytes, calculateReduction, COMPRESSION_PRESETS } from './pdf';
 
 test('validatePdfBytes detects valid PDF magic bytes %PDF-', () => {
   // Create mock valid PDF buffer with %PDF- header
@@ -44,4 +44,11 @@ test('calculateReduction calculates genuine percentages and floors at 0 for larg
   assert.equal(calculateReduction(1000, 750), 25);
   assert.equal(calculateReduction(1000, 1000), 0);
   assert.equal(calculateReduction(1000, 1200), 0); // No negative fabrication
+});
+
+test('compression presets genuinely differ in image settings', () => {
+  assert.ok(COMPRESSION_PRESETS.light.maxDimension > COMPRESSION_PRESETS.balanced.maxDimension);
+  assert.ok(COMPRESSION_PRESETS.balanced.maxDimension > COMPRESSION_PRESETS.strong.maxDimension);
+  assert.ok(COMPRESSION_PRESETS.light.jpegQuality > COMPRESSION_PRESETS.balanced.jpegQuality);
+  assert.ok(COMPRESSION_PRESETS.balanced.jpegQuality > COMPRESSION_PRESETS.strong.jpegQuality);
 });

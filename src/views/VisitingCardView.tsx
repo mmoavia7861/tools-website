@@ -54,7 +54,7 @@ import {
   CARD_PRESETS,
   STYLE_TEMPLATES,
   applyStyleTemplate,
-  DEFAULT_CARD_DATA,
+  BLANK_CARD_DATA,
   resolveCardTheme,
   generateCardVCardPayload,
   createVisitingCardPdf,
@@ -82,11 +82,8 @@ const QUICK_AI_PROMPTS = [
 ];
 
 export const VisitingCardView: React.FC = () => {
-  const siteUrl = typeof window !== 'undefined'
-    ? new URL(import.meta.env.BASE_URL, window.location.origin).href
-    : 'https://mmoavia7861.github.io/RankNova/';
   const [cardData, setCardData] = useState<VisitingCardData>(() => ({
-    ...DEFAULT_CARD_DATA
+    ...BLANK_CARD_DATA
   }));
 
   const [activeSide, setActiveSide] = useState<'front' | 'back'>('front');
@@ -216,8 +213,9 @@ export const VisitingCardView: React.FC = () => {
   const handleToggleContactUrlQr = useCallback((enabled: boolean) => {
     setCardData(prev => toggleContactUrlQr(prev, enabled));
     if (enabled) {
-      const targetUrl = cardData.website ? normalizeContactUrl(cardData.website) : siteUrl;
-      setCopiedAlert(`Auto-generated and embedded QR code linking to: ${targetUrl}`);
+      setCopiedAlert(cardData.website
+        ? `Auto-generated and embedded QR code linking to: ${cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}`
+        : 'QR code will appear once you enter your website.');
     } else {
       setCopiedAlert('QR code disabled on visiting card.');
     }
@@ -243,11 +241,18 @@ export const VisitingCardView: React.FC = () => {
         payload = generateCardVCardPayload(cardData);
       } else if (cardData.qrType === 'whatsapp') {
         const raw = (cardData.whatsapp || cardData.phone || '').replace(/[^0-9]/g, '');
-        payload = `https://wa.me/${raw || '15551234567'}`;
+        payload = raw ? `https://wa.me/${raw}` : '';
       } else if (cardData.qrType === 'phone') {
-        payload = `tel:${cardData.phone || '+15551234567'}`;
+        payload = cardData.phone ? `tel:${cardData.phone}` : '';
       } else if (cardData.qrType === 'email') {
-        payload = `mailto:${cardData.email || 'hello@example.com'}`;
+        payload = cardData.email ? `mailto:${cardData.email}` : '';
+      }
+
+      // Never invent a QR target: with no website/contact entered there is
+      // nothing honest to encode, so no QR is shown or exported.
+      if (!payload || ((isEmbedUrlQr || cardData.qrType === 'website') && !cardData.website?.trim())) {
+        setQrDataUrl(null);
+        return;
       }
 
       try {
@@ -589,12 +594,12 @@ export const VisitingCardView: React.FC = () => {
         ctx.fillRect(0, 0, W, 14);
 
         ctx.font = `bold ${Math.round(26 * textScale)}px ${face}`;
-        ctx.fillText((cardData.companyName || 'YOUR COMPANY').toUpperCase(), 50, 270, W - 100);
+        if (cardData.companyName) ctx.fillText(cardData.companyName.toUpperCase(), 50, 270, W - 100);
 
         ctx.fillStyle = theme.primaryText;
         ctx.font = `bold ${Math.round(44 * textScale)}px ${face}`;
         ctx.fillText(
-          cardData.fullName || 'Your Name',
+          cardData.fullName,
           (W * (cardData.nameX ?? 10)) / 100,
           (H * (cardData.nameY ?? 36)) / 100,
           W - 90
@@ -602,7 +607,7 @@ export const VisitingCardView: React.FC = () => {
 
         ctx.fillStyle = theme.accent;
         ctx.font = `600 ${Math.round(22 * textScale)}px ${face}`;
-        ctx.fillText(cardData.jobTitle || 'Your Profession', 50, 460, W - 100);
+        if (cardData.jobTitle) ctx.fillText(cardData.jobTitle, 50, 460, W - 100);
 
         ctx.strokeStyle = theme.accent;
         ctx.lineWidth = 2;
@@ -663,15 +668,15 @@ export const VisitingCardView: React.FC = () => {
         ctx.textAlign = 'center';
         ctx.font = `bold ${Math.round(46 * textScale)}px ${face}`;
         ctx.fillStyle = theme.primaryText;
-        ctx.fillText(cardData.companyName || 'YOUR COMPANY', W / 2, 545, W - 90);
+        if (cardData.companyName) ctx.fillText(cardData.companyName, W / 2, 545, W - 90);
 
         ctx.fillStyle = theme.secondaryText;
         ctx.font = `500 ${Math.round(24 * textScale)}px ${face}`;
-        ctx.fillText(cardData.tagline || 'Your Brand. Your Story.', W / 2, 605, W - 90);
+        if (cardData.tagline) ctx.fillText(cardData.tagline, W / 2, 605, W - 90);
 
         ctx.fillStyle = theme.accent;
         ctx.font = `600 20px ${face}`;
-        ctx.fillText(cardData.website || 'https://example.com', W / 2, 705, W - 90);
+        if (cardData.website) ctx.fillText(cardData.website, W / 2, 705, W - 90);
 
         const social = [cardData.linkedIn, cardData.twitter, cardData.instagram].filter(Boolean).join('  •  ');
         if (social) {
@@ -743,30 +748,32 @@ export const VisitingCardView: React.FC = () => {
       // Brand / Company Name
       ctx.fillStyle = theme.accent;
       ctx.font = `bold ${Math.round(24 * textScale)}px ${face}`;
-      ctx.fillText((cardData.companyName || 'YOUR COMPANY').toUpperCase(), startX, 95, 560);
+      if (cardData.companyName) ctx.fillText(cardData.companyName.toUpperCase(), startX, 95, 560);
 
       // Person Name
       ctx.fillStyle = theme.primaryText;
       ctx.font = `bold ${Math.round(52 * textScale)}px ${face}`;
       ctx.fillText(
-        cardData.fullName || 'Your Name',
+        cardData.fullName,
         (W * (cardData.nameX ?? 7)) / 100,
         (H * (cardData.nameY ?? 28)) / 100,
         680
       );
 
-      // Job Title Badge
-      const titleText = cardData.jobTitle || 'Founder & Principal Architect';
-      ctx.font = `600 ${Math.round(22 * textScale)}px ${face}`;
-      const titleWidth = ctx.measureText(titleText).width;
+      // Job Title Badge (only when the user entered a title)
+      if (cardData.jobTitle) {
+        const titleText = cardData.jobTitle;
+        ctx.font = `600 ${Math.round(22 * textScale)}px ${face}`;
+        const titleWidth = ctx.measureText(titleText).width;
 
-      ctx.fillStyle = theme.badgeBg;
-      ctx.beginPath();
-      ctx.roundRect(startX, 180, Math.min(titleWidth + 28, W - startX - 70), 40, 8);
-      ctx.fill();
+        ctx.fillStyle = theme.badgeBg;
+        ctx.beginPath();
+        ctx.roundRect(startX, 180, Math.min(titleWidth + 28, W - startX - 70), 40, 8);
+        ctx.fill();
 
-      ctx.fillStyle = theme.badgeText;
-      ctx.fillText(titleText, startX + 14, 208, W - startX - 90);
+        ctx.fillStyle = theme.badgeText;
+        ctx.fillText(titleText, startX + 14, 208, W - startX - 90);
+      }
 
       // Subtle divider line
       ctx.strokeStyle = theme.secondaryText + '35';
@@ -781,29 +788,20 @@ export const VisitingCardView: React.FC = () => {
       const col1X = startX;
       ctx.font = `500 ${Math.round(20 * textScale)}px ${face}`;
 
-      // Phone
-      ctx.fillStyle = theme.accent;
-      ctx.fillText('TEL', col1X, contactStartY);
-      ctx.fillStyle = theme.secondaryText;
-      ctx.fillText(cardData.phone || '+1 (555) 000-0000', col1X + 55, contactStartY);
-
-      // Email
-      ctx.fillStyle = theme.accent;
-      ctx.fillText('EML', col1X, contactStartY + 48);
-      ctx.fillStyle = theme.secondaryText;
-      ctx.fillText(cardData.email || 'contact@example.com', col1X + 55, contactStartY + 48);
-
-      // Web
-      ctx.fillStyle = theme.accent;
-      ctx.fillText('WEB', col1X, contactStartY + 96);
-      ctx.fillStyle = theme.secondaryText;
-      ctx.fillText(cardData.website || siteUrl, col1X + 55, contactStartY + 96);
-
-      // Location
-      ctx.fillStyle = theme.accent;
-      ctx.fillText('LOC', col1X, contactStartY + 144);
-      ctx.fillStyle = theme.secondaryText;
-      ctx.fillText(cardData.address || 'San Francisco, CA', col1X + 55, contactStartY + 144);
+      // Only rows the user actually filled are drawn — no sample contacts.
+      const contactRows: [string, string][] = [
+        ['TEL', cardData.phone],
+        ['EML', cardData.email],
+        ['WEB', cardData.website],
+        ['LOC', cardData.address]
+      ];
+      contactRows.filter(([, value]) => value).forEach(([label, value], i) => {
+        const y = contactStartY + i * 48;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(label, col1X, y);
+        ctx.fillStyle = theme.secondaryText;
+        ctx.fillText(value, col1X + 55, y);
+      });
 
       // QR Code on right side
       if (qrDataUrl && (cardData.embedContactUrlQr || cardData.qrType !== 'none')) {
@@ -906,15 +904,15 @@ export const VisitingCardView: React.FC = () => {
       ctx.textAlign = 'center';
       ctx.fillStyle = theme.primaryText;
       ctx.font = `bold ${Math.round(44 * textScale)}px ${face}`;
-      ctx.fillText(cardData.companyName || 'YOUR COMPANY', centerX, centerY + 36, W - 140);
+      if (cardData.companyName) ctx.fillText(cardData.companyName, centerX, centerY + 36, W - 140);
 
       ctx.fillStyle = theme.secondaryText;
       ctx.font = `500 ${Math.round(22 * textScale)}px ${face}`;
-      ctx.fillText(cardData.tagline || 'Your Brand. Your Story.', centerX, centerY + 80, W - 140);
+      if (cardData.tagline) ctx.fillText(cardData.tagline, centerX, centerY + 80, W - 140);
 
       ctx.fillStyle = theme.accent;
       ctx.font = `600 ${Math.round(19 * textScale)}px ${face}`;
-      ctx.fillText(cardData.website || siteUrl, centerX, H - 70, W - 140);
+      if (cardData.website) ctx.fillText(cardData.website, centerX, H - 70, W - 140);
 
       const socials = [cardData.linkedIn, cardData.twitter, cardData.github, cardData.instagram]
         .filter(Boolean)
@@ -1060,7 +1058,7 @@ export const VisitingCardView: React.FC = () => {
                   className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase"
                   style={{ color: activeTheme.accent, fontFamily }}
                 >
-                  {cardData.companyName || 'YOUR COMPANY'}
+                  {cardData.companyName}
                 </p>
                 <span
                   className="inline-block mt-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold rounded-md shadow-xs"
@@ -1071,7 +1069,7 @@ export const VisitingCardView: React.FC = () => {
                     fontSize: `${11 * fontScale}px`
                   }}
                 >
-                  {cardData.jobTitle || 'Founder & Principal Architect'}
+                  {cardData.jobTitle}
                 </span>
               </div>
 
@@ -1164,7 +1162,7 @@ export const VisitingCardView: React.FC = () => {
                 transform: 'translateY(-50%)'
               }}
             >
-              {cardData.fullName || 'Your Name'}
+              {cardData.fullName}
             </h3>
 
             {/* Draggable QR Code */}
@@ -1213,22 +1211,30 @@ export const VisitingCardView: React.FC = () => {
 
             {/* Bottom Contact Details */}
             <div className="pt-2 border-t border-white/10 space-y-1 text-[10px] sm:text-[11px] leading-tight max-w-[65%]">
-              <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
-                <Phone className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
-                <span className="truncate">{cardData.phone || '+1 (555) 123-4567'}</span>
-              </div>
-              <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
-                <Mail className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
-                <span className="truncate">{cardData.email || 'hello@example.com'}</span>
-              </div>
-              <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
-                <Globe className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
-                <span className="truncate">{cardData.website || siteUrl}</span>
-              </div>
-              <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
-                <MapPin className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
-                <span className="truncate">{cardData.address || 'San Francisco, CA'}</span>
-              </div>
+              {cardData.phone && (
+                <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
+                  <Phone className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
+                  <span className="truncate">{cardData.phone}</span>
+                </div>
+              )}
+              {cardData.email && (
+                <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
+                  <Mail className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
+                  <span className="truncate">{cardData.email}</span>
+                </div>
+              )}
+              {cardData.website && (
+                <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
+                  <Globe className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
+                  <span className="truncate">{cardData.website}</span>
+                </div>
+              )}
+              {cardData.address && (
+                <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
+                  <MapPin className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
+                  <span className="truncate">{cardData.address}</span>
+                </div>
+              )}
             </div>
           </div>
         ) : (
@@ -1261,21 +1267,21 @@ export const VisitingCardView: React.FC = () => {
                 fontSize: `${18 * fontScale}px`
               }}
             >
-              {cardData.companyName || 'YOUR COMPANY'}
+              {cardData.companyName}
             </h3>
 
             <p
               className="text-xs font-medium max-w-xs px-4"
               style={{ color: activeTheme.secondaryText }}
             >
-              {cardData.tagline || 'Your Brand. Your Story.'}
+              {cardData.tagline}
             </p>
 
             <p
               className="text-[11px] font-semibold tracking-wide pt-1"
               style={{ color: activeTheme.accent }}
             >
-              {cardData.website || siteUrl}
+              {cardData.website}
             </p>
 
             {(cardData.linkedIn || cardData.twitter || cardData.github || cardData.instagram) && (
@@ -1297,7 +1303,7 @@ export const VisitingCardView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Modern Visiting Card Maker — Free Business Card Generator | ToolsCresta"
+        title="Visiting Card Maker | ToolsCresta"
         description="Design professional modern visiting cards with 18+ luxury styles, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads."
         canonicalPath="/visiting-card-generator"
         jsonLd={{
@@ -1525,7 +1531,7 @@ export const VisitingCardView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          setCardData({ ...DEFAULT_CARD_DATA });
+                          setCardData({ ...BLANK_CARD_DATA });
                           setEditorError(null);
                         }}
                         className="text-xs text-slate-500 hover:text-blue-600 flex items-center gap-1 transition"
@@ -1636,7 +1642,7 @@ export const VisitingCardView: React.FC = () => {
                             <p className="text-[11px] text-slate-600 mt-0.5">
                               Automatically embeds a scannable QR code on your visiting card that links directly to{' '}
                               <span className="font-mono text-blue-700 font-semibold break-all">
-                                {normalizeContactUrl(cardData.website)}
+                                {cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}
                               </span>
                             </p>
                           </div>
@@ -2024,11 +2030,11 @@ export const VisitingCardView: React.FC = () => {
                       <div className="flex items-center gap-2 truncate text-slate-700">
                         <span className="font-semibold text-slate-500">Destination:</span>
                         <span className="font-mono text-blue-700 font-semibold truncate">
-                          {normalizeContactUrl(cardData.website)}
+                          {cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}
                         </span>
                       </div>
                       <a
-                        href={normalizeContactUrl(cardData.website)}
+                        href={cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 shrink-0 self-start sm:self-auto"

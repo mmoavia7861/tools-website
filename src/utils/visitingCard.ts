@@ -525,6 +525,19 @@ export const DEFAULT_CARD_DATA: VisitingCardData = {
 };
 
 /**
+ * Blank starting card: same design defaults as the sample, but no sample
+ * personal details. The editor starts (and resets) here so sample phone,
+ * email, website or socials can never leak onto a user's downloaded card.
+ * DEFAULT_CARD_DATA remains only as labelled preset/sample content.
+ */
+export const BLANK_CARD_DATA: VisitingCardData = {
+  ...DEFAULT_CARD_DATA,
+  fullName: '', jobTitle: '', companyName: '', tagline: '',
+  phone: '', email: '', website: '', address: '',
+  linkedIn: '', twitter: '', instagram: '', github: '', whatsapp: ''
+};
+
+/**
  * 1-Click Curated Presets for instant professional designs
  */
 export interface CardPreset {
@@ -780,8 +793,8 @@ export function suggestCardStyle(prompt: string): Pick<VisitingCardData, 'theme'
  */
 export function generateCardVCardPayload(card: VisitingCardData): string {
   const parts = card.fullName.trim().split(' ');
-  const firstName = parts[0] || 'Name';
-  const lastName = parts.slice(1).join(' ') || 'Surname';
+  const firstName = parts[0] || '';
+  const lastName = parts.slice(1).join(' ');
 
   return buildVCardPayload({
     firstName,

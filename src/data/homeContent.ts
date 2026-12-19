@@ -38,10 +38,18 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Why didn\'t my PDF compress to a smaller size?',
-    a: 'Some PDF documents are already compressed using modern object streams or contain low-resolution vector graphics with no redundant metadata. ToolsCresta reports genuine before-and-after byte counts honestly and will inform you when further compression is not possible without compromising text readability.'
+    a: 'Compression mainly works by downscaling and re-encoding embedded images. A PDF with no images, or with images that are already well compressed, may not get smaller; some scanned image formats also cannot be recompressed in the browser. ToolsCresta reports genuine before-and-after byte counts and returns your original file unchanged when no reduction is possible.'
   },
   {
     q: 'Why can I only export transparent cutouts as PNG?',
     a: 'The JPEG image standard does not support alpha channel transparency. To save an image cutout as JPEG, ToolsCresta requires flattening the subject onto a solid background color (such as white or black) to avoid black-box edge artifacts.'
+  },
+  {
+    q: 'Are there free online tools that do not upload my files?',
+    a: 'Yes. Many ToolsCresta tools process files in your browser, so the file stays on your device. Some optional services may transmit data for server-side processing, so check the privacy notice shown by each tool before uploading sensitive content.'
+  },
+  {
+    q: 'How can I use PDF tools online without signing up?',
+    a: 'The core PDF tools are available without a subscription. Open the tool, follow the on-screen steps and download the result — you do not need to create an account to use them.'
   }
 ];

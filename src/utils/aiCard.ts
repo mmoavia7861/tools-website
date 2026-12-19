@@ -125,6 +125,31 @@ export function draftFromPrompt(kind: CardKind, promptInput: string): CardDraft 
   };
 }
 
+
+const CONTENT_FIELDS = ['headline','subheading','organization','message','date','time','venue','contact','email','website','rsvp'] as const;
+
+/**
+ * Merge a template/AI-suggested draft into the user's draft without ever
+ * overwriting details the user typed. Only empty fields are filled, uploaded
+ * images are always kept, and the suggested design (colors/style/font) is
+ * applied only when the card has no user content yet.
+ */
+export function mergeCardDraft(current: CardDraft, suggested: CardDraft): { draft: CardDraft; keptUserContent: boolean } {
+  const keptUserContent = CONTENT_FIELDS.some(field => current[field].trim().length > 0);
+  const draft: CardDraft = { ...current };
+  for (const field of CONTENT_FIELDS) {
+    if (!current[field].trim() && suggested[field].trim()) draft[field] = suggested[field];
+  }
+  if (!keptUserContent) {
+    draft.primary = suggested.primary;
+    draft.accent = suggested.accent;
+    draft.background = suggested.background;
+    draft.style = suggested.style;
+    draft.font = suggested.font;
+  }
+  return { draft, keptUserContent };
+}
+
 export function cardSize(kind: CardKind): { width: number; height: number; pdfWidth: number; pdfHeight: number } {
   return kind === 'visiting'
     ? { width: 1050, height: 600, pdfWidth: 252, pdfHeight: 144 }
@@ -216,14 +241,13 @@ export function drawCardCanvas(canvas: HTMLCanvasElement, draft: CardDraft, imag
   const family = draft.font === 'serif' ? 'Georgia, "Times New Roman", serif' : 'Arial, "Helvetica Neue", sans-serif';
   if (draft.kind === 'visiting') {
     ctx.textAlign='left';
-    ctx.font = '600 27px Arial, sans-serif';ctx.fillStyle=accent;ctx.fillText((draft.organization || 'YOUR BUSINESS').slice(0,60).toUpperCase(),75,130,720);
-    ctx.font = 'bold 72px ' + family;ctx.fillStyle=primary;ctx.fillText(draft.headline || 'Your Name',75,260,850);
-    ctx.font = '32px ' + family;ctx.fillStyle=primary;ctx.fillText(draft.subheading || 'Your profession',77,325,770);
+    ctx.font = '600 27px Arial, sans-serif';ctx.fillStyle=accent;if(draft.organization)ctx.fillText(draft.organization.slice(0,60).toUpperCase(),75,130,720);
+    ctx.font = 'bold 72px ' + family;ctx.fillStyle=primary;if(draft.headline)ctx.fillText(draft.headline,75,260,850);
+    ctx.font = '32px ' + family;ctx.fillStyle=primary;if(draft.subheading)ctx.fillText(draft.subheading,77,325,770);
     ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(77,358);ctx.lineTo(350,358);ctx.stroke();
     ctx.font = '24px Arial, sans-serif';ctx.fillStyle=primary;
     const items = [draft.contact,draft.email,draft.website,draft.venue].filter(Boolean);
     items.slice(0,4).forEach((txt,i)=>ctx.fillText(txt,78,412+i*38,820));
-    if(!items.length) ctx.fillText('Phone  ·  Email  ·  Website',78,430,800);
     if(draft.message) {ctx.textAlign='right';ctx.font='italic 22px '+family;ctx.fillText(draft.message,w-62,h-64,550);}
   } else {
     ctx.textAlign='center';ctx.fillStyle=accent;
@@ -232,15 +256,15 @@ export function drawCardCanvas(canvas: HTMLCanvasElement, draft: CardDraft, imag
     ctx.font='normal 42px '+family;ctx.fillStyle=primary;
     ctx.fillText(draft.kind==='wedding'?'Together with our families':'Let’s Celebrate!',w/2,355,900);
     ctx.font='bold 86px '+family;
-    multiline(ctx,draft.headline||'Your Name',w/2,585,960,95,2);
+    multiline(ctx,draft.headline,w/2,585,960,95,2);
     ctx.font='34px '+family;ctx.fillStyle=primary;
-    multiline(ctx,draft.subheading || (draft.kind === 'wedding'?'A celebration of love':'Birthday Party'),w/2,735,900,47,2);
+    multiline(ctx,draft.subheading,w/2,735,900,47,2);
     ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,820);ctx.lineTo(w-350,820);ctx.stroke();
     ctx.font='bold 39px '+family;
-    multiline(ctx,draft.date||'Event Date',w/2,928,880,50,2);
+    multiline(ctx,draft.date,w/2,928,880,50,2);
     ctx.font='32px '+family;
     if(draft.time)ctx.fillText(draft.time,w/2,1010,880);
-    multiline(ctx,draft.venue||'Your Venue',w/2,1125,880,45,3);
+    multiline(ctx,draft.venue,w/2,1125,880,45,3);
     if(draft.message){ctx.font='italic 29px '+family;multiline(ctx,draft.message,w/2,1320,900,42,2);}
     if(draft.rsvp || draft.contact){ctx.font='26px Arial, sans-serif';ctx.fillText('RSVP: '+(draft.rsvp||draft.contact),w/2,h-185,920);}
   }

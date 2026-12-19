@@ -22,7 +22,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ navigate }) => {
   return (
     <>
       <SEOHead
-        title="ToolsCresta Tech Guides & Educational Blog"
+        title="ToolsCresta Guides and Tutorials"
         description="Read in-depth guides on QR code generation, PDF optimization, alpha channel raster graphics, and client-side privacy architecture."
         canonicalPath="/blog"
       />

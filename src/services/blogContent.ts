@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STARTER_BLOG_POSTS, type BlogPostItem } from '../data/initialContent';
+import { PUBLIC_CMS_ENABLED } from './publicCms';
 
 const text = (value: unknown, max: number) =>
   typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -29,10 +30,11 @@ export function readBlogPost(raw: unknown, id: string): BlogPostItem | null {
 export function usePublicBlogPosts(): { posts: BlogPostItem[]; managed: boolean; error: boolean; loading: boolean } {
   const [posts, setPosts] = useState<BlogPostItem[]>(STARTER_BLOG_POSTS.filter(p => p.published));
   const [managed, setManaged] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(PUBLIC_CMS_ENABLED);
   const [feedLoading, setFeedLoading] = useState(false);
   const [error, setError] = useState(false);
   useEffect(() => {
+    if (!PUBLIC_CMS_ENABLED) return;
     let disposed = false;
     let unsubscribe = () => {};
     void import('./firebase').then(({ db, doc, onSnapshot }) => {

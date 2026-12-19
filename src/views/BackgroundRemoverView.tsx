@@ -47,6 +47,7 @@ export const BackgroundRemoverView: React.FC = () => {
   const [progressPercent, setProgressPercent] = useState<number>(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+  const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
 
   // Algorithm & Slider Controls
   const [engineMode, setEngineMode] = useState<'neural' | 'smart-vision'>('neural');
@@ -180,13 +181,14 @@ export const BackgroundRemoverView: React.FC = () => {
     setIsProcessing(true);
     setErrorMessage(null);
     setStatusNotice(null);
+    setFallbackNotice(null);
     setProgressPercent(10);
     setProgressStage('Initializing background removal...');
 
     try {
       if (engineMode === 'neural') {
         try {
-          setProgressStage('Running on-device Neural AI segmentation...');
+          setProgressStage('Running on-device AI segmentation (ISNet model)...');
           const neuralResultUrl = await executeNeuralBackgroundRemoval(
             selectedFile,
             (stage, percent) => {
@@ -196,12 +198,14 @@ export const BackgroundRemoverView: React.FC = () => {
           );
           setProcessedImageUrl(neuralResultUrl);
           setUndoStack([neuralResultUrl]);
-          setStatusNotice('Background removed with deep learning Neural AI.');
+          setStatusNotice('Background removed with the on-device ISNet AI model. Your photo was not uploaded.');
           setIsProcessing(false);
           return;
         } catch (neuralErr) {
-          console.warn('Neural network execution had issue, using Smart Vision:', neuralErr);
-          setProgressStage('Falling back to high-speed Smart Vision engine...');
+          console.warn('AI model failed, using Smart Vision:', neuralErr);
+          setProgressStage('AI model unavailable — using Smart Vision instead...');
+          setFallbackNotice('The AI model could not load or run on this device, so this result was made with Smart Vision (color-key) instead. Edges, especially hair, may be less accurate. You can adjust the Smart Vision controls below or try the AI model again.');
+          setEngineMode('smart-vision');
         }
       }
 
@@ -209,7 +213,7 @@ export const BackgroundRemoverView: React.FC = () => {
       const localResultUrl = await processWithSmartVision(originalImageUrl);
       setProcessedImageUrl(localResultUrl);
       setUndoStack([localResultUrl]);
-      setStatusNotice('Background removed instantly with Smart Vision segmentation.');
+      setStatusNotice('Background removed with Smart Vision (color-key segmentation).');
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : 'An error occurred during background removal.');
     } finally {
@@ -399,8 +403,8 @@ export const BackgroundRemoverView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="AI Background Remover Online — Instant Transparent Cutouts | ToolsCresta"
-        description="Remove image backgrounds automatically with deep learning AI and smart on-device vision. Features interactive eraser, restore brush, and studio backdrops with 100% privacy."
+        title="Image Background Remover | ToolsCresta"
+        description="Remove image backgrounds in your browser with an on-device ISNet AI model (about 44MB download on first use) or instant Smart Vision color-key. Your photo is never uploaded."
         canonicalPath="/background-remover"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -418,13 +422,13 @@ export const BackgroundRemoverView: React.FC = () => {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3.5 py-1 text-xs font-semibold text-purple-700 border border-purple-200/80 mb-3">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Neural AI Deep Learning • Manual Touch-Up Brush • No Watermarks</span>
+              <span>On-Device AI Model • Manual Touch-Up Brush • No Watermarks</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Professional AI Background Remover
+              AI Background Remover
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
-              Isolate people, products, and complex subjects in seconds. Fine-tune edges with the interactive restore/erase brush or replace the backdrop with studio colors.
+              Remove backgrounds from people and product photos in your browser. The AI model downloads about 44MB on first use and then runs on your device; Smart Vision color-key works instantly with no download. Your photo is never uploaded.
             </p>
           </div>
 
@@ -478,7 +482,7 @@ export const BackgroundRemoverView: React.FC = () => {
                         }`}
                       >
                         <Sparkles className="h-3.5 w-3.5" />
-                        <span>Neural AI Model (U-Net Vision)</span>
+                        <span>AI Model (ISNet · ~44MB first download)</span>
                       </button>
                       <button
                         type="button"
@@ -504,6 +508,37 @@ export const BackgroundRemoverView: React.FC = () => {
                     <span>Upload different photo</span>
                   </button>
                 </div>
+
+                {engineMode === 'smart-vision' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                    <label className="block">
+                      <span className="font-semibold">Color tolerance: {tolerance}</span>
+                      <input type="range" min={5} max={90} value={tolerance}
+                        onChange={(e) => setTolerance(Number(e.target.value))}
+                        className="w-full mt-1 accent-purple-600" />
+                      <span className="text-slate-500">Higher removes more background-colored pixels.</span>
+                    </label>
+                    <label className="block">
+                      <span className="font-semibold">Edge feather: {featherRadius}px</span>
+                      <input type="range" min={0} max={5} value={featherRadius}
+                        onChange={(e) => setFeatherRadius(Number(e.target.value))}
+                        className="w-full mt-1 accent-purple-600" />
+                      <span className="text-slate-500">Softens the cutout edge.</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" checked={protectCenter}
+                        onChange={(e) => setProtectCenter(e.target.checked)}
+                        className="accent-purple-600" />
+                      <span>Protect center subject</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" checked={defringe}
+                        onChange={(e) => setDefringe(e.target.checked)}
+                        className="accent-purple-600" />
+                      <span>Reduce background color fringe</span>
+                    </label>
+                  </div>
+                )}
 
                 {/* Execution CTA when not yet processed */}
                 {!processedImageUrl && (
@@ -538,6 +573,13 @@ export const BackgroundRemoverView: React.FC = () => {
                         <p className="text-[11px] text-slate-500 mt-1 font-mono">{progressPercent}%</p>
                       </div>
                     )}
+                  </div>
+                )}
+
+                {fallbackNotice && (
+                  <div className="flex items-center gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800">
+                    <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+                    <span>{fallbackNotice}</span>
                   </div>
                 )}
 
@@ -930,20 +972,20 @@ export const BackgroundRemoverView: React.FC = () => {
           {/* Educational Specifications */}
           <div className="mt-12 rounded-2xl bg-white border border-slate-200 p-8 shadow-xs">
             <h2 className="text-lg font-bold text-slate-900">
-              Professional Grade Background Removal Pipeline
+              How Background Removal Works Here
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              ToolsCresta employs client-side neural vision and hardware-accelerated canvas segmentation. It precisely differentiates complex portrait silhouettes, flyaway hair strands, jewelry, and products without uploading private photos to unvetted cloud servers.
+              Two engines run entirely in your browser. The AI option uses the ISNet segmentation model (quantized, about 44MB, downloaded once from the model CDN and cached) and usually handles hair and complex edges better. Smart Vision is an instant color-key that works best when the background is a fairly uniform color. Neither engine uploads your photo; if the AI model cannot load, the tool says so and uses Smart Vision instead of pretending otherwise.
             </p>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-purple-700 mb-1">
                   <ShieldCheck className="h-4 w-4" />
-                  <span>100% Private On-Device</span>
+                  <span>Photo Stays On-Device</span>
                 </div>
                 <p className="text-xs text-slate-500">
-                  Zero external server uploads. Your personal portraits and company product shots stay strictly in your browser.
+                  Your photo is processed in your browser and is not uploaded. The only download is the AI model file itself, on first use.
                 </p>
               </div>
 

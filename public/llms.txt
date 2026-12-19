@@ -1,0 +1,41 @@
+# ToolsCresta
+
+> ToolsCresta is a collection of free online utility tools for QR codes, PDF
+> files, images, videos and cards. Many tools process files directly in the
+> browser; some optional AI or server-assisted features may transmit data for
+> processing, and each tool shows a privacy notice before use. The core
+> browser-based tools are available without a subscription.
+
+## Tools
+
+- [QR Code Generator](https://toolscresta.com/qr-code-generator/): Generate downloadable static QR codes (URL, Wi-Fi, text, vCard) in the browser; export PNG or SVG.
+- [Compress PDF](https://toolscresta.com/compress-pdf/): Compress PDF files on-device by recompressing embedded images, with real measured before-and-after file sizes. Text stays selectable.
+- [Image to PDF](https://toolscresta.com/image-to-pdf/): Combine JPG, PNG and WebP images into a PDF with page size, rotation and order options.
+- [PDF Editor](https://toolscresta.com/edit-pdf/): Reorder, rotate, sign and annotate PDF pages in the browser.
+- [Background Remover](https://toolscresta.com/background-remover/): Remove photo backgrounds in the browser with an on-device ISNet AI model (about 44MB download on first use) or instant Smart Vision color-key; export transparent PNG or solid-background JPG.
+- [Visiting Card Maker](https://toolscresta.com/visiting-card-generator/): Design and export print-friendly business cards, with an optional QR code.
+- [AI Card Maker](https://toolscresta.com/ai-card-generator/): Design visiting, wedding and birthday cards from editable templates; optional AI assistance when a provider is configured.
+- [Wedding Card Maker](https://toolscresta.com/wedding-card-maker/): Create and personalize wedding invitation cards from editable templates.
+- [Birthday Card Maker](https://toolscresta.com/birthday-card-maker/): Create editable birthday invitation cards and export JPG, PNG or PDF.
+- [Video Compressor](https://toolscresta.com/compress-video/): Compress supported videos locally in the browser with real output-size feedback.
+- [PDF to Word](https://toolscresta.com/pdf-to-word/): Convert text-based PDFs to editable DOCX in the browser. Scanned PDFs require OCR and are not supported.
+- [Word to PDF](https://toolscresta.com/word-to-pdf/): Convert basic DOCX text to PDF in the browser. Complex formatting may not be preserved.
+
+## Guides
+
+- [ToolsCresta Guides and Tutorials](https://toolscresta.com/blog/): Articles on QR codes, PDF optimization and image formats.
+- [How QR Codes Work and When to Use Them](https://toolscresta.com/blog/how-qr-codes-work-and-when-to-use-them/): Introduction to static QR codes and everyday use cases.
+- [How to Reduce PDF File Size Without Ruining Readability](https://toolscresta.com/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): Why PDFs can be hard to compress and how to preserve readable quality.
+- [Transparent PNG vs JPEG: Which Format Should You Use?](https://toolscresta.com/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG compression.
+
+## About
+
+- [About ToolsCresta](https://toolscresta.com/about/): About the tools, browser-first design and privacy approach.
+- [Contact ToolsCresta](https://toolscresta.com/contact/): Support, privacy and copyright inquiries.
+
+## Optional
+
+- [Privacy Policy](https://toolscresta.com/privacy-policy/): How tool files, contact messages and optional services are handled.
+- [Terms of Service](https://toolscresta.com/terms/): Terms governing use of the tools.
+- [Acceptable Use Policy](https://toolscresta.com/acceptable-use/): Guidelines against misuse of the site.
+- [Copyright and DMCA Information](https://toolscresta.com/copyright-dmca/): How to report a copyright concern.

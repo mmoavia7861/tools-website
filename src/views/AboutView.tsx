@@ -10,7 +10,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
   return (
     <>
       <SEOHead
-        title="About ToolsCresta — Privacy-First Online Tools Architecture"
+        title="About ToolsCresta | Online Tools"
         description="Learn about ToolsCresta's mission, on-device browser processing, zero file persistence policy, and engineering principles."
         canonicalPath="/about"
       />
