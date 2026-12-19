@@ -27,6 +27,7 @@ const ContactView = React.lazy(() => import('./views/ContactView').then(module =
 const LegalView = React.lazy(() => import('./views/LegalView').then(module => ({ default: module.LegalView })));
 const PDFEditorView = React.lazy(() => import('./views/PDFEditorView').then(module => ({ default: module.PDFEditorView })));
 const CardMakerView = React.lazy(() => import('./views/CardMakerView').then(module => ({ default: module.CardMakerView })));
+const InviteView = React.lazy(() => import('./views/InviteView').then(module => ({ default: module.InviteView })));
 const DocumentConverterView = React.lazy(() => import('./views/DocumentConverterView').then(module => ({ default: module.DocumentConverterView })));
 const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView').then(module => ({ default: module.VideoCompressorView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
@@ -176,6 +177,16 @@ export default function App() {
 
     return <NotFoundView navigate={navigate} />;
   };
+
+  // Animated invitations are standalone pages guests open from a shared
+  // link — no navbar, footer, cookie banner or assistant over the ceremony.
+  if (currentPath.replace(/\/+$/, '') === '/invite') {
+    return (
+      <React.Suspense fallback={<div role="status" aria-label="Loading invitation" className="flex min-h-screen items-center justify-center bg-[#FBF6EC] text-[#4A3421]">Opening your invitation…</div>}>
+        <InviteView />
+      </React.Suspense>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">

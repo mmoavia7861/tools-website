@@ -252,6 +252,10 @@ export const routeFaqs = {
     {
       q: 'Can I make a wedding invitation for WhatsApp?',
       a: 'Yes. Choose the WhatsApp 1080x1920 export size, download the PNG or JPG, and send it to your guests on WhatsApp. A print-size invitation is also available.'
+    },
+    {
+      q: 'Can I make an animated wedding invitation link?',
+      a: 'Yes, free. The Animated Invitation Link builder creates a shareable page with a tap-to-open cover, music, a scratch-to-reveal date, countdown and venue map. The invitation details travel inside the link itself, so there is no account and nothing is stored on a server. Anyone with the link can open it, so send it only to your guests.'
     }
   ],
   '/birthday-card-maker/': [
@@ -278,6 +282,10 @@ export const routeFaqs = {
     {
       q: 'How do I make a birthday invitation card online?',
       a: 'Select one of 12 designs, enter the name, age, date and venue, add a photo if you like, preview the card, then export it as JPG, PNG or PDF. The core tool is available without a subscription.'
+    },
+    {
+      q: 'Can I make an animated birthday invitation link?',
+      a: 'Yes, free. The Animated Invitation Link builder creates a shareable page with a tap-to-open cover, music, a scratch-to-reveal date, countdown and venue map. The details travel inside the link itself with no account and no server storage, and anyone with the link can open it.'
     }
   ],
   '/pdf-to-word/': [

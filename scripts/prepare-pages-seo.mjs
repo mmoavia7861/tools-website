@@ -27,8 +27,8 @@ const routes = [
   ['/background-remover/', 'Image Background Remover | ToolsCresta', 'Remove background from image: remove photo backgrounds with browser-based AI processing (about 44MB model download on first use) or instant color-key, with manual refinement tools.', 'Try photo background removal with transparent PNG or solid-background JPG exports.'],
   ['/visiting-card-generator/', 'Visiting Card Maker | ToolsCresta', 'Visiting card maker: front and back business cards with 18 themes, QR vCard, and 300 DPI print-ready PNG, JPG or two-page PDF export.', 'Customize your business card and choose a download format.'],
   ['/ai-card-generator/', 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta', 'AI card generator: design visiting, wedding and birthday cards from a prompt with 12 ready designs per type and free templates; optional Gemini/Cloudflare AI is verified and rate-limited. Download PNG, JPG or PDF.', 'Create editable cards from guided prompts and download print-ready designs.'],
-  ['/wedding-card-maker/', 'Wedding Card Maker Online Free | ToolsCresta', 'Wedding card maker online free: 12 ready designs, photo upload, editable names, date and venue. Download print invitations or a WhatsApp 1080x1920 card as PNG, JPG or PDF.', 'Choose a design, add your photo and details, then download a print or WhatsApp wedding card.'],
-  ['/birthday-card-maker/', 'Birthday Card Maker Online Free | ToolsCresta', 'Birthday card maker online free: 12 ready designs with age and photo fields. Download print invitations or a WhatsApp 1080x1920 card as PNG, JPG or PDF.', 'Choose a design, add the age, photo and party details, then download a print or WhatsApp birthday card.'],
+  ['/wedding-card-maker/', 'Wedding Card Maker Online Free | ToolsCresta', 'Wedding card maker online free: 12 ready designs, photo upload, editable names, date and venue. Download print invitations or a WhatsApp 1080x1920 card as PNG, JPG or PDF, or create a free animated invitation link with music, scratch-to-reveal date and countdown.', 'Choose a design, add your photo and details, then download a print or WhatsApp wedding card.'],
+  ['/birthday-card-maker/', 'Birthday Card Maker Online Free | ToolsCresta', 'Birthday card maker online free: 12 ready designs with age and photo fields. Download print invitations or a WhatsApp 1080x1920 card as PNG, JPG or PDF, or create a free animated invitation link with music, scratch-to-reveal date and countdown.', 'Choose a design, add the age, photo and party details, then download a print or WhatsApp birthday card.'],
   ['/pdf-to-word/', 'PDF to Word Converter | ToolsCresta', 'PDF to Word converter: convert text-based PDF documents to editable DOCX files. Scanned PDFs require OCR and complex layouts may change.', 'Extract selectable PDF text to DOCX in your browser. Scanned PDFs and complex layouts are not supported.'],
   ['/word-to-pdf/', 'Word to PDF Converter | ToolsCresta', 'Word to PDF converter: convert basic DOCX text to PDF in your browser. Complex formatting and some Unicode scripts are not supported.', 'Convert basic Word document text into a PDF without uploading files.'],
   ['/compress-video/', 'Video Compressor Online | ToolsCresta', 'Compress video online: compress videos in your browser with real output size feedback. Processing and format support depend on your device and browser.', 'Select a video, choose compression settings, and verify the real resulting file size before saving.'],
@@ -168,6 +168,16 @@ const adminHtml = homeHtml
   .replace('</head>', '<meta name="robots" content="noindex, nofollow" />\n  </head>');
 mkdirSync(join(root, 'admin'), { recursive: true });
 writeFileSync(join(root, 'admin', 'index.html'), adminHtml);
+
+// Animated invitations carry personal details inside the link hash, which
+// never reaches a server. The entrypoint is a real 200 so shared links open
+// on GitHub Pages, but it is noindex and stays out of the sitemap.
+const inviteHtml = homeHtml
+  .replace(/<title>[\s\S]*?<\/title>/i, '<title>Invitation | ToolsCresta</title>')
+  .replace('<div id="root"></div>', '<div id="root"><main><h1>ToolsCresta Invitation</h1><p>Open the complete invitation link you were sent to see the animated invitation.</p></main></div>')
+  .replace('</head>', '<meta name="robots" content="noindex, nofollow" />\n</head>');
+mkdirSync(join(root, 'invite'), { recursive: true });
+writeFileSync(join(root, 'invite', 'index.html'), inviteHtml);
 
 // A real 404 must not look like an indexable copy of the homepage.
 const notFoundHtml = homeHtml
