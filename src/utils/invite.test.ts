@@ -45,3 +45,17 @@ test('calendar file carries title, venue and a two-hour window', () => {
   assert.match(ics, /LOCATION:Rose Garden Hall\\, Islamabad/);
   assert.match(ics, /BEGIN:VEVENT/);
 });
+
+test('wedding has at least six themes and birthday at least four, all distinct', () => {
+  const weddingThemes = themesFor('wedding');
+  const birthdayThemes = themesFor('birthday');
+  assert.ok(weddingThemes.length >= 6, 'wedding themes: ' + weddingThemes.length);
+  assert.ok(birthdayThemes.length >= 4, 'birthday themes: ' + birthdayThemes.length);
+  const ids = new Set([...weddingThemes, ...birthdayThemes].map(t => t.id));
+  assert.equal(ids.size, weddingThemes.length + birthdayThemes.length);
+  for (const t of [...weddingThemes, ...birthdayThemes]) {
+    assert.ok(t.frame && t.font, t.id + ' needs a frame and font');
+    const decoded = decodeInvite(encodeInvite({ ...wedding, kind: t.kind, theme: t.id }));
+    assert.equal(decoded?.theme, t.id);
+  }
+});

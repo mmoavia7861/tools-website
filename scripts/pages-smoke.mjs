@@ -116,11 +116,27 @@ try {
   await page.getByRole('heading', { name: 'Wedding Card Maker', exact: true }).waitFor();
   assert.equal(await page.getByRole('tab', { name: /Wedding Card/ }).getAttribute('aria-selected'), 'true',
     'Wedding route should open the wedding editor');
+  // No sample names: prompt and fields start empty, template adds none.
+  assert.equal(await page.getByLabel('Prompt').inputValue(), '',
+    'Wedding prompt must start empty, with no sample names');
+  assert.equal(await page.getByLabel('Couple names').inputValue(), '',
+    'Couple names must start empty for the user to write');
   await page.getByRole('button', { name: 'Create Free Template' }).click();
-  assert.equal(await page.getByLabel('Couple names').inputValue(), 'Ali & Ayesha',
-    'Wedding example must correctly populate couple names');
-  assert.equal(await page.getByLabel('Event date', { exact: true }).inputValue(), '12 December 2027',
-    'Wedding date must not be lost in prompt parsing');
+  assert.equal(await page.getByLabel('Couple names').inputValue(), '',
+    'Create Free Template must not fill sample names');
+  assert.ok((await page.locator('#root').innerText()).includes('write your own name'),
+    'Empty template should hint the user to write their own name');
+  // The user's own prompt still parses, and typed details survive.
+  await page.getByLabel('Prompt').fill('Elegant floral wedding invitation. Date: 20 June 2028. Venue: Test Hall.');
+  await page.getByLabel('Couple names').fill('Test Couple Names');
+  await page.getByRole('button', { name: 'Create Free Template' }).click();
+  assert.equal(await page.getByLabel('Couple names').inputValue(), 'Test Couple Names',
+    'Template must keep the names the user wrote');
+  assert.equal(await page.getByLabel('Event date', { exact: true }).inputValue(), '20 June 2028',
+    'Wedding date from the user prompt must not be lost in parsing');
+  // Animated invitation themes: at least six wedding templates with thumbnails.
+  const weddingThemes = page.getByRole('group', { name: 'Invitation theme' }).getByRole('button');
+  assert.ok(await weddingThemes.count() >= 6, 'Wedding invitation needs at least six themes');
   const weddingDownload = page.waitForEvent('download', { timeout: 25000 });
   await page.getByRole('button', { name: 'PDF', exact: true }).click();
   assert.match((await weddingDownload).suggestedFilename(), /wedding-card\.pdf$/i,
@@ -135,9 +151,13 @@ try {
     .some(tab => tab.textContent?.includes('Birthday Card')));
   assert.equal(await page.getByRole('tab', { name: /Birthday Card/ }).getAttribute('aria-selected'), 'true',
     'Switching routes must reset the card kind to birthday');
+  assert.equal(await page.getByLabel('Prompt').inputValue(), '',
+    'Birthday prompt must start empty, with no sample names');
   await page.getByRole('button', { name: 'Create Free Template' }).click();
-  assert.equal(await page.getByLabel('Birthday person').inputValue(), 'Sara',
-    'Birthday example must not inherit wedding names');
+  assert.equal(await page.getByLabel('Birthday person').inputValue(), '',
+    'Birthday template must not fill a sample name or inherit wedding names');
+  const birthdayThemes = page.getByRole('group', { name: 'Invitation theme' }).getByRole('button');
+  assert.ok(await birthdayThemes.count() >= 4, 'Birthday invitation needs at least four themes');
   await page.getByRole('heading', { name: 'Birthday Card Maker', exact: true }).waitFor();
 
   const aiResponse = await page.goto(rootUrl + 'ai-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });

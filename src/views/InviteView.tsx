@@ -4,6 +4,17 @@ import { decodeInvite, formatInviteDate, inviteIcs, themeById, type InviteData, 
 
 const scriptFont = '"Snell Roundhand", "Brush Script MT", "Segoe Script", cursive';
 const serifFont = 'Georgia, "Times New Roman", serif';
+const sansFont = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+/** Each theme carries its own typeface so templates feel genuinely different. */
+const themeFont = (theme: InviteTheme) =>
+  theme.font === 'serif' ? serifFont : theme.font === 'sans' ? sansFont : scriptFont;
+/** Cover frame shape per theme: double rule, arch, single minimal line, or bold band. */
+const frameClass = (theme: InviteTheme, inner: boolean) => {
+  if (theme.frame === 'arch') return inner ? 'inset-6 rounded-t-[10rem] rounded-b-[2rem] sm:inset-8' : 'inset-4 rounded-t-[11rem] rounded-b-[2rem] sm:inset-6';
+  if (theme.frame === 'bold') return inner ? 'inset-5 rounded-[1.4rem] border-4 sm:inset-7' : 'inset-3 rounded-[1.8rem] sm:inset-5';
+  if (theme.frame === 'minimal') return inner ? 'hidden' : 'inset-5 rounded-none sm:inset-7';
+  return inner ? 'inset-6 rounded-[1.7rem] sm:inset-8' : 'inset-4 rounded-[2rem] sm:inset-6';
+};
 
 /** Gentle generated melody — no copyrighted music file is shipped. */
 function useGeneratedMusic() {
@@ -244,13 +255,13 @@ export const InviteView: React.FC = () => {
         <button type="button" onClick={open} aria-label="Tap to open the invitation"
           className="fixed inset-0 z-40 flex w-full flex-col items-center justify-center px-6 text-center"
           style={{ background: `radial-gradient(circle at 0 0, ${theme.soft} 0, transparent 36%), radial-gradient(circle at 100% 0, ${theme.soft} 0, transparent 36%), radial-gradient(circle at 0 100%, ${theme.soft} 0, transparent 36%), radial-gradient(circle at 100% 100%, ${theme.soft} 0, transparent 36%), radial-gradient(circle at 50% 30%, ${theme.panel}, ${theme.bg} 72%)`, color: theme.ink }}>
-          <span aria-hidden className="pointer-events-none absolute inset-4 rounded-[2rem] border sm:inset-6" style={{ borderColor: theme.accent, opacity: 0.45 }} />
-          <span aria-hidden className="pointer-events-none absolute inset-6 rounded-[1.7rem] border sm:inset-8" style={{ borderColor: theme.accent, opacity: 0.25 }} />
+          <span aria-hidden className={`pointer-events-none absolute border ${frameClass(theme, false)}`} style={{ borderColor: theme.accent, opacity: 0.45 }} />
+          <span aria-hidden className={`pointer-events-none absolute border ${frameClass(theme, true)}`} style={{ borderColor: theme.accent, opacity: 0.25 }} />
           <span className="text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: theme.accent }}>
             {isWedding ? 'The Wedding Invitation of' : 'You are invited to celebrate'}
           </span>
           {data.photo && <img src={data.photo} alt="" className="mt-7 h-28 w-28 rounded-full border-4 object-cover shadow-lg" style={{ borderColor: theme.accent }} />}
-          <span className="mt-6 block text-5xl leading-tight sm:text-6xl" style={{ fontFamily: scriptFont }}>{data.names}</span>
+          <span className="mt-6 block text-5xl leading-tight sm:text-6xl" style={{ fontFamily: themeFont(theme) }}>{data.names}</span>
           <span className="mt-8 inline-flex animate-pulse items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-lg" style={{ background: theme.accent }}>
             <Music className="h-4 w-4" /> Tap to open
           </span>
@@ -272,7 +283,7 @@ export const InviteView: React.FC = () => {
           {data.subtitle || (isWedding ? 'Request the honour of your presence' : 'Join us for a birthday celebration')}
         </p>
         {data.photo && <img src={data.photo} alt="" className="mt-8 h-36 w-36 rounded-full border-4 object-cover shadow-xl" style={{ borderColor: theme.accent }} />}
-        <h1 className="mt-6 text-6xl leading-tight sm:text-7xl" style={{ fontFamily: scriptFont }}>{data.names}</h1>
+        <h1 className="mt-6 text-6xl leading-tight sm:text-7xl" style={{ fontFamily: themeFont(theme) }}>{data.names}</h1>
         {!isWedding && data.age && (
           <p className="mt-4 text-2xl font-bold" style={{ fontFamily: serifFont, color: theme.accent }}>Turning {data.age}!</p>
         )}
@@ -291,7 +302,7 @@ export const InviteView: React.FC = () => {
       )}
 
       <Reveal className="mx-auto w-full max-w-2xl px-5 py-14 text-center">
-        <h2 className="text-3xl" style={{ fontFamily: scriptFont, color: theme.accent }}>Scratch to reveal</h2>
+        <h2 className="text-3xl" style={{ fontFamily: themeFont(theme), color: theme.accent }}>Scratch to reveal</h2>
         <div className="mt-7"><ScratchReveal theme={theme} startsAt={data.startsAt} /></div>
       </Reveal>
 
@@ -311,7 +322,7 @@ export const InviteView: React.FC = () => {
 
       {data.venue && (
         <Reveal className="mx-auto w-full max-w-2xl px-5 py-14 text-center">
-          <h2 className="text-3xl" style={{ fontFamily: scriptFont, color: theme.accent }}>{isWedding ? 'The venue' : 'Party venue'}</h2>
+          <h2 className="text-3xl" style={{ fontFamily: themeFont(theme), color: theme.accent }}>{isWedding ? 'The venue' : 'Party venue'}</h2>
           <p className="mx-auto mt-6 inline-flex max-w-xl items-start gap-2 text-lg leading-relaxed" style={{ fontFamily: serifFont }}>
             <MapPin className="mt-1 h-5 w-5 shrink-0" style={{ color: theme.accent }} /> {data.venue}
           </p>
@@ -326,7 +337,7 @@ export const InviteView: React.FC = () => {
 
       {replyUrl && (
         <Reveal className="mx-auto w-full max-w-2xl px-5 py-14 text-center">
-          <h2 className="text-3xl" style={{ fontFamily: scriptFont, color: theme.accent }}>Kindly reply</h2>
+          <h2 className="text-3xl" style={{ fontFamily: themeFont(theme), color: theme.accent }}>Kindly reply</h2>
           <p className="mx-auto mt-4 max-w-md leading-relaxed opacity-80">Let the host know you are coming — one tap opens WhatsApp with a message ready to send.</p>
           <a href={replyUrl} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-lg">
             <MessageCircle className="h-4 w-4" /> Reply on WhatsApp
@@ -336,7 +347,7 @@ export const InviteView: React.FC = () => {
 
       <footer className="mx-auto w-full max-w-2xl px-5 pb-16 pt-10 text-center">
         <Ornament theme={theme} />
-        <p className="mt-8 text-3xl" style={{ fontFamily: scriptFont }}>{data.names}</p>
+        <p className="mt-8 text-3xl" style={{ fontFamily: themeFont(theme) }}>{data.names}</p>
         <p className="mt-2 text-sm opacity-70">{when.date} · {when.time}</p>
         <p className="mt-10 text-xs opacity-60">
           Made free with <a href={isWedding ? '/wedding-card-maker/' : '/birthday-card-maker/'} className="font-bold underline underline-offset-2">ToolsCresta Card Maker</a>

@@ -1,10 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blankCard, cardSize, draftFromPrompt, mergeCardDraft, sanitizeCardDraft, PALETTES, EXAMPLES } from './aiCard';
+import { blankCard, cardSize, draftFromPrompt, mergeCardDraft, sanitizeCardDraft, PALETTES, PROMPT_PLACEHOLDERS } from './aiCard';
 
-test('all three card kinds have local prompt examples and correct output dimensions', () => {
+test('prompt placeholders carry no sample names or numbers, and dimensions are correct', () => {
   for (const kind of ['visiting', 'wedding', 'birthday'] as const) {
-    assert.ok(EXAMPLES[kind].length >= 8);
+    assert.ok(PROMPT_PLACEHOLDERS[kind].length >= 8);
+    assert.doesNotMatch(PROMPT_PLACEHOLDERS[kind], /Ahmed|Ayesha|Aisha|Sara|1234567|example\.com/i);
+    const blank = blankCard(kind);
+    assert.equal(blank.headline, '');
+    assert.equal(blank.date, '');
+    assert.equal(blank.venue, '');
+    assert.equal(blank.rsvp, '');
     const draft = blankCard(kind);
     assert.equal(draft.kind, kind);
     assert.equal(draft.backgroundImageData, '');
@@ -14,7 +20,7 @@ test('all three card kinds have local prompt examples and correct output dimensi
   }
 });
 test('local template reads labelled visiting card details without claiming Gemini', () => {
-  const draft = draftFromPrompt('visiting', EXAMPLES.visiting);
+  const draft = draftFromPrompt('visiting', 'Make a modern blue and white visiting card. Name: Aisha Khan. Title: Graphic Designer. Company: Creative Studio. Phone: +92 300 1234567. Email: aisha@example.com. Website: example.com.');
   assert.equal(draft.headline, 'Aisha Khan');
   assert.equal(draft.subheading, 'Graphic Designer');
   assert.equal(draft.organization, 'Creative Studio');
@@ -47,7 +53,7 @@ test('palette list has valid colors', () => {
 
 test('template merge never overwrites details the user typed', () => {
   const current = { ...blankCard('wedding'), headline: 'Fatima & Ahmed', venue: 'Lahore', imageData: 'data:image/png;base64,logo' };
-  const suggested = draftFromPrompt('wedding', EXAMPLES.wedding);
+  const suggested = draftFromPrompt('wedding', 'Elegant floral wedding invitation for Ali and Ayesha. Date: 12 December 2027. Venue: Rose Garden Hall. RSVP: +92 300 1234567.');
   const { draft, keptUserContent } = mergeCardDraft(current, suggested);
   assert.equal(keptUserContent, true);
   assert.equal(draft.headline, 'Fatima & Ahmed');
@@ -79,7 +85,7 @@ test('birthday age is parsed from prompts and never overwritten by a template', 
   assert.equal(draftFromPrompt('birthday', "Balloons for Sara's 10th birthday.").age, '10');
   assert.equal(draftFromPrompt('birthday', 'Birthday card for Ali, turning 7. Venue: Hall.').age, '7');
   const current = { ...blankCard('birthday'), headline: 'Ali', age: '7' };
-  const { draft } = mergeCardDraft(current, draftFromPrompt('birthday', EXAMPLES.birthday));
+  const { draft } = mergeCardDraft(current, draftFromPrompt('birthday', "Colorful birthday invitation for Sara's 10th birthday. Date: 5 January 2027. Venue: Family Garden."));
   assert.equal(draft.age, '7');
 });
 

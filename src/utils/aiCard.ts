@@ -31,10 +31,15 @@ export interface CardDraft {
   backgroundImageData: string;
 }
 
-export const EXAMPLES: Record<CardKind, string> = {
-  visiting: 'Make a modern blue and white visiting card. Name: Aisha Khan. Title: Graphic Designer. Company: Creative Studio. Phone: +92 300 1234567. Email: aisha@example.com. Website: example.com.',
-  wedding: 'Create an elegant floral wedding invitation for Ali and Ayesha. Date: 12 December 2027. Time: 7 PM. Venue: Rose Garden Hall, Islamabad. RSVP: +92 300 1234567.',
-  birthday: "Design a colorful birthday invitation for Sara's 10th birthday, with balloons. Date: 5 January 2027. Time: 4 PM. Venue: Family Garden. RSVP: +92 300 1234567."
+/**
+ * Placeholder guidance for the prompt box. Deliberately contains no sample
+ * names, dates or phone numbers: the prompt starts empty and every detail
+ * on the card is written by the user themselves.
+ */
+export const PROMPT_PLACEHOLDERS: Record<CardKind, string> = {
+  visiting: 'Describe your visiting card in your own words — your name, title, company, phone and the colours or style you like…',
+  wedding: 'Describe your wedding invitation in your own words — both names, date, time, venue and the colours or style you like…',
+  birthday: 'Describe your birthday invitation in your own words — the name, age, date, time, venue and the colours or style you like…'
 };
 
 export const PALETTES = [

@@ -127,8 +127,8 @@ test('exportCardAsJson and parseCardFromJson roundtrip reliably', () => {
   assert.strictEqual(invalid, null);
 });
 
-test('STYLE_TEMPLATES provides Modern Minimalist, Professional Bold, and Creative Gradient', () => {
-  assert.equal(STYLE_TEMPLATES.length, 3);
+test('STYLE_TEMPLATES provides twelve styles including the original three', () => {
+  assert.equal(STYLE_TEMPLATES.length, 12);
   const labels = STYLE_TEMPLATES.map(s => s.label);
   assert.ok(labels.includes('Modern Minimalist'), 'Must include Modern Minimalist');
   assert.ok(labels.includes('Professional Bold'), 'Must include Professional Bold');
@@ -183,3 +183,16 @@ test('toggleContactUrlQr seamlessly enables and disables contact URL QR code emb
 });
 
 
+
+test('visiting card has twelve style templates that keep user details', () => {
+  assert.equal(STYLE_TEMPLATES.length, 12);
+  const ids = new Set(STYLE_TEMPLATES.map(t => t.id));
+  assert.equal(ids.size, 12);
+  const mine = { ...DEFAULT_CARD_DATA, fullName: 'My Own Name', phone: '+92 300 0000000' };
+  for (const t of STYLE_TEMPLATES) {
+    const applied = applyStyleTemplate(mine, t.id);
+    assert.equal(applied.fullName, 'My Own Name');
+    assert.equal(applied.phone, '+92 300 0000000');
+    assert.equal(applied.selectedTemplate, t.id);
+  }
+});
