@@ -97,7 +97,9 @@ export async function editExistingPdf(
   const helveticaFont = await newDoc.embedFont(StandardFonts.Helvetica);
   const helveticaBoldFont = await newDoc.embedFont(StandardFonts.HelveticaBold);
   const timesFont = await newDoc.embedFont(StandardFonts.TimesRoman);
+  const timesBoldFont = await newDoc.embedFont(StandardFonts.TimesRomanBold);
   const courierFont = await newDoc.embedFont(StandardFonts.Courier);
+  const courierBoldFont = await newDoc.embedFont(StandardFonts.CourierBold);
 
   const getFontByName = (name?: string) => {
     switch (name) {
@@ -105,8 +107,12 @@ export async function editExistingPdf(
         return helveticaBoldFont;
       case 'TimesRoman':
         return timesFont;
+      case 'TimesRomanBold':
+        return timesBoldFont;
       case 'Courier':
         return courierFont;
+      case 'CourierBold':
+        return courierBoldFont;
       case 'Helvetica':
       default:
         return helveticaFont;
@@ -219,7 +225,7 @@ export async function editExistingPdf(
             borderColor: rgb(c.r, c.g, c.b), borderWidth: 2
           });
         } else {
-          const shade = ann.type === 'whiteout' ? { r: 1, g: 1, b: 1 } : c;
+          const shade = c;
           page.drawRectangle({
             x: rect.x, y: rect.y, width: rect.width, height: rect.height,
             color: rgb(shade.r, shade.g, shade.b),

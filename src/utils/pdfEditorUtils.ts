@@ -16,7 +16,7 @@ export interface NormalizedElement {
   // For text
   text?: string;
   fontSize?: number; // pt (e.g. 14)
-  fontFamily?: 'Helvetica' | 'HelveticaBold' | 'TimesRoman' | 'Courier';
+  fontFamily?: 'Helvetica' | 'HelveticaBold' | 'TimesRoman' | 'TimesRomanBold' | 'Courier' | 'CourierBold';
   color?: string; // hex #rrggbb
   backgroundColor?: string; // hex or 'transparent'
   opacity?: number; // 0 to 1 for translucent highlight
@@ -223,4 +223,88 @@ export function sanitizeExportFilename(name: string): string {
   const clean = name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '-')
     .replace(/\s+/g, ' ').replace(/^[.\-\s]+|[.\-\s]+$/g, '').slice(0, 120).trim();
   return clean || 'edited-document';
+}
+
+export type PdfFontFamily = NonNullable<NormalizedElement['fontFamily']>;
+
+/** True for the bold variants the editor can export. */
+export function isBoldFontFamily(family?: string): boolean {
+  return family === 'HelveticaBold' || family === 'TimesRomanBold' || family === 'CourierBold';
+}
+
+/** Flip a font family between its regular and bold variant, keeping the
+ *  serif/monospace character of the original. */
+export function toggleBoldFontFamily(family?: string): PdfFontFamily {
+  switch (family) {
+    case 'HelveticaBold': return 'Helvetica';
+    case 'TimesRoman': return 'TimesRomanBold';
+    case 'TimesRomanBold': return 'TimesRoman';
+    case 'Courier': return 'CourierBold';
+    case 'CourierBold': return 'Courier';
+    default: return 'HelveticaBold';
+  }
+}
+
+/** Pick the exportable font that matches detected document text, so replaced
+ *  words keep the original weight and character instead of turning regular. */
+export function matchPdfFontFamily(detected: { bold?: boolean; serif?: boolean; monospace?: boolean }): PdfFontFamily {
+  if (detected.monospace) return detected.bold ? 'CourierBold' : 'Courier';
+  if (detected.serif) return detected.bold ? 'TimesRomanBold' : 'TimesRoman';
+  return detected.bold ? 'HelveticaBold' : 'Helvetica';
+}
+
+export interface RgbSample { r: number; g: number; b: number }
+
+export function rgbSampleToHex({ r, g, b }: RgbSample): string {
+  const part = (value: number) => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, '0');
+  return ('#' + part(r) + part(g) + part(b)).toUpperCase();
+}
+
+function medianSample(samples: RgbSample[]): RgbSample {
+  const channel = (key: keyof RgbSample) => {
+    const values = samples.map(s => s[key]).sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)];
+  };
+  return { r: channel('r'), g: channel('g'), b: channel('b') };
+}
+
+/** Background colour around a text run: the median of the ring of pixels
+ *  surrounding it, so a cover patch blends into tinted form headers instead
+ *  of leaving a white box. */
+export function estimateBackgroundColor(ringSamples: RgbSample[]): string {
+  if (!ringSamples.length) return '#FFFFFF';
+  return rgbSampleToHex(medianSample(ringSamples));
+}
+
+/** Ink colour of a text run: pixels far from the background are the glyphs;
+ *  the strongest third of them (least anti-aliased) gives the true colour,
+ *  e.g. a red bold label stays red instead of becoming near-black. */
+export function estimateInkColor(insideSamples: RgbSample[], backgroundHex: string): string {
+  const bg = hexToRgb01(backgroundHex);
+  const bgSample = { r: bg.r * 255, g: bg.g * 255, b: bg.b * 255 };
+  const distance = (s: RgbSample) => Math.hypot(s.r - bgSample.r, s.g - bgSample.g, s.b - bgSample.b);
+  const ink = insideSamples.filter(s => distance(s) > 60).sort((a, b) => distance(b) - distance(a));
+  if (!ink.length) return '#000000';
+  const strongest = ink.slice(0, Math.max(1, Math.ceil(ink.length / 3)));
+  return rgbSampleToHex(medianSample(strongest));
+}
+
+/**
+ * Render scale for the focused page preview. The bitmap must cover the
+ * displayed CSS size multiplied by devicePixelRatio (and therefore the zoom
+ * level), otherwise bold glyphs stretch and look blurred/filled-in. A pixel
+ * cap keeps huge pages from exhausting memory.
+ */
+export function computePreviewRenderScale(options: {
+  pageWidth: number;
+  pageHeight: number;
+  displayWidthCss: number;
+  devicePixelRatio?: number;
+}): number {
+  const { pageWidth, pageHeight, displayWidthCss } = options;
+  const dpr = Math.min(3, Math.max(1, options.devicePixelRatio || 1));
+  const needed = (Math.max(200, displayWidthCss) * dpr) / Math.max(1, pageWidth);
+  const pixelCap = Math.sqrt(16000000 / Math.max(1, pageWidth * pageHeight));
+  const floor = Math.min(2, pixelCap);
+  return Math.min(6, pixelCap, Math.max(floor, needed));
 }

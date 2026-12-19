@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { chromium } from 'playwright';
 
 const url = 'http://127.0.0.1:4173' + (process.env.PAGES_BASE_PATH || '/RankNova/') + 'edit-pdf/';
@@ -38,6 +38,8 @@ try {
   const document = await PDFDocument.create();
   const sample = document.addPage([500, 700]);
   sample.drawText('Original Content', { x: 60, y: 610, size: 16 });
+  const boldFont = await document.embedFont(StandardFonts.HelveticaBold);
+  sample.drawText('BOLD FORM VALUE', { x: 60, y: 570, size: 12, font: boldFont });
   const originalBytes = await document.save();
 
   await page.locator('input[type="file"][accept*="application/pdf"]').setInputFiles({
@@ -45,6 +47,20 @@ try {
     mimeType: 'application/pdf',
     buffer: Buffer.from(originalBytes)
   });
+
+  // Replacing bold document text must keep the bold weight and size.
+  await page.getByRole('button', { name: 'Edit Existing Page Text (Visual)' }).click();
+  const boldHit = page.getByRole('button', { name: /Visually replace: BOLD FORM VALUE/ });
+  await boldHit.waitFor({ timeout: 20000 });
+  await boldHit.click();
+  const boldEditor = page.getByRole('textbox', { name: 'Edit PDF replacement text' });
+  await boldEditor.waitFor();
+  await boldEditor.fill('NEW BOLD VALUE');
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  const fontSelect = page.locator('select').filter({ has: page.locator('option[value="HelveticaBold"]') }).first();
+  assert.equal(await fontSelect.inputValue(), 'HelveticaBold', 'Replaced bold text must stay bold');
+  assert.equal(await page.getByRole('button', { name: 'B', exact: true }).getAttribute('aria-pressed'), 'true', 'Bold toggle must show on');
+  await page.getByText(/Matched the original style: bold/).waitFor();
 
   const addText = page.getByRole('button', { name: 'Add Words / Text' });
   await addText.waitFor();

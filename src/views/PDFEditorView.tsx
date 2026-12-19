@@ -38,7 +38,11 @@ import {
   createSignatureElement,
   reorderArray,
   isWinAnsiEncodable,
-  sanitizeExportFilename
+  sanitizeExportFilename,
+  matchPdfFontFamily,
+  isBoldFontFamily,
+  toggleBoldFontFamily,
+  computePreviewRenderScale
 } from '../utils/pdfEditorUtils';
 import { renderPdfPageToDataUrl, getPdfPageTextHits, type PdfTextHit } from '../utils/pdfRenderer';
 import { SignatureModal } from '../components/SignatureModal';
@@ -223,26 +227,44 @@ export const PDFEditorView: React.FC = () => {
     }
   };
 
-  // The focused page needs its own full-resolution render, not an enlarged thumbnail.
+  // The focused page needs its own full-resolution render, not an enlarged
+  // thumbnail. The bitmap is sized for the displayed CSS width times
+  // devicePixelRatio, and zooming re-renders (debounced) instead of
+  // stretching the old bitmap — stretching is what made bold text look
+  // blurred and filled-in. The previous bitmap stays visible while the
+  // sharper one renders, so zooming never flashes blank.
+  const focusedRenderKeyRef = useRef<string>('');
   useEffect(() => {
     const page = pages[activePageIndex];
-    let cancelled = false;
-    setFocusedPreview(null);
     if (!sourcePdfBytes || !page || page.originalIndex < 0) { setFocusedLoading(false); return; }
-    setFocusedLoading(true);
-    const targetScale = Math.min(2.5, Math.sqrt(9000000 / (page.width * page.height)));
-    renderPdfPageToDataUrl(sourcePdfBytes, page.originalIndex, {
-      scale: targetScale,
-      rotation: (page.originalRotation + page.rotation) % 360
-    }).then(url => {
-      if (!cancelled) setFocusedPreview(url);
-    }).catch(() => {
-      if (!cancelled) setErrorMessage('Full-resolution PDF preview could not be rendered. The original PDF has not been changed.');
-    }).finally(() => {
-      if (!cancelled) setFocusedLoading(false);
+    const sideways = (page.originalRotation + page.rotation) % 180 !== 0;
+    const displayWidthCss = pageSurfaceRef.current?.clientWidth || Math.round(560 * previewZoom / 100);
+    const targetScale = computePreviewRenderScale({
+      pageWidth: sideways ? page.height : page.width,
+      pageHeight: sideways ? page.width : page.height,
+      displayWidthCss,
+      devicePixelRatio: window.devicePixelRatio || 1
     });
-    return () => { cancelled = true; };
-  }, [sourcePdfBytes, activePageIndex, pages[activePageIndex]?.id, pages[activePageIndex]?.rotation]);
+    const renderKey = [page.id, page.rotation, targetScale.toFixed(2)].join(':');
+    if (renderKey === focusedRenderKeyRef.current) return;
+    const pageChanged = !focusedRenderKeyRef.current.startsWith(page.id + ':');
+    if (pageChanged) setFocusedPreview(null);
+    let cancelled = false;
+    setFocusedLoading(true);
+    const timer = window.setTimeout(() => {
+      renderPdfPageToDataUrl(sourcePdfBytes, page.originalIndex, {
+        scale: targetScale,
+        rotation: (page.originalRotation + page.rotation) % 360
+      }).then(url => {
+        if (!cancelled) { focusedRenderKeyRef.current = renderKey; setFocusedPreview(url); }
+      }).catch(() => {
+        if (!cancelled) setErrorMessage('Full-resolution PDF preview could not be rendered. The original PDF has not been changed.');
+      }).finally(() => {
+        if (!cancelled) setFocusedLoading(false);
+      });
+    }, pageChanged ? 0 : 250);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [sourcePdfBytes, activePageIndex, pages[activePageIndex]?.id, pages[activePageIndex]?.rotation, previewZoom]);
 
   // Detected text is for visible cover-and-replace only, not underlying PDF changes.
   useEffect(() => {
@@ -483,6 +505,8 @@ export const PDFEditorView: React.FC = () => {
   const handleAddText = (x = 0.3, y = 0.4) => {
     const newText = createDefaultTextElement(activePageIndex, '', x, y);
     newText.fontFamily = 'Helvetica';
+    newText.fontSize = 12;
+    newText.color = '#000000';
     setAnnotations((prev) => [...prev, newText]);
     setSelectedElementId(newText.id);
     setInlineEditingId(newText.id);
@@ -511,22 +535,38 @@ export const PDFEditorView: React.FC = () => {
   const visuallyReplaceText = (hit: PdfTextHit) => {
     const page = pages[activePageIndex];
     if (!page || (page.originalRotation + page.rotation) % 360 !== 0) return;
-    const cover: NormalizedElement = {
+    // Cover patch in the sampled paper colour, padded slightly so descenders
+    // and anti-aliased edges of the old glyphs are fully hidden.
+    const padX = 2 / page.width;
+    const padY = 2 / page.height;
+    const cover: NormalizedElement = hit.coverImageDataUrl ? {
+      id: `cover-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      type: 'image', pageIndex: activePageIndex,
+      x: hit.coverX ?? hit.x, y: hit.coverY ?? hit.y,
+      width: hit.coverWidth ?? hit.width, height: hit.coverHeight ?? hit.height,
+      imageDataUrl: hit.coverImageDataUrl
+    } : {
       id: `cover-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       type: 'whiteout', pageIndex: activePageIndex,
-      x: hit.x, y: hit.y, width: hit.width, height: hit.height,
-      color: '#FFFFFF'
+      x: Math.max(0, hit.x - padX), y: Math.max(0, hit.y - padY),
+      width: Math.min(1, hit.width + padX * 2), height: Math.min(1, hit.height + padY * 2),
+      color: hit.backgroundColor || '#FFFFFF'
     };
     const editable = createDefaultTextElement(activePageIndex, hit.text, hit.x, hit.y);
-    editable.width = Math.max(hit.width, 0.08);
+    // Room to type a longer replacement on one line, up to the page edge.
+    editable.width = Math.max(0.08, Math.min(1 - hit.x - 0.02, Math.max(hit.width * 1.8, hit.width + 0.18)));
     editable.height = Math.max(hit.height, 0.03);
-    editable.fontSize = Math.max(8, Math.min(36, Math.round(hit.height * page.height * 0.85)));
-    editable.fontFamily = 'Helvetica';
+    // Match the original run: same weight/character, same point size, same
+    // ink colour — bold form values stay bold instead of turning regular.
+    editable.fontSize = Math.max(6, Math.min(72, hit.fontSize || Math.round(hit.height * page.height)));
+    editable.fontFamily = matchPdfFontFamily(hit);
+    editable.color = hit.color || '#000000';
     setAnnotations(prev => [...prev, cover, editable]);
     setSelectedElementId(editable.id);
     setInlineEditingId(editable.id);
     setReplaceMode(false);
     setEditedPdfBytes(null);
+    setNoticeMessage(`Matched the original style: ${hit.bold ? 'bold' : 'regular'}${hit.serif ? ' serif' : hit.monospace ? ' monospace' : ''}, ${editable.fontSize}pt. Use the Bold, Size and colour controls to adjust.`);
   };
 
   const addMarkup = (type: 'highlight' | 'whiteout' | 'rectangle') => {
@@ -698,9 +738,9 @@ export const PDFEditorView: React.FC = () => {
     const fontSize = ann.fontSize || 16;
     const scale = 4;
     const boxWidthPt = Math.max(40, ann.width * effWidth);
-    const family = ann.fontFamily === 'TimesRoman' ? 'Georgia, serif'
-      : ann.fontFamily === 'Courier' ? 'monospace' : 'sans-serif';
-    const weight = ann.fontFamily === 'HelveticaBold' ? 'bold ' : '';
+    const family = ann.fontFamily === 'TimesRoman' || ann.fontFamily === 'TimesRomanBold' ? 'Georgia, serif'
+      : ann.fontFamily === 'Courier' || ann.fontFamily === 'CourierBold' ? 'monospace' : 'sans-serif';
+    const weight = isBoldFontFamily(ann.fontFamily) ? 'bold ' : '';
     const measure = document.createElement('canvas').getContext('2d');
     if (!measure) return ann;
     measure.font = `${weight}${fontSize * scale}px ${family}`;
@@ -1202,21 +1242,31 @@ export const PDFEditorView: React.FC = () => {
                                 className="w-16 rounded-lg border border-slate-200 px-2 py-1 text-xs text-slate-700"
                                 aria-label="Text font size" />
                             </label>
+                            <button type="button" aria-pressed={isBoldFontFamily(selectedElement.fontFamily)}
+                              onClick={() => updateSelectedElement({ fontFamily: toggleBoldFontFamily(selectedElement.fontFamily) })}
+                              className={isBoldFontFamily(selectedElement.fontFamily)
+                                ? 'rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-bold text-white'
+                                : 'rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-slate-700'}
+                              title="Bold on/off">
+                              B
+                            </button>
                             <label className="text-xs text-slate-700 flex items-center gap-1">
                               Font
                               <select value={selectedElement.fontFamily || 'Helvetica'}
                                 onChange={e => updateSelectedElement({ fontFamily: e.target.value as NormalizedElement['fontFamily'] })}
                                 className="rounded-lg border border-slate-200 px-2 py-1 text-xs text-slate-700">
                                 <option value="Helvetica">Sans serif</option>
-                                <option value="HelveticaBold">Bold</option>
+                                <option value="HelveticaBold">Bold sans</option>
                                 <option value="TimesRoman">Serif</option>
+                                <option value="TimesRomanBold">Bold serif</option>
                                 <option value="Courier">Monospace</option>
+                                <option value="CourierBold">Bold mono</option>
                               </select>
                             </label>
 
                             <label className="text-xs text-slate-700 flex items-center gap-1">
                               Width
-                              <input type="range" min={0.15} max={0.9} step={0.02} value={selectedElement.width}
+                              <input type="range" min={0.03} max={0.95} step={0.01} value={selectedElement.width}
                                 onChange={e => updateSelectedElement({ width: parseFloat(e.target.value) })}
                                 className="w-20 accent-blue-600" aria-label="Text box width" />
                             </label>
@@ -1419,18 +1469,18 @@ export const PDFEditorView: React.FC = () => {
                                 </div>
                               ) : (
                                 <div
-                                  className="px-2 py-0.5 rounded font-sans leading-tight whitespace-pre-wrap select-none"
+                                  className="rounded leading-none whitespace-pre-wrap select-none"
                                   style={{
                                     fontSize: `calc(${element.fontSize || 16} * 100cqw / ${(activePage.originalRotation + activePage.rotation) % 180 === 0 ? activePage.width : activePage.height})`,
                                     color: element.color || '#000000',
                                     backgroundColor: element.backgroundColor || 'transparent',
                                     fontFamily:
-                                      element.fontFamily === 'TimesRoman'
-                                        ? 'Georgia, serif'
-                                        : element.fontFamily === 'Courier'
-                                        ? 'monospace'
-                                        : 'sans-serif',
-                                    fontWeight: element.fontFamily === 'HelveticaBold' ? 'bold' : 'normal'
+                                      element.fontFamily === 'TimesRoman' || element.fontFamily === 'TimesRomanBold'
+                                        ? 'Georgia, "Times New Roman", serif'
+                                        : element.fontFamily === 'Courier' || element.fontFamily === 'CourierBold'
+                                        ? '"Courier New", monospace'
+                                        : 'Helvetica, Arial, sans-serif',
+                                    fontWeight: isBoldFontFamily(element.fontFamily) ? 'bold' : 'normal'
                                   }}
                                 >
                                   {element.text || <span className="italic opacity-50">Type here</span>}
@@ -1447,7 +1497,7 @@ export const PDFEditorView: React.FC = () => {
 
                               {(element.type === 'highlight' || element.type === 'whiteout' || element.type === 'rectangle') && (
                                 <div className="h-full w-full" style={{
-                                  backgroundColor: element.type === 'highlight' ? (element.color || '#FACC15') : element.type === 'whiteout' ? '#fff' : 'transparent',
+                                  backgroundColor: element.type === 'highlight' ? (element.color || '#FACC15') : element.type === 'whiteout' ? (element.color || '#fff') : 'transparent',
                                   opacity: element.type === 'highlight' ? (element.opacity ?? 0.28) : 1,
                                   border: element.type === 'rectangle' ? `2px solid ${element.color || '#ef4444'}` : element.type === 'whiteout' && isSelected ? '1px dashed #94a3b8' : 'none'
                                 }} />
