@@ -15,3 +15,12 @@ test('groupTextItemsIntoLines orders lines top-to-bottom and words left-to-right
 test('groupTextItemsIntoLines returns no lines for image-only pages', () => {
   assert.deepEqual(groupTextItemsIntoLines([]), []);
 });
+
+import { classifyFontName } from './pdfToWord.ts';
+
+test('classifyFontName maps subset BaseFonts to Word families with weight/style', () => {
+  assert.deepEqual(classifyFontName('/ABCDEE+TimesNewRomanPS-BoldMT'), { family: 'Times New Roman', bold: true, italic: false });
+  assert.deepEqual(classifyFontName('/ABCDEE+Gadugi'), { family: 'Gadugi', bold: false, italic: false });
+  assert.deepEqual(classifyFontName('/Helvetica-BoldOblique'), { family: 'Arial', bold: true, italic: true });
+  assert.deepEqual(classifyFontName('', 'serif'), { family: 'Times New Roman', bold: false, italic: false });
+});

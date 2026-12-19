@@ -184,7 +184,7 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
   return <section className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
     <SEOHead title={title + ' | ToolsCresta'} description={toWord ? 'Convert PDF text to editable DOCX privately in your browser without signup or an API key. Scanned PDFs and complex formatting are not supported.' : 'Convert Word DOCX text into PDF using free browser processing or optional Adobe cloud conversion. Basic text only; complex formatting and non-Latin scripts are not supported.'} canonicalPath={'/' + mode} />
     <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
-    <p className="mt-3 text-slate-600">{toWord ? 'Extract selectable text from PDFs into editable DOCX. Scanned PDFs, images, tables and precise layouts are not preserved in basic browser mode.' : 'Convert basic DOCX text into PDF. Images, tables, styles and complex layouts are not preserved in basic browser mode; some non-Latin scripts are unsupported.'}</p>
+    <p className="mt-3 text-slate-600">{toWord ? 'Convert PDFs into editable DOCX that keeps the original layout: text position, size, bold, colour and images stay where they were. Scanned PDFs need OCR and are not supported.' : 'Convert basic DOCX text into PDF. Images, tables, styles and complex layouts are not preserved in basic browser mode; some non-Latin scripts are unsupported.'}</p>
     <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <label htmlFor="document-upload" className="block text-sm font-semibold text-slate-900">Select {ext.toUpperCase()} file (maximum 50 MB)</label>
       <input id="document-upload" className="mt-3 block w-full text-sm" type="file" accept={toWord ? '.pdf,application/pdf' : '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document'} onChange={e => {
@@ -199,7 +199,7 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
         <legend className="px-1 text-sm font-bold text-slate-800">Conversion method</legend>
         <label className="flex items-start gap-2 text-sm text-slate-800">
           <input type="radio" name="conversion-method" checked={method === 'browser'} onChange={() => { setMethod('browser'); setError(''); }} className="mt-1" />
-          <span><strong>Free browser conversion</strong><span className="block text-xs text-slate-500">Basic text conversion; file stays on your device. Complex layout and fonts may be lost.</span></span>
+          <span><strong>Free browser conversion</strong><span className="block text-xs text-slate-500">Layout-preserving conversion; file stays on your device.</span></span>
         </label>
         <label className="mt-3 flex items-start gap-2 text-sm text-slate-800">
           <input type="radio" name="conversion-method" checked={method === 'adobe'} disabled={!ADOBE_READY} onChange={() => { setMethod('adobe'); setError(''); }} className="mt-1" />
