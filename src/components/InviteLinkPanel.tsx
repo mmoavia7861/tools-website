@@ -113,7 +113,7 @@ export const InviteLinkPanel: React.FC<{
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className={labelClass}>Event date &amp; time (for countdown)
+        <label className={labelClass}>Countdown date &amp; time
           <input type="datetime-local" value={startsAt} onChange={e => setStartsAt(e.target.value)} className={inputClass} />
         </label>
         <label className={labelClass}>Theme
