@@ -23,7 +23,10 @@ import {
   Maximize2,
   Plus,
   Calendar,
-  Check
+  Check,
+  Undo2,
+  Redo2,
+  FilePlus2
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { AdSlot } from '../components/AdSlot';
@@ -33,7 +36,9 @@ import {
   type NormalizedElement,
   createDefaultTextElement,
   createSignatureElement,
-  reorderArray
+  reorderArray,
+  isWinAnsiEncodable,
+  sanitizeExportFilename
 } from '../utils/pdfEditorUtils';
 import { renderPdfPageToDataUrl, getPdfPageTextHits, type PdfTextHit } from '../utils/pdfRenderer';
 import { SignatureModal } from '../components/SignatureModal';
@@ -83,12 +88,14 @@ export const PDFEditorView: React.FC = () => {
   const [pageNumberPosition, setPageNumberPosition] = useState<'bottom-center' | 'bottom-right' | 'top-right'>('bottom-center');
   const [watermarkText, setWatermarkText] = useState('');
   const [watermarkOpacity, setWatermarkOpacity] = useState(0.2);
-  const [outputFileName, setOutputFileName] = useState('toolcresta-edited-document');
+  const [outputFileName, setOutputFileName] = useState('toolscresta-edited-document');
 
   // Processing & Export
   const [isProcessing, setIsProcessing] = useState(false);
   const [editedPdfBytes, setEditedPdfBytes] = useState<Uint8Array | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
+  const [historyCounts, setHistoryCounts] = useState({ undo: 0, redo: 0 });
 
   // Active page preview canvas / container ref for drag drop
   const pageContainerRef = useRef<HTMLDivElement | null>(null);
@@ -100,12 +107,103 @@ export const PDFEditorView: React.FC = () => {
   const [isDraggingElement, setIsDraggingElement] = useState(false);
   const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
+  // Undo/redo history: debounced snapshots of the editable state, so typing
+  // or dragging coalesces into one step instead of dozens.
+  interface EditorSnapshot {
+    pages: PageDisplayItem[];
+    annotations: NormalizedElement[];
+    activePageIndex: number;
+    addPageNumbers: boolean;
+    pageNumberPosition: 'bottom-center' | 'bottom-right' | 'top-right';
+    watermarkText: string;
+    watermarkOpacity: number;
+    nativeFieldChanges: Record<string, string>;
+  }
+  const undoStackRef = useRef<EditorSnapshot[]>([]);
+  const redoStackRef = useRef<EditorSnapshot[]>([]);
+  const lastSnapshotRef = useRef<string | null>(null);
+  const historyTimerRef = useRef<number | undefined>(undefined);
+
+  const makeSnapshot = (): EditorSnapshot => ({
+    pages: pages.map(({ thumbnailUrl: _thumb, ...rest }) => rest),
+    annotations,
+    activePageIndex,
+    addPageNumbers,
+    pageNumberPosition,
+    watermarkText,
+    watermarkOpacity,
+    nativeFieldChanges
+  });
+
+  useEffect(() => {
+    if (!selectedFile) return;
+    // Capture the just-loaded document as the baseline immediately, so even
+    // a fast first edit is undoable.
+    if (lastSnapshotRef.current === null && pages.length > 0) {
+      lastSnapshotRef.current = JSON.stringify(makeSnapshot());
+      return;
+    }
+    window.clearTimeout(historyTimerRef.current);
+    historyTimerRef.current = window.setTimeout(() => {
+      const snapshot = makeSnapshot();
+      const key = JSON.stringify(snapshot);
+      if (lastSnapshotRef.current === null) { lastSnapshotRef.current = key; return; }
+      if (key === lastSnapshotRef.current) return;
+      undoStackRef.current = [...undoStackRef.current.slice(-29),
+        JSON.parse(lastSnapshotRef.current) as EditorSnapshot];
+      redoStackRef.current = [];
+      lastSnapshotRef.current = key;
+      setHistoryCounts({ undo: undoStackRef.current.length, redo: 0 });
+    }, 500);
+    return () => window.clearTimeout(historyTimerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedFile, pages, annotations, activePageIndex, addPageNumbers,
+      pageNumberPosition, watermarkText, watermarkOpacity, nativeFieldChanges]);
+
+  const restoreSnapshot = (snapshot: EditorSnapshot) => {
+    window.clearTimeout(historyTimerRef.current);
+    lastSnapshotRef.current = JSON.stringify(snapshot);
+    setPages(current => snapshot.pages.map(page => ({
+      ...page,
+      thumbnailUrl: current.find(item => item.id === page.id)?.thumbnailUrl
+    })));
+    setAnnotations(snapshot.annotations);
+    setActivePageIndex(Math.min(snapshot.activePageIndex, Math.max(0, snapshot.pages.length - 1)));
+    setAddPageNumbers(snapshot.addPageNumbers);
+    setPageNumberPosition(snapshot.pageNumberPosition);
+    setWatermarkText(snapshot.watermarkText);
+    setWatermarkOpacity(snapshot.watermarkOpacity);
+    setNativeFieldChanges(snapshot.nativeFieldChanges);
+    setSelectedElementId(null);
+    setInlineEditingId(null);
+    setEditedPdfBytes(null);
+    if (sourcePdfBytes) renderThumbnails(sourcePdfBytes, snapshot.pages);
+  };
+
+  const handleUndo = () => {
+    const previous = undoStackRef.current.pop();
+    if (!previous || lastSnapshotRef.current === null) return;
+    redoStackRef.current.push(JSON.parse(lastSnapshotRef.current) as EditorSnapshot);
+    restoreSnapshot(previous);
+    setHistoryCounts({ undo: undoStackRef.current.length, redo: redoStackRef.current.length });
+  };
+
+  const handleRedo = () => {
+    const next = redoStackRef.current.pop();
+    if (!next || lastSnapshotRef.current === null) return;
+    undoStackRef.current.push(JSON.parse(lastSnapshotRef.current) as EditorSnapshot);
+    restoreSnapshot(next);
+    setHistoryCounts({ undo: undoStackRef.current.length, redo: redoStackRef.current.length });
+  };
+
   // Load and render page thumbnails when file or rotation changes
   const renderThumbnails = async (bytes: Uint8Array, pageItems: PageDisplayItem[]) => {
     const requestId = ++thumbnailRequestRef.current;
     const updated = pageItems.map(p => ({ ...p }));
+    let failures = 0;
     for (let i = 0; i < updated.length; i++) {
       if (requestId !== thumbnailRequestRef.current) return;
+      if (updated[i].originalIndex < 0) continue; // blank page
       try {
         const url = await renderPdfPageToDataUrl(bytes, updated[i].originalIndex, {
           scale: 0.32,
@@ -113,9 +211,12 @@ export const PDFEditorView: React.FC = () => {
         });
         updated[i].thumbnailUrl = url;
       } catch (e) {
+        failures++;
         console.warn('Thumbnail render issue', e);
-        setErrorMessage('Some PDF page previews could not be rendered. Your original PDF has not been modified.');
       }
+    }
+    if (failures > 0) {
+      setErrorMessage('Some PDF page previews could not be rendered. Your original PDF has not been modified.');
     }
     if (requestId === thumbnailRequestRef.current) {
       setPages(current => current.map(p => updated.find(item => item.id === p.id) || p));
@@ -127,7 +228,7 @@ export const PDFEditorView: React.FC = () => {
     const page = pages[activePageIndex];
     let cancelled = false;
     setFocusedPreview(null);
-    if (!sourcePdfBytes || !page) { setFocusedLoading(false); return; }
+    if (!sourcePdfBytes || !page || page.originalIndex < 0) { setFocusedLoading(false); return; }
     setFocusedLoading(true);
     const targetScale = Math.min(2.5, Math.sqrt(9000000 / (page.width * page.height)));
     renderPdfPageToDataUrl(sourcePdfBytes, page.originalIndex, {
@@ -148,7 +249,7 @@ export const PDFEditorView: React.FC = () => {
     const page = pages[activePageIndex];
     let cancelled = false;
     setTextHits([]);
-    if (!replaceMode || !sourcePdfBytes || !page || (page.originalRotation + page.rotation) % 360 !== 0) return;
+    if (!replaceMode || !sourcePdfBytes || !page || page.originalIndex < 0 || (page.originalRotation + page.rotation) % 360 !== 0) return;
     getPdfPageTextHits(sourcePdfBytes, page.originalIndex).then(hits => {
       if (!cancelled) setTextHits(hits);
     }).catch(() => {
@@ -172,6 +273,11 @@ export const PDFEditorView: React.FC = () => {
     setWriteOnPageMode(false);
     setNativeTextFields([]);
     setNativeFieldChanges({});
+    setNoticeMessage(null);
+    undoStackRef.current = [];
+    redoStackRef.current = [];
+    lastSnapshotRef.current = null;
+    setHistoryCounts({ undo: 0, redo: 0 });
 
     if (!file.name.toLowerCase().endsWith('.pdf')) {
       setErrorMessage('Please select a valid PDF file with a .pdf extension.');
@@ -193,13 +299,25 @@ export const PDFEditorView: React.FC = () => {
         return;
       }
 
-      const formTextFields = doc.getForm().getFields()
-        .filter((field): field is PDFTextField => field instanceof PDFTextField)
-        .slice(0, 80)
-        .map(field => ({ name: field.getName(), originalValue: field.getText() || '' }));
-      setNativeTextFields(formTextFields);
-
       const pageCount = doc.getPageCount();
+      if (pageCount === 0) {
+        setErrorMessage('This PDF has no pages, so there is nothing to edit. Please choose a different PDF.');
+        return;
+      }
+
+      // A malformed form must not block editing the pages themselves.
+      try {
+        const allFields = doc.getForm().getFields()
+          .filter((field): field is PDFTextField => field instanceof PDFTextField);
+        setNativeTextFields(allFields.slice(0, 80)
+          .map(field => ({ name: field.getName(), originalValue: field.getText() || '' })));
+        if (allFields.length > 80) {
+          setNoticeMessage(`This PDF has ${allFields.length} fillable text fields; the first 80 are shown for editing.`);
+        }
+      } catch {
+        setNativeTextFields([]);
+        setNoticeMessage('This PDF\'s form fields could not be read, so form editing is unavailable. Page editing still works.');
+      }
       const pageItems: PageDisplayItem[] = [];
 
       for (let i = 0; i < pageCount; i++) {
@@ -223,16 +341,44 @@ export const PDFEditorView: React.FC = () => {
 
       // Asynchronously render thumbnails
       renderThumbnails(buffer, pageItems);
-    } catch {
-      setErrorMessage('Could not decode or parse the selected PDF file.');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      if (/encrypt|password/i.test(message)) {
+        setErrorMessage('This PDF is password-protected. Remove the password in your PDF reader first, then upload it again — ToolsCresta never asks for your PDF password.');
+      } else {
+        setErrorMessage('Could not decode or parse the selected PDF file. It may be damaged or not a real PDF.');
+      }
     }
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      if (e.dataTransfer.files.length > 1) {
+        setNoticeMessage('Only the first PDF was opened. Edit one PDF at a time.');
+      }
       handleFileSelect(e.dataTransfer.files[0]);
     }
+  };
+
+  // Insert a blank page (same size as the current page) after the current one.
+  const addBlankPage = () => {
+    const current = pages[activePageIndex];
+    const blank: PageDisplayItem = {
+      id: `page-blank-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      originalIndex: -1,
+      originalRotation: 0,
+      rotation: 0,
+      width: current?.width || 612,
+      height: current?.height || 792
+    };
+    const updated = [...pages];
+    updated.splice(activePageIndex + 1, 0, blank);
+    setAnnotations(prev => prev.map(ann =>
+      ann.pageIndex > activePageIndex ? { ...ann, pageIndex: ann.pageIndex + 1 } : ann));
+    setPages(updated);
+    setActivePageIndex(activePageIndex + 1);
+    setEditedPdfBytes(null);
   };
 
   // Rotate Page
@@ -272,7 +418,8 @@ export const PDFEditorView: React.FC = () => {
 
     const updated = reorderArray(pages, fromIndex, toIndex);
     setPages(updated);
-    setActivePageIndex(toIndex);
+    setActivePageIndex(current =>
+      current === fromIndex ? toIndex : current === toIndex ? fromIndex : current);
     setEditedPdfBytes(null);
 
     // Update annotation page references to follow the moved page
@@ -349,8 +496,8 @@ export const PDFEditorView: React.FC = () => {
     if (!writeOnPageMode || !pageSurfaceRef.current) return;
     event.stopPropagation();
     const rect = pageSurfaceRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(0.85, (event.clientX - rect.left) / rect.width));
-    const y = Math.max(0, Math.min(0.9, (event.clientY - rect.top) / rect.height));
+    const x = Math.max(0, Math.min(0.65, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(0.92, (event.clientY - rect.top) / rect.height));
     handleAddText(x, y);
   };
 
@@ -526,15 +673,92 @@ export const PDFEditorView: React.FC = () => {
     let newX = currXNorm - dragOffset.x;
     let newY = currYNorm - dragOffset.y;
 
-    // Clamp within 0 and 1
-    newX = Math.max(0, Math.min(0.85, newX));
-    newY = Math.max(0, Math.min(0.9, newY));
+    // Clamp so the whole element stays on the page
+    const element = annotations.find(ann => ann.id === selectedElementId);
+    const maxX = Math.max(0, 1 - (element?.width ?? 0.15));
+    const maxY = element?.type === 'text' ? 0.95 : Math.max(0, 1 - (element?.height ?? 0.1));
+    newX = Math.max(0, Math.min(maxX, newX));
+    newY = Math.max(0, Math.min(maxY, newY));
 
     updateSelectedElement({ x: newX, y: newY });
   };
 
   const handleContainerMouseUp = () => {
     setIsDraggingElement(false);
+  };
+
+  // Text in scripts the PDF standard fonts cannot encode (Urdu, Arabic,
+  // emoji, ...) is rendered by the browser to a crisp PNG and placed as an
+  // image, so the script shapes correctly instead of failing the export.
+  const renderTextElementToPng = (ann: NormalizedElement): NormalizedElement => {
+    const page = pages[ann.pageIndex];
+    const sideways = page && (page.originalRotation + page.rotation) % 180 !== 0;
+    const effWidth = page ? (sideways ? page.height : page.width) : 612;
+    const effHeight = page ? (sideways ? page.width : page.height) : 792;
+    const fontSize = ann.fontSize || 16;
+    const scale = 4;
+    const boxWidthPt = Math.max(40, ann.width * effWidth);
+    const family = ann.fontFamily === 'TimesRoman' ? 'Georgia, serif'
+      : ann.fontFamily === 'Courier' ? 'monospace' : 'sans-serif';
+    const weight = ann.fontFamily === 'HelveticaBold' ? 'bold ' : '';
+    const measure = document.createElement('canvas').getContext('2d');
+    if (!measure) return ann;
+    measure.font = `${weight}${fontSize * scale}px ${family}`;
+    const maxLineWidth = (boxWidthPt - 8) * scale;
+    const lines: string[] = [];
+    for (const paragraph of (ann.text || '').split('\n')) {
+      if (!paragraph.trim()) { lines.push(''); continue; }
+      let current = '';
+      for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (measure.measureText(candidate).width <= maxLineWidth) current = candidate;
+        else { if (current) lines.push(current); current = word; }
+      }
+      if (current) lines.push(current);
+    }
+    const lineHeightPx = fontSize * 1.25 * scale;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(boxWidthPt * scale);
+    canvas.height = Math.max(1, Math.round(lines.length * lineHeightPx + 8 * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return ann;
+    if (ann.backgroundColor && ann.backgroundColor !== 'transparent') {
+      ctx.fillStyle = ann.backgroundColor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.font = `${weight}${fontSize * scale}px ${family}`;
+    ctx.fillStyle = ann.color || '#0F172A';
+    ctx.textBaseline = 'top';
+    const rtl = /[\u0590-\u08FF]/.test(ann.text || '');
+    ctx.textAlign = rtl ? 'right' : 'left';
+    lines.forEach((line, index) => {
+      ctx.fillText(line, rtl ? canvas.width - 4 * scale : 4 * scale, 4 * scale + index * lineHeightPx);
+    });
+    return {
+      ...ann,
+      type: 'image',
+      imageDataUrl: canvas.toDataURL('image/png'),
+      height: Math.min(0.95, (canvas.height / scale) / effHeight)
+    };
+  };
+
+  const renderWatermarkToPng = (text: string): string => {
+    const scale = 4;
+    const measure = document.createElement('canvas').getContext('2d');
+    if (!measure) return '';
+    measure.font = `bold ${38 * scale}px sans-serif`;
+    const width = Math.ceil(measure.measureText(text).width) + 16 * scale;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = Math.ceil(38 * 1.3 * scale);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    ctx.font = `bold ${38 * scale}px sans-serif`;
+    ctx.fillStyle = 'rgb(128,128,128)';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+    return canvas.toDataURL('image/png');
   };
 
   // Export PDF
@@ -548,13 +772,23 @@ export const PDFEditorView: React.FC = () => {
     try {
       const pageStates: PageEditState[] = pages.map((p) => ({
         originalIndex: p.originalIndex,
-        rotation: p.rotation
+        rotation: p.rotation,
+        width: p.width,
+        height: p.height
       }));
+
+      const exportAnnotations = annotations
+        .filter(ann => ann.type !== 'text' || (ann.text && ann.text.trim() !== ''))
+        .map(ann => ann.type === 'text' && ann.text && !isWinAnsiEncodable(ann.text)
+          ? renderTextElementToPng(ann)
+          : ann);
+      const watermarkNeedsImage = watermarkText.trim() !== '' && !isWinAnsiEncodable(watermarkText);
 
       const resultBytes = await editExistingPdf(sourcePdfBytes, {
         pageStates,
-        annotations,
-        watermarkText,
+        annotations: exportAnnotations,
+        watermarkText: watermarkNeedsImage ? '' : watermarkText,
+        watermarkImageDataUrl: watermarkNeedsImage ? renderWatermarkToPng(watermarkText.trim()) : '',
         watermarkOpacity,
         addPageNumbers,
         pageNumberPosition,
@@ -576,7 +810,7 @@ export const PDFEditorView: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${outputFileName.trim() || 'edited-document'}.pdf`;
+    a.download = `${sanitizeExportFilename(outputFileName)}.pdf`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -598,6 +832,11 @@ export const PDFEditorView: React.FC = () => {
     setSelectedElementId(null);
     setEditedPdfBytes(null);
     setErrorMessage(null);
+    setNoticeMessage(null);
+    undoStackRef.current = [];
+    redoStackRef.current = [];
+    lastSnapshotRef.current = null;
+    setHistoryCounts({ undo: 0, redo: 0 });
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -607,6 +846,46 @@ export const PDFEditorView: React.FC = () => {
       inlineEditorRef.current?.select();
     }
   }, [inlineEditingId]);
+
+  // Keyboard: undo/redo, Delete removes the selected element, arrow keys
+  // nudge it (Shift for bigger steps). Never hijack typing in fields.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
+        || target.tagName === 'SELECT' || target.isContentEditable);
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+        if (typing) return;
+        event.preventDefault();
+        if (event.shiftKey) handleRedo(); else handleUndo();
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') {
+        if (typing) return;
+        event.preventDefault();
+        handleRedo();
+        return;
+      }
+      if (typing || !selectedElementId) return;
+      if (event.key === 'Delete' || event.key === 'Backspace') {
+        event.preventDefault();
+        deleteSelectedElement();
+      } else if (event.key.startsWith('Arrow')) {
+        event.preventDefault();
+        const step = event.shiftKey ? 0.02 : 0.005;
+        const element = annotations.find(ann => ann.id === selectedElementId);
+        if (!element) return;
+        const dx = event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0;
+        const dy = event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0;
+        updateSelectedElement({
+          x: Math.max(0, Math.min(Math.max(0, 1 - element.width), element.x + dx)),
+          y: Math.max(0, Math.min(0.95, element.y + dy))
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   const activePage = pages[activePageIndex];
   const activePageAnnotations = annotations.filter((ann) => ann.pageIndex === activePageIndex);
@@ -628,7 +907,7 @@ export const PDFEditorView: React.FC = () => {
         }}
       />
 
-      <div className="py-8 bg-[#F8FAFC]">
+      <div className="pt-8 pb-28 bg-[#F8FAFC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-8">
@@ -689,6 +968,11 @@ export const PDFEditorView: React.FC = () => {
               {errorMessage && (
                 <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">
                   {errorMessage}
+                </div>
+              )}
+              {noticeMessage && (
+                <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-800">
+                  {noticeMessage}
                 </div>
               )}
               {/* Top Document Summary & Global Toolbar */}
@@ -798,6 +1082,18 @@ export const PDFEditorView: React.FC = () => {
                   if (file) void handleAddImage(file);
                   e.target.value = '';
                 }} />
+                <button type="button" onClick={handleUndo} disabled={historyCounts.undo === 0}
+                  className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold disabled:opacity-40 hover:bg-blue-50" title="Undo (Ctrl+Z)">
+                  <Undo2 className="h-3.5 w-3.5" /> Undo
+                </button>
+                <button type="button" onClick={handleRedo} disabled={historyCounts.redo === 0}
+                  className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold disabled:opacity-40 hover:bg-blue-50" title="Redo (Ctrl+Shift+Z)">
+                  <Redo2 className="h-3.5 w-3.5" /> Redo
+                </button>
+                <button type="button" onClick={addBlankPage}
+                  className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-blue-50">
+                  <FilePlus2 className="h-3.5 w-3.5" /> Add Blank Page
+                </button>
                 <button type="button" onClick={() => imageInputRef.current?.click()} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-blue-50">+ Add Image / Logo</button>
                 <button type="button" onClick={() => addMarkup('highlight')} className="rounded-lg border border-yellow-300 bg-yellow-50 px-3 py-2 text-xs font-semibold text-yellow-900">Highlight</button>
                 <button type="button" onClick={() => addMarkup('rectangle')} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Rectangle</button>
@@ -808,7 +1104,7 @@ export const PDFEditorView: React.FC = () => {
                 </button>
                 {writeOnPageMode && <p role="status" className="basis-full text-sm font-semibold text-blue-700">Click anywhere on the PDF page to add a text box and start typing.</p>}
                 <button type="button" onClick={() => { setReplaceMode(value => !value); setWriteOnPageMode(false); }} aria-pressed={replaceMode} className={replaceMode ? "rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white" : "rounded-lg border border-blue-300 px-3 py-2 text-xs font-semibold text-blue-700"}>Edit Existing Page Text (Visual)</button>
-                {replaceMode && <p role="status" className="basis-full text-xs font-semibold text-blue-700">{(pages[activePageIndex]?.originalRotation + pages[activePageIndex]?.rotation) % 360 !== 0 ? 'Reset page rotation before selecting existing text.' : textHits.length ? 'Click outlined text, then type directly over it or use the Edit Words panel.' : 'No selectable text detected yet. Scanned PDFs need OCR.'}</p>}
+                {replaceMode && <p role="status" className="basis-full text-xs font-semibold text-blue-700">{pages[activePageIndex]?.originalIndex < 0 ? 'This is a blank page you added — there is no existing text to replace. Use Add Words instead.' : (pages[activePageIndex]?.originalRotation + pages[activePageIndex]?.rotation) % 360 !== 0 ? 'Reset page rotation before selecting existing text.' : textHits.length ? 'Click outlined text, then type directly over it or use the Edit Words panel.' : 'No selectable text detected yet. Scanned PDFs need OCR.'}</p>}
                 <p className="basis-full text-[11px] text-slate-500">To edit existing selectable text, choose Edit Existing Page Text, click a line, type the replacement, and export. This is a visual cover-and-replace method, not secure redaction or actual deletion of original text. Scanned PDFs and text over complex backgrounds may not replace cleanly.</p>
               </div>
 
@@ -885,6 +1181,11 @@ export const PDFEditorView: React.FC = () => {
                               className="text-left text-xs font-semibold text-blue-700 hover:underline">
                               Edit directly on PDF page
                             </button>
+                            {selectedElement.text && !isWinAnsiEncodable(selectedElement.text) && (
+                              <p className="text-[11px] font-medium text-amber-700">
+                                Urdu / emoji text exports as a crisp image so the script renders correctly.
+                              </p>
+                            )}
                           </div>
                         )}
                       </div>
@@ -913,6 +1214,12 @@ export const PDFEditorView: React.FC = () => {
                               </select>
                             </label>
 
+                            <label className="text-xs text-slate-700 flex items-center gap-1">
+                              Width
+                              <input type="range" min={0.15} max={0.9} step={0.02} value={selectedElement.width}
+                                onChange={e => updateSelectedElement({ width: parseFloat(e.target.value) })}
+                                className="w-20 accent-blue-600" aria-label="Text box width" />
+                            </label>
                             {/* Color */}
                             <input
                               type="color"
@@ -939,21 +1246,47 @@ export const PDFEditorView: React.FC = () => {
                         )}
 
                         {selectedElement.type !== 'text' && (
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <span className="text-xs text-slate-500">Width:</span>
                             <input
                               type="range"
-                              min={0.15}
-                              max={0.6}
+                              min={0.08}
+                              max={0.9}
                               step={0.02}
                               value={selectedElement.width}
-                              onChange={(e) => updateSelectedElement({ width: parseFloat(e.target.value) })}
+                              onChange={(e) => {
+                                const width = parseFloat(e.target.value);
+                                // Images/signatures keep their shape; markup resizes freely.
+                                if (selectedElement.type === 'image' || selectedElement.type === 'signature') {
+                                  const ratio = selectedElement.height / Math.max(0.01, selectedElement.width);
+                                  updateSelectedElement({ width, height: Math.min(0.95, width * ratio) });
+                                } else {
+                                  updateSelectedElement({ width });
+                                }
+                              }}
                               className="w-24 accent-purple-600"
+                              aria-label="Element width"
                             />
-                            <span className="text-xs text-slate-500">Height:</span>
-                            <input type="range" min={0.03} max={0.6} step={0.01} value={selectedElement.height}
-                              onChange={e => updateSelectedElement({ height: parseFloat(e.target.value) })}
-                              className="w-20 accent-purple-600" aria-label="Element height" />
+                            {(selectedElement.type === 'highlight' || selectedElement.type === 'rectangle' || selectedElement.type === 'whiteout') && (
+                              <>
+                                <span className="text-xs text-slate-500">Height:</span>
+                                <input type="range" min={0.02} max={0.8} step={0.01} value={selectedElement.height}
+                                  onChange={e => updateSelectedElement({ height: parseFloat(e.target.value) })}
+                                  className="w-20 accent-purple-600" aria-label="Element height" />
+                                <input type="color" value={selectedElement.color || '#FACC15'}
+                                  onChange={e => updateSelectedElement({ color: e.target.value })}
+                                  className="h-7 w-7 rounded border border-slate-200 cursor-pointer p-0.5"
+                                  title="Markup colour" aria-label="Markup colour" />
+                              </>
+                            )}
+                            {selectedElement.type === 'highlight' && (
+                              <label className="text-xs text-slate-700 flex items-center gap-1">
+                                Strength
+                                <input type="range" min={0.1} max={0.8} step={0.05} value={selectedElement.opacity ?? 0.28}
+                                  onChange={e => updateSelectedElement({ opacity: parseFloat(e.target.value) })}
+                                  className="w-20 accent-yellow-500" aria-label="Highlight strength" />
+                              </label>
+                            )}
                           </div>
                         )}
 
@@ -974,7 +1307,8 @@ export const PDFEditorView: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <button type="button" onClick={() => setPreviewZoom(v => Math.max(60, v - 20))} className="rounded border px-2 py-1 text-xs" aria-label="Zoom out">−</button>
                       <span className="text-xs tabular-nums">{previewZoom}%</span>
-                      <button type="button" onClick={() => setPreviewZoom(v => Math.min(160, v + 20))} className="rounded border px-2 py-1 text-xs" aria-label="Zoom in">+</button>
+                      <button type="button" onClick={() => setPreviewZoom(v => Math.min(200, v + 20))} className="rounded border px-2 py-1 text-xs" aria-label="Zoom in">+</button>
+                      <button type="button" onClick={() => setPreviewZoom(100)} className="rounded border px-2 py-1 text-xs">Fit</button>
                     </div>
                   </div>
                   {/* Focused Page Interactive Viewport */}
@@ -995,6 +1329,7 @@ export const PDFEditorView: React.FC = () => {
                         onClick={handleWriteOnPage}
                         className={`relative bg-white shadow-xl rounded-lg overflow-hidden ${writeOnPageMode ? 'cursor-text ring-4 ring-blue-200' : ''}`}
                         style={{
+                          containerType: 'inline-size',
                           width: '100%',
                           maxWidth: `${Math.round(560 * previewZoom / 100)}px`,
                           aspectRatio: (activePage.originalRotation + activePage.rotation) % 180 === 0
@@ -1003,7 +1338,11 @@ export const PDFEditorView: React.FC = () => {
                         }}
                       >
                         {/* Rendered Background of PDF Page */}
-                        {focusedPreview ? (
+                        {activePage.originalIndex < 0 ? (
+                          <div className="w-full h-full bg-white flex items-start justify-center pt-6 pointer-events-none">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Blank page</span>
+                          </div>
+                        ) : focusedPreview ? (
                           <img
                             src={focusedPreview}
                             alt={`High-resolution preview of page ${activePageIndex + 1}`}
@@ -1068,14 +1407,21 @@ export const PDFEditorView: React.FC = () => {
                                     aria-label="Edit PDF replacement text"
                                     className="w-full min-h-[72px] rounded border-2 border-blue-600 bg-white p-2 text-slate-900 shadow-lg"
                                     style={{ fontSize: '14px', fontFamily: 'sans-serif' }} />
-                                  <button type="button" onClick={e => { e.stopPropagation(); setInlineEditingId(null); }}
+                                  <button type="button" onClick={e => {
+                                      e.stopPropagation();
+                                      setInlineEditingId(null);
+                                      if (!element.text?.trim()) {
+                                        setAnnotations(prev => prev.filter(ann => ann.id !== element.id));
+                                        setSelectedElementId(null);
+                                      }
+                                    }}
                                     className="rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow">Done</button>
                                 </div>
                               ) : (
                                 <div
                                   className="px-2 py-0.5 rounded font-sans leading-tight whitespace-pre-wrap select-none"
                                   style={{
-                                    fontSize: `${element.fontSize || 16}px`,
+                                    fontSize: `calc(${element.fontSize || 16} * 100cqw / ${(activePage.originalRotation + activePage.rotation) % 180 === 0 ? activePage.width : activePage.height})`,
                                     color: element.color || '#000000',
                                     backgroundColor: element.backgroundColor || 'transparent',
                                     fontFamily:
@@ -1087,7 +1433,7 @@ export const PDFEditorView: React.FC = () => {
                                     fontWeight: element.fontFamily === 'HelveticaBold' ? 'bold' : 'normal'
                                   }}
                                 >
-                                  {element.text || 'Text'}
+                                  {element.text || <span className="italic opacity-50">Type here</span>}
                                 </div>
                               ))}
 
@@ -1095,14 +1441,15 @@ export const PDFEditorView: React.FC = () => {
                                 <img
                                   src={element.imageDataUrl}
                                   alt="Signature"
-                                  className="w-full h-auto object-contain pointer-events-none select-none drop-shadow-2xs"
+                                  className="w-full h-full object-contain pointer-events-none select-none drop-shadow-2xs"
                                 />
                               )}
 
                               {(element.type === 'highlight' || element.type === 'whiteout' || element.type === 'rectangle') && (
                                 <div className="h-full w-full" style={{
-                                  backgroundColor: element.type === 'highlight' ? 'rgba(250, 204, 21, .28)' : element.type === 'whiteout' ? '#fff' : 'transparent',
-                                  border: element.type === 'rectangle' ? `2px solid ${element.color || '#ef4444'}` : element.type === 'whiteout' ? '1px dashed #94a3b8' : 'none'
+                                  backgroundColor: element.type === 'highlight' ? (element.color || '#FACC15') : element.type === 'whiteout' ? '#fff' : 'transparent',
+                                  opacity: element.type === 'highlight' ? (element.opacity ?? 0.28) : 1,
+                                  border: element.type === 'rectangle' ? `2px solid ${element.color || '#ef4444'}` : element.type === 'whiteout' && isSelected ? '1px dashed #94a3b8' : 'none'
                                 }} />
                               )}
                               {isSelected && (
@@ -1152,6 +1499,8 @@ export const PDFEditorView: React.FC = () => {
                                   alt={`Page ${idx + 1}`}
                                   className="w-full h-full object-contain"
                                 />
+                              ) : p.originalIndex < 0 ? (
+                                <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Blank</span>
                               ) : (
                                 <FileText className="h-8 w-8 text-slate-300" />
                               )}
@@ -1279,6 +1628,11 @@ export const PDFEditorView: React.FC = () => {
                         placeholder="e.g. CONFIDENTIAL, DRAFT"
                         className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
                       />
+                      {watermarkText.trim() !== '' && !isWinAnsiEncodable(watermarkText) && (
+                        <p className="text-[11px] font-medium text-amber-700">
+                          Urdu / emoji watermark exports as a crisp image so the script renders correctly.
+                        </p>
+                      )}
                       {watermarkText.trim() !== '' && (
                         <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
                           <span>Opacity: {Math.round(watermarkOpacity * 100)}%</span>
@@ -1378,7 +1732,7 @@ export const PDFEditorView: React.FC = () => {
                           className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 px-4 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition"
                         >
                           <Download className="h-4 w-4" />
-                          <span>Download {outputFileName || 'edited-document'}.pdf</span>
+                          <span>Download {sanitizeExportFilename(outputFileName)}.pdf</span>
                         </button>
                       </div>
                     )}

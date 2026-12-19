@@ -77,11 +77,11 @@ export const routeCopy = {
     ]
   },
   '/edit-pdf/': {
-    intro: 'Edit PDF online with this free browser tool — no download and no sign up needed. The PDF editor online free lets you upload a PDF, arrange its pages, add text or signature annotations, and preview your edits before downloading the finished file. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels. Your edited document downloads as a real PDF you can open in any PDF reader.',
+    intro: 'Edit PDF online with this free browser tool — no download and no sign up needed. The PDF editor online free lets you upload a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
     steps: [
-      'Upload the PDF you want to change.',
-      'Arrange pages and add text or signature annotations.',
-      'Preview every page to check your edits.',
+      'Upload the PDF you want to change (up to 25 MB, not password-protected).',
+      'Arrange pages, add blank pages, and add text, signature, highlight or stamp annotations.',
+      'Preview every page, undo or redo if needed, and check your edits.',
       'Download the edited PDF and open it in a PDF reader.'
     ],
     uses: [

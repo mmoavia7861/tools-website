@@ -10,13 +10,19 @@ import { PDFDocument, degrees, rgb, StandardFonts, PDFPage } from 'pdf-lib';
 import {
   type NormalizedElement,
   convertNormalizedToPdfCoords,
-  hexToRgb01
+  hexToRgb01,
+  isWinAnsiEncodable,
+  wrapTextLines
 } from './pdfEditorUtils';
 
 export interface PageEditState {
+  /** Index into the source PDF, or -1 for a newly added blank page. */
   originalIndex: number;
   rotation: number; // 0, 90, 180, 270
   deleted?: boolean;
+  /** Blank-page size in points (used when originalIndex is -1). */
+  width?: number;
+  height?: number;
 }
 
 export interface EditPdfOptions {
@@ -24,6 +30,8 @@ export interface EditPdfOptions {
   annotations?: NormalizedElement[]; // Text and signature annotations across pages
   watermarkText?: string;
   watermarkOpacity?: number;
+  /** Pre-rendered watermark image (for scripts standard fonts cannot encode). */
+  watermarkImageDataUrl?: string;
   addPageNumbers?: boolean;
   pageNumberPosition?: 'bottom-center' | 'bottom-right' | 'top-right';
   /** Real changes to AcroForm PDF text fields (not ordinary page text). */
@@ -49,6 +57,7 @@ export async function editExistingPdf(
     annotations = [],
     watermarkText = '',
     watermarkOpacity = 0.25,
+    watermarkImageDataUrl = '',
     addPageNumbers = false,
     pageNumberPosition = 'bottom-center',
     textFieldUpdates = {}
@@ -107,15 +116,19 @@ export async function editExistingPdf(
   // Cache embedded signature images to avoid duplicate embedding
   const embeddedImageCache = new Map<string, any>();
 
-  // Extract the original page indices in new requested order
-  const indicesToCopy = activePages.map((p) => p.originalIndex);
-  const copiedPages = await newDoc.copyPages(sourceDoc, indicesToCopy);
+  // Extract the original page indices in new requested order. Blank pages
+  // (originalIndex -1) are created fresh at their position in the order.
+  const indicesToCopy = activePages.filter((p) => p.originalIndex >= 0).map((p) => p.originalIndex);
+  const copiedPages = indicesToCopy.length ? await newDoc.copyPages(sourceDoc, indicesToCopy) : [];
+  let copyCursor = 0;
 
-  const totalPages = copiedPages.length;
+  const totalPages = activePages.length;
 
   for (let i = 0; i < totalPages; i++) {
-    const page: PDFPage = copiedPages[i];
     const state = activePages[i];
+    const page: PDFPage = state.originalIndex >= 0
+      ? copiedPages[copyCursor++]
+      : newDoc.addPage([state.width || 612, state.height || 792]);
 
     // Apply rotation
     const currentRot = page.getRotation().angle;
@@ -180,8 +193,12 @@ export async function editExistingPdf(
           });
         }
 
-        // Draw text lines
-        const lines = ann.text.split('\n');
+        if (!isWinAnsiEncodable(ann.text)) {
+          throw new Error('Some text uses a script the PDF standard fonts cannot encode. Please re-export so it can be placed as an image.');
+        }
+        // Draw text lines, wrapped to the element box like the preview.
+        const lines = wrapTextLines(ann.text, Math.max(10, coords.width - 4),
+          (value) => textFont.widthOfTextAtSize(value, fontSize));
         const lineHeight = fontSize * 1.25;
 
         lines.forEach((line, lineIdx) => {
@@ -243,20 +260,49 @@ export async function editExistingPdf(
       }
     }
 
-    // 2. Apply optional watermark text
-    if (watermarkText && watermarkText.trim() !== '') {
+    // 2. Apply optional watermark (text, or a pre-rendered image for
+    // scripts the standard fonts cannot encode). Coordinates are mapped
+    // through the page rotation so it sits centred and diagonal on the
+    // displayed page at every rotation.
+    if (watermarkImageDataUrl) {
+      const base64Data = watermarkImageDataUrl.split(',')[1];
+      if (base64Data) {
+        const binaryString = atob(base64Data);
+        const bytes = new Uint8Array(binaryString.length);
+        for (let k = 0; k < binaryString.length; k++) bytes[k] = binaryString.charCodeAt(k);
+        const image = await newDoc.embedPng(bytes);
+        const targetWidth = Math.min(effectiveWidth * 0.8, 520);
+        const targetHeight = targetWidth * image.height / image.width;
+        // Anchor so the 45-degree rotation happens around the image centre.
+        const c45 = Math.SQRT1_2;
+        const anchor = mapPoint(
+          effectiveWidth / 2 - (targetWidth / 2 * c45 - targetHeight / 2 * c45),
+          effectiveHeight / 2 - (targetWidth / 2 * c45 + targetHeight / 2 * c45));
+        page.drawImage(image, {
+          x: anchor.x, y: anchor.y, width: targetWidth, height: targetHeight,
+          rotate: degrees(finalRot + 45), opacity: watermarkOpacity
+        });
+      }
+    } else if (watermarkText && watermarkText.trim() !== '') {
       const text = watermarkText.trim();
+      if (!isWinAnsiEncodable(text)) {
+        throw new Error('The watermark uses a script the PDF standard fonts cannot encode. Please re-export so it can be placed as an image.');
+      }
       const fontSize = 38;
       const textWidth = helveticaBoldFont.widthOfTextAtSize(text, fontSize);
+      const c45 = Math.SQRT1_2;
+      const anchor = mapPoint(
+        effectiveWidth / 2 - (textWidth / 2 * c45 - fontSize / 2 * c45),
+        effectiveHeight / 2 - (textWidth / 2 * c45 + fontSize / 2 * c45));
 
       page.drawText(text, {
-        x: effectiveWidth / 2 - textWidth / 2,
-        y: effectiveHeight / 2,
+        x: anchor.x,
+        y: anchor.y,
         size: fontSize,
         font: helveticaBoldFont,
         color: rgb(0.5, 0.5, 0.5),
         opacity: watermarkOpacity,
-        rotate: degrees(45)
+        rotate: degrees(finalRot + 45)
       });
     }
 
@@ -276,16 +322,18 @@ export async function editExistingPdf(
         textY = effectiveHeight - 24;
       }
 
+      const anchor = mapPoint(textX, textY);
       page.drawText(pageStr, {
-        x: textX,
-        y: textY,
+        x: anchor.x,
+        y: anchor.y,
         size: fontSize,
         font: helveticaFont,
-        color: rgb(0.35, 0.35, 0.35)
+        color: rgb(0.35, 0.35, 0.35),
+        rotate: degrees(finalRot)
       });
     }
 
-    newDoc.addPage(page);
+    if (state.originalIndex >= 0) newDoc.addPage(page);
   }
 
   return await newDoc.save({ useObjectStreams: true });
