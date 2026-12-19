@@ -54,7 +54,13 @@ export const PALETTES = [
   { label: 'Terracotta', primary: '#7C2D12', accent: '#E07856', background: '#FFF7ED' },
   { label: 'Lavender', primary: '#4C1D95', accent: '#A78BFA', background: '#F5F3FF' },
   { label: 'Sage Cream', primary: '#3F6212', accent: '#A3B18A', background: '#F7FEE7' },
-  { label: 'Coral Party', primary: '#9D2C4A', accent: '#FF8FA3', background: '#FFF1F2' }
+  { label: 'Coral Party', primary: '#9D2C4A', accent: '#FF8FA3', background: '#FFF1F2' },
+  { label: 'Midnight Silver', primary: '#1E293B', accent: '#94A3B8', background: '#F8FAFC' },
+  { label: 'Burgundy Rose', primary: '#5B1F2E', accent: '#C08497', background: '#FBF3F4' },
+  { label: 'Ocean Blue', primary: '#0C3B5D', accent: '#38B2C4', background: '#EFF8FB' },
+  { label: 'Sunny Citrus', primary: '#8A4B00', accent: '#F2B705', background: '#FFF9E8' },
+  { label: 'Emerald Garden', primary: '#14532D', accent: '#C9A227', background: '#F3F8F1' },
+  { label: 'Peach Blush', primary: '#7C3F2C', accent: '#F2A65A', background: '#FFF6EE' }
 ] as const;
 
 export interface CardDesign {
@@ -73,7 +79,7 @@ const design = (kind: CardKind, n: number, label: string, palette: number, style
   style, font
 });
 
-/** Twelve ready designs per card type, drawn in code on canvas — no stock art. */
+/** Eighteen ready designs per card type, drawn in code on canvas — no stock art. */
 export const CARD_DESIGNS: Record<CardKind, CardDesign[]> = {
   visiting: [
     design('visiting', 1, 'Modern Blue', 2, 'modern', 'sans'),
@@ -87,7 +93,13 @@ export const CARD_DESIGNS: Record<CardKind, CardDesign[]> = {
     design('visiting', 9, 'Lavender Tech', 9, 'modern', 'sans'),
     design('visiting', 10, 'Sage Natural', 10, 'botanical', 'serif'),
     design('visiting', 11, 'Coral Creative', 11, 'confetti', 'rounded'),
-    design('visiting', 12, 'Ivory Classic', 6, 'classic', 'display')
+    design('visiting', 12, 'Ivory Classic', 6, 'classic', 'display'),
+    design('visiting', 13, 'Midnight Silver', 12, 'minimal', 'sans'),
+    design('visiting', 14, 'Burgundy Studio', 13, 'arch', 'serif'),
+    design('visiting', 15, 'Ocean Corporate', 14, 'geometric', 'sans'),
+    design('visiting', 16, 'Citrus Creative', 15, 'confetti', 'rounded'),
+    design('visiting', 17, 'Emerald Premium', 16, 'luxe', 'display'),
+    design('visiting', 18, 'Peach Boutique', 17, 'floral', 'serif')
   ],
   wedding: [
     design('wedding', 1, 'Rose Garden', 1, 'floral', 'serif'),
@@ -101,7 +113,13 @@ export const CARD_DESIGNS: Record<CardKind, CardDesign[]> = {
     design('wedding', 9, 'Terracotta Sunset', 8, 'arch', 'serif'),
     design('wedding', 10, 'Teal Elegance', 7, 'geometric', 'serif'),
     design('wedding', 11, 'Coral Romance', 11, 'floral', 'rounded'),
-    design('wedding', 12, 'Classic Ivory', 6, 'classic', 'display')
+    design('wedding', 12, 'Classic Ivory', 6, 'classic', 'display'),
+    design('wedding', 13, 'Midnight Silver', 12, 'luxe', 'serif'),
+    design('wedding', 14, 'Burgundy Rose', 13, 'floral', 'display'),
+    design('wedding', 15, 'Ocean Vows', 14, 'arch', 'serif'),
+    design('wedding', 16, 'Golden Hour', 15, 'botanical', 'serif'),
+    design('wedding', 17, 'Emerald Garden', 16, 'botanical', 'display'),
+    design('wedding', 18, 'Peach Blush', 17, 'floral', 'rounded')
   ],
   birthday: [
     design('birthday', 1, 'Birthday Pop', 4, 'playful', 'rounded'),
@@ -115,7 +133,13 @@ export const CARD_DESIGNS: Record<CardKind, CardDesign[]> = {
     design('birthday', 9, 'Gold Milestone', 5, 'luxe', 'display'),
     design('birthday', 10, 'Sage Garden Party', 10, 'botanical', 'serif'),
     design('birthday', 11, 'Blush Sweet', 6, 'arch', 'rounded'),
-    design('birthday', 12, 'Navy Classic', 0, 'classic', 'serif')
+    design('birthday', 12, 'Navy Classic', 0, 'classic', 'serif'),
+    design('birthday', 13, 'Silver Star', 12, 'confetti', 'display'),
+    design('birthday', 14, 'Berry Bash', 13, 'playful', 'rounded'),
+    design('birthday', 15, 'Ocean Party', 14, 'confetti', 'sans'),
+    design('birthday', 16, 'Sunny Citrus', 15, 'playful', 'rounded'),
+    design('birthday', 17, 'Garden Picnic', 16, 'botanical', 'rounded'),
+    design('birthday', 18, 'Peach Sweet', 17, 'arch', 'rounded')
   ]
 };
 
@@ -123,6 +147,67 @@ export function applyCardDesign(current: CardDraft, designId: string): CardDraft
   const found = CARD_DESIGNS[current.kind].find(d => d.id === designId);
   if (!found) return current;
   return { ...current, designId: found.id, primary: found.primary, accent: found.accent, background: found.background, style: found.style, font: found.font };
+}
+
+export interface PromptChip { label: string; text: string; designId: string; }
+
+/**
+ * Style-only prompt suggestions. They add design direction words to the
+ * prompt and apply a matching ready design — they never add sample names,
+ * dates, venues or contact details.
+ */
+export const PROMPT_CHIPS: Record<CardKind, PromptChip[]> = {
+  visiting: [
+    { label: 'Minimal corporate', text: 'minimal corporate style, clean layout, lots of white space', designId: 'visiting-13' },
+    { label: 'Elegant gold', text: 'elegant gold accents, luxury serif typography', designId: 'visiting-3' },
+    { label: 'Modern blue', text: 'modern blue geometric shapes, bold sans-serif type', designId: 'visiting-1' },
+    { label: 'Botanical natural', text: 'botanical leaves, natural green tones, calm and organic', designId: 'visiting-10' },
+    { label: 'Creative colorful', text: 'creative colorful confetti, playful rounded type', designId: 'visiting-11' },
+    { label: 'Classic serif', text: 'classic timeless layout, refined serif typography', designId: 'visiting-2' }
+  ],
+  wedding: [
+    { label: 'Elegant gold floral', text: 'elegant gold floral frame, romantic serif typography', designId: 'wedding-2' },
+    { label: 'Blush arch', text: 'soft blush arch shape, delicate and romantic', designId: 'wedding-3' },
+    { label: 'Emerald garden', text: 'emerald green botanical garden theme with gold details', designId: 'wedding-17' },
+    { label: 'Minimal ivory', text: 'minimal ivory design, clean lines, modern typography', designId: 'wedding-8' },
+    { label: 'Burgundy rose', text: 'deep burgundy roses, rich and luxurious', designId: 'wedding-14' },
+    { label: 'Lavender dream', text: 'lavender dreamy florals, soft pastel tones', designId: 'wedding-6' }
+  ],
+  birthday: [
+    { label: 'Confetti pop', text: 'colorful confetti party style, bold playful type', designId: 'birthday-2' },
+    { label: 'Balloon playful', text: 'playful balloons, bright and cheerful', designId: 'birthday-1' },
+    { label: 'Elegant gold', text: 'elegant gold milestone style, refined typography', designId: 'birthday-9' },
+    { label: 'Ocean party', text: 'ocean blue party theme, fresh and fun', designId: 'birthday-15' },
+    { label: 'Sunny citrus', text: 'sunny citrus colours, warm and happy', designId: 'birthday-16' },
+    { label: 'Garden picnic', text: 'garden picnic botanical style, soft green tones', designId: 'birthday-17' }
+  ]
+};
+
+export interface CardMood { id: string; label: string; style: CardStyle; font: CardFont; palette: number; words: string; }
+
+/** One-tap mood presets: layout motif + font + palette together. */
+export const CARD_MOODS: CardMood[] = [
+  { id: 'elegant', label: 'Elegant', style: 'luxe', font: 'display', palette: 0, words: 'elegant luxury gold' },
+  { id: 'romantic', label: 'Romantic', style: 'floral', font: 'serif', palette: 1, words: 'romantic floral blush' },
+  { id: 'modern', label: 'Modern', style: 'geometric', font: 'sans', palette: 14, words: 'modern geometric clean' },
+  { id: 'minimal', label: 'Minimal', style: 'minimal', font: 'sans', palette: 12, words: 'minimal clean white space' },
+  { id: 'playful', label: 'Playful', style: 'confetti', font: 'rounded', palette: 4, words: 'playful colorful confetti' },
+  { id: 'natural', label: 'Natural', style: 'botanical', font: 'serif', palette: 16, words: 'botanical natural green' }
+];
+
+export function applyCardMood(current: CardDraft, moodId: string): CardDraft {
+  const mood = CARD_MOODS.find(m => m.id === moodId);
+  if (!mood) return current;
+  const palette = PALETTES[mood.palette];
+  return { ...current, style: mood.style, font: mood.font, primary: palette.primary, accent: palette.accent, background: palette.background };
+}
+
+/** Style direction sent with AI requests so on-screen controls affect AI too. */
+export function styleDirection(draft: CardDraft): string {
+  const palette = PALETTES.find(p => p.primary === draft.primary && p.accent === draft.accent);
+  return 'Design direction: ' + draft.style + ' layout, ' + draft.font + ' typography'
+    + (palette ? ', ' + palette.label.toLowerCase() + ' colour palette' : '')
+    + '. Do not invent any names, dates or contact details that are not in the prompt.';
 }
 
 const clean = (text: unknown, max = 130): string =>
@@ -178,11 +263,41 @@ export function draftFromPrompt(kind: CardKind, promptInput: string): CardDraft 
   const prompt = promptInput.slice(0, 2000);
   const base = blankCard(kind);
   const lower = prompt.toLowerCase();
-  const palette = /gold|royal|luxury|black/.test(lower) ? PALETTES[0]
+  const palette = /burgundy|wine|maroon/.test(lower) ? PALETTES[13]
+    : /emerald/.test(lower) ? PALETTES[16]
+    : /ocean|sea|aqua/.test(lower) ? PALETTES[14]
+    : /citrus|sunny|yellow|lemon/.test(lower) ? PALETTES[15]
+    : /peach/.test(lower) ? PALETTES[17]
+    : /silver|midnight|charcoal/.test(lower) ? PALETTES[12]
+    : /lavender|purple|violet/.test(lower) ? PALETTES[9]
+    : /terracotta|rust|sunset/.test(lower) ? PALETTES[8]
+    : /teal|turquoise/.test(lower) ? PALETTES[7]
+    : /sage/.test(lower) ? PALETTES[10]
+    : /coral/.test(lower) ? PALETTES[11]
+    : /blush|ivory|cream/.test(lower) ? PALETTES[6]
+    : /gold|royal|luxury|black|navy/.test(lower) ? PALETTES[0]
     : /pink|rose|floral/.test(lower) ? PALETTES[1]
-    : /green|nature|forest/.test(lower) ? PALETTES[3]
-    : /colorful|party|balloon|rainbow|fun/.test(lower) ? PALETTES[4]
+    : /green|nature|forest|botanical|garden/.test(lower) ? PALETTES[3]
+    : /colorful|party|balloon|rainbow|fun|confetti/.test(lower) ? PALETTES[4]
     : PALETTES[2];
+  const style: CardStyle = /confetti/.test(lower) ? 'confetti'
+    : /botanical|leaves|garden|nature/.test(lower) ? 'botanical'
+    : /arch/.test(lower) ? 'arch'
+    : /minimal|clean|white space/.test(lower) ? 'minimal'
+    : /geometric|corporate/.test(lower) ? 'geometric'
+    : /luxe|luxury|gold frame/.test(lower) ? 'luxe'
+    : /floral|flower|rose/.test(lower) ? 'floral'
+    : /classic|elegant|royal|timeless/.test(lower) ? 'classic'
+    : /balloon|cartoon|colorful|party|playful/.test(lower) ? 'playful'
+    : base.style;
+  const font: CardFont = /rounded/.test(lower) ? 'rounded'
+    : /mono|typewriter/.test(lower) ? 'mono'
+    : /display|playfair/.test(lower) ? 'display'
+    : /serif|classic|royal|elegant|romantic/.test(lower) ? 'serif'
+    : /sans|modern|minimal|corporate/.test(lower) ? 'sans'
+    : base.font;
+  const matchedDesign = CARD_DESIGNS[kind].find(d => d.primary === palette.primary && d.accent === palette.accent && d.style === style)
+    || CARD_DESIGNS[kind].find(d => d.primary === palette.primary && d.accent === palette.accent);
   const matchedNames = kind === 'wedding' ? prompt.match(/(?:for|of)\s+([\p{L} .'-]{2,40}?)\s+(?:and|&)\s+([\p{L} .'-]{2,40}?)(?=[.,\n]| on\b| at\b| date\b|$)/iu)
     : kind === 'birthday' ? prompt.match(/(?:for|of)\s+([\p{L} .'-]{2,50}?)(?:['’]s)?\s+\d*(?:st|nd|rd|th)?\s*birthday/iu)
     : null;
@@ -207,9 +322,9 @@ export function draftFromPrompt(kind: CardKind, promptInput: string): CardDraft 
     message: capture(prompt, ['message', 'tagline', 'details']),
     date: eventDate, time: eventTime, venue: eventVenue,
     contact: phone, email, website, rsvp, age: ageMatch ? ageMatch[1] : '',
+    designId: matchedDesign ? matchedDesign.id : base.designId,
     primary: palette.primary, accent: palette.accent, background: palette.background,
-    style: /floral|flower/.test(lower) ? 'floral' : /classic|elegant|royal/.test(lower) ? 'classic' : /balloon|cartoon|colorful|party/.test(lower) ? 'playful' : base.style,
-    font: /serif|classic|royal|elegant/.test(lower) ? 'serif' : base.font
+    style, font
   };
 }
 
@@ -222,13 +337,13 @@ const CONTENT_FIELDS = ['headline','subheading','organization','message','date',
  * images are always kept, and the suggested design (colors/style/font) is
  * applied only when the card has no user content yet.
  */
-export function mergeCardDraft(current: CardDraft, suggested: CardDraft): { draft: CardDraft; keptUserContent: boolean } {
+export function mergeCardDraft(current: CardDraft, suggested: CardDraft, options: { preserveDesign?: boolean } = {}): { draft: CardDraft; keptUserContent: boolean } {
   const keptUserContent = CONTENT_FIELDS.some(field => current[field].trim().length > 0);
   const draft: CardDraft = { ...current };
   for (const field of CONTENT_FIELDS) {
     if (!current[field].trim() && suggested[field].trim()) draft[field] = suggested[field];
   }
-  if (!keptUserContent) {
+  if (!keptUserContent && !options.preserveDesign) {
     draft.primary = suggested.primary;
     draft.accent = suggested.accent;
     draft.background = suggested.background;
@@ -270,6 +385,18 @@ function multiline(ctx: CanvasRenderingContext2D, text: string, x: number, y: nu
 }
 function ellipse(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, rotation: number) {
   ctx.beginPath(); ctx.ellipse(x, y, w, h, rotation, 0, Math.PI * 2); ctx.fill();
+}
+function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: string, startSize: number, family: string, maxWidth: number, minSize = 30): number {
+  let size = startSize;
+  ctx.font = weight + ' ' + size + 'px ' + family;
+  while (size > minSize && ctx.measureText(text).width > maxWidth) {
+    size -= 4;
+    ctx.font = weight + ' ' + size + 'px ' + family;
+  }
+  return size;
+}
+function wrappedLines(ctx: CanvasRenderingContext2D, text: string, width: number, maxLines: number): string[] {
+  return lineWrap(ctx, text, width, maxLines);
 }
 export function drawCardCanvas(canvas: HTMLCanvasElement, draft: CardDraft, image: HTMLImageElement | null = null, backgroundImage: HTMLImageElement | null = null, size: CardExportSize = 'standard') {
   const dims = cardSize(draft.kind, size);
@@ -390,12 +517,20 @@ export function drawCardCanvas(canvas: HTMLCanvasElement, draft: CardDraft, imag
   if (draft.kind === 'visiting') {
     ctx.textAlign='left';
     ctx.font = '600 27px Arial, sans-serif';ctx.fillStyle=accent;if(draft.organization)ctx.fillText(draft.organization.slice(0,60).toUpperCase(),75,130,720);
-    ctx.font = 'bold 72px ' + family;ctx.fillStyle=primary;if(draft.headline)ctx.fillText(draft.headline,75,260,850);
-    ctx.font = '32px ' + family;ctx.fillStyle=primary;if(draft.subheading)ctx.fillText(draft.subheading,77,325,770);
-    ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(77,358);ctx.lineTo(350,358);ctx.stroke();
+    ctx.fillStyle=primary;
+    let nameY = 250;
+    if (draft.headline) {
+      const nameSize = fitFont(ctx, draft.headline, 'bold', 72, family, 850, 40);
+      const nameLines = wrappedLines(ctx, draft.headline, 850, 2);
+      nameLines.forEach((line, i) => ctx.fillText(line, 75, 235 + i * (nameSize + 8), 850));
+      nameY = 235 + (nameLines.length - 1) * (nameSize + 8);
+    }
+    ctx.font = '32px ' + family;ctx.fillStyle=primary;
+    if (draft.subheading) ctx.fillText(draft.subheading, 77, nameY + 58, 770);
+    ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(77,nameY+92);ctx.lineTo(350,nameY+92);ctx.stroke();
     ctx.font = '24px Arial, sans-serif';ctx.fillStyle=primary;
     const items = [draft.contact,draft.email,draft.website,draft.venue].filter(Boolean);
-    items.slice(0,4).forEach((txt,i)=>ctx.fillText(txt,78,412+i*38,820));
+    items.slice(0,4).forEach((txt,i)=>ctx.fillText(txt,78,nameY+142+i*36,820));
     if(draft.message) {ctx.textAlign='right';ctx.font='italic 22px '+family;ctx.fillText(draft.message,w-62,h-64,550);}
   } else {
     ctx.textAlign='center';ctx.fillStyle=accent;
@@ -404,21 +539,43 @@ export function drawCardCanvas(canvas: HTMLCanvasElement, draft: CardDraft, imag
     ctx.fillText(draft.kind==='wedding'?'THE WEDDING INVITATION':'YOU ARE INVITED',w/2,235+topShift,750);
     ctx.font='normal 42px '+family;ctx.fillStyle=primary;
     ctx.fillText(draft.kind==='wedding'?'Together with our families':'Let’s Celebrate!',w/2,355+topShift,900);
-    ctx.font='bold 86px '+family;
-    multiline(ctx,draft.headline,w/2,585,960,95,2);
-    ctx.font='34px '+family;ctx.fillStyle=primary;
-    multiline(ctx,draft.subheading,w/2,735,900,47,2);
+    let cursorY = 575;
+    if (draft.headline) {
+      const headSize = fitFont(ctx, draft.headline, 'bold', 86, family, 960, 44);
+      const headLines = wrappedLines(ctx, draft.headline, 960, 2);
+      ctx.fillStyle=primary;
+      headLines.forEach((line, i) => ctx.fillText(line, w/2, cursorY + i * (headSize + 10), 960));
+      cursorY += (headLines.length - 1) * (headSize + 10);
+    }
+    cursorY += 92;
+    if (draft.subheading) {
+      ctx.font='34px '+family;ctx.fillStyle=primary;
+      const subLines = wrappedLines(ctx, draft.subheading, 900, 2);
+      subLines.forEach((line, i) => ctx.fillText(line, w/2, cursorY + i * 47, 900));
+      cursorY += (subLines.length - 1) * 47 + 62;
+    }
     if (draft.kind === 'birthday' && draft.age) {
       ctx.font='bold 44px '+family;ctx.fillStyle=accent;
-      ctx.fillText('Turning ' + draft.age + '!', w/2, 792, 900);
+      ctx.fillText('Turning ' + draft.age + '!', w/2, cursorY, 900);
+      cursorY += 58;
     }
-    ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,820);ctx.lineTo(w-350,820);ctx.stroke();
-    ctx.font='bold 39px '+family;
-    multiline(ctx,draft.date,w/2,928,880,50,2);
-    ctx.font='32px '+family;
-    if(draft.time)ctx.fillText(draft.time,w/2,1010,880);
-    multiline(ctx,draft.venue,w/2,1125,880,45,3);
-    if(draft.message){ctx.font='italic 29px '+family;multiline(ctx,draft.message,w/2,1320,900,42,2);}
+    const dividerY = Math.max(cursorY + 6, 815);
+    ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,dividerY);ctx.lineTo(w-350,dividerY);ctx.stroke();
+    let detailY = dividerY + 102;
+    if (draft.date) {
+      ctx.font='bold 39px '+family;ctx.fillStyle=primary;
+      const dateLines = wrappedLines(ctx, draft.date, 880, 2);
+      dateLines.forEach((line, i) => ctx.fillText(line, w/2, detailY + i * 50, 880));
+      detailY += (dateLines.length - 1) * 50 + 78;
+    }
+    if (draft.time) { ctx.font='32px '+family;ctx.fillStyle=primary;ctx.fillText(draft.time,w/2,detailY,880); detailY += 82; }
+    if (draft.venue) {
+      ctx.font='32px '+family;ctx.fillStyle=primary;
+      const venueLines = wrappedLines(ctx, draft.venue, 880, 3);
+      venueLines.forEach((line, i) => ctx.fillText(line, w/2, detailY + i * 45, 880));
+      detailY += (venueLines.length - 1) * 45 + 92;
+    }
+    if(draft.message){ctx.font='italic 29px '+family;ctx.fillStyle=primary;multiline(ctx,draft.message,w/2,Math.max(detailY,1285),900,42,2);}
     if(draft.rsvp || draft.contact){ctx.font='26px Arial, sans-serif';ctx.fillText('RSVP: '+(draft.rsvp||draft.contact),w/2,h-185,920);}
   }
   if (image) {

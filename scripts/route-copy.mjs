@@ -119,7 +119,7 @@ export const routeCopy = {
     ]
   },
   '/ai-card-generator/': {
-    intro: 'The AI card generator is the AI Design tab of the ToolsCresta Card Maker. Describe your visiting, wedding or birthday card, start from a free editable template or one of 12 ready designs per card type, and download a real PNG, JPG or PDF. Optional Gemini editable design and Cloudflare AI backgrounds need verification and are rate-limited, so they are never required: you can design a complete card free without AI. Your typed details are never overwritten by a template or AI suggestion.',
+    intro: 'The AI card generator is the AI Design tab of the ToolsCresta Card Maker. Describe your visiting, wedding or birthday card, start from a free editable template or one of 18 ready designs per card type, and download a real PNG, JPG or PDF. Optional Gemini editable design and Cloudflare AI backgrounds need verification and are rate-limited, so they are never required: you can design a complete card free without AI. Your typed details are never overwritten by a template or AI suggestion.',
     steps: [
       'Pick a visiting, wedding or birthday card template.',
       'Follow the guided prompts and edit the names, dates and colours.',
@@ -133,7 +133,7 @@ export const routeCopy = {
     ]
   },
   '/wedding-card-maker/': {
-    intro: 'This wedding card maker lets you make a wedding invitation online free from 12 ready designs. Add your photo, names, date, time and venue, preview the invitation, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card to send to guests. It is the wedding tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template. No design experience is needed.',
+    intro: 'This wedding card maker lets you make a wedding invitation online free from 18 ready designs. Add your photo, names, date, time and venue, preview the invitation, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card to send to guests. It is the wedding tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template. No design experience is needed.',
     steps: [
       'Choose a wedding invitation design from the templates.',
       'Enter the names, date, time and location.',
@@ -147,7 +147,7 @@ export const routeCopy = {
     ]
   },
   '/birthday-card-maker/': {
-    intro: 'This birthday card maker lets you make a birthday invitation online free from 12 ready designs. Add the age and a photo, enter the name, date, venue and message, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card. It is the birthday tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template.',
+    intro: 'This birthday card maker lets you make a birthday invitation online free from 18 ready designs. Add the age and a photo, enter the name, date, venue and message, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card. It is the birthday tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template.',
     steps: [
       'Select one of the 12 birthday designs.',
       'Enter the name, age, date and venue, and add a photo if you like.',

@@ -165,6 +165,35 @@ try {
   await page.getByRole('heading', { name: 'AI Card Generator', exact: true }).waitFor();
   assert.equal(await page.getByRole('tab', { name: /AI Design/ }).getAttribute('aria-selected'), 'true',
     'AI route should open the AI design tab');
+  // AI Design improvements: style chips add design words only, no sample data.
+  assert.equal(await page.getByLabel('Prompt').inputValue(), '',
+    'AI prompt must start empty, with no sample names');
+  await page.getByRole('group', { name: 'Style suggestion chips' })
+    .getByRole('button', { name: 'Minimal corporate' }).click();
+  const chipPrompt = await page.getByLabel('Prompt').inputValue();
+  assert.ok(chipPrompt.includes('minimal corporate'), 'Style chip must add design direction to the prompt');
+  assert.ok(!/Ahmed|Ayesha|Aisha|Sara|1234567/i.test(chipPrompt), 'Style chip must not add sample names');
+  assert.equal(await page.getByLabel('Full name').inputValue(), '',
+    'Style chip must not fill the name field');
+  await page.getByRole('button', { name: 'Create Free Template' }).click();
+  assert.equal(await page.getByLabel('Full name').inputValue(), '',
+    'Free template from a style-only prompt must not invent a name');
+  // Mood, layout and font thumbnail controls in Colors & Style.
+  await page.getByRole('button', { name: 'Colors & Style' }).click();
+  assert.ok(await page.getByRole('group', { name: 'Card mood' }).getByRole('button').count() >= 6,
+    'AI design needs mood presets');
+  await page.getByRole('group', { name: 'Card mood' }).getByRole('button', { name: /Playful/ }).click();
+  assert.equal(await page.getByRole('group', { name: 'Layout style' })
+    .getByRole('button', { name: /Confetti/ }).getAttribute('aria-pressed'), 'true',
+    'Playful mood must apply the confetti layout');
+  assert.ok(await page.getByRole('group', { name: 'Font style' }).getByRole('button').count() >= 5,
+    'AI design needs font style previews');
+  assert.ok((await page.locator('#root').innerText()).includes('18 visiting designs'),
+    'Design gallery must offer 18 designs per card type');
+  const aiDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'PNG', exact: true }).click();
+  assert.match((await aiDownload).suggestedFilename(), /visiting-card\.png$/i,
+    'AI design PNG should be a real browser download');
   assert.equal(runtimeErrors.length, 0, 'Card maker JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');

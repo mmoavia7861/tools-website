@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blankCard, cardSize, draftFromPrompt, mergeCardDraft, sanitizeCardDraft, PALETTES, PROMPT_PLACEHOLDERS } from './aiCard';
+import { blankCard, cardSize, draftFromPrompt, mergeCardDraft, sanitizeCardDraft, PALETTES, PROMPT_PLACEHOLDERS, PROMPT_CHIPS, CARD_MOODS, applyCardMood, styleDirection, CARD_DESIGNS } from './aiCard';
 
 test('prompt placeholders carry no sample names or numbers, and dimensions are correct', () => {
   for (const kind of ['visiting', 'wedding', 'birthday'] as const) {
@@ -67,12 +67,12 @@ test('template merge never overwrites details the user typed', () => {
   assert.equal(fresh.draft.primary, suggested.primary);
 });
 
-test('every card type has twelve ready designs that apply without touching content', async () => {
+test('every card type has eighteen ready designs that apply without touching content', async () => {
   const { CARD_DESIGNS, applyCardDesign } = await import('./aiCard');
   for (const kind of ['visiting', 'wedding', 'birthday'] as const) {
-    assert.equal(CARD_DESIGNS[kind].length, 12);
+    assert.equal(CARD_DESIGNS[kind].length, 18);
     const ids = new Set(CARD_DESIGNS[kind].map(d => d.id));
-    assert.equal(ids.size, 12);
+    assert.equal(ids.size, 18);
     const current = { ...blankCard(kind), headline: 'Keep Me' };
     const applied = applyCardDesign(current, CARD_DESIGNS[kind][5].id);
     assert.equal(applied.headline, 'Keep Me');
@@ -96,4 +96,48 @@ test('wedding and birthday cards export at WhatsApp size', () => {
   );
   assert.equal(cardSize('birthday', 'whatsapp').width, 1080);
   assert.equal(cardSize('visiting', 'whatsapp').width, 1050); // visiting stays print size
+});
+
+test('style chips add design words only, never sample names or details', () => {
+  for (const kind of ['visiting', 'wedding', 'birthday'] as const) {
+    assert.ok(PROMPT_CHIPS[kind].length >= 6);
+    for (const chip of PROMPT_CHIPS[kind]) {
+      assert.doesNotMatch(chip.label + ' ' + chip.text, /Ahmed|Ayesha|Aisha|Sara|Ali|1234567|example\.com|\d{4}/i);
+      assert.ok(CARD_DESIGNS[kind].some(d => d.id === chip.designId), chip.designId);
+      const draft = draftFromPrompt(kind, chip.text);
+      assert.equal(draft.headline, '');
+      assert.equal(draft.date, '');
+      assert.equal(draft.venue, '');
+    }
+  }
+});
+
+test('mood presets and style direction reflect the chosen controls', () => {
+  assert.ok(CARD_MOODS.length >= 6);
+  const current = { ...blankCard('wedding'), headline: 'Keep Me' };
+  const moody = applyCardMood(current, 'romantic');
+  assert.equal(moody.headline, 'Keep Me');
+  assert.equal(moody.style, 'floral');
+  assert.equal(moody.font, 'serif');
+  assert.match(styleDirection(moody), /floral layout, serif typography/);
+  assert.match(styleDirection(moody), /Do not invent/);
+});
+
+test('merge can preserve a design the user picked before templating', () => {
+  const current = { ...blankCard('birthday'), primary: '#111111', accent: '#222222', background: '#333333', style: 'confetti' as const };
+  const suggested = draftFromPrompt('birthday', 'Elegant gold birthday. Date: 5 January 2027.');
+  const { draft } = mergeCardDraft(current, suggested, { preserveDesign: true });
+  assert.equal(draft.primary, '#111111');
+  assert.equal(draft.style, 'confetti');
+  assert.equal(draft.date, '5 January 2027');
+});
+
+test('prompt style words map to matching palette, layout and font', () => {
+  const wedding = draftFromPrompt('wedding', 'Emerald garden botanical wedding, display typography.');
+  assert.equal(wedding.style, 'botanical');
+  assert.equal(wedding.font, 'display');
+  assert.equal(wedding.primary, PALETTES[16].primary);
+  const visiting = draftFromPrompt('visiting', 'Minimal corporate card, clean white space, sans typography.');
+  assert.equal(visiting.style, 'minimal');
+  assert.equal(visiting.font, 'sans');
 });
