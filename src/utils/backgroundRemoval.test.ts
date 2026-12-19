@@ -82,3 +82,27 @@ test('removeBackgroundFromImageData erases white background while preserving sub
   assert.strictEqual(data[centerIdx + 3], 255, 'Center subject alpha should remain 255');
   assert.strictEqual(data[centerIdx], 0);
 });
+
+import { aiModelPublicPath, createDownloadProgressTracker, AI_MODEL_DOWNLOAD_MB } from './backgroundRemoval.ts';
+
+test('aiModelPublicPath points at same-origin self-hosted model files', () => {
+  assert.strictEqual(aiModelPublicPath('/', 'https://toolscresta.com'), 'https://toolscresta.com/assets/bg-model/');
+  assert.strictEqual(aiModelPublicPath('/tools-website/', 'https://example.github.io'), 'https://example.github.io/tools-website/assets/bg-model/');
+  assert.strictEqual(aiModelPublicPath('/tools-website', 'https://example.github.io'), 'https://example.github.io/tools-website/assets/bg-model/');
+  assert.ok(AI_MODEL_DOWNLOAD_MB >= 50 && AI_MODEL_DOWNLOAD_MB <= 60);
+});
+
+test('download progress accumulates across model and wasm resources', () => {
+  const track = createDownloadProgressTracker();
+  const modelTotal = 42 * 1048576;
+  const wasmTotal = 11 * 1048576;
+  const first = track('fetch:/models/isnet_quint8', modelTotal / 2, modelTotal);
+  assert.ok(first.percent >= 5 && first.percent <= 90);
+  assert.match(first.stage, /Downloading AI model/);
+  const second = track('fetch:/onnxruntime-web/ort-wasm-simd-threaded.wasm', wasmTotal, wasmTotal);
+  assert.ok(second.percent > first.percent, 'percent must not reset per resource');
+  const done = track('fetch:/models/isnet_quint8', modelTotal, modelTotal);
+  assert.strictEqual(done.percent, 90);
+  const inference = track('compute:inference', 0, 0);
+  assert.strictEqual(inference.percent, 92);
+});

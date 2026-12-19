@@ -91,12 +91,12 @@ export const routeCopy = {
     ]
   },
   '/background-remover/': {
-    intro: 'Remove background from image files in your browser, with no upload to a server. This background remover uses browser-based processing to cut out the subject of a photo, then lets you export a transparent PNG or a solid-background JPG. Use it to remove background from photo portraits, product shots or logos, and refine difficult edges manually when the automatic cut is not clean. The first use may download a large AI model, so it can take longer than later uses.',
+    intro: 'Remove background from image files in your browser, with no upload to a server. This background remover uses browser-based processing to cut out the subject of a photo, then lets you export a transparent PNG or WebP, or a solid-background JPG. Use it to remove background from photo portraits, product shots or logos, and refine difficult edges manually when the automatic cut is not clean. The first use downloads the AI model (about 54MB from this site, then cached), so it can take longer than later uses.',
     steps: [
       'Select a photo to process in your browser.',
       'Let the tool remove the background and preview the cutout.',
       'Refine difficult edges manually if needed.',
-      'Export as a transparent PNG or a solid-background JPG.'
+      'Export as a transparent PNG or WebP, or a solid-background JPG.'
     ],
     uses: [
       'Make a clean product photo for an online shop listing.',

@@ -161,7 +161,7 @@ export const routeFaqs = {
     },
     {
       q: 'Why is the first use slow or a large download?',
-      a: 'The browser processes the background, and the first-time AI model download may be large. Later uses reuse the downloaded model.'
+      a: 'The AI model and its runtime are about 54MB, downloaded once from this site on first use and then cached by your browser. Later uses reuse the cached model, and your photo is never uploaded.'
     },
     {
       q: 'What if the edges of my cutout are not clean?',
@@ -169,7 +169,7 @@ export const routeFaqs = {
     },
     {
       q: 'How do I remove the background from an image for free?',
-      a: 'Select a photo and let the browser process its background, then export the cutout as a transparent PNG or a solid-background JPG. The core tool is available without a subscription; the first use may download a large AI model.'
+      a: 'Select a photo and let the browser process its background, then export the cutout as a transparent PNG or WebP, or a solid-background JPG. The core tool is available without a subscription; the first use downloads the AI model (about 54MB, then cached).'
     },
     {
       q: 'How do I make a transparent PNG?',

@@ -1,8 +1,8 @@
 /**
  * Intelligent Client-Side Background Removal Engine.
  * Provides on-device foreground extraction with:
- * 1. ISNet neural model (@imgly/background-removal, quantized ~44MB download
- *    on first use, then browser-cached) when the user selects it.
+ * 1. ISNet neural model (@imgly/background-removal, quantized, ~54MB
+ *    same-origin download on first use, then browser-cached) when the user selects it.
  * 2. High-performance Connected-Component & Saliency Smart Vision Canvas Algorithm.
  * 3. Interactive Eyedropper / Color Keying.
  * 4. Interactive Manual Erase & Restore Brush.
@@ -243,39 +243,104 @@ export function removeBackgroundFromImageData(
 }
 
 /**
+ * Total first-use download for the AI engine: quantized ISNet model
+ * (~42MB) + ONNX Runtime CPU wasm (~11MB) + loader (~25KB), self-hosted
+ * same-origin under assets/bg-model/ (see scripts/fetch-bg-model.mjs).
+ * The library's own CDN (staticimgly.com) proved unreachable for some
+ * visitors, which silently disabled the AI engine; same-origin files use
+ * the connection the page itself loaded over and inherit immutable
+ * /assets/* caching, so later visits reuse the browser cache.
+ */
+export const AI_MODEL_DOWNLOAD_MB = 54;
+
+/** Same-origin path the model + wasm chunks are served from. */
+export function aiModelPublicPath(baseUrl: string, origin: string): string {
+  // The library does `new URL('resources.json', publicPath)`, which
+  // requires an absolute base URL — a root-relative path throws.
+  const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return new URL(`${base}assets/bg-model/`, origin).toString();
+}
+
+/**
+ * Converts the library's per-resource progress callbacks into one honest
+ * overall percentage. The library reports each resource separately
+ * (fetch:<key>, current, total), so percentages must be accumulated
+ * across resources instead of resetting per file. Downloading maps to
+ * 5–90%; inference/finalizing take the rest.
+ */
+export function createDownloadProgressTracker() {
+  const perResource = new Map<string, { current: number; total: number }>();
+  return (key: string, current: number, total: number): { stage: string; percent: number } => {
+    if (key.startsWith('fetch:') && total > 0) {
+      perResource.set(key, { current: Math.min(current, total), total });
+      let downloaded = 0;
+      let expected = 0;
+      for (const entry of perResource.values()) {
+        downloaded += entry.current;
+        expected += entry.total;
+      }
+      const ratio = expected > 0 ? downloaded / expected : 0;
+      const downloadedMb = (downloaded / 1048576).toFixed(1);
+      return {
+        stage: `Downloading AI model (${downloadedMb}MB of about ${AI_MODEL_DOWNLOAD_MB}MB, first use only)...`,
+        percent: Math.min(90, Math.max(5, Math.round(5 + ratio * 85)))
+      };
+    }
+    return { stage: 'AI model segmenting foreground...', percent: 92 };
+  };
+}
+
+/**
  * Executes ISNet neural background removal using @imgly/background-removal.
  * The library (and ONNX Runtime) is imported dynamically so visitors who
- * only use Smart Vision never download it. The quantized model
- * (isnet_quint8, about 44MB) downloads from the library CDN on first use
- * and is then cached by the browser; the photo itself is never uploaded.
- * Throws on failure — the caller decides how to fall back and must tell
- * the user which engine actually produced the result.
+ * only use Smart Vision never download it. Model + wasm are self-hosted
+ * same-origin (assets/bg-model/) and browser-cached after first use; the
+ * photo itself is never uploaded. One automatic retry covers transient
+ * network failures. Throws on failure — the caller decides how to fall
+ * back and must tell the user which engine actually produced the result.
  */
 export async function executeNeuralBackgroundRemoval(
   imageSource: File | Blob | string,
   onProgress?: (stage: string, percent: number) => void
 ): Promise<string> {
-  try {
-    if (onProgress) onProgress('Loading AI model (first use downloads about 44MB)...', 15);
-    const { removeBackground: imglyRemoveBackground } = await import('@imgly/background-removal');
+  const { removeBackground: imglyRemoveBackground } = await import('@imgly/background-removal');
+  const publicPath = aiModelPublicPath(import.meta.env?.BASE_URL ?? '/', window.location.origin);
 
-    const blob = await imglyRemoveBackground(imageSource, {
-      model: 'isnet_quint8',
-      progress: (key: string, current: number, total: number) => {
-        const percent = total > 0 ? Math.min(95, Math.round((current / total) * 100)) : 50;
-        const stageLabel = key.includes('fetch')
-          ? 'Downloading AI model (about 44MB, first use only)...'
-          : 'Segmenting Foreground...';
-        if (onProgress) onProgress(stageLabel, percent);
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      if (onProgress) {
+        onProgress(
+          attempt === 1
+            ? `Loading AI model (first use downloads about ${AI_MODEL_DOWNLOAD_MB}MB)...`
+            : 'Retrying AI model download...',
+          5
+        );
       }
-    });
+      const trackProgress = createDownloadProgressTracker();
+      const blob = await imglyRemoveBackground(imageSource, {
+        model: 'isnet_quint8',
+        device: 'cpu',
+        publicPath,
+        fetchArgs: { cache: 'force-cache' },
+        output: { format: 'image/png', quality: 1 },
+        progress: (key: string, current: number, total: number) => {
+          if (onProgress) {
+            const { stage, percent } = trackProgress(key, current, total);
+            onProgress(stage, percent);
+          }
+        }
+      });
 
-    if (onProgress) onProgress('Finalizing transparent cutout...', 100);
-    return URL.createObjectURL(blob);
-  } catch (err) {
-    console.warn('ISNet model failed; caller will fall back to Smart Vision:', err);
-    throw err;
+      if (onProgress) onProgress('Finalizing transparent cutout...', 100);
+      return URL.createObjectURL(blob);
+    } catch (err) {
+      lastError = err;
+      console.warn(`ISNet attempt ${attempt} failed:`, err);
+    }
   }
+  console.warn('ISNet model failed; caller will fall back to Smart Vision:', lastError);
+  throw lastError;
 }
 
 /**

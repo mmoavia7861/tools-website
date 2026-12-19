@@ -66,7 +66,7 @@ export const BackgroundRemoverView: React.FC = () => {
   // Backdrop preview & export options
   const [backdropMode, setBackdropMode] = useState<BackdropMode>('transparent');
   const [solidColor, setSolidColor] = useState<string>('#FFFFFF');
-  const [exportFormat, setExportFormat] = useState<'png' | 'jpeg'>('png');
+  const [exportFormat, setExportFormat] = useState<'png' | 'webp' | 'jpeg'>('png');
   const [viewMode, setViewMode] = useState<'side-by-side' | 'split'>('side-by-side');
   const [splitPos, setSplitPos] = useState<number>(50);
 
@@ -345,6 +345,29 @@ export const BackgroundRemoverView: React.FC = () => {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+    } else if (exportFormat === 'webp' && backdropMode === 'transparent') {
+      // WebP keeps the alpha channel, so a transparent cutout stays transparent.
+      try {
+        const canvas = document.createElement('canvas');
+        const img = new Image();
+        img.src = processedImageUrl;
+        await new Promise((r) => {
+          img.onload = r;
+        });
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/webp', 0.95);
+        a.download = `${baseName}-transparent.webp`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (err) {
+        console.error('Export composition error:', err);
+      }
     } else {
       // Compose with solid or bokeh background
       try {
@@ -375,10 +398,11 @@ export const BackgroundRemoverView: React.FC = () => {
         // Draw cutout subject on top
         ctx.drawImage(img, 0, 0);
 
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+        const isWebp = exportFormat === 'webp';
+        const dataUrl = canvas.toDataURL(isWebp ? 'image/webp' : 'image/jpeg', 0.94);
         const a = document.createElement('a');
         a.href = dataUrl;
-        a.download = `${baseName}-studio-export.jpg`;
+        a.download = `${baseName}-studio-export.${isWebp ? 'webp' : 'jpg'}`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -404,7 +428,7 @@ export const BackgroundRemoverView: React.FC = () => {
     <>
       <SEOHead
         title="Image Background Remover | ToolsCresta"
-        description="Remove image backgrounds in your browser with an on-device ISNet AI model (about 44MB download on first use) or instant Smart Vision color-key. Your photo is never uploaded."
+        description="Remove image backgrounds in your browser with an on-device ISNet AI model (about 54MB download on first use) or instant Smart Vision color-key. Your photo is never uploaded."
         canonicalPath="/background-remover"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -428,7 +452,7 @@ export const BackgroundRemoverView: React.FC = () => {
               AI Background Remover
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
-              Remove backgrounds from people and product photos in your browser. The AI model downloads about 44MB on first use and then runs on your device; Smart Vision color-key works instantly with no download. Your photo is never uploaded.
+              Remove backgrounds from people and product photos in your browser. The AI model downloads about 54MB on first use (from this site, then cached) and runs on your device; Smart Vision color-key works instantly with no download. Your photo is never uploaded.
             </p>
           </div>
 
@@ -460,7 +484,7 @@ export const BackgroundRemoverView: React.FC = () => {
                   Select or drag & drop an image
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
-                  Supports PNG, JPEG, and WebP (portrait photos, products, logos).
+                  Supports PNG, JPEG, and WebP up to 4096px (portrait photos, products, logos).
                 </p>
               </div>
             ) : (
@@ -482,7 +506,7 @@ export const BackgroundRemoverView: React.FC = () => {
                         }`}
                       >
                         <Sparkles className="h-3.5 w-3.5" />
-                        <span>AI Model (ISNet · ~44MB first download)</span>
+                        <span>AI Model (ISNet · ~54MB first download)</span>
                       </button>
                       <button
                         type="button"
@@ -853,7 +877,7 @@ export const BackgroundRemoverView: React.FC = () => {
                                 type="button"
                                 onClick={() => {
                                   setBackdropMode('transparent');
-                                  setExportFormat('png');
+                                  if (exportFormat === 'jpeg') setExportFormat('png');
                                 }}
                                 className={`flex-1 py-2 px-2.5 rounded-lg border text-xs font-medium transition ${
                                   backdropMode === 'transparent'
@@ -861,14 +885,11 @@ export const BackgroundRemoverView: React.FC = () => {
                                     : 'border-slate-300 bg-white text-slate-700'
                                 }`}
                               >
-                                Transparent PNG
+                                Transparent
                               </button>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setBackdropMode('solid');
-                                  setExportFormat('jpeg');
-                                }}
+                                onClick={() => setBackdropMode('solid')}
                                 className={`flex-1 py-2 px-2.5 rounded-lg border text-xs font-medium transition ${
                                   backdropMode === 'solid'
                                     ? 'border-purple-600 bg-purple-50 text-purple-700 font-semibold'
@@ -879,10 +900,7 @@ export const BackgroundRemoverView: React.FC = () => {
                               </button>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setBackdropMode('bokeh');
-                                  setExportFormat('jpeg');
-                                }}
+                                onClick={() => setBackdropMode('bokeh')}
                                 className={`flex-1 py-2 px-2.5 rounded-lg border text-xs font-medium transition ${
                                   backdropMode === 'bokeh'
                                     ? 'border-purple-600 bg-purple-50 text-purple-700 font-semibold'
@@ -934,6 +952,40 @@ export const BackgroundRemoverView: React.FC = () => {
                           )}
                         </div>
 
+                        {/* Export format */}
+                        <div>
+                          <label className="text-xs font-semibold text-slate-600 block mb-1.5">
+                            Export Format:
+                          </label>
+                          <div className="flex gap-2 max-w-md">
+                            {(
+                              [
+                                { value: 'png', label: 'PNG (transparent)' },
+                                { value: 'webp', label: 'WebP (transparent)' },
+                                { value: 'jpeg', label: 'JPG (solid bg)' }
+                              ] as const
+                            ).map((f) => (
+                              <button
+                                key={f.value}
+                                type="button"
+                                onClick={() => {
+                                  setExportFormat(f.value);
+                                  if (f.value === 'jpeg' && backdropMode === 'transparent') {
+                                    setBackdropMode('solid');
+                                  }
+                                }}
+                                className={`flex-1 py-2 px-2.5 rounded-lg border text-xs font-medium transition ${
+                                  exportFormat === f.value
+                                    ? 'border-purple-600 bg-purple-50 text-purple-700 font-semibold'
+                                    : 'border-slate-300 bg-white text-slate-700'
+                                }`}
+                              >
+                                {f.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
                         {/* Download CTA */}
                         <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
                           <span className="text-xs text-slate-500">
@@ -975,7 +1027,7 @@ export const BackgroundRemoverView: React.FC = () => {
               How Background Removal Works Here
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Two engines run entirely in your browser. The AI option uses the ISNet segmentation model (quantized, about 44MB, downloaded once from the model CDN and cached) and usually handles hair and complex edges better. Smart Vision is an instant color-key that works best when the background is a fairly uniform color. Neither engine uploads your photo; if the AI model cannot load, the tool says so and uses Smart Vision instead of pretending otherwise.
+              Two engines run entirely in your browser. The AI option uses the ISNet segmentation model (quantized, about 54MB including its runtime, downloaded once from this site and cached by your browser) and usually handles hair and complex edges better. Smart Vision is an instant color-key that works best when the background is a fairly uniform color. Neither engine uploads your photo; if the AI model cannot load, the tool says so and uses Smart Vision instead of pretending otherwise.
             </p>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
