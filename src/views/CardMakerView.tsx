@@ -29,21 +29,21 @@ const PAGE: Record<CardMakerTab, { h1: string; title: string; description: strin
   wedding: {
     h1: 'Wedding Card Maker',
     title: 'Wedding Card Maker Online Free | ToolsCresta',
-    description: 'Make a wedding invitation card online free with 12 ready designs, your photo, editable names, date and venue, and download PNG, JPG or PDF — including a WhatsApp 1080x1920 size.',
+    description: 'Make a wedding invitation card online free with 18 ready designs, your photo, editable names, date and venue, and download PNG, JPG or PDF — including a WhatsApp 1080x1920 size.',
     intro: 'Pick from 12 wedding designs, add your photo and details, and download a print invitation or a WhatsApp-size card. Your typed details are never overwritten by a template.',
     canonicalPath: '/wedding-card-maker'
   },
   birthday: {
     h1: 'Birthday Card Maker',
     title: 'Birthday Card Maker Online Free | ToolsCresta',
-    description: 'Make a birthday invitation card online free with 12 ready designs, age and photo fields, editable party details, and download PNG, JPG or PDF — including a WhatsApp 1080x1920 size.',
+    description: 'Make a birthday invitation card online free with 18 ready designs, age and photo fields, editable party details, and download PNG, JPG or PDF — including a WhatsApp 1080x1920 size.',
     intro: 'Pick from 12 birthday designs, add the age and a photo, and download a print invitation or a WhatsApp-size card. Your typed details are never overwritten by a template.',
     canonicalPath: '/birthday-card-maker'
   },
   ai: {
     h1: 'AI Card Generator',
     title: 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta',
-    description: 'Design visiting, wedding and birthday cards from a prompt with free editable templates and 12 ready designs per card type. Optional Gemini design and Cloudflare AI backgrounds are rate-limited; export PNG, JPG and PDF.',
+    description: 'Design visiting, wedding and birthday cards from a prompt with free editable templates and 18 ready designs per card type. Optional Gemini design and Cloudflare AI backgrounds are rate-limited; export PNG, JPG and PDF.',
     intro: 'Describe your card and start from a free template, or use optional AI design and AI backgrounds when available. Every name, date and contact stays editable before you download.',
     canonicalPath: '/ai-card-generator'
   }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Download, Sparkles, WandSparkles, RefreshCcw, Image as ImageIcon, Palette, ShieldCheck, AlertCircle, CheckCircle2, CreditCard, Heart, Cake, Lock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { InviteLinkPanel } from '../components/InviteLinkPanel';
-import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, PROMPT_PLACEHOLDERS, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
+import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, PROMPT_PLACEHOLDERS, PROMPT_CHIPS, CARD_MOODS, applyCardMood, styleDirection, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
 const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
@@ -48,9 +48,19 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    if (!aiBusy && !aiImageBusy) { setAiSeconds(0); return; }
+    const started = Date.now();
+    const timer = window.setInterval(() => setAiSeconds(Math.floor((Date.now() - started) / 1000)), 500);
+    return () => window.clearInterval(timer);
+  }, [aiBusy, aiImageBusy]);
+
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileStatus, setTurnstileStatus] = useState('');
   const [activePanel, setActivePanel] = useState<'content'|'design'>('content');
+  const [designTouched, setDesignTouched] = useState(false);
+  const [aiSeconds, setAiSeconds] = useState(0);
+  const [activeMood, setActiveMood] = useState('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
   const widgetRef = useRef<HTMLDivElement>(null);
@@ -80,12 +90,31 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
   }, []);
 
   const selectKind = (next: CardKind) => {
-    setKind(next); setDraft(blankCard(next)); setPrompt(''); setPreviewError(''); setNotice(''); setAiImage(null);
+    setKind(next); setDraft(blankCard(next)); setPrompt(''); setPreviewError(''); setNotice(''); setAiImage(null); setDesignTouched(false); setActiveMood('');
   };
   const update = (field: keyof CardDraft, value: string) => {
     setDraft(prev => ({ ...prev, [field]: value }));
     setNotice('');
   };
+
+  // Style chips only add design-direction words and a matching ready
+  // design. They never add sample names, dates or contact details.
+  const applyChip = (chip: (typeof PROMPT_CHIPS)[CardKind][number]) => {
+    setPrompt(prev => {
+      if (prev.toLowerCase().includes(chip.text.toLowerCase())) return prev;
+      const joined = prev.trim() ? prev.trim().replace(/[.,;\s]+$/, '') + '. ' + chip.text : chip.text;
+      return joined.slice(0, 1500);
+    });
+    setDraft(prev => applyCardDesign(prev, chip.designId));
+    setDesignTouched(true); setActiveMood('');
+    setNotice('Style added: ' + chip.label + '. Now write your own name and details — nothing was pre-filled.');
+    setPreviewError('');
+  };
+  const applyMood = (moodId: string) => {
+    setDraft(prev => applyCardMood(prev, moodId));
+    setActiveMood(moodId); setDesignTouched(true);
+  };
+  const touchDesign = (next: CardDraft) => { setDraft(next); setDesignTouched(true); };
 
   useEffect(() => {
     let cancelled = false;
@@ -175,7 +204,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
     }
     // Never silently overwrite details the user typed: the template only
     // fills fields that are still empty (see mergeCardDraft).
-    const { draft: merged, keptUserContent } = mergeCardDraft(draft, draftFromPrompt(kind, prompt));
+    const { draft: merged, keptUserContent } = mergeCardDraft(draft, draftFromPrompt(kind, prompt), { preserveDesign: designTouched });
     setDraft(merged);
     setNotice((keptUserContent
       ? 'Template details were added to empty fields only — your entered details were kept. Use Reset first if you want to start over from the prompt.'
@@ -197,14 +226,14 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
     try {
       const response = await fetch(API_URL + '/api/cards/generate', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, prompt: prompt.trim(), token: freshToken }),
+        body: JSON.stringify({ kind, prompt: (prompt.trim() + '. ' + styleDirection(draft)).slice(0, 1500), token: freshToken }),
         signal: controller.signal
       });
       const json = await response.json().catch(() => null);
       if (!response.ok || !json?.success || !json?.design) {
         throw new Error(typeof json?.error === 'string' ? json.error : 'AI generation failed. Try again later.');
       }
-      const { draft: merged, keptUserContent } = mergeCardDraft(draft, sanitizeCardDraft(json.design,kind));
+      const { draft: merged, keptUserContent } = mergeCardDraft(draft, sanitizeCardDraft(json.design,kind), { preserveDesign: designTouched });
       setDraft(merged);
       setNotice(keptUserContent
         ? 'Gemini suggested the design. Your entered details were kept; suggestions filled empty fields only. Review all details before sharing or printing.'
@@ -212,7 +241,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
       setActivePanel('content');
     } catch (err) {
       setPreviewError(err instanceof Error && err.name === 'AbortError'
-        ? 'Gemini request timed out. Please try again with a shorter prompt.'
+        ? 'Gemini request timed out. Try again with a shorter prompt, or use Create Free Template — it always works.'
         : err instanceof Error ? err.message : 'AI service unavailable. Use local templates instead.');
     } finally {
       tokenRequestInFlight.current = false;
@@ -237,7 +266,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
       const response = await fetch(API_URL + '/api/cards/generate-background', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, prompt: prompt.trim(), token: freshToken }),
+        body: JSON.stringify({ kind, prompt: (prompt.trim() + '. ' + styleDirection(draft)).slice(0, 1500), token: freshToken }),
         signal: controller.signal,
       });
       const result = await response.json().catch(() => null);
@@ -265,7 +294,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
       setNotice('Cloudflare AI background added below editable text. Preview and PNG, JPG, PDF downloads now include it.');
     } catch (err) {
       setPreviewError(err instanceof Error && err.name === 'AbortError'
-        ? 'Cloudflare AI background timed out. Please try again.'
+        ? 'Cloudflare AI background timed out. Try again, or use Create Free Template — it always works.'
         : err instanceof Error ? err.message : 'Background generation failed. Use the free local template.');
     } finally {
       tokenRequestInFlight.current = false;
@@ -334,7 +363,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
       {!embedded && <>
       <div className="flex items-center gap-2 text-blue-700 text-xs font-bold tracking-wide uppercase"><Sparkles className="w-4 h-4"/> ToolsCresta Card Maker</div>
       <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">{title}</h1>
-      <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">Create printable visiting cards, wedding invitations and birthday invitations. Pick from 12 ready designs per card type, design with free local templates, or use optional Gemini editable design and Cloudflare AI artwork backgrounds. Exact names and contacts remain editable before export.</p>
+      <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">Create printable visiting cards, wedding invitations and birthday invitations. Pick from 18 ready designs per card type, design with free local templates, or use optional Gemini editable design and Cloudflare AI artwork backgrounds. Exact names and contacts remain editable before export.</p>
       </>}
 
       {(aiMode || !embedded) && <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist" aria-label="Card type for AI design">
@@ -357,6 +386,16 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
               <span className="text-xs text-slate-500">{prompt.length}/1500 characters</span>
               <span className="text-xs text-slate-500">Starts empty — write your own names and details.</span>
             </div>
+            <div>
+              <p className="text-xs font-bold text-slate-700 mb-2">Style ideas — tap to add design direction (no sample names)</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Style suggestion chips">
+                {PROMPT_CHIPS[kind].map(chip => <button type="button" key={chip.label} onClick={() => applyChip(chip)}
+                  aria-pressed={prompt.toLowerCase().includes(chip.text.toLowerCase())}
+                  className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition ${prompt.toLowerCase().includes(chip.text.toLowerCase()) ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-300 bg-white text-slate-700 hover:border-blue-400 hover:text-blue-700'}`}>
+                  {chip.label}
+                </button>)}
+              </div>
+            </div>
             <div className="flex flex-wrap gap-3">
               <button type="button" onClick={createTemplate} className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-400">
                 Create Free Template
@@ -373,20 +412,30 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
                 <ImageIcon className="w-4 h-4"/>{aiImageBusy?'Creating background…':'Cloudflare AI Background'}
               </button>
             </div>
-            <p className="text-xs text-slate-600">Free Template runs in your browser with no limit. Gemini Editable Design and Cloudflare AI Background are optional, need anti-bot verification each time, and are rate-limited (provider free quotas apply) — if a limit is reached, the free template and all 12 designs still work. Card text stays editable and downloadable.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs leading-relaxed">
+              <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-emerald-900"><strong className="block text-emerald-800">Free Template — always works</strong>Runs in your browser, unlimited, no verification, no sign-up. All 18 designs per card type.</div>
+              <div className="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-indigo-900"><strong className="block text-indigo-800">Gemini Editable Design — optional AI</strong>Suggests an editable design from your prompt. Needs anti-bot verification each time; rate-limited to 5 per minute and 20 per hour per connection.</div>
+              <div className="rounded-xl bg-violet-50 border border-violet-200 p-3 text-violet-900"><strong className="block text-violet-800">Cloudflare AI Background — optional AI</strong>Generates decorative artwork only; your text stays editable on top. Same verification and rate limits.</div>
+            </div>
+            <p className="text-xs text-slate-600">If an AI limit is reached or a request fails, nothing is lost — Create Free Template and every design keep working, and your typed details are never overwritten.</p>
+            {(aiBusy || aiImageBusy) && <div role="status" className="rounded-xl bg-blue-50 border border-blue-200 p-3 text-sm text-blue-900">
+              <span className="inline-block h-3.5 w-3.5 mr-2 animate-spin rounded-full border-2 border-blue-300 border-t-blue-700 align-[-2px]" />
+              {aiBusy ? 'Gemini is designing your card' : 'Cloudflare AI is creating your background'}… {aiSeconds}s elapsed. This usually takes under a minute; your card and details stay as they are meanwhile.
+              <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-blue-100"><span className="block h-full rounded-full bg-blue-600 transition-all" style={{ width: Math.min(92, 8 + aiSeconds * 2) + '%' }} /></span>
+            </div>}
             {(AI_READY||BACKGROUND_READY)?<div className="space-y-2"><div ref={widgetRef}/><p className="text-xs text-slate-500">{turnstileStatus||'Complete anti-bot verification before using an AI option.'}</p></div>
             :<p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 border border-amber-200">
               <Lock className="inline w-3.5 h-3.5 mr-1"/> AI services are not connected yet. You can still create, edit and download cards using local templates.
             </p>}
             {notice&&<p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800 flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5"/>{notice}</p>}
-            {previewError&&<p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800 flex gap-2"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5"/>{previewError}</p>}
+            {previewError&&<div role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800 flex gap-2"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5"/><span>{previewError} <button type="button" onClick={createTemplate} className="font-bold underline underline-offset-2">Use the free template instead</button></span></div>}
           </section>
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
             <input ref={uploadRef} type="file" accept="image/png,image/jpeg" className="hidden" aria-label="Upload logo or photo" onChange={e=>{const file=e.target.files?.[0];if(file)void handleLogo(file);e.target.value='';}}/>
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg font-bold text-slate-900">Customize your design</h2>
-              <button type="button" onClick={()=>setDraft(blankCard(kind))} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-900"><RefreshCcw className="w-3 h-3"/> Reset</button>
+              <button type="button" onClick={()=>{setDraft(blankCard(kind));setDesignTouched(false);setActiveMood('');}} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-900"><RefreshCcw className="w-3 h-3"/> Reset</button>
             </div>
             <div className="flex gap-2">
               <button type="button" onClick={()=>setActivePanel('content')} aria-pressed={activePanel==='content'} className={`rounded-lg px-4 py-2 text-sm font-semibold ${activePanel==='content'?'bg-slate-900 text-white':'bg-slate-100 text-slate-600'}`}>Content</button>
@@ -407,10 +456,25 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
               </div>}
             </div>:<div className="space-y-4">
               <div>
-                <p className="text-xs font-bold text-slate-700 mb-2">Design gallery — 12 {kind} designs</p>
+                <p className="text-xs font-bold text-slate-700 mb-2">Mood — layout, font and colours in one tap</p>
+                <div className="grid grid-cols-3 gap-2" role="group" aria-label="Card mood">
+                  {CARD_MOODS.map(mood => { const pal = PALETTES[mood.palette]; return <button type="button" key={mood.id}
+                    aria-pressed={activeMood===mood.id} onClick={() => applyMood(mood.id)}
+                    className={`rounded-xl border p-1.5 text-left text-[11px] font-semibold ${activeMood===mood.id?'border-blue-600 ring-2 ring-blue-200':'border-slate-200 hover:border-blue-300'}`}>
+                    <span className="relative block h-12 overflow-hidden rounded-lg" style={{backgroundColor:pal.background}}>
+                      <span className="absolute -right-2 -top-2 h-8 w-8 rounded-full opacity-70" style={{backgroundColor:pal.accent}}/>
+                      <span className="absolute left-2 top-2 text-sm leading-none" style={{color:pal.primary, fontFamily: mood.font==='serif'||mood.font==='display' ? 'Georgia, serif' : mood.font==='rounded' ? '"Comic Sans MS", Arial, sans-serif' : 'Arial, sans-serif'}}>Aa</span>
+                      <span className="absolute bottom-2 left-2 h-1 w-10 rounded" style={{backgroundColor:pal.accent}}/>
+                    </span>
+                    <span className="mt-1 block leading-tight text-slate-700">{mood.label}</span>
+                  </button>; })}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-700 mb-2">Design gallery — 18 {kind} designs</p>
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">{CARD_DESIGNS[kind].map(designOption=><button type="button" key={designOption.id}
                   aria-pressed={draft.designId===designOption.id}
-                  onClick={()=>setDraft(prev=>applyCardDesign(prev, designOption.id))}
+                  onClick={()=>{touchDesign(applyCardDesign(draft, designOption.id));setActiveMood('');}}
                   className={`rounded-xl border p-1.5 text-left text-[11px] font-semibold ${draft.designId===designOption.id?'border-blue-600 ring-2 ring-blue-200':'border-slate-200 hover:border-blue-300'}`}>
                   <span className="relative block h-14 overflow-hidden rounded-lg" style={{backgroundColor:designOption.background}}>
                     <span className="absolute -right-3 -top-3 h-10 w-10 rounded-full opacity-70" style={{backgroundColor:designOption.accent}}/>
@@ -421,15 +485,43 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
                   <span className="mt-1 block leading-tight text-slate-700">{designOption.label}</span>
                 </button>)}</div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{PALETTES.map((palette)=><button type="button" key={palette.label}
-                onClick={()=>setDraft(prev=>({...prev,primary:palette.primary,accent:palette.accent,background:palette.background}))}
+              <p className="text-xs font-bold text-slate-700">Colour palette</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{PALETTES.map((palette)=><button type="button" key={palette.label} aria-pressed={draft.primary===palette.primary&&draft.accent===palette.accent&&draft.background===palette.background}
+                onClick={()=>touchDesign({...draft,primary:palette.primary,accent:palette.accent,background:palette.background})}
                 className="rounded-xl border border-slate-200 p-2 text-left text-xs font-medium hover:border-blue-400">
                 <span className="mb-1 flex gap-0.5 overflow-hidden rounded-lg h-9">{[palette.background,palette.primary,palette.accent].map(c=><span key={c} className="flex-1" style={{backgroundColor:c}}/>)}</span>{palette.label}
               </button>)}</div>
               <div className="grid grid-cols-3 gap-2">{([['primary','Main text'],['accent','Accent'],['background','Paper']] as const).map(([key,label])=><label key={key} className="text-xs font-semibold text-slate-700 flex flex-col gap-1">{label}<input aria-label={label+' color'} type="color" value={draft[key]} onChange={e=>update(key,e.target.value)} className="w-full h-10 cursor-pointer"/></label>)}</div>
-              <div className="grid grid-cols-2 gap-3">
-                <label className="text-xs font-bold text-slate-700">Style<select value={draft.style} onChange={e=>update('style',e.target.value as CardStyle)} className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5 text-sm font-normal"><option value="modern">Modern</option><option value="classic">Classic</option><option value="floral">Floral</option><option value="playful">Playful</option><option value="arch">Arch</option><option value="botanical">Botanical</option><option value="confetti">Confetti</option><option value="geometric">Geometric</option><option value="minimal">Minimal</option><option value="luxe">Luxe</option></select></label>
-                <label className="text-xs font-bold text-slate-700">Font<select value={draft.font} onChange={e=>update('font',e.target.value as CardFont)} className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5 text-sm font-normal"><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="display">Display</option><option value="rounded">Rounded</option><option value="mono">Mono</option></select></label>
+              <div>
+                <p className="text-xs font-bold text-slate-700 mb-2">Layout style</p>
+                <div className="grid grid-cols-5 gap-2" role="group" aria-label="Layout style">
+                  {([['modern','Modern'],['classic','Classic'],['floral','Floral'],['playful','Playful'],['arch','Arch'],['botanical','Botanical'],['confetti','Confetti'],['geometric','Geometric'],['minimal','Minimal'],['luxe','Luxe']] as [CardStyle,string][]).map(([value,label]) => <button type="button" key={value}
+                    aria-pressed={draft.style===value} onClick={()=>touchDesign({...draft,style:value})}
+                    className={`rounded-xl border p-1.5 text-[11px] font-semibold ${draft.style===value?'border-blue-600 ring-2 ring-blue-200':'border-slate-200 hover:border-blue-300'}`}>
+                    <span className="relative block h-10 overflow-hidden rounded-lg" style={{backgroundColor:draft.background}}>
+                      {value==='arch' ? <span className="absolute left-1/2 top-1.5 h-9 w-6 -translate-x-1/2 rounded-t-full opacity-60" style={{backgroundColor:draft.accent}}/>
+                      : value==='luxe' ? <span className="absolute inset-1.5 rounded border-2" style={{borderColor:draft.accent}}/>
+                      : value==='minimal' ? <span className="absolute left-1/2 top-1/2 h-1 w-8 -translate-x-1/2 rounded" style={{backgroundColor:draft.accent}}/>
+                      : value==='geometric' ? <span className="absolute -left-2 -top-2 h-8 w-8 rotate-45 opacity-60" style={{backgroundColor:draft.primary}}/>
+                      : value==='confetti' || value==='playful' ? <><span className="absolute left-2 top-2 h-2 w-2 rounded-full" style={{backgroundColor:draft.accent}}/><span className="absolute right-2 top-4 h-2 w-3 rotate-12" style={{backgroundColor:draft.primary}}/><span className="absolute bottom-2 left-4 h-2 w-2 rounded-full" style={{backgroundColor:draft.primary}}/></>
+                      : value==='floral' || value==='botanical' ? <><span className="absolute left-1.5 top-1.5 h-4 w-2.5 rotate-[-30deg] rounded-full opacity-70" style={{backgroundColor:draft.accent}}/><span className="absolute right-1.5 bottom-1.5 h-4 w-2.5 rotate-[30deg] rounded-full opacity-70" style={{backgroundColor:draft.accent}}/></>
+                      : <span className="absolute -right-3 -top-3 h-9 w-9 rounded-full opacity-50" style={{backgroundColor:draft.accent}}/>}
+                      <span className="absolute left-1/2 top-1/2 h-1 w-7 -translate-x-1/2 -translate-y-1/2 rounded opacity-80" style={{backgroundColor:draft.primary}}/>
+                    </span>
+                    <span className="mt-1 block leading-tight text-slate-700">{label}</span>
+                  </button>)}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-700 mb-2">Font style</p>
+                <div className="grid grid-cols-5 gap-2" role="group" aria-label="Font style">
+                  {([['sans','Sans','Arial, sans-serif'],['serif','Serif','Georgia, serif'],['display','Display','"Playfair Display", Georgia, serif'],['rounded','Rounded','"Comic Sans MS", Arial, sans-serif'],['mono','Mono','"Courier New", monospace']] as [CardFont,string,string][]).map(([value,label,family]) => <button type="button" key={value}
+                    aria-pressed={draft.font===value} onClick={()=>touchDesign({...draft,font:value})}
+                    className={`rounded-xl border p-2 text-[11px] font-semibold ${draft.font===value?'border-blue-600 ring-2 ring-blue-200':'border-slate-200 hover:border-blue-300'}`}>
+                    <span className="block text-xl leading-none text-slate-900" style={{fontFamily:family}}>Aa</span>
+                    <span className="mt-1 block leading-tight text-slate-700">{label}</span>
+                  </button>)}
+                </div>
               </div>
               <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>uploadRef.current?.click()} className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700"><ImageIcon className="w-4 h-4"/> Add logo/photo</button>
                 {draft.imageData&&<button type="button" onClick={()=>update('imageData','')} className="text-sm font-semibold text-red-700">Remove logo/photo</button>}

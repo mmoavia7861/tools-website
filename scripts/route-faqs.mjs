@@ -213,7 +213,7 @@ export const routeFaqs = {
     },
     {
       q: 'What kinds of cards can I make?',
-      a: 'Visiting, wedding and birthday cards, from 12 ready designs per card type, free templates and guided prompts.'
+      a: 'Visiting, wedding and birthday cards, from 18 ready designs per card type, free templates and guided prompts.'
     },
     {
       q: 'What format can I download my card in?',
@@ -281,7 +281,7 @@ export const routeFaqs = {
     },
     {
       q: 'How do I make a birthday invitation card online?',
-      a: 'Select one of 12 designs, enter the name, age, date and venue, add a photo if you like, preview the card, then export it as JPG, PNG or PDF. The core tool is available without a subscription.'
+      a: 'Select one of 18 designs, enter the name, age, date and venue, add a photo if you like, preview the card, then export it as JPG, PNG or PDF. The core tool is available without a subscription.'
     },
     {
       q: 'Can I make an animated birthday invitation link?',

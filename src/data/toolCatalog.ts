@@ -22,7 +22,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },
   { id: 'visiting-card-generator', title: 'Visiting Card Maker', description: 'One Card Maker: business cards with front/back, QR and 300 DPI print export.', path: '/visiting-card-generator' },
-  { id: 'ai-card-generator', title: 'AI Card Generator', description: 'Design cards from a prompt with 12 ready designs per type and optional AI.', path: '/ai-card-generator' },
+  { id: 'ai-card-generator', title: 'AI Card Generator', description: 'Design cards from a prompt with 18 ready designs per type and optional AI.', path: '/ai-card-generator' },
   { id: 'wedding-card-maker', title: 'Wedding Card Maker', description: '12 wedding designs, photo, WhatsApp and print invitation export.', path: '/wedding-card-maker' },
   { id: 'birthday-card-maker', title: 'Birthday Card Maker', description: '12 birthday designs with age and photo, WhatsApp and print export.', path: '/birthday-card-maker' },
   { id: 'compress-video', title: 'Video Compressor', description: 'Compress supported videos locally in the browser.', path: '/compress-video' },
