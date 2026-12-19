@@ -131,7 +131,7 @@ export const routeFaqs = {
     },
     {
       q: 'What can I change in a PDF?',
-      a: 'Upload a PDF to arrange pages, add text and signature annotations, and preview your edits before downloading the edited document.'
+      a: 'Upload a PDF to reorder, rotate, duplicate, delete or add blank pages; add text, signatures, images, highlights, stamps, a watermark and page numbers; fill in form fields; and undo or redo changes before downloading the edited document.'
     },
     {
       q: 'Can I preview my edits before downloading?',
@@ -148,6 +148,14 @@ export const routeFaqs = {
     {
       q: 'How do I sign a PDF online?',
       a: 'Upload the PDF, add your signature as an annotation, preview the page, then download the signed document. You can also add text annotations for notes and labels.'
+    },
+    {
+      q: 'Can I add Urdu text or emoji to a PDF?',
+      a: 'Yes. Latin text is added as selectable text. Urdu, Arabic, emoji and other scripts the PDF standard fonts cannot encode are placed as a crisp image instead, so they render correctly in the exported PDF.'
+    },
+    {
+      q: 'Can I edit a password-protected PDF?',
+      a: 'No. Remove the password in your PDF reader first, then upload the unlocked file. ToolsCresta never asks for your PDF password, and files up to 25 MB are processed in your browser.'
     }
   ],
   '/background-remover/': [

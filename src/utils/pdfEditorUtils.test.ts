@@ -6,7 +6,10 @@ import {
   reorderArray,
   normalizeRotation,
   createDefaultTextElement,
-  createSignatureElement
+  createSignatureElement,
+  isWinAnsiEncodable,
+  wrapTextLines,
+  sanitizeExportFilename
 } from './pdfEditorUtils.ts';
 
 test('reorderArray moves items correctly without modifying original', () => {
@@ -74,4 +77,24 @@ test('createDefaultTextElement and createSignatureElement produce valid objects'
   assert.equal(sigEl.type, 'signature');
   assert.equal(sigEl.imageDataUrl, 'data:image/png;base64,abc');
   assert.equal(sigEl.pageIndex, 1);
+});
+
+test('isWinAnsiEncodable accepts Latin/punctuation and rejects Urdu/emoji', () => {
+  assert.equal(isWinAnsiEncodable('Hello Moavia — “quoted” €50 • café'), true);
+  assert.equal(isWinAnsiEncodable('السلام علیکم'), false);
+  assert.equal(isWinAnsiEncodable('Party 🎉'), false);
+  assert.equal(isWinAnsiEncodable(''), true);
+});
+
+test('wrapTextLines wraps to width, keeps newlines, breaks long words', () => {
+  const measure = (value: string) => value.length * 10;
+  assert.deepEqual(wrapTextLines('one two three', 70, measure), ['one two', 'three']);
+  assert.deepEqual(wrapTextLines('a\n\nb', 100, measure), ['a', '', 'b']);
+  assert.deepEqual(wrapTextLines('abcdefghij', 30, measure), ['abc', 'def', 'ghi', 'j']);
+});
+
+test('sanitizeExportFilename strips path and illegal characters', () => {
+  assert.equal(sanitizeExportFilename('my/file:name?.pdf'), 'my-file-name');
+  assert.equal(sanitizeExportFilename('   '), 'edited-document');
+  assert.equal(sanitizeExportFilename('Report 2026'), 'Report 2026');
 });

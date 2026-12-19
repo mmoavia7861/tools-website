@@ -97,3 +97,53 @@ test('editExistingPdf rejects unknown native fields instead of silently ignoring
     /Could not edit PDF form fields/
   );
 });
+
+test('editExistingPdf inserts blank pages at the requested position', async () => {
+  const samplePdf = await createSamplePdf();
+  const result = await editExistingPdf(samplePdf, {
+    pageStates: [
+      { originalIndex: 0, rotation: 0 },
+      { originalIndex: -1, rotation: 0, width: 612, height: 792 },
+      { originalIndex: 1, rotation: 0 }
+    ],
+    annotations: [
+      { id: 'note', type: 'text', pageIndex: 1, x: 0.1, y: 0.1, width: 0.5, height: 0.06, text: 'On the blank page', fontSize: 16 }
+    ]
+  });
+  const output = await PDFDocument.load(result);
+  assert.equal(output.getPageCount(), 3);
+  assert.equal(Math.round(output.getPage(1).getSize().width), 612);
+  assert.equal(Math.round(output.getPage(1).getSize().height), 792);
+});
+
+test('editExistingPdf wraps long text and survives watermark/page numbers on rotated pages', async () => {
+  const samplePdf = await createSamplePdf();
+  for (const rotation of [0, 90, 180, 270]) {
+    const result = await editExistingPdf(samplePdf, {
+      pageStates: [{ originalIndex: 0, rotation }],
+      annotations: [
+        { id: 'long', type: 'text', pageIndex: 0, x: 0.1, y: 0.1, width: 0.3, height: 0.06,
+          text: 'This is a very long line of text that must wrap inside its box instead of running off the page edge',
+          fontSize: 14 }
+      ],
+      watermarkText: 'CONFIDENTIAL',
+      addPageNumbers: true
+    });
+    const output = await PDFDocument.load(result);
+    assert.equal(output.getPageCount(), 1);
+    assert.equal(output.getPage(0).getRotation().angle, rotation);
+  }
+});
+
+test('editExistingPdf rejects non-WinAnsi text with a clear message instead of a raw encoding error', async () => {
+  const samplePdf = await createSamplePdf();
+  await assert.rejects(
+    () => editExistingPdf(samplePdf, {
+      pageStates: [{ originalIndex: 0, rotation: 0 }],
+      annotations: [
+        { id: 'urdu', type: 'text', pageIndex: 0, x: 0.1, y: 0.1, width: 0.5, height: 0.06, text: 'السلام علیکم', fontSize: 16 }
+      ]
+    }),
+    /cannot encode/
+  );
+});

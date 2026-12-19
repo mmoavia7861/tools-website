@@ -158,3 +158,69 @@ export function createSignatureElement(
     imageDataUrl
   };
 }
+
+/**
+ * pdf-lib standard fonts use WinAnsi encoding. Text outside that set
+ * (Urdu, Arabic, Chinese, emoji, ...) cannot be drawn as selectable text
+ * with those fonts and makes pdf-lib throw "WinAnsi cannot encode ...".
+ * The editor renders such text to a crisp image instead, so the script
+ * shapes correctly in the exported PDF.
+ */
+const WIN_ANSI_EXTRA = new Set([
+  0x20ac, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030,
+  0x0160, 0x2039, 0x0152, 0x017d, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022,
+  0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0x017e, 0x0178
+]);
+
+export function isWinAnsiEncodable(text: string): boolean {
+  for (const ch of text) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code === 0x0a || code === 0x0d || code === 0x09) continue;
+    if (code >= 0x20 && code <= 0x7e) continue;
+    if (code >= 0xa0 && code <= 0xff) continue;
+    if (WIN_ANSI_EXTRA.has(code)) continue;
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Wrap text to a maximum width using a caller-supplied measure function
+ * (font.widthOfTextAtSize in the exporter). Explicit newlines are kept,
+ * and single words longer than the box are broken by character so text
+ * never runs off the page.
+ */
+export function wrapTextLines(
+  text: string,
+  maxWidth: number,
+  measure: (value: string) => number
+): string[] {
+  if (maxWidth <= 0) return text.split('\n');
+  const lines: string[] = [];
+  for (const paragraph of text.split('\n')) {
+    if (!paragraph.trim()) { lines.push(''); continue; }
+    let current = '';
+    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (measure(candidate) <= maxWidth) { current = candidate; continue; }
+      if (current) lines.push(current);
+      if (measure(word) <= maxWidth) { current = word; continue; }
+      // Break an over-long word by character.
+      let chunk = '';
+      for (const ch of word) {
+        if (chunk && measure(chunk + ch) > maxWidth) { lines.push(chunk); chunk = ch; }
+        else chunk += ch;
+      }
+      current = chunk;
+    }
+    if (current) lines.push(current);
+  }
+  return lines.length ? lines : [''];
+}
+
+/** Make a user-typed export filename safe for every filesystem. */
+export function sanitizeExportFilename(name: string): string {
+  const clean = name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '-')
+    .replace(/\s+/g, ' ').replace(/^[.\-\s]+|[.\-\s]+$/g, '').slice(0, 120).trim();
+  return clean || 'edited-document';
+}

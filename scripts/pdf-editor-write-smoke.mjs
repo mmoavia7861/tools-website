@@ -32,6 +32,8 @@ try {
   page.on('pageerror', error => javascriptErrors.push(error.message));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: /Free PDF Editor & Signer/i }).waitFor();
+  const essentialOnly = page.getByRole('button', { name: 'Essential Only' });
+  if (await essentialOnly.isVisible().catch(() => false)) await essentialOnly.click();
 
   const document = await PDFDocument.create();
   const sample = document.addPage([500, 700]);
@@ -60,6 +62,21 @@ try {
   await page.getByRole('button', { name: 'Done', exact: true }).click();
   assert.ok(await page.getByTestId('pdf-editor-page').getByText('Placed second line').isVisible(), 'Click-to-write words should appear');
 
+  // Urdu/emoji text must export (placed as a crisp image), not fail.
+  await addText.click();
+  await editor.waitFor();
+  await editor.fill('السلام علیکم 🎉');
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+
+  // Blank page insertion + undo/redo.
+  await page.getByRole('button', { name: 'Add Blank Page' }).click();
+  await page.getByText('Editing Page 2 of 2').waitFor();
+  await page.waitForTimeout(900); // let the debounced history snapshot land
+  await page.getByRole('button', { name: /Undo/ }).click();
+  await page.getByText('Editing Page 1 of 1').waitFor();
+  await page.getByRole('button', { name: /Redo/ }).click();
+  await page.getByText('Editing Page 2 of 2').waitFor();
+
   await page.getByRole('button', { name: /Save & Export PDF/i }).click();
   await page.getByText('Edited PDF Ready for Download!').waitFor({ timeout: 20000 });
   const downloadPromise = page.waitForEvent('download', { timeout: 20000 });
@@ -71,9 +88,18 @@ try {
   const bytes = readFileSync(savedPath);
   assert.equal(bytes.toString('ascii', 0, 5), '%PDF-', 'Must download a real PDF file');
   const result = await PDFDocument.load(bytes);
-  assert.equal(result.getPageCount(), 1);
+  assert.equal(result.getPageCount(), 2, 'Original page plus inserted blank page');
   assert.equal(javascriptErrors.length, 0, 'Unexpected JS errors: ' + javascriptErrors.join(' | '));
-  console.log('PASS: upload PDF, Add Text, type, Write Anywhere, export, download valid edited PDF');
+  // Zero-page PDF gets a clear error, not a broken editor.
+  await page.getByRole('button', { name: 'Close PDF' }).click();
+  const zeroDoc = await PDFDocument.create();
+  const zeroBytes = await zeroDoc.save({ addDefaultPage: false });
+  await page.locator('input[type="file"][accept*="application/pdf"]').setInputFiles({
+    name: 'zero.pdf', mimeType: 'application/pdf', buffer: Buffer.from(zeroBytes)
+  });
+  await page.getByText(/has no pages/).waitFor();
+
+  console.log('PASS: upload PDF, Add Text, Write Anywhere, Urdu text, blank page, undo/redo, export, download valid edited PDF, zero-page error');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');
