@@ -97,6 +97,8 @@ export const PDFEditorView: React.FC = () => {
   // Processing & Export
   const [isProcessing, setIsProcessing] = useState(false);
   const [editedPdfBytes, setEditedPdfBytes] = useState<Uint8Array | null>(null);
+  const [editedWordBlob, setEditedWordBlob] = useState<Blob | null>(null);
+  const [isExportingWord, setIsExportingWord] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
   const [historyCounts, setHistoryCounts] = useState({ undo: 0, redo: 0 });
@@ -838,46 +840,76 @@ export const PDFEditorView: React.FC = () => {
     return canvas.toDataURL('image/png');
   };
 
+  // Bake the current edits into PDF bytes (shared by PDF and Word export).
+  const buildEditedPdfBytes = async (): Promise<Uint8Array> => {
+    if (!sourcePdfBytes || pages.length === 0) throw new Error('Open a PDF first.');
+    const pageStates: PageEditState[] = pages.map((p) => ({
+      originalIndex: p.originalIndex,
+      rotation: p.rotation,
+      width: p.width,
+      height: p.height
+    }));
+    const exportAnnotations = annotations
+      .filter(ann => ann.type !== 'text' || (ann.text && ann.text.trim() !== ''))
+      .map(ann => ann.type === 'text' && ann.text && !isWinAnsiEncodable(ann.text)
+        ? renderTextElementToPng(ann)
+        : ann);
+    const watermarkNeedsImage = watermarkText.trim() !== '' && !isWinAnsiEncodable(watermarkText);
+    return editExistingPdf(sourcePdfBytes, {
+      pageStates,
+      annotations: exportAnnotations,
+      watermarkText: watermarkNeedsImage ? '' : watermarkText,
+      watermarkImageDataUrl: watermarkNeedsImage ? renderWatermarkToPng(watermarkText.trim()) : '',
+      watermarkOpacity,
+      addPageNumbers,
+      pageNumberPosition,
+      textFieldUpdates: nativeFieldChanges
+    });
+  };
+
   // Export PDF
   const handleExportEditedPdf = async () => {
     if (!sourcePdfBytes || pages.length === 0) return;
-
     setIsProcessing(true);
     setErrorMessage(null);
     setEditedPdfBytes(null);
-
     try {
-      const pageStates: PageEditState[] = pages.map((p) => ({
-        originalIndex: p.originalIndex,
-        rotation: p.rotation,
-        width: p.width,
-        height: p.height
-      }));
-
-      const exportAnnotations = annotations
-        .filter(ann => ann.type !== 'text' || (ann.text && ann.text.trim() !== ''))
-        .map(ann => ann.type === 'text' && ann.text && !isWinAnsiEncodable(ann.text)
-          ? renderTextElementToPng(ann)
-          : ann);
-      const watermarkNeedsImage = watermarkText.trim() !== '' && !isWinAnsiEncodable(watermarkText);
-
-      const resultBytes = await editExistingPdf(sourcePdfBytes, {
-        pageStates,
-        annotations: exportAnnotations,
-        watermarkText: watermarkNeedsImage ? '' : watermarkText,
-        watermarkImageDataUrl: watermarkNeedsImage ? renderWatermarkToPng(watermarkText.trim()) : '',
-        watermarkOpacity,
-        addPageNumbers,
-        pageNumberPosition,
-        textFieldUpdates: nativeFieldChanges
-      });
-
-      setEditedPdfBytes(resultBytes);
+      setEditedPdfBytes(await buildEditedPdfBytes());
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : 'Failed to apply PDF edits.');
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  // Export as Word: bake edits first, then extract the edited document's
+  // selectable text into an editable .docx with the shared PDF to Word logic.
+  const handleExportWord = async () => {
+    if (!sourcePdfBytes || pages.length === 0) return;
+    setIsExportingWord(true);
+    setErrorMessage(null);
+    setEditedWordBlob(null);
+    try {
+      const editedBytes = await buildEditedPdfBytes();
+      const { convertPdfBytesToDocxBlob } = await import('../utils/pdfToWord');
+      setEditedWordBlob(await convertPdfBytesToDocxBlob(editedBytes));
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Failed to export as Word.');
+    } finally {
+      setIsExportingWord(false);
+    }
+  };
+
+  const handleDownloadWord = () => {
+    if (!editedWordBlob) return;
+    const url = URL.createObjectURL(editedWordBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${sanitizeExportFilename(outputFileName)}.docx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   };
 
   const handleDownload = () => {
@@ -908,6 +940,7 @@ export const PDFEditorView: React.FC = () => {
     setAnnotations([]);
     setSelectedElementId(null);
     setEditedPdfBytes(null);
+    setEditedWordBlob(null);
     setErrorMessage(null);
     setNoticeMessage(null);
     undoStackRef.current = [];
@@ -1833,6 +1866,48 @@ export const PDFEditorView: React.FC = () => {
                         </>
                       )}
                     </button>
+
+                    {/* Export as Word */}
+                    <button
+                      type="button"
+                      disabled={isExportingWord || isProcessing || pages.length === 0}
+                      onClick={handleExportWord}
+                      className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-blue-600 bg-white py-3 px-6 font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-50 transition"
+                    >
+                      {isExportingWord ? (
+                        <>
+                          <div className="h-4 w-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                          <span>Preparing Word Document...</span>
+                        </>
+                      ) : (
+                        <>
+                          <FileText className="h-4 w-4" />
+                          <span>Export as Word (.docx)</span>
+                        </>
+                      )}
+                    </button>
+                    <p className="text-[11px] leading-relaxed text-slate-500">
+                      Word export carries the edited document's selectable text (including added text, stamps and dates) as editable paragraphs. Exact layout, images, highlights and margin lines do not carry over, and scanned PDFs need OCR, so they cannot be read as Word text.
+                    </p>
+                    {editedWordBlob && (
+                      <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-3 animate-in fade-in">
+                        <div className="flex items-center gap-2 text-emerald-800 text-xs font-bold">
+                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          <span>Word Document Ready for Download!</span>
+                        </div>
+                        <p className="text-xs text-emerald-700">
+                          Export Size: <strong>{formatBytes(editedWordBlob.size)}</strong>
+                        </p>
+                        <button
+                          type="button"
+                          onClick={handleDownloadWord}
+                          className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 px-4 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition"
+                        >
+                          <Download className="h-4 w-4" />
+                          <span>Download {sanitizeExportFilename(outputFileName)}.docx</span>
+                        </button>
+                      </div>
+                    )}
 
                     {/* Download Ready Box */}
                     {editedPdfBytes && (
