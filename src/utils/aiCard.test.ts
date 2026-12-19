@@ -60,3 +60,34 @@ test('template merge never overwrites details the user typed', () => {
   assert.equal(fresh.draft.headline, suggested.headline);
   assert.equal(fresh.draft.primary, suggested.primary);
 });
+
+test('every card type has twelve ready designs that apply without touching content', async () => {
+  const { CARD_DESIGNS, applyCardDesign } = await import('./aiCard');
+  for (const kind of ['visiting', 'wedding', 'birthday'] as const) {
+    assert.equal(CARD_DESIGNS[kind].length, 12);
+    const ids = new Set(CARD_DESIGNS[kind].map(d => d.id));
+    assert.equal(ids.size, 12);
+    const current = { ...blankCard(kind), headline: 'Keep Me' };
+    const applied = applyCardDesign(current, CARD_DESIGNS[kind][5].id);
+    assert.equal(applied.headline, 'Keep Me');
+    assert.equal(applied.designId, CARD_DESIGNS[kind][5].id);
+    assert.equal(applied.primary, CARD_DESIGNS[kind][5].primary);
+  }
+});
+
+test('birthday age is parsed from prompts and never overwritten by a template', () => {
+  assert.equal(draftFromPrompt('birthday', "Balloons for Sara's 10th birthday.").age, '10');
+  assert.equal(draftFromPrompt('birthday', 'Birthday card for Ali, turning 7. Venue: Hall.').age, '7');
+  const current = { ...blankCard('birthday'), headline: 'Ali', age: '7' };
+  const { draft } = mergeCardDraft(current, draftFromPrompt('birthday', EXAMPLES.birthday));
+  assert.equal(draft.age, '7');
+});
+
+test('wedding and birthday cards export at WhatsApp size', () => {
+  assert.deepEqual(
+    { w: cardSize('wedding', 'whatsapp').width, h: cardSize('wedding', 'whatsapp').height },
+    { w: 1080, h: 1920 }
+  );
+  assert.equal(cardSize('birthday', 'whatsapp').width, 1080);
+  assert.equal(cardSize('visiting', 'whatsapp').width, 1050); // visiting stays print size
+});

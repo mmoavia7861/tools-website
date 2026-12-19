@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, Sparkles, WandSparkles, RefreshCcw, Image as ImageIcon, Palette, ShieldCheck, AlertCircle, CheckCircle2, CreditCard, Heart, Cake, Lock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
-import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, EXAMPLES, mergeCardDraft, exportCardFile, PALETTES, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont } from '../utils/aiCard';
+import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, EXAMPLES, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
 const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
@@ -19,7 +19,8 @@ function fileDownload(blob: Blob, fileName: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ initialKind = 'visiting' }) => {
+export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: boolean; aiMode?: boolean }> = ({ initialKind = 'visiting', embedded = false, aiMode = false }) => {
+  const [exportSize, setExportSize] = useState<CardExportSize>('standard');
   const [kind, setKind] = useState<CardKind>(initialKind);
   const [prompt, setPrompt] = useState(EXAMPLES[initialKind]);
   const [draft, setDraft] = useState<CardDraft>(() => blankCard(initialKind));
@@ -109,14 +110,14 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
             img.src = draft.backgroundImageData;
           });
         }
-        if (!cancelled) { drawCardCanvas(canvas, draft, image, backgroundImage); setPreviewError(''); }
+        if (!cancelled) { drawCardCanvas(canvas, draft, image, backgroundImage, exportSize); setPreviewError(''); }
       } catch (err) {
         if (!cancelled) setPreviewError(err instanceof Error ? err.message : 'Preview unavailable.');
       }
     };
     void render();
     return () => { cancelled = true; };
-  }, [draft]);
+  }, [draft, exportSize]);
 
   // Turnstile is mandatory for Gemini API access. No keys or secrets reach this page.
   useEffect(() => {
@@ -293,17 +294,17 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
     const canvas = canvasRef.current; if(!canvas || busy) return;
     setBusy(true);setPreviewError('');
     try {
-      const blob = await exportCardFile(canvas,draft,format);
+      const blob = await exportCardFile(canvas,draft,format,exportSize);
       if (!blob.size) throw new Error('Export returned an empty file.');
-      fileDownload(blob, 'toolscresta-' + kind + '-card.' + format);
+      fileDownload(blob, 'toolscresta-' + kind + '-card' + (exportSize === 'whatsapp' ? '-whatsapp' : '') + '.' + format);
       setNotice(format.toUpperCase() + ' created in your browser. Check names, dates and layout before printing.');
     } catch (err) {
       setPreviewError(err instanceof Error ? err.message : 'Download failed.');
     } finally { setBusy(false); }
   };
 
-  const size = cardSize(kind);
-  const title = kind === 'wedding' ? 'Wedding Card Maker' : kind === 'birthday' ? 'Birthday Card Maker' : 'AI Card Generator';
+  const size = cardSize(kind, exportSize);
+  const title = aiMode ? 'AI Card Generator' : kind === 'wedding' ? 'Wedding Card Maker' : kind === 'birthday' ? 'Birthday Card Maker' : 'AI Card Generator';
   const description = 'Design editable visiting, wedding and birthday cards from prompts and templates. Export real PNG, JPG and PDF files. Gemini generation requires a secure API connection.';
 
   const field = (key: keyof CardDraft, label: string, placeholder: string, multiline = false) => (
@@ -316,20 +317,22 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
     </label>
   );
 
-  return <div className="bg-slate-50 min-h-screen pb-20">
-    <SEOHead title={kind==='wedding' ? 'Wedding Invitation Card Maker | ToolsCresta' : kind==='birthday' ? 'Birthday Invitation Card Maker | ToolsCresta' : 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta'} description={description} canonicalPath={kind==='wedding'?'/wedding-card-maker':kind==='birthday'?'/birthday-card-maker':'/ai-card-generator'}/>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-      <div className="flex items-center gap-2 text-blue-700 text-xs font-bold tracking-wide uppercase"><Sparkles className="w-4 h-4"/> ToolsCresta Creative Tools</div>
-      <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">AI Card Generator & Invitation Maker</h1>
-      <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">Create printable visiting cards, wedding invitations and birthday invitations. Design with free local templates now. Choose free browser templates, Gemini editable card design, or Cloudflare AI artwork backgrounds. Exact names and contacts remain editable before export.</p>
+  return <div className={embedded ? 'pb-4' : 'bg-slate-50 min-h-screen pb-20'}>
+    {!embedded && <SEOHead title={kind==='wedding' ? 'Wedding Card Maker Online Free | ToolsCresta' : kind==='birthday' ? 'Birthday Card Maker Online Free | ToolsCresta' : 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta'} description={description} canonicalPath={kind==='wedding'?'/wedding-card-maker':kind==='birthday'?'/birthday-card-maker':'/ai-card-generator'}/>}
+    <div className={embedded ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10'}>
+      {!embedded && <>
+      <div className="flex items-center gap-2 text-blue-700 text-xs font-bold tracking-wide uppercase"><Sparkles className="w-4 h-4"/> ToolsCresta Card Maker</div>
+      <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">{title}</h1>
+      <p className="mt-3 max-w-3xl text-slate-600 leading-relaxed">Create printable visiting cards, wedding invitations and birthday invitations. Pick from 12 ready designs per card type, design with free local templates, or use optional Gemini editable design and Cloudflare AI artwork backgrounds. Exact names and contacts remain editable before export.</p>
+      </>}
 
-      <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist" aria-label="Card type">
+      {(aiMode || !embedded) && <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist" aria-label="Card type for AI design">
         {kinds.map(({kind:k,label,description:desc,icon:Icon})=><button type="button" key={k} role="tab" aria-selected={kind===k} onClick={()=>selectKind(k)}
           className={`flex items-center gap-3 rounded-2xl border p-4 text-left shadow-sm transition ${kind===k?'border-blue-600 bg-blue-50 ring-1 ring-blue-200':'border-slate-200 bg-white hover:border-blue-300'}`}>
           <Icon className={`w-6 h-6 ${kind===k?'text-blue-700':'text-slate-500'}`}/>
           <span><strong className="block text-sm text-slate-900">{label}</strong><span className="text-xs text-slate-500">{desc}</span></span>
         </button>)}
-      </div>
+      </div>}
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-6 items-start">
         <div className="space-y-5">
@@ -359,7 +362,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
                 <ImageIcon className="w-4 h-4"/>{aiImageBusy?'Creating background…':'Cloudflare AI Background'}
               </button>
             </div>
-            <p className="text-xs text-slate-600">Free Template runs in your browser. Gemini Editable Design uses Google's text API (free quota may apply). Cloudflare AI Background generates decoration using the Workers AI daily free allowance; card text stays editable and downloadable. AI options need verification.</p>
+            <p className="text-xs text-slate-600">Free Template runs in your browser with no limit. Gemini Editable Design and Cloudflare AI Background are optional, need anti-bot verification each time, and are rate-limited (provider free quotas apply) — if a limit is reached, the free template and all 12 designs still work. Card text stays editable and downloadable.</p>
             {(AI_READY||BACKGROUND_READY)?<div className="space-y-2"><div ref={widgetRef}/><p className="text-xs text-slate-500">{turnstileStatus||'Complete anti-bot verification before using an AI option.'}</p></div>
             :<p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 border border-amber-200">
               <Lock className="inline w-3.5 h-3.5 mr-1"/> AI services are not connected yet. You can still create, edit and download cards using local templates.
@@ -369,6 +372,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
           </section>
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <input ref={uploadRef} type="file" accept="image/png,image/jpeg" className="hidden" aria-label="Upload logo or photo" onChange={e=>{const file=e.target.files?.[0];if(file)void handleLogo(file);e.target.value='';}}/>
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg font-bold text-slate-900">Customize your design</h2>
               <button type="button" onClick={()=>setDraft(blankCard(kind))} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-900"><RefreshCcw className="w-3 h-3"/> Reset</button>
@@ -381,10 +385,31 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
               {field('headline',kind==='visiting'?'Full name':kind==='wedding'?'Couple names':'Birthday person','Enter the main name')}
               {field('subheading',kind==='visiting'?'Designation':kind==='wedding'?'Invitation subtitle':'Celebration subtitle','Designer / Wedding celebration / Turning 10')}
               {kind==='visiting'&&field('organization','Business / Company','Business name')}
+              {kind==='birthday'&&field('age','Age (turning)','7')}
               {kind!=='visiting'&&<>{field('date','Event date','12 December 2027')}{field('time','Event time','7:00 PM')}{field('venue','Venue','Location and address')}{field('rsvp','RSVP','Phone or email')}</>}
               {kind==='visiting'&&<>{field('contact','Phone / WhatsApp','+92 ...')}{field('email','Email','contact@example.com')}{field('website','Website','example.com')}{field('venue','Address','City / address')}</>}
               <div className="sm:col-span-2">{field('message',kind==='visiting'?'Tagline':'Personal message','Your custom message',true)}</div>
+              {kind!=='visiting'&&<div className="sm:col-span-2 flex flex-wrap items-center gap-2">
+                <button type="button" onClick={()=>uploadRef.current?.click()} className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700"><ImageIcon className="w-4 h-4"/> {draft.imageData ? 'Change photo' : 'Add photo'}</button>
+                {draft.imageData&&<button type="button" onClick={()=>update('imageData','')} className="text-sm font-semibold text-red-700">Remove photo</button>}
+                <span className="text-xs text-slate-500">Photo stays in your browser and prints in a circle at the top of the card.</span>
+              </div>}
             </div>:<div className="space-y-4">
+              <div>
+                <p className="text-xs font-bold text-slate-700 mb-2">Design gallery — 12 {kind} designs</p>
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">{CARD_DESIGNS[kind].map(designOption=><button type="button" key={designOption.id}
+                  aria-pressed={draft.designId===designOption.id}
+                  onClick={()=>setDraft(prev=>applyCardDesign(prev, designOption.id))}
+                  className={`rounded-xl border p-1.5 text-left text-[11px] font-semibold ${draft.designId===designOption.id?'border-blue-600 ring-2 ring-blue-200':'border-slate-200 hover:border-blue-300'}`}>
+                  <span className="relative block h-14 overflow-hidden rounded-lg" style={{backgroundColor:designOption.background}}>
+                    <span className="absolute -right-3 -top-3 h-10 w-10 rounded-full opacity-70" style={{backgroundColor:designOption.accent}}/>
+                    <span className="absolute left-2 top-2 h-1.5 w-10 rounded" style={{backgroundColor:designOption.primary}}/>
+                    <span className="absolute left-2 top-5 h-1 w-7 rounded opacity-70" style={{backgroundColor:designOption.primary}}/>
+                    <span className="absolute bottom-2 left-2 h-1 w-12 rounded" style={{backgroundColor:designOption.accent}}/>
+                  </span>
+                  <span className="mt-1 block leading-tight text-slate-700">{designOption.label}</span>
+                </button>)}</div>
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{PALETTES.map((palette)=><button type="button" key={palette.label}
                 onClick={()=>setDraft(prev=>({...prev,primary:palette.primary,accent:palette.accent,background:palette.background}))}
                 className="rounded-xl border border-slate-200 p-2 text-left text-xs font-medium hover:border-blue-400">
@@ -392,10 +417,9 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
               </button>)}</div>
               <div className="grid grid-cols-3 gap-2">{([['primary','Main text'],['accent','Accent'],['background','Paper']] as const).map(([key,label])=><label key={key} className="text-xs font-semibold text-slate-700 flex flex-col gap-1">{label}<input aria-label={label+' color'} type="color" value={draft[key]} onChange={e=>update(key,e.target.value)} className="w-full h-10 cursor-pointer"/></label>)}</div>
               <div className="grid grid-cols-2 gap-3">
-                <label className="text-xs font-bold text-slate-700">Style<select value={draft.style} onChange={e=>update('style',e.target.value as CardStyle)} className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5 text-sm font-normal"><option value="modern">Modern</option><option value="classic">Classic</option><option value="floral">Floral</option><option value="playful">Playful</option></select></label>
-                <label className="text-xs font-bold text-slate-700">Font<select value={draft.font} onChange={e=>update('font',e.target.value as CardFont)} className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5 text-sm font-normal"><option value="sans">Sans serif</option><option value="serif">Serif</option></select></label>
+                <label className="text-xs font-bold text-slate-700">Style<select value={draft.style} onChange={e=>update('style',e.target.value as CardStyle)} className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5 text-sm font-normal"><option value="modern">Modern</option><option value="classic">Classic</option><option value="floral">Floral</option><option value="playful">Playful</option><option value="arch">Arch</option><option value="botanical">Botanical</option><option value="confetti">Confetti</option><option value="geometric">Geometric</option><option value="minimal">Minimal</option><option value="luxe">Luxe</option></select></label>
+                <label className="text-xs font-bold text-slate-700">Font<select value={draft.font} onChange={e=>update('font',e.target.value as CardFont)} className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5 text-sm font-normal"><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="display">Display</option><option value="rounded">Rounded</option><option value="mono">Mono</option></select></label>
               </div>
-              <input ref={uploadRef} type="file" accept="image/png,image/jpeg" className="hidden" onChange={e=>{const file=e.target.files?.[0];if(file)void handleLogo(file);e.target.value='';}}/>
               <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>uploadRef.current?.click()} className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700"><ImageIcon className="w-4 h-4"/> Add logo/photo</button>
                 {draft.imageData&&<button type="button" onClick={()=>update('imageData','')} className="text-sm font-semibold text-red-700">Remove logo/photo</button>}
                  {draft.backgroundImageData&&<button type="button" onClick={()=>{setAiImage(null);update('backgroundImageData','');}} className="text-sm font-semibold text-red-700">Remove AI background</button>}</div>
@@ -405,7 +429,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
 
         <section className="lg:sticky lg:top-20 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4" aria-label="Live card preview">
           <div className="flex items-center justify-between gap-3">
-            <div><h2 className="text-lg font-bold text-slate-900">Live card preview</h2><p className="text-xs text-slate-500 mt-1">{kind==='visiting'?'3.5 × 2 inches':'5 × 7 inches'} · {size.width} × {size.height} px</p></div>
+            <div><h2 className="text-lg font-bold text-slate-900">Live card preview</h2><p className="text-xs text-slate-500 mt-1">{kind==='visiting'?'3.5 × 2 inches':exportSize==='whatsapp'?'WhatsApp status size':'5 × 7 inches'} · {size.width} × {size.height} px</p></div>
             <Palette className="w-5 h-5 text-slate-400"/>
           </div>
           <div className="flex justify-center items-center rounded-2xl bg-slate-100 p-4 sm:p-6 min-h-[290px]">
@@ -421,12 +445,15 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind }> = ({ init
             <p className="text-xs text-violet-900">The background is AI-generated decoration; use the PNG, JPG or PDF buttons above to download your complete card with editable text placed over it.</p>
           </figure>}
           <p className="text-xs text-slate-500">Preview and downloads use the same browser renderer. Check names, dates, spelling and print margins before sharing.</p>
+          {kind!=='visiting'&&<div className="flex gap-2" role="group" aria-label="Export size">
+            <button type="button" aria-pressed={exportSize==='standard'} onClick={()=>setExportSize('standard')} className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold ${exportSize==='standard'?'bg-slate-900 text-white':'bg-slate-100 text-slate-600'}`}>Invitation 1200×1680</button>
+            <button type="button" aria-pressed={exportSize==='whatsapp'} onClick={()=>setExportSize('whatsapp')} className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold ${exportSize==='whatsapp'?'bg-slate-900 text-white':'bg-slate-100 text-slate-600'}`}>WhatsApp 1080×1920</button>
+          </div>}
           <div className="grid grid-cols-3 gap-2">{(['png','jpg','pdf'] as const).map(format=><button key={format} type="button" disabled={busy}
             onClick={()=>void download(format)} className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-2 py-3 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-50"><Download className="w-4 h-4"/>{format.toUpperCase()}</button>)}</div>
           <div className="rounded-xl bg-blue-50 p-3 text-xs leading-relaxed text-blue-900 flex gap-2"><ShieldCheck className="w-4 h-4 shrink-0 mt-0.5"/>
             Templates and complete card downloads are rendered in your browser. Gemini receives your prompt and verification token for editable design. Cloudflare AI receives only filtered non-personal style keywords for backgrounds. Uploaded logos and full card images are not sent to either provider.
           </div>
-          {kind==='visiting'&&<p className="text-xs text-slate-600">Need a two-sided print card, QR or advanced controls? <a className="text-blue-700 underline font-semibold" href={import.meta.env.BASE_URL+'visiting-card-generator/'}>Open the existing Visiting Card Maker</a>.</p>}
         </section>
       </div>
     </div>

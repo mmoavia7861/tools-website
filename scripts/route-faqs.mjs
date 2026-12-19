@@ -183,11 +183,11 @@ export const routeFaqs = {
     },
     {
       q: 'What can I put on my visiting card?',
-      a: 'Enter your business contact details and select a layout, typography and card size. You can also add a QR code to the card.'
+      a: 'Enter your business contact details, design the front and back with 18 themes and layouts, and add a QR code so people can save your contact in one scan.'
     },
     {
       q: 'What format can I export my card in?',
-      a: 'Export a print-friendly image or PDF file.'
+      a: 'Export print-ready 300 DPI PNG or JPG, or a two-page print PDF with front and back.'
     },
     {
       q: 'What should I check before exporting my card?',
@@ -213,7 +213,7 @@ export const routeFaqs = {
     },
     {
       q: 'What kinds of cards can I make?',
-      a: 'Visiting, wedding and birthday cards, from editable templates with guided prompts.'
+      a: 'Visiting, wedding and birthday cards, from 12 ready designs per card type, free templates and guided prompts.'
     },
     {
       q: 'What format can I download my card in?',
@@ -235,7 +235,7 @@ export const routeFaqs = {
     },
     {
       q: 'What can I customize on a wedding invitation?',
-      a: 'Choose a wedding invitation design, enter the names, date and venue, then preview the result.'
+      a: 'Choose one of 12 wedding designs, add your photo, names, date, time and venue, then preview the result.'
     },
     {
       q: 'What should I check before sharing my invitation?',
@@ -251,7 +251,7 @@ export const routeFaqs = {
     },
     {
       q: 'Can I make a wedding invitation for WhatsApp?',
-      a: 'Download the finished invitation, then share that file with your guests on WhatsApp yourself. You do not need a special WhatsApp feature in the tool to do that.'
+      a: 'Yes. Choose the WhatsApp 1080x1920 export size, download the PNG or JPG, and send it to your guests on WhatsApp. A print-size invitation is also available.'
     }
   ],
   '/birthday-card-maker/': [
@@ -261,7 +261,7 @@ export const routeFaqs = {
     },
     {
       q: 'What can I customize on a birthday invitation?',
-      a: 'Select a birthday invitation layout and customize the event details, including the date, location and message.'
+      a: 'Select one of 12 birthday designs and customize the name, age, photo, date, venue and message.'
     },
     {
       q: 'What should I check before exporting my card?',
@@ -273,11 +273,11 @@ export const routeFaqs = {
     },
     {
       q: 'How do I make a birthday invitation for WhatsApp?',
-      a: 'Design the invitation, download it as JPG, PNG or PDF, then send the file to your guests on WhatsApp yourself. You do not need a special WhatsApp feature in the tool to do that.'
+      a: 'Choose the WhatsApp 1080x1920 export size, download the PNG or JPG, and send it to your guests on WhatsApp. A print-size invitation is also available.'
     },
     {
       q: 'How do I make a birthday invitation card online?',
-      a: 'Select a layout, enter the name, date, location and message, preview the card, then export it as JPG, PNG or PDF. The core tool is available without a subscription.'
+      a: 'Select one of 12 designs, enter the name, age, date and venue, add a photo if you like, preview the card, then export it as JPG, PNG or PDF. The core tool is available without a subscription.'
     }
   ],
   '/pdf-to-word/': [

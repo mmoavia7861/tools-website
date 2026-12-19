@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
               Online Utilities
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
-              {tools.slice(0, 10).map(tool => <li key={tool.id}>
+              {tools.map(tool => <li key={tool.id}>
                 <a href={import.meta.env.BASE_URL + tool.path.slice(1) + '/'}
                   onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(tool.path); } }}
                   className="text-slate-600 hover:text-blue-600 transition">{tool.title}</a>

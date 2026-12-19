@@ -13,10 +13,10 @@
 - [Image to PDF](https://toolscresta.com/image-to-pdf/): Combine JPG, PNG and WebP images into a PDF with page size, rotation and order options.
 - [PDF Editor](https://toolscresta.com/edit-pdf/): Reorder, rotate, sign and annotate PDF pages in the browser.
 - [Background Remover](https://toolscresta.com/background-remover/): Remove photo backgrounds in the browser with an on-device ISNet AI model (about 54MB download on first use, served from this site and then cached) or instant Smart Vision color-key; export transparent PNG/WebP or solid-background JPG.
-- [Visiting Card Maker](https://toolscresta.com/visiting-card-generator/): Design and export print-friendly business cards, with an optional QR code.
-- [AI Card Maker](https://toolscresta.com/ai-card-generator/): Design visiting, wedding and birthday cards from editable templates; optional AI assistance when a provider is configured.
-- [Wedding Card Maker](https://toolscresta.com/wedding-card-maker/): Create and personalize wedding invitation cards from editable templates.
-- [Birthday Card Maker](https://toolscresta.com/birthday-card-maker/): Create editable birthday invitation cards and export JPG, PNG or PDF.
+- [Visiting Card Maker](https://toolscresta.com/visiting-card-generator/): Visiting tab of the unified Card Maker — front/back business cards, 18 themes, QR vCard, 300 DPI PNG/JPG and two-page print PDF.
+- [AI Card Generator](https://toolscresta.com/ai-card-generator/): AI Design tab of the unified Card Maker — prompt-based visiting, wedding and birthday cards, 12 ready designs per type, free templates; optional Gemini/Cloudflare AI is verified and rate-limited.
+- [Wedding Card Maker](https://toolscresta.com/wedding-card-maker/): Wedding tab of the unified Card Maker — 12 designs, photo upload, print invitation and WhatsApp 1080x1920 export.
+- [Birthday Card Maker](https://toolscresta.com/birthday-card-maker/): Birthday tab of the unified Card Maker — 12 designs, age and photo fields, print and WhatsApp 1080x1920 export as JPG, PNG or PDF.
 - [Video Compressor](https://toolscresta.com/compress-video/): Compress supported videos locally in the browser with real output-size feedback.
 - [PDF to Word](https://toolscresta.com/pdf-to-word/): Convert text-based PDFs to editable DOCX in the browser. Scanned PDFs require OCR and are not supported.
 - [Word to PDF](https://toolscresta.com/word-to-pdf/): Convert basic DOCX text to PDF in the browser. Complex formatting may not be preserved.

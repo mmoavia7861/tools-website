@@ -26,8 +26,7 @@ const AboutView = React.lazy(() => import('./views/AboutView').then(module => ({
 const ContactView = React.lazy(() => import('./views/ContactView').then(module => ({ default: module.ContactView })));
 const LegalView = React.lazy(() => import('./views/LegalView').then(module => ({ default: module.LegalView })));
 const PDFEditorView = React.lazy(() => import('./views/PDFEditorView').then(module => ({ default: module.PDFEditorView })));
-const VisitingCardView = React.lazy(() => import('./views/VisitingCardView').then(module => ({ default: module.VisitingCardView })));
-const AICardGeneratorView = React.lazy(() => import('./views/AICardGeneratorView').then(module => ({ default: module.AICardGeneratorView })));
+const CardMakerView = React.lazy(() => import('./views/CardMakerView').then(module => ({ default: module.CardMakerView })));
 const DocumentConverterView = React.lazy(() => import('./views/DocumentConverterView').then(module => ({ default: module.DocumentConverterView })));
 const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView').then(module => ({ default: module.VideoCompressorView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
@@ -122,13 +121,14 @@ export default function App() {
       return <BackgroundRemoverView />;
     }
 
+    // One unified Card Maker; each route preselects its tab and keeps its
+    // own SEO title/canonical. No card URL is closed or redirected.
     if (path === '/visiting-card-generator' || path === '/visiting-card') {
-      return <VisitingCardView />;
+      return <CardMakerView key="visiting" initialTab="visiting" navigate={navigate} />;
     }
-
-    if (path === '/ai-card-generator') return <AICardGeneratorView key="visiting" />;
-    if (path === '/wedding-card-maker') return <AICardGeneratorView key="wedding" initialKind="wedding" />;
-    if (path === '/birthday-card-maker') return <AICardGeneratorView key="birthday" initialKind="birthday" />;
+    if (path === '/wedding-card-maker') return <CardMakerView key="wedding" initialTab="wedding" navigate={navigate} />;
+    if (path === '/birthday-card-maker') return <CardMakerView key="birthday" initialTab="birthday" navigate={navigate} />;
+    if (path === '/ai-card-generator') return <CardMakerView key="ai" initialTab="ai" navigate={navigate} />;
 
     if (path === '/pdf-to-word') return <DocumentConverterView mode="pdf-to-word" />;
     if (path === '/word-to-pdf') return <DocumentConverterView mode="word-to-pdf" />;
