@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, Sparkles, WandSparkles, RefreshCcw, Image as ImageIcon, Palette, ShieldCheck, AlertCircle, CheckCircle2, CreditCard, Heart, Cake, Lock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
+import { InviteLinkPanel } from '../components/InviteLinkPanel';
 import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, EXAMPLES, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
@@ -456,6 +457,20 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
           </div>
         </section>
       </div>
+
+      {kind !== 'visiting' && (
+        <div className="mt-6">
+          <InviteLinkPanel
+            key={kind}
+            kind={kind}
+            names={draft.headline}
+            venue={draft.venue}
+            message={draft.message}
+            age={draft.age}
+            photoData={draft.imageData}
+          />
+        </div>
+      )}
     </div>
   </div>;
 };

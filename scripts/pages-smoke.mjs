@@ -119,7 +119,7 @@ try {
   await page.getByRole('button', { name: 'Create Free Template' }).click();
   assert.equal(await page.getByLabel('Couple names').inputValue(), 'Ali & Ayesha',
     'Wedding example must correctly populate couple names');
-  assert.equal(await page.getByLabel('Event date').inputValue(), '12 December 2027',
+  assert.equal(await page.getByLabel('Event date', { exact: true }).inputValue(), '12 December 2027',
     'Wedding date must not be lost in prompt parsing');
   const weddingDownload = page.waitForEvent('download', { timeout: 25000 });
   await page.getByRole('button', { name: 'PDF', exact: true }).click();

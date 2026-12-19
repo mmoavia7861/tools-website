@@ -14,7 +14,7 @@ const urls = [...xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)].map(m => m[1]);
 assert.ok(urls.length >= 20, 'Missing expected public tool and legal routes');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URL');
 assert.ok(urls.every(url => url.startsWith('https://toolscresta.com/')), 'Sitemap must use primary ToolsCresta domain only');
-assert.ok(!urls.some(url => url.includes('/admin/') || url.includes('/api/')), 'Sitemap exposed private/backend URL');
+assert.ok(!urls.some(url => url.includes('/admin/') || url.includes('/invite/') || url.includes('/api/')), 'Sitemap exposed private/backend URL');
 assert.match(robots, /Sitemap: https:\/\/toolscresta\.com\/sitemap\.xml/);
 
 const titles = new Set();
@@ -38,7 +38,7 @@ for (const url of urls) {
   assert.doesNotMatch(html, /<meta name="robots" content="noindex/i, 'Public sitemap entry incorrectly noindex: ' + route);
 }
 
-for (const path of ['admin/index.html', '404.html']) {
+for (const path of ['admin/index.html', 'invite/index.html', '404.html']) {
   assert.match(read(path), /<meta name="robots" content="noindex/i, path + ' must not be indexed');
 }
 assert.ok(existsSync(join(root, 'assets', 'og-image.jpg')), 'dist/assets/og-image.jpg missing — run the full build so scripts/generate-og-image.mjs writes it');
