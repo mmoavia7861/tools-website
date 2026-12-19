@@ -45,15 +45,15 @@ export const routeFaqs = {
   '/qr-code-generator/': [
     {
       q: 'Is the QR Code Generator free?',
-      a: 'Yes. The core browser-based tools, including the QR Code Generator, are available without a subscription.'
+      a: 'Yes. Every QR type, styling option and download format is free, with no sign-up and no watermark.'
     },
     {
       q: 'What can I put in a QR code?',
-      a: 'A URL, Wi-Fi details, plain text or contact details. The tool generates a static QR code from the content you enter.'
+      a: 'A website URL, a WhatsApp chat, Wi-Fi details, a vCard contact, an email, a phone number, an SMS, a map location, a calendar event or plain text. The tool generates a static QR code from the content you enter.'
     },
     {
-      q: 'Can I download the QR code as PNG or SVG?',
-      a: 'Yes. You can adjust the colours and size of the code, then download it as PNG or SVG.'
+      q: 'Can I download the QR code as PNG, JPG or SVG?',
+      a: 'Yes. Style the colours, shapes, frame and logo, choose a size, then download PNG or JPG for screens and print, or vector SVG that scales infinitely.'
     },
     {
       q: 'Does a ToolsCresta QR code expire?',
@@ -65,11 +65,11 @@ export const routeFaqs = {
     },
     {
       q: 'How do I create a QR code for free?',
-      a: 'Choose URL, Wi-Fi, text or contact details, enter your content and preview the static QR code. Adjust the colours and size, then download it as PNG or SVG — no subscription is needed.'
+      a: 'Choose a type such as URL, WhatsApp or Wi-Fi, enter your content and check the live preview. Style the colours, shapes, frame and logo, then download PNG, JPG or SVG — no sign-up is needed.'
     },
     {
       q: 'How do I make a QR code for my business?',
-      a: 'Create a static QR code with your website link or contact details, download it as PNG or SVG, and print it on a menu, poster, shop counter or visiting card. Test the printed code with your phone before using it publicly.'
+      a: 'Create a static QR code with your website link, WhatsApp number or contact details, add your logo and a Scan me frame, download it as PNG, JPG or SVG, and print it on a menu, poster, shop counter or visiting card. Test the printed code with your phone before using it publicly.'
     }
   ],
   '/compress-pdf/': [

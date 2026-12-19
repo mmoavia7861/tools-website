@@ -33,17 +33,19 @@ export const routeCopy = {
     ]
   },
   '/qr-code-generator/': {
-    intro: 'This free QR code generator creates static QR codes in your browser — no account, no download and no sign up needed. Use the QR code generator for a website link, Wi-Fi password, plain text or contact details, then adjust the colours and size and download the code as a PNG or SVG. Create QR code artwork for a shop, a menu, a poster or a business card. The code is static, so it never expires, but the content inside it cannot be changed after you print it.',
+    intro: 'This free QR code generator creates static QR codes in your browser — no account and no sign up needed. Make a QR code for a website link, a WhatsApp chat with a prefilled message, Wi-Fi access, a vCard contact, an email, a phone call, an SMS, a map location, a calendar event or plain text. Style it with colour palettes, module and corner shapes, a Scan me frame and your own logo, then download PNG, JPG or vector SVG. The code is static, so it never expires and has no scan limit, but the content inside cannot be changed after you print it.',
     steps: [
-      'Choose URL, Wi-Fi, text or contact details and enter your content.',
-      'Preview the static QR code and adjust its colours and size.',
-      'Download the code as PNG or SVG.',
+      'Choose a type — URL, WhatsApp, Wi-Fi, vCard, email, phone, SMS, location, event or text — and enter your content.',
+      'Style the code with colours, shapes, a frame and an optional logo, and check the live preview.',
+      'Download the code as PNG, JPG or SVG.',
       'Test the printed code with your phone before using it publicly.'
     ],
     uses: [
       'Put a QR code on a menu, poster or shop counter so customers reach your website.',
       'Share Wi-Fi details with guests without spelling out the password.',
-      'Add a QR code to a visiting card so people can save your contact in one scan.'
+      'Add a QR code to a visiting card so people can save your contact in one scan.',
+      'Put a WhatsApp QR on packaging or a shop counter so customers start a chat in one scan.',
+      'Add an event QR to an invitation so guests save the date to their calendar.'
     ]
   },
   '/compress-pdf/': {
