@@ -71,6 +71,27 @@ for (const path of ['admin/index.html', 'invite/index.html', '404.html']) {
 }
 assert.ok(existsSync(join(root, 'assets', 'og-image.jpg')), 'dist/assets/og-image.jpg missing — run the full build so scripts/generate-og-image.mjs writes it');
 assert.ok(existsSync(join(root, 'llms.txt')), 'dist/llms.txt missing');
+// GEO: llms-full.txt must be a real text file (not the SPA fallback) carrying
+// every tool's citable facts, and AI crawlers must be allowed by name.
+assert.ok(existsSync(join(root, 'llms-full.txt')), 'dist/llms-full.txt missing');
+const llms = read('llms.txt');
+const llmsFull = read('llms-full.txt');
+assert.match(llms, /llms-full\.txt/, 'llms.txt must link llms-full.txt');
+assert.match(llms, /Last updated: \d{4}-\d{2}-\d{2}/, 'llms.txt lacks freshness date');
+assert.match(llmsFull, /Last updated: \d{4}-\d{2}-\d{2}/, 'llms-full.txt lacks freshness date');
+assert.match(llmsFull, /Moavia Hassan/, 'llms-full.txt does not name the founder');
+assert.doesNotMatch(llmsFull, /<html/i, 'llms-full.txt must be plain text, not SPA HTML');
+for (const toolRoute of ['/edit-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
+  '/image-to-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
+  '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/']) {
+  assert.ok(llmsFull.includes('https://toolscresta.com' + toolRoute),
+    'llms-full.txt missing tool ' + toolRoute);
+}
+assert.match(llmsFull, /Comparison note:/, 'llms-full.txt lacks honest comparison notes');
+for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+  assert.match(robots, new RegExp('User-agent: ' + bot + '\\nAllow:'),
+    'robots.txt must explicitly allow ' + bot);
+}
 const homepage = read('index.html');
 const entryJs = [...homepage.matchAll(/<script[^>]+src="([^"]+)"/g)]
   .map(match => match[1])
