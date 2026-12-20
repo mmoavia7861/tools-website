@@ -22,11 +22,37 @@ import { AdSlot } from '../components/AdSlot';
 import { formatBytes } from '../utils/pdf';
 import {
   calculateTargetDimensions,
+  capBitrateToOriginal,
   estimateCompressedSize,
+  fixWebmDuration,
   formatVideoDuration,
   getPresetConfig,
+  outputFormatForMime,
+  pickRecorderMimeType,
+  validateVideoFile,
+  LARGE_VIDEO_BYTES,
   type CompressionPreset
 } from '../utils/videoCompressorUtils';
+
+/** Some WebM files report Infinity until seeked; resolve the real duration. */
+function readVideoDuration(video: HTMLVideoElement): Promise<number> {
+  if (Number.isFinite(video.duration) && video.duration > 0) {
+    return Promise.resolve(video.duration);
+  }
+  return new Promise((resolve) => {
+    const done = () => {
+      video.removeEventListener('durationchange', done);
+      resolve(Number.isFinite(video.duration) ? video.duration : 0);
+    };
+    video.addEventListener('durationchange', done);
+    try {
+      video.currentTime = Number.MAX_SAFE_INTEGER;
+    } catch {
+      done();
+    }
+    window.setTimeout(done, 1500);
+  });
+}
 
 export const VideoCompressorView: React.FC = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -42,6 +68,9 @@ export const VideoCompressorView: React.FC = () => {
   const [resolution, setResolution] = useState<number>(1280); // max dimension
   const [targetBitrateKbps, setTargetBitrateKbps] = useState<number>(1500);
   const [targetFps, setTargetFps] = useState<number>(30);
+  const [audioBitrateKbps, setAudioBitrateKbps] = useState<number>(128);
+  const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
+  const [outputMimeType, setOutputMimeType] = useState<string | null>(null);
 
   // Processing state
   const [isCompressing, setIsCompressing] = useState<boolean>(false);
@@ -54,6 +83,12 @@ export const VideoCompressorView: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const hiddenVideoRef = useRef<HTMLVideoElement | null>(null);
   const cancelRequestedRef = useRef<boolean>(false);
+  const cleanupRef = useRef<(() => void) | null>(null);
+
+  const supportedMimeType =
+    typeof MediaRecorder !== 'undefined'
+      ? pickRecorderMimeType((m) => MediaRecorder.isTypeSupported(m))
+      : null;
 
   // When preset changes, apply default parameters
   const applyPreset = (newPreset: CompressionPreset) => {
@@ -63,20 +98,29 @@ export const VideoCompressorView: React.FC = () => {
       setResolution(config.maxDimension);
       setTargetBitrateKbps(config.targetBitrateKbps);
       setTargetFps(config.frameRate);
+      setAudioBitrateKbps(config.audioBitrateKbps);
     }
   };
 
   const handleFileSelect = (file: File) => {
     setErrorMessage(null);
+    setNoticeMessage(null);
     setCompressedBlob(null);
+    setOutputMimeType(null);
     if (compressedUrl) {
       URL.revokeObjectURL(compressedUrl);
       setCompressedUrl(null);
     }
 
-    if (!file.type.startsWith('video/') && !file.name.match(/\.(mp4|webm|mov|mkv|avi)$/i)) {
-      setErrorMessage('Please select a valid video file (MP4, WebM, MOV, or MKV).');
+    const validationError = validateVideoFile(file);
+    if (validationError) {
+      setErrorMessage(validationError);
       return;
+    }
+    if (file.size > LARGE_VIDEO_BYTES) {
+      setNoticeMessage(
+        'Large video: compression runs in real time in your browser, so it will take about as long as the video itself. Keep this tab open and plugged in.'
+      );
     }
 
     if (videoUrl) {
@@ -91,25 +135,33 @@ export const VideoCompressorView: React.FC = () => {
     const tempVideo = document.createElement('video');
     tempVideo.preload = 'metadata';
     tempVideo.src = url;
-    tempVideo.onloadedmetadata = () => {
-      setVideoDuration(tempVideo.duration);
+    tempVideo.onloadedmetadata = async () => {
+      const duration = await readVideoDuration(tempVideo);
+      setVideoDuration(duration);
       setVideoDimensions({
         width: tempVideo.videoWidth || 1280,
         height: tempVideo.videoHeight || 720
       });
-
-      // Update preset bitrate based on real duration
-      const config = getPresetConfig('balanced', tempVideo.duration);
+      const config = getPresetConfig('balanced', duration || 30);
       setTargetBitrateKbps(config.targetBitrateKbps);
+      setAudioBitrateKbps(config.audioBitrateKbps);
     };
     tempVideo.onerror = () => {
-      setErrorMessage('Could not load video metadata. Format may not be supported by this browser.');
+      setErrorMessage(
+        'This browser could not read that video. The format/codec may be unsupported here (for example some MKV/AVI files). Try an MP4 or WebM file.'
+      );
+      setSelectedFile(null);
+      setVideoUrl(null);
+      URL.revokeObjectURL(url);
     };
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      if (e.dataTransfer.files.length > 1) {
+        setNoticeMessage('Only the first video was loaded — compress one video at a time.');
+      }
       handleFileSelect(e.dataTransfer.files[0]);
     }
   };
@@ -117,24 +169,70 @@ export const VideoCompressorView: React.FC = () => {
   // Compression Pipeline
   const startCompression = async () => {
     if (!selectedFile || !videoUrl) return;
+    if (typeof MediaRecorder === 'undefined' || !supportedMimeType) {
+      setErrorMessage(
+        'This browser does not support in-browser video recording (MediaRecorder), so compression cannot run here. Try a recent Chrome, Edge, Firefox, or Safari.'
+      );
+      return;
+    }
 
     setIsCompressing(true);
     setProgressPercent(0);
-    setStatusText('Preparing hardware video encoder...');
+    setStatusText('Preparing video encoder...');
     setErrorMessage(null);
+    setNoticeMessage(null);
+    setCompressedBlob(null);
+    if (compressedUrl) {
+      URL.revokeObjectURL(compressedUrl);
+      setCompressedUrl(null);
+    }
     cancelRequestedRef.current = false;
 
+    const mimeType = supportedMimeType;
+    const format = outputFormatForMime(mimeType);
+    const effectiveBitrateKbps = capBitrateToOriginal(
+      targetBitrateKbps,
+      selectedFile.size,
+      videoDuration,
+      audioBitrateKbps
+    );
+
+    let video: HTMLVideoElement | null = null;
+    let audioCtx: AudioContext | null = null;
+    let mediaRecorder: MediaRecorder | null = null;
+    let animFrameId = 0;
+    let settled = false;
+
+    const cleanup = () => {
+      cancelAnimationFrame(animFrameId);
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try { mediaRecorder.stop(); } catch { /* already stopped */ }
+      }
+      if (audioCtx && audioCtx.state !== 'closed') {
+        void audioCtx.close().catch(() => undefined);
+      }
+      cleanupRef.current = null;
+    };
+    cleanupRef.current = cleanup;
+
     try {
-      const video = document.createElement('video');
+      video = document.createElement('video');
       video.src = videoUrl;
-      video.muted = false; // need audio track
+      video.muted = false;
       video.playsInline = true;
       video.crossOrigin = 'anonymous';
 
       await new Promise<void>((resolve, reject) => {
-        video.onloadedmetadata = () => resolve();
-        video.onerror = () => reject(new Error('Failed to load video source for encoding'));
+        video!.onloadedmetadata = () => resolve();
+        video!.onerror = () => reject(new Error('Failed to load video source for encoding'));
       });
+      const duration = (await readVideoDuration(video)) || videoDuration || 1;
+      video.currentTime = 0;
 
       const { width: targetW, height: targetH } = calculateTargetDimensions(
         video.videoWidth,
@@ -146,126 +244,136 @@ export const VideoCompressorView: React.FC = () => {
       canvas.width = targetW;
       canvas.height = targetH;
       const ctx = canvas.getContext('2d', { alpha: false });
-      if (!ctx) {
-        throw new Error('Failed to create canvas rendering context');
-      }
+      if (!ctx) throw new Error('Failed to create canvas rendering context');
 
-      // Check supported MIME types for MediaRecorder
-      let mimeType = 'video/webm;codecs=vp9,opus';
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm;codecs=vp8,opus';
+      // Audio is best-effort: silent videos (or browsers that block the
+      // audio graph) still compress, just without an audio track.
+      const tracks: MediaStreamTrack[] = [...canvas.captureStream(targetFps).getVideoTracks()];
+      try {
+        audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+        await audioCtx.resume();
+        const source = audioCtx.createMediaElementSource(video);
+        const dest = audioCtx.createMediaStreamDestination();
+        source.connect(dest);
+        tracks.push(...dest.stream.getAudioTracks());
+      } catch {
+        audioCtx = null;
       }
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm';
-      }
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/mp4';
-      }
-
-      // Setup audio mixing
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const source = audioCtx.createMediaElementSource(video);
-      const dest = audioCtx.createMediaStreamDestination();
-      source.connect(dest);
-
-      // Canvas stream
-      const canvasStream = canvas.captureStream(targetFps);
-      // Combine video track + audio track
-      const combinedTracks = [
-        ...canvasStream.getVideoTracks(),
-        ...dest.stream.getAudioTracks()
-      ];
-      const combinedStream = new MediaStream(combinedTracks);
+      const combinedStream = new MediaStream(tracks);
 
       const recordedChunks: Blob[] = [];
-      const bitsPerSecond = targetBitrateKbps * 1000;
-
-      const mediaRecorder = new MediaRecorder(combinedStream, {
+      mediaRecorder = new MediaRecorder(combinedStream, {
         mimeType,
-        videoBitsPerSecond: bitsPerSecond
+        videoBitsPerSecond: effectiveBitrateKbps * 1000,
+        audioBitsPerSecond: audioBitrateKbps * 1000
       });
-
       mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) {
-          recordedChunks.push(e.data);
-        }
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
       };
 
-      const compressionPromise = new Promise<Blob>((resolve, reject) => {
-        mediaRecorder.onstop = () => {
-          const finalBlob = new Blob(recordedChunks, { type: mimeType });
-          resolve(finalBlob);
+      const recorded = new Promise<Blob>((resolve, reject) => {
+        mediaRecorder!.onstop = () => {
+          if (settled) return;
+          settled = true;
+          resolve(new Blob(recordedChunks, { type: mimeType }));
         };
-        mediaRecorder.onerror = (err) => reject(err);
+        mediaRecorder!.onerror = () => {
+          if (settled) return;
+          settled = true;
+          reject(new Error('The browser encoder stopped unexpectedly. Try a lower resolution or bitrate.'));
+        };
       });
 
-      mediaRecorder.start(100); // 100ms chunks
-
-      // Play through video while drawing frames
-      video.currentTime = 0;
       await video.play();
-
-      const duration = video.duration || 1;
-      let animFrameId: number;
+      // Start recording only once playback is running, otherwise the
+      // encoder captures blank/silent lead-in and the output runs long.
+      ctx.drawImage(video, 0, 0, targetW, targetH);
+      mediaRecorder.start(250);
+      const startedAt = performance.now();
 
       const renderLoop = () => {
-        if (cancelRequestedRef.current) {
-          video.pause();
-          mediaRecorder.stop();
-          audioCtx.close();
-          return;
-        }
-
+        if (cancelRequestedRef.current || !video) return;
         ctx.drawImage(video, 0, 0, targetW, targetH);
-
         const progress = Math.min(99, Math.round((video.currentTime / duration) * 100));
         setProgressPercent(progress);
-        setStatusText(`Compressing stream: ${progress}% • Rescaling to ${targetW}×${targetH}`);
-
+        setStatusText(
+          `Compressing to ${format.label}: ${progress}% \u2022 ${targetW}\u00d7${targetH} \u2022 real-time encoding`
+        );
         if (!video.ended && !video.paused) {
           animFrameId = requestAnimationFrame(renderLoop);
         }
       };
-
       animFrameId = requestAnimationFrame(renderLoop);
 
       await new Promise<void>((resolve) => {
-        video.onended = () => {
-          cancelAnimationFrame(animFrameId);
-          resolve();
-        };
+        const finish = () => resolve();
+        video!.onended = finish;
+        const cancelWatch = window.setInterval(() => {
+          if (cancelRequestedRef.current) {
+            window.clearInterval(cancelWatch);
+            resolve();
+          }
+        }, 150);
+        video!.addEventListener('ended', () => window.clearInterval(cancelWatch), { once: true });
       });
+
+      if (cancelRequestedRef.current) {
+        cleanup();
+        setNoticeMessage('Compression cancelled. No file was created.');
+        setProgressPercent(0);
+        setStatusText('');
+        return;
+      }
 
       setStatusText('Finalizing video container and audio tracks...');
       setProgressPercent(100);
+      cancelAnimationFrame(animFrameId);
+      ctx.drawImage(video, 0, 0, targetW, targetH);
+      if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      let resultBlob = await recorded;
+      const elapsedMs = performance.now() - startedAt;
 
-      mediaRecorder.stop();
-      audioCtx.close();
+      if (resultBlob.size === 0) {
+        throw new Error('Compression produced an empty file. Try a different preset or browser.');
+      }
 
-      const resultBlob = await compressionPromise;
-      const resultUrl = URL.createObjectURL(resultBlob);
+      // MediaRecorder WebM has no duration metadata (players show 0:00);
+      // inject the real duration. MP4 output is left untouched.
+      if (mimeType.includes('webm')) {
+        const bytes = new Uint8Array(await resultBlob.arrayBuffer());
+        const fixed = fixWebmDuration(bytes, Math.round(duration * 1000) || Math.round(elapsedMs));
+        resultBlob = new Blob([fixed.buffer as ArrayBuffer], { type: mimeType });
+      }
 
+      setOutputMimeType(mimeType);
       setCompressedBlob(resultBlob);
-      setCompressedUrl(resultUrl);
+      setCompressedUrl(URL.createObjectURL(resultBlob));
+      if (resultBlob.size >= selectedFile.size) {
+        setNoticeMessage(
+          'The compressed file is not smaller than the original — this video is already efficiently encoded. Try Maximum Compression or a lower bitrate.'
+        );
+      }
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : 'Video compression encountered an unexpected issue.');
+      if (!cancelRequestedRef.current) {
+        setErrorMessage(err instanceof Error ? err.message : 'Video compression encountered an unexpected issue.');
+      }
     } finally {
+      cleanup();
       setIsCompressing(false);
     }
   };
 
   const handleCancel = () => {
     cancelRequestedRef.current = true;
-    setIsCompressing(false);
-    setStatusText('');
-    setProgressPercent(0);
+    setStatusText('Cancelling...');
   };
 
   const handleDownload = () => {
     if (!compressedBlob || !selectedFile) return;
 
-    const ext = compressedBlob.type.includes('mp4') ? 'mp4' : 'webm';
-    const originalName = selectedFile.name.replace(/\.[^/.]+$/, '');
+    const ext = outputFormatForMime(compressedBlob.type).extension;
+    const originalName =
+      selectedFile.name.replace(/\.[^/.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'video';
     const filename = `${originalName}-compressed.${ext}`;
 
     const a = document.createElement('a');
@@ -287,14 +395,18 @@ export const VideoCompressorView: React.FC = () => {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  const estimatedBytes = estimateCompressedSize(videoDuration, targetBitrateKbps);
+  const effectiveBitrateKbps = selectedFile
+    ? capBitrateToOriginal(targetBitrateKbps, selectedFile.size, videoDuration, audioBitrateKbps)
+    : targetBitrateKbps;
+  const estimatedBytes = estimateCompressedSize(videoDuration, effectiveBitrateKbps, audioBitrateKbps);
+  const outputFormat = outputFormatForMime(outputMimeType || supportedMimeType || 'video/webm');
 
   // Compute reduction metrics
   const originalSize = selectedFile?.size || 0;
   const newSize = compressedBlob?.size || 0;
   const sizeDiff = originalSize - newSize;
   const reductionPercent = originalSize > 0 && newSize > 0
-    ? Math.max(0, Math.round(((originalSize - newSize) / originalSize) * 100))
+    ? Math.round(((originalSize - newSize) / originalSize) * 100)
     : 0;
 
   return (
@@ -313,7 +425,7 @@ export const VideoCompressorView: React.FC = () => {
         }}
       />
 
-      <div className="py-10 bg-[#F8FAFC]">
+      <div className="py-10 pb-28 bg-[#F8FAFC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -357,7 +469,7 @@ export const VideoCompressorView: React.FC = () => {
                   Select or drag &amp; drop your video to compress
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
-                  Supports MP4, WebM, MOV, and MKV files. Processed entirely within your browser memory.
+                  Supports MP4, WebM, MOV, and MKV files up to 500 MB. Processed entirely within your browser memory; encoding runs in real time.
                 </p>
               </div>
 
@@ -400,12 +512,27 @@ export const VideoCompressorView: React.FC = () => {
 
                 <button
                   type="button"
+                  disabled={isCompressing}
                   onClick={handleReset}
                   className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition"
                 >
                   Choose Different Video
                 </button>
               </div>
+
+              {(errorMessage || noticeMessage) && (
+                <div
+                  className={`rounded-xl border p-4 text-xs flex items-start gap-2.5 ${
+                    errorMessage
+                      ? 'border-red-200 bg-red-50 text-red-700'
+                      : 'border-amber-200 bg-amber-50 text-amber-800'
+                  }`}
+                  role="status"
+                >
+                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>{errorMessage || noticeMessage}</span>
+                </div>
+              )}
 
               {/* Main Layout: Video Preview (Left) vs Settings & Compression (Right) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -439,7 +566,9 @@ export const VideoCompressorView: React.FC = () => {
                           <span>Compression Complete!</span>
                         </div>
                         <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                          -{reductionPercent}% Smaller
+                          {reductionPercent > 0
+                            ? `-${reductionPercent}% Smaller`
+                            : 'Not smaller than original'}
                         </span>
                       </div>
 
@@ -461,6 +590,11 @@ export const VideoCompressorView: React.FC = () => {
                         </div>
                       </div>
 
+                      <p className="text-xs text-slate-600">
+                        Output format: <strong>{outputFormat.label}</strong> \u2022 Duration:{' '}
+                        {formatVideoDuration(videoDuration)}
+                      </p>
+
                       {/* Compressed Video Player */}
                       <video
                         src={compressedUrl}
@@ -475,7 +609,7 @@ export const VideoCompressorView: React.FC = () => {
                         className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 px-6 font-bold text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-700 transition"
                       >
                         <Download className="h-5 w-5" />
-                        <span>Download Compressed Video ({formatBytes(newSize)})</span>
+                        <span>Download Compressed {outputFormat.extension.toUpperCase()} ({formatBytes(newSize)})</span>
                       </button>
                     </div>
                   )}
@@ -521,6 +655,7 @@ export const VideoCompressorView: React.FC = () => {
                         <button
                           key={item.id}
                           type="button"
+                          disabled={isCompressing}
                           onClick={() => applyPreset(item.id as CompressionPreset)}
                           className={`rounded-xl border p-3 text-left transition flex items-start justify-between ${
                             preset === item.id
@@ -547,6 +682,7 @@ export const VideoCompressorView: React.FC = () => {
                           Max Resolution Limit
                         </label>
                         <select
+                          disabled={isCompressing}
                           value={resolution}
                           onChange={(e) => {
                             setResolution(parseInt(e.target.value));
@@ -561,6 +697,27 @@ export const VideoCompressorView: React.FC = () => {
                         </select>
                       </div>
 
+                      {/* Frame rate */}
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          Frame Rate
+                        </label>
+                        <select
+                          value={targetFps}
+                          disabled={isCompressing}
+                          onChange={(e) => {
+                            setTargetFps(parseInt(e.target.value));
+                            setPreset('custom');
+                          }}
+                          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none disabled:opacity-50"
+                        >
+                          <option value={24}>24 fps (film)</option>
+                          <option value={25}>25 fps</option>
+                          <option value={30}>30 fps (recommended)</option>
+                          <option value={60}>60 fps (smooth motion, larger file)</option>
+                        </select>
+                      </div>
+
                       {/* Video Bitrate */}
                       <div>
                         <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
@@ -568,6 +725,7 @@ export const VideoCompressorView: React.FC = () => {
                           <span className="font-mono text-blue-600">{targetBitrateKbps} kbps</span>
                         </div>
                         <input
+                          disabled={isCompressing}
                           type="range"
                           min={300}
                           max={6000}
@@ -586,11 +744,18 @@ export const VideoCompressorView: React.FC = () => {
                       </div>
 
                       {/* Estimated Size Card */}
-                      <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between text-xs">
-                        <span className="text-slate-600 font-medium">Estimated Output Size:</span>
-                        <span className="font-bold text-slate-900 font-mono">
-                          ~{formatBytes(estimatedBytes)}
-                        </span>
+                      <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-600 font-medium">Estimated Output Size:</span>
+                          <span className="font-bold text-slate-900 font-mono">
+                            ~{formatBytes(estimatedBytes)}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500">
+                          Output format: <strong>{outputFormat.label}</strong> (.{outputFormat.extension})
+                          {' \u2022 '}video {effectiveBitrateKbps} kbps + audio {audioBitrateKbps} kbps.
+                          Encoding runs in real time (about as long as the video).
+                        </p>
                       </div>
                     </div>
 

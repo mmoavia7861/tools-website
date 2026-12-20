@@ -355,7 +355,7 @@ export const routeFaqs = {
     },
     {
       q: 'How does video compression work here?',
-      a: 'Choose a supported video and set the available size or quality options. Compression depends on browser codecs and device memory.'
+      a: 'Choose a supported video (up to 500 MB) and a preset. Your browser re-encodes it in real time — about as long as the video — to MP4 where supported, otherwise WebM, with the output format and estimated size shown before you start.'
     },
     {
       q: 'How do I know the compressed video is good enough?',

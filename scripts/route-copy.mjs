@@ -189,7 +189,7 @@ export const routeCopy = {
     ]
   },
   '/compress-video/': {
-    intro: 'Use this tool to compress video online in your browser, and check the real resulting file size before you save. The video compressor lets you select a video, choose the available compression settings, and verify the actual output size — the size shown is measured, not estimated. Reduce video file size for sharing, uploading or storage, but results vary: compression depends on browser codecs and device memory, so always verify playback before you keep the smaller file.',
+    intro: 'Use this tool to compress video online in your browser, and check the real resulting file size before you save. The video compressor lets you select a video, choose the available compression settings, and verify the actual output size — the size shown is measured, not estimated. Output is an MP4 file where your browser supports recording it, otherwise WebM — the format is shown before you start and on the download button. Encoding runs in real time in your browser, files up to 500 MB are accepted, and results vary with browser codecs and device memory, so always verify playback before you keep the smaller file.',
     steps: [
       'Select a video from your device.',
       'Choose the available size or quality options.',

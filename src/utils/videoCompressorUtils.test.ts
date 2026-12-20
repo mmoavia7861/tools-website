@@ -63,3 +63,77 @@ test('getPresetConfig returns valid presets', () => {
   const balanced = getPresetConfig('balanced', 30);
   assert.equal(balanced.maxDimension, 1280);
 });
+
+import {
+  validateVideoFile,
+  pickRecorderMimeType,
+  outputFormatForMime,
+  capBitrateToOriginal,
+  fixWebmDuration,
+  MAX_VIDEO_BYTES
+} from './videoCompressorUtils.ts';
+
+test('validateVideoFile rejects empty, oversized and non-video files', () => {
+  assert.match(validateVideoFile({ name: 'a.mp4', type: 'video/mp4', size: 0 })!, /empty/);
+  assert.match(
+    validateVideoFile({ name: 'a.mp4', type: 'video/mp4', size: MAX_VIDEO_BYTES + 1 })!,
+    /500 MB/
+  );
+  assert.match(validateVideoFile({ name: 'a.pdf', type: 'application/pdf', size: 1000 })!, /valid video/);
+  assert.equal(validateVideoFile({ name: 'a.mp4', type: 'video/mp4', size: 1000 }), null);
+  assert.equal(validateVideoFile({ name: 'clip.mkv', type: '', size: 1000 }), null);
+});
+
+test('pickRecorderMimeType prefers MP4 and falls back to WebM', () => {
+  assert.match(pickRecorderMimeType(() => true)!, /video\/mp4/);
+  assert.equal(
+    pickRecorderMimeType((m) => m.includes('vp9')),
+    'video/webm;codecs=vp9,opus'
+  );
+  assert.equal(pickRecorderMimeType(() => false), null);
+  assert.deepEqual(outputFormatForMime('video/mp4;codecs=avc1'), {
+    extension: 'mp4',
+    label: 'MP4'
+  });
+  assert.equal(outputFormatForMime('video/webm;codecs=vp9,opus').extension, 'webm');
+});
+
+test('capBitrateToOriginal never inflates a small efficient file', () => {
+  // 2.3 MB over 6 s ≈ 3.1 Mbps total; balanced 1500 kbps stays.
+  assert.equal(capBitrateToOriginal(1500, 2_317_810, 6, 128), 1500);
+  // 1 MB over 60 s ≈ 133 kbps total; a 1500 kbps preset must be capped hard.
+  const capped = capBitrateToOriginal(1500, 1_000_000, 60, 64);
+  assert.ok(capped <= 100, `capped to ${capped}`);
+});
+
+function minimalWebm(): Uint8Array {
+  // EBML header (empty) + Segment(unknown size) + Info(TimecodeScale=1000000)
+  const bytes = [
+    0x1a, 0x45, 0xdf, 0xa3, 0x80, // EBML, size 0
+    0x18, 0x53, 0x80, 0x67, 0xff, // Segment, unknown size
+    0x15, 0x49, 0xa9, 0x66, 0x87, // Info, size 7
+    0x2a, 0xd7, 0xb1, 0x83, 0x0f, 0x42, 0x40 // TimecodeScale = 1000000
+  ];
+  return new Uint8Array(bytes);
+}
+
+test('fixWebmDuration injects a Duration element into Info', () => {
+  const fixed = fixWebmDuration(minimalWebm(), 6000);
+  assert.equal(fixed.length, minimalWebm().length + 11);
+  // Duration element ID present
+  let found = -1;
+  for (let i = 0; i + 1 < fixed.length; i += 1) {
+    if (fixed[i] === 0x44 && fixed[i + 1] === 0x89) found = i;
+  }
+  assert.ok(found > 0, 'duration element inserted');
+  assert.equal(fixed[found + 2], 0x88);
+  const value = new DataView(fixed.buffer, fixed.byteOffset).getFloat64(found + 3);
+  assert.equal(value, 6000);
+  // Info size grew from 7 to 18
+  assert.equal(fixed[14], 0x80 | 18);
+});
+
+test('fixWebmDuration leaves non-WebM bytes untouched', () => {
+  const mp4 = new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70]);
+  assert.deepEqual(fixWebmDuration(mp4, 6000), mp4);
+});
