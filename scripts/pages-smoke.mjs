@@ -14,6 +14,15 @@ const mime = {
 };
 const base = '/tools-website/';
 
+// Cache contract: HTML is never cached (a cached page runs the previous
+// deployment's chunks), hashed /assets/* are immutable for a year. The
+// detach line stops the two Cache-Control values being joined together.
+const headersFile = readFileSync(resolve(root, '_headers'), 'utf8');
+assert.match(headersFile, /\/\*\n(?:.*\n)*?\s+Cache-Control: no-store/,
+  'dist/_headers must serve HTML with Cache-Control: no-store');
+assert.match(headersFile, /\/assets\/\*\n\s+! Cache-Control\n\s+Cache-Control: public, max-age=31536000, immutable/,
+  'dist/_headers must detach no-store and cache hashed assets immutably');
+
 const server = createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url || '/', 'http://127.0.0.1').pathname);
   if (!pathname.startsWith(base)) {
