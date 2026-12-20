@@ -205,6 +205,16 @@ try {
     'AI design PNG should be a real browser download');
   assert.equal(runtimeErrors.length, 0, 'Card maker JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Video compressor must state its real output format and size limit
+  // before the user starts (it used to silently produce WebM).
+  const videoResponse = await page.goto(rootUrl + 'compress-video/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(videoResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Free Video Compressor' }).waitFor({ timeout: 25000 });
+  const videoText = await page.locator('#root').innerText();
+  assert.ok(videoText.includes('500 MB'), 'Video compressor must state its 500 MB limit');
+  assert.ok(/real time/i.test(videoText), 'Video compressor must disclose real-time encoding');
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
