@@ -78,11 +78,11 @@ export const routeCopy = {
     ]
   },
   '/image-to-pdf/': {
-    intro: 'This JPG to PDF converter online free turns your photos and images into a downloadable PDF, right in your browser. Convert image to PDF from JPG, PNG or WebP files: add your images, choose a page layout and their order, then preview the PDF before you download it. It also works as a photo to PDF tool for pictures taken on your phone. Combine multiple images into one PDF for a photo album or a set of receipts. Very large images can use a lot of memory on older devices.',
+    intro: 'This JPG to PDF converter online free turns your photos and images into a downloadable PDF, right in your browser. Convert image to PDF from JPG, PNG, WebP or GIF files (GIF uses its first frame): add your images, choose a page layout and their order, then download one PDF. It also works as a photo to PDF tool for pictures taken on your phone — EXIF orientation is applied automatically so phone photos are not sideways. Combine multiple images into one PDF for a photo album or a set of receipts, up to 15 MB per image and 100 pages. Files that cannot be added are named with the reason instead of being silently skipped.',
     steps: [
-      'Add JPG, PNG or WebP images to the converter.',
+      'Add JPG, PNG, WebP or GIF images (up to 15 MB each) to the converter.',
       'Choose a page layout, rotation and the order of the images.',
-      'Preview the PDF to check every page.',
+      'Check every page preview, order and rotation.',
       'Download the finished PDF.'
     ],
     uses: [
@@ -92,8 +92,8 @@ export const routeCopy = {
     ],
     detailsHeading: 'Convert JPG to PDF and combine images into one PDF',
     details: [
-      'Use this image to PDF converter online free to turn phone photos, screenshots and scanned pages into a single tidy PDF. Add JPG, PNG or WebP images, arrange them in the order you want, choose a page size and rotation for each, preview every page, then download. PNG to PDF works the same way for graphics and documents with sharp text.',
-      'Combining images into one PDF is ideal for receipts, ID documents, homework pages and photo sets that are easier to share as one file than as many attachments. Very large images can use a lot of memory on older devices, so if a photo is huge, compress it first or add fewer images at a time.'
+      'Use this image to PDF converter online free to turn phone photos, screenshots and scanned pages into a single tidy PDF. Add JPG, PNG, WebP or GIF images, arrange them in the order you want, choose a page size and rotation for each, check every page preview, then download. Watermarks can be stamped in Urdu or Arabic text as well as Latin letters. PNG to PDF works the same way for graphics and documents with sharp text.',
+      'Combining images into one PDF is ideal for receipts, ID documents, homework pages and photo sets that are easier to share as one file than as many attachments. Each image can be up to 15 MB and a PDF can hold up to 100 pages; images over 100 megapixels are rejected with a clear message, and very large images that need processing are resized to a print-sharp size so older devices do not freeze.'
     ]
   },
   '/edit-pdf/': {

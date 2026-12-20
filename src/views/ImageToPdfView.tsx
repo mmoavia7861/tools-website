@@ -25,11 +25,65 @@ import { formatBytes } from '../utils/pdf';
 import { validateImageSignature } from '../utils/image';
 import {
   convertImagesToPdf,
+  parseExifOrientation,
+  parseImageDimensions,
+  isWinAnsiSafe,
+  sanitizePdfFileName,
+  MAX_IMAGE_BYTES,
+  MAX_IMAGE_PIXELS,
+  MAX_IMAGE_COUNT,
+  MAX_CANVAS_DIMENSION,
   type ImageInputItem,
   type PageSizeOption,
   type PageOrientationOption,
   type PageMarginOption
 } from '../utils/imageToPdf';
+
+/** Decodes an image with EXIF orientation applied, capped for canvas safety. */
+async function decodeToCanvas(
+  source: Blob,
+  filter?: string
+): Promise<{ canvas: HTMLCanvasElement; width: number; height: number; resized: boolean }> {
+  const bitmap = await createImageBitmap(source, { imageOrientation: 'from-image' });
+  const scale = Math.min(1, MAX_CANVAS_DIMENSION / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas is not available in this browser.');
+  if (filter) ctx.filter = filter;
+  ctx.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  return { canvas, width, height, resized: scale < 1 };
+}
+
+async function canvasToBytes(canvas: HTMLCanvasElement, mime: string, quality = 0.92): Promise<Uint8Array> {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, quality));
+  if (!blob) throw new Error('Could not encode the processed image.');
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+/** Renders watermark text (Urdu/Arabic/emoji) as a transparent PNG. */
+async function renderWatermarkPng(text: string): Promise<Uint8Array> {
+  const fontSize = 72;
+  const measure = document.createElement('canvas').getContext('2d');
+  if (!measure) throw new Error('Canvas is not available in this browser.');
+  measure.font = `700 ${fontSize}px system-ui, sans-serif`;
+  const textWidth = Math.ceil(measure.measureText(text).width);
+  const canvas = document.createElement('canvas');
+  canvas.width = textWidth + 40;
+  canvas.height = fontSize * 2;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas is not available in this browser.');
+  ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(128,128,128,1)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  return canvasToBytes(canvas, 'image/png');
+}
 
 export const ImageToPdfView: React.FC = () => {
   const [imageList, setImageList] = useState<ImageInputItem[]>([]);
@@ -38,7 +92,7 @@ export const ImageToPdfView: React.FC = () => {
   const [pageSize, setPageSize] = useState<PageSizeOption>('a4');
   const [orientation, setOrientation] = useState<PageOrientationOption>('auto');
   const [margin, setMargin] = useState<PageMarginOption>('none');
-  const [pdfFileName, setPdfFileName] = useState('toolcresta-converted-document');
+  const [pdfFileName, setPdfFileName] = useState('toolscresta-converted-document');
 
   // PDF Stamp & Page Numbering Edit Options
   const [addPageNumbers, setAddPageNumbers] = useState(false);
@@ -51,74 +105,141 @@ export const ImageToPdfView: React.FC = () => {
 
   // Conversion execution states
   const [isConverting, setIsConverting] = useState(false);
+  const [isLoadingFiles, setIsLoadingFiles] = useState(false);
+  const [convertProgress, setConvertProgress] = useState<{ done: number; total: number } | null>(null);
+  const [skippedFiles, setSkippedFiles] = useState<string[]>([]);
   const [convertedPdfBytes, setConvertedPdfBytes] = useState<Uint8Array | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const processFiles = async (files: FileList | File[]) => {
+  const processFiles = async (fileList: FileList | File[]) => {
+    // Snapshot first: clearing the input empties its live FileList, which
+    // would otherwise drop every file after the first in a batch.
+    const files = Array.from(fileList);
     setErrorMessage(null);
+    setSkippedFiles([]);
     setConvertedPdfBytes(null);
+    setIsLoadingFiles(true);
 
     const newItems: ImageInputItem[] = [];
+    const skipped: string[] = [];
+    const roomLeft = MAX_IMAGE_COUNT - imageList.length;
 
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      try {
-        const buffer = new Uint8Array(await file.arrayBuffer());
-        const validation = validateImageSignature(buffer);
-
-        if (!validation.valid || !validation.format) {
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (newItems.length >= roomLeft) {
+          skipped.push(`${file.name} — page limit reached (maximum ${MAX_IMAGE_COUNT} pages per PDF)`);
           continue;
         }
+        try {
+          if (file.size === 0) throw new Error('the file is empty');
+          if (file.size > MAX_IMAGE_BYTES) {
+            throw new Error(`larger than the 15 MB per-image limit (${formatBytes(file.size)})`);
+          }
+          const buffer = new Uint8Array(await file.arrayBuffer());
+          const validation = validateImageSignature(buffer);
+          const isGif =
+            buffer.length >= 6 &&
+            buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46; // "GIF"
+          if (!validation.valid && !isGif) {
+            throw new Error('not a valid JPG, PNG, WebP or GIF image');
+          }
 
-        let finalFormat: 'png' | 'jpeg' = validation.format === 'png' ? 'png' : 'jpeg';
-        let finalData = buffer;
+          // Header dimensions first: a decompression-bomb image must be
+          // rejected before the browser decodes hundreds of megapixels.
+          const headerDims = parseImageDimensions(
+            buffer,
+            isGif ? 'gif' : validation.format!
+          );
+          if (headerDims && headerDims.width * headerDims.height > MAX_IMAGE_PIXELS) {
+            throw new Error(
+              `image is too large (${headerDims.width}×${headerDims.height}); the limit is 100 megapixels`
+            );
+          }
 
-        // If WebP, convert to PNG via canvas for pdf-lib embedding
-        if (validation.format === 'webp') {
-          const blobUrl = URL.createObjectURL(file);
-          const img = new Image();
-          await new Promise((res, rej) => {
-            img.onload = res;
-            img.onerror = rej;
-            img.src = blobUrl;
+          // Decode once: proves the file is not corrupt past its header,
+          // gives real dimensions, and applies EXIF orientation.
+          let bitmap: ImageBitmap;
+          try {
+            bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          } catch {
+            throw new Error('the image data is damaged and cannot be opened');
+          }
+          const width = bitmap.width;
+          const height = bitmap.height;
+          bitmap.close();
+          if (width * height > MAX_IMAGE_PIXELS) {
+            throw new Error(
+              `image is too large (${width}×${height}); the limit is 100 megapixels`
+            );
+          }
+
+          const exifOrientation =
+            validation.format === 'jpeg' ? parseExifOrientation(buffer) : 1;
+          const needsCanvas =
+            isGif || validation.format === 'webp' || exifOrientation !== 1;
+
+          let finalFormat: 'png' | 'jpeg' = validation.format === 'png' ? 'png' : 'jpeg';
+          let finalData: Uint8Array = buffer;
+          let finalWidth = width;
+          let finalHeight = height;
+          let resized = false;
+
+          if (needsCanvas) {
+            // WebP/GIF first frame, or a phone photo whose EXIF orientation
+            // must be baked in so the PDF page is not sideways.
+            const decoded = await decodeToCanvas(file);
+            finalWidth = decoded.width;
+            finalHeight = decoded.height;
+            resized = decoded.resized;
+            if (validation.format === 'jpeg') {
+              finalFormat = 'jpeg';
+              finalData = await canvasToBytes(decoded.canvas, 'image/jpeg');
+            } else {
+              finalFormat = 'png';
+              finalData = await canvasToBytes(decoded.canvas, 'image/png');
+            }
+          }
+
+          const previewUrl = URL.createObjectURL(
+            new Blob([finalData as unknown as BlobPart], { type: `image/${finalFormat}` })
+          );
+
+          newItems.push({
+            id: `img-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
+            name: file.name,
+            data: finalData,
+            format: finalFormat,
+            width: finalWidth,
+            height: finalHeight,
+            previewUrl,
+            size: file.size,
+            rotation: 0,
+            grayscale: false,
+            originalData: finalData,
+            originalFormat: finalFormat,
+            originalPreviewUrl: previewUrl,
+            resized
           });
-
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext('2d')!;
-          ctx.drawImage(img, 0, 0);
-
-          const pngBlob = await new Promise<Blob>((res) => canvas.toBlob((b) => res(b!), 'image/png'));
-          finalData = new Uint8Array(await pngBlob.arrayBuffer());
-          finalFormat = 'png';
-          URL.revokeObjectURL(blobUrl);
+        } catch (err) {
+          skipped.push(
+            `${file.name} — ${err instanceof Error ? err.message : 'could not be read'}`
+          );
         }
-
-        const previewUrl = URL.createObjectURL(new Blob([finalData], { type: `image/${finalFormat}` }));
-
-        newItems.push({
-          id: `img-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
-          name: file.name,
-          data: finalData,
-          format: finalFormat,
-          previewUrl,
-          size: file.size,
-          rotation: 0,
-          grayscale: false
-        });
-      } catch (err) {
-        console.error('Error reading image file:', err);
       }
+    } finally {
+      setIsLoadingFiles(false);
     }
 
+    if (skipped.length > 0) setSkippedFiles(skipped);
     if (newItems.length === 0 && files.length > 0) {
-      setErrorMessage('None of the selected files were valid PNG, JPG, or WebP images.');
+      setErrorMessage(
+        'None of the selected files could be added. See the skipped files list below for the reason for each file.'
+      );
       return;
     }
-
     setImageList((prev) => [...prev, ...newItems]);
   };
 
@@ -153,61 +274,96 @@ export const ImageToPdfView: React.FC = () => {
     setConvertedPdfBytes(null);
   };
 
-  // Convert image to B&W / Grayscale Document scan mode via Canvas
+  // B&W / Grayscale document scan mode. The untouched original is kept,
+  // so switching B&W off restores the exact original colours.
   const toggleGrayscale = async (id: string) => {
     const target = imageList.find((x) => x.id === id);
     if (!target) return;
+    const newGrayscale = !target.grayscale;
 
     try {
-      const img = new Image();
-      await new Promise((res, rej) => {
-        img.onload = res;
-        img.onerror = rej;
-        img.src = target.previewUrl;
-      });
-
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext('2d')!;
-
-      const newGrayscale = !target.grayscale;
-      if (newGrayscale) {
-        ctx.filter = 'grayscale(100%) contrast(125%)';
-      } else {
-        ctx.filter = 'none';
+      if (!newGrayscale && target.originalData && target.originalFormat) {
+        const restoredPreview =
+          target.originalPreviewUrl ||
+          URL.createObjectURL(
+            new Blob([target.originalData as unknown as BlobPart], {
+              type: `image/${target.originalFormat}`
+            })
+          );
+        if (target.previewUrl !== restoredPreview) URL.revokeObjectURL(target.previewUrl);
+        setImageList((prev) =>
+          prev.map((item) =>
+            item.id === id
+              ? {
+                  ...item,
+                  data: target.originalData!,
+                  format: target.originalFormat!,
+                  previewUrl: restoredPreview,
+                  grayscale: false
+                }
+              : item
+          )
+        );
+        setConvertedPdfBytes(null);
+        return;
       }
-      ctx.drawImage(img, 0, 0);
 
-      const mime = target.format === 'png' ? 'image/png' : 'image/jpeg';
-      const blob = await new Promise<Blob>((res) => canvas.toBlob((b) => res(b!), mime, 0.92));
-      const newData = new Uint8Array(await blob.arrayBuffer());
-
-      URL.revokeObjectURL(target.previewUrl);
-      const newPreview = URL.createObjectURL(blob);
-
+      const sourceData = target.originalData || target.data;
+      const sourceFormat = target.originalFormat || target.format;
+      const decoded = await decodeToCanvas(
+        new Blob([sourceData as unknown as BlobPart], { type: `image/${sourceFormat}` }),
+        'grayscale(100%) contrast(125%)'
+      );
+      const mime = sourceFormat === 'png' ? 'image/png' : 'image/jpeg';
+      const newData = await canvasToBytes(decoded.canvas, mime);
+      const newPreview = URL.createObjectURL(
+        new Blob([newData as unknown as BlobPart], { type: mime })
+      );
+      if (target.previewUrl !== target.originalPreviewUrl) {
+        URL.revokeObjectURL(target.previewUrl);
+      }
       setImageList((prev) =>
         prev.map((item) =>
           item.id === id
-            ? { ...item, data: newData, previewUrl: newPreview, grayscale: newGrayscale }
+            ? {
+                ...item,
+                data: newData,
+                format: sourceFormat,
+                previewUrl: newPreview,
+                grayscale: true,
+                resized: item.resized || decoded.resized
+              }
             : item
         )
       );
       setConvertedPdfBytes(null);
     } catch (e) {
+      setErrorMessage(
+        `Could not apply the B&W filter to "${target.name}". The original image is unchanged.`
+      );
       console.error('Grayscale processing error:', e);
     }
   };
 
   const removeItem = (id: string) => {
     const item = imageList.find((x) => x.id === id);
-    if (item) URL.revokeObjectURL(item.previewUrl);
+    if (item) {
+      URL.revokeObjectURL(item.previewUrl);
+      if (item.originalPreviewUrl && item.originalPreviewUrl !== item.previewUrl) {
+        URL.revokeObjectURL(item.originalPreviewUrl);
+      }
+    }
     setImageList((prev) => prev.filter((x) => x.id !== id));
     setConvertedPdfBytes(null);
   };
 
   const clearAll = () => {
-    imageList.forEach((img) => URL.revokeObjectURL(img.previewUrl));
+    imageList.forEach((img) => {
+      URL.revokeObjectURL(img.previewUrl);
+      if (img.originalPreviewUrl && img.originalPreviewUrl !== img.previewUrl) {
+        URL.revokeObjectURL(img.originalPreviewUrl);
+      }
+    });
     setImageList([]);
     setConvertedPdfBytes(null);
     setErrorMessage(null);
@@ -219,13 +375,23 @@ export const ImageToPdfView: React.FC = () => {
     setIsConverting(true);
     setErrorMessage(null);
     setConvertedPdfBytes(null);
+    setConvertProgress({ done: 0, total: imageList.length });
 
     try {
+      const trimmedWatermark = watermarkText.trim();
+      // Urdu/Arabic/emoji watermark text is rendered with the browser's
+      // own fonts as an image; Helvetica in the PDF cannot draw it.
+      const watermarkImagePng =
+        trimmedWatermark && !isWinAnsiSafe(trimmedWatermark)
+          ? await renderWatermarkPng(trimmedWatermark)
+          : undefined;
+
       const pdfBytes = await convertImagesToPdf(
         imageList.map((img) => ({
           data: img.data,
           format: img.format,
-          rotation: img.rotation
+          rotation: img.rotation,
+          name: img.name
         })),
         {
           pageSize,
@@ -234,7 +400,9 @@ export const ImageToPdfView: React.FC = () => {
           addPageNumbers,
           pageNumberPosition,
           watermarkText,
-          watermarkOpacity
+          watermarkOpacity,
+          watermarkImagePng,
+          onProgress: (done, total) => setConvertProgress({ done, total })
         }
       );
       setConvertedPdfBytes(pdfBytes);
@@ -242,6 +410,7 @@ export const ImageToPdfView: React.FC = () => {
       setErrorMessage(err instanceof Error ? err.message : 'Failed to generate and edit PDF.');
     } finally {
       setIsConverting(false);
+      setConvertProgress(null);
     }
   };
 
@@ -252,7 +421,7 @@ export const ImageToPdfView: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${pdfFileName.trim() || 'edited-document'}.pdf`;
+    a.download = `${sanitizePdfFileName(pdfFileName)}.pdf`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -263,7 +432,7 @@ export const ImageToPdfView: React.FC = () => {
     <>
       <SEOHead
         title="JPG to PDF Converter Online Free – Image to PDF | ToolsCresta"
-        description="Convert JPG and PNG images to PDF and edit document pages: rotate pages, add page numbering, stamp watermarks, and reorder on-device with zero file uploads."
+        description="Convert JPG, PNG, WebP and GIF images to PDF free online: reorder, rotate, add page numbers and watermarks (including Urdu text), on-device with zero uploads. Up to 15 MB per image."
         canonicalPath="/image-to-pdf"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -287,7 +456,7 @@ export const ImageToPdfView: React.FC = () => {
               JPG to PDF Converter Online Free
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
-              Convert and edit your document pages. Reorder, rotate 90°/180°, enhance scan contrast,
+              Convert and edit your document pages. Reorder, rotate, enhance scan contrast,
               add page numbers, and stamp custom watermarks—100% on-device.
             </p>
           </div>
@@ -306,12 +475,13 @@ export const ImageToPdfView: React.FC = () => {
                   ref={fileInputRef}
                   type="file"
                   multiple
-                  accept="image/png,image/jpeg,image/webp"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
                   className="hidden"
                   onChange={(e) => {
                     if (e.target.files && e.target.files.length > 0) {
                       processFiles(e.target.files);
                     }
+                    e.target.value = '';
                   }}
                 />
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 group-hover:scale-105 transition">
@@ -321,7 +491,7 @@ export const ImageToPdfView: React.FC = () => {
                   Click to select images or drag &amp; drop here
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
-                  PNG, JPG, or WebP files. Edit rotation and order per page.
+                  PNG, JPG, WebP or GIF (first frame) • up to 15 MB per image • maximum 100 pages. Phone photos are auto-rotated to match how they look in your gallery.
                 </p>
               </div>
 
@@ -330,6 +500,27 @@ export const ImageToPdfView: React.FC = () => {
                 <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700 flex items-start gap-2.5">
                   <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
                   <span>{errorMessage}</span>
+                </div>
+              )}
+
+              {isLoadingFiles && (
+                <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800 flex items-center gap-2.5">
+                  <div className="h-4 w-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                  <span>Reading images…</span>
+                </div>
+              )}
+
+              {skippedFiles.length > 0 && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800 space-y-1.5">
+                  <p className="font-bold flex items-center gap-2">
+                    <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+                    {skippedFiles.length} file{skippedFiles.length === 1 ? '' : 's'} skipped:
+                  </p>
+                  <ul className="list-disc pl-5 space-y-0.5">
+                    {skippedFiles.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
@@ -379,7 +570,9 @@ export const ImageToPdfView: React.FC = () => {
                             </p>
                             <p className="text-[11px] text-slate-400">
                               {formatBytes(img.size)} • {img.format.toUpperCase()}
+                              {img.width && img.height ? ` • ${img.width}×${img.height}` : ''}
                               {img.grayscale ? ' • B&W Mode' : ''}
+                              {img.resized ? ' • Resized for PDF' : ''}
                             </p>
                           </div>
                         </div>
@@ -639,6 +832,22 @@ export const ImageToPdfView: React.FC = () => {
                   )}
                 </button>
 
+                {isConverting && convertProgress && (
+                  <div className="space-y-1.5">
+                    <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+                      <div
+                        className="h-full bg-blue-600 transition-all"
+                        style={{
+                          width: `${convertProgress.total ? Math.round((convertProgress.done / convertProgress.total) * 100) : 0}%`
+                        }}
+                      />
+                    </div>
+                    <p className="text-[11px] text-slate-500 text-center">
+                      Page {convertProgress.done} of {convertProgress.total}
+                    </p>
+                  </div>
+                )}
+
                 {/* Result & Download */}
                 {convertedPdfBytes && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-3">
@@ -655,7 +864,7 @@ export const ImageToPdfView: React.FC = () => {
                       className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 px-4 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition"
                     >
                       <Download className="h-4 w-4" />
-                      <span>Download {pdfFileName || 'document'}.pdf</span>
+                      <span>Download {sanitizePdfFileName(pdfFileName)}.pdf</span>
                     </button>
                   </div>
                 )}
@@ -696,7 +905,7 @@ export const ImageToPdfView: React.FC = () => {
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm">Rotate Individual Pages</h3>
                 <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                  Mobile camera photos often upload with incorrect EXIF orientations. Click &quot;Rotate&quot; to orient each page horizontally or vertically before PDF rendering.
+                  Phone photos carry EXIF orientation data; this converter applies it automatically so pages are not sideways in the PDF. Use &quot;Rotate&quot; only when you want a different orientation than the photo itself.
                 </p>
               </div>
 

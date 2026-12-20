@@ -150,6 +150,34 @@ trailer<</Root 1 0 R>>
   assert.ok(wordPdfBytes.length > 3000, 'Styled PDF suspiciously small: ' + wordPdfBytes.length);
   assert.match(wordPdfBytes.toString('latin1'), /Helvetica-Bold|Times-Bold/, 'Styled PDF lost bold formatting');
 
+  // Image to PDF: a valid PNG converts, a corrupt PNG is named as skipped
+  // (not silently dropped), an Urdu watermark renders, and the download
+  // name is spelled toolscresta- (the old default missed the second s).
+  const imageToPdfResponse = await page.goto(rootUrl + 'image-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(imageToPdfResponse?.status(), 200);
+  await page.getByRole('heading', { name: 'JPG to PDF Converter Online Free' }).waitFor({ timeout: 25000 });
+  const smokePng = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAABo0lEQVR4nO3ZvWrCUBTA8ZNoKgjRSi2mrUt1EZ/BhxBFFEEQxMFZJydnP3YHHQQHB8WnEMXNRRfdpGhRsI3UJtWkQ2gmY4Wih8L5TTe5y/mTmyxhpj4f/Gcs9gB/RQHYKAAbBWCjAGwUgI0CsFEANgrARgHYKAAbBWCjAGynAvhQyN3pPLVa7k6HDwa1m8/DobYwC4K72zU5nZce8TSz0YY1ELCFwy/JpCKKLM8/VKv75XLX72u7jMXiqlRWhcJhtbrWqMcZPoHbVGpdKimiCACKKK7LZUc6re/eFwpit/s5Gl1jxpMMAziPR5pM9EtpPOa8Xm1tTyRUSXpvty8+3RnOfokZBlQVABiOs8fj6EdfZxjwNZtZ/H790uL3y9MpAKiKMo9EWKvVFotdY8DfGAZs6vW7XI7leQBgef4um93UagAAh4Oy3b7m845M5ubnUCEy/Ap99HomQXhsNFRZZjjurdncDQb67n6xWBeLrnJ5Ho2qsnyVUY9j6A8NMgrARgHYKAAbBWCjAGwUgI0CsFEANgrARgHYKAAbBWCjAGwUgO0bQKhvKN0AQkgAAAAASUVORK5CYII=',
+    'base64'
+  );
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'smoke.png', mimeType: 'image/png', buffer: smokePng },
+    { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]) },
+  ]);
+  await page.getByText(/1 file skipped:/).waitFor({ timeout: 25000 });
+  assert.ok((await page.locator('#root').innerText()).includes('broken.png'),
+    'Image to PDF must name skipped files with the reason');
+  await page.locator('#pdf-watermark').fill('خفیہ');
+  await page.getByRole('button', { name: /Generate & Export PDF \(1 Pages\)/ }).click();
+  await page.getByText('PDF Document Ready').waitFor({ timeout: 25000 });
+  const imagePdfDownloadPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download toolscresta-converted-document\.pdf/ }).click();
+  const imagePdfDownload = await imagePdfDownloadPromise;
+  assert.equal(imagePdfDownload.suggestedFilename(), 'toolscresta-converted-document.pdf',
+    'Image to PDF download name must use the correct ToolsCresta spelling');
+  const imagePdfBytes = readFileSync(await imagePdfDownload.path());
+  assert.equal(imagePdfBytes.subarray(0, 5).toString(), '%PDF-', 'Image to PDF output is not a PDF');
+
   // These deep links must return actual 200 pages, not SEO-hostile 404 fallbacks.
   const qrResponse = await page.goto(rootUrl + 'qr-code-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(qrResponse?.status(), 200);
