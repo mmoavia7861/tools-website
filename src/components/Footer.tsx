@@ -85,6 +85,14 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
                   Contact & Support
                 </a>
               </li>
+              <li>
+                <a
+                  href="mailto:support@toolscresta.com"
+                  className="text-slate-600 hover:text-blue-600 transition"
+                >
+                  support@toolscresta.com
+                </a>
+              </li>
 
             </ul>
           </div>

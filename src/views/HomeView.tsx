@@ -74,6 +74,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
       '@id': 'https://toolscresta.com/#organization',
       name: 'ToolsCresta',
       url: 'https://toolscresta.com/',
+      email: 'support@toolscresta.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'support@toolscresta.com',
+        contactType: 'customer support',
+        url: 'https://toolscresta.com/contact/'
+      },
       founder: {
         '@type': 'Person',
         '@id': 'https://toolscresta.com/#founder',

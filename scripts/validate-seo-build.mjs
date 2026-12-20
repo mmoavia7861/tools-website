@@ -36,6 +36,8 @@ for (const url of urls) {
   assert.match(html, /"@type":"Person"/, route + ' lacks founder Person entity');
   assert.match(html, /Moavia Hassan/, route + ' does not name the founder');
   assert.match(html, /"@type":"WebSite"/, route + ' lacks WebSite entity');
+  assert.match(html, /support@toolscresta\.com/, route + ' lacks public support email');
+  assert.match(html, /"@type":"ContactPoint"/, route + ' lacks Organization contactPoint');
   // Every JSON-LD block must parse — broken schema is worse than none.
   for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(block[1]);
@@ -80,6 +82,8 @@ assert.match(llms, /llms-full\.txt/, 'llms.txt must link llms-full.txt');
 assert.match(llms, /Last updated: \d{4}-\d{2}-\d{2}/, 'llms.txt lacks freshness date');
 assert.match(llmsFull, /Last updated: \d{4}-\d{2}-\d{2}/, 'llms-full.txt lacks freshness date');
 assert.match(llmsFull, /Moavia Hassan/, 'llms-full.txt does not name the founder');
+assert.match(llms, /support@toolscresta\.com/, 'llms.txt lacks support email');
+assert.match(llmsFull, /support@toolscresta\.com/, 'llms-full.txt lacks support email');
 assert.doesNotMatch(llmsFull, /<html/i, 'llms-full.txt must be plain text, not SPA HTML');
 for (const toolRoute of ['/edit-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
   '/image-to-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',

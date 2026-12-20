@@ -62,7 +62,7 @@ export const ContactView: React.FC = () => {
       setSubmitted(true);
     } catch (err: unknown) {
       console.warn('Contact message was not saved:', err);
-      setErrorMessage('We could not save your message. Please try again shortly; no submission was confirmed.');
+      setErrorMessage('We could not save your message. Please try again shortly, or email support@toolscresta.com instead; no submission was confirmed.');
     } finally {
       setIsSubmitting(false);
     }
@@ -88,7 +88,9 @@ export const ContactView: React.FC = () => {
               Contact & Inquiries
             </h1>
             <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-              Have a question about our tools, a bug to report, or a privacy inquiry? Fill out the form below.
+              Have a question about our tools, a bug to report, or a privacy inquiry? Email us at{' '}
+              <a href="mailto:support@toolscresta.com" className="font-semibold text-blue-700 hover:underline">support@toolscresta.com</a>{' '}
+              or fill out the form below.
             </p>
           </div>
 
