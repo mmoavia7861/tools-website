@@ -185,6 +185,11 @@ for (const [route, title, description, introduction, heading] of routes) {
     '@type': 'Organization', '@id': canonicalOrigin + '/#organization',
     name: 'ToolsCresta', url: canonicalOrigin + '/',
     description: 'Free online tools for PDF files, QR codes, images, video and cards that run in your browser.',
+    logo: canonicalOrigin + '/assets/og-image.jpg',
+    knowsAbout: ['edit PDF online', 'PDF to Word converter', 'Word to PDF converter',
+      'free QR code generator', 'remove background from image', 'compress PDF online',
+      'JPG to PDF converter', 'compress video online', 'visiting card maker',
+      'wedding card maker', 'birthday card maker', 'AI card generator'],
     founder: { '@id': canonicalOrigin + '/#founder' }
   };
   const founder = {
@@ -203,6 +208,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     {
       '@type': route === '/about/' ? 'AboutPage' : 'WebPage',
       '@id': loc + '#webpage', name: title, description, url: loc,
+      dateModified: blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20',
       isPartOf: { '@id': canonicalOrigin + '/#website' },
       publisher: { '@id': canonicalOrigin + '/#organization' },
       ...(route === '/about/' ? { about: { '@id': canonicalOrigin + '/#organization' } } : {})
@@ -329,6 +335,17 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     (blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
-// Allow crawlers to read the admin page's noindex header; do not index API routes.
-writeFileSync(join(root, 'robots.txt'), 'User-agent: *\nAllow: ' + base + '\nDisallow: ' + base + 'api/\n\nSitemap: ' + canonicalOrigin + '/sitemap.xml\n');
+// GEO: search and AI answer-engine crawlers are welcomed by name so
+// generative engines (ChatGPT, Perplexity, Google AI, Gemini, Claude) can
+// cite the real tool facts in llms.txt / llms-full.txt. Allow crawlers to
+// read the admin page's noindex header; do not index API routes.
+const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot',
+  'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
+  'Google-Extended', 'Applebot-Extended', 'CCBot'];
+const robotsGroup = agent =>
+  'User-agent: ' + agent + '\nAllow: ' + base + '\nDisallow: ' + base + 'api/\n';
+writeFileSync(join(root, 'robots.txt'),
+  '# ToolsCresta welcomes search and AI answer-engine crawlers.\n' +
+  ['*', ...aiCrawlers].map(robotsGroup).join('\n') +
+  '\nSitemap: ' + canonicalOrigin + '/sitemap.xml\n');
 console.log('Prepared', routes.length, 'crawlable route entrypoints, sitemap.xml and robots.txt for GitHub Pages.');
