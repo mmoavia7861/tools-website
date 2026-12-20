@@ -262,7 +262,7 @@ export const ImageToPdfView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Image to PDF Converter | ToolsCresta"
+        title="JPG to PDF Converter Online Free – Image to PDF | ToolsCresta"
         description="Convert JPG and PNG images to PDF and edit document pages: rotate pages, add page numbering, stamp watermarks, and reorder on-device with zero file uploads."
         canonicalPath="/image-to-pdf"
         jsonLd={{
@@ -284,7 +284,7 @@ export const ImageToPdfView: React.FC = () => {
               <span>Full Page Editing • Rotate, Watermark &amp; Page Numbers</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Image to PDF Converter &amp; Editor
+              JPG to PDF Converter Online Free
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
               Convert and edit your document pages. Reorder, rotate 90°/180°, enhance scan contrast,

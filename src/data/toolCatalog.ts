@@ -94,8 +94,8 @@ export interface HomeSettings {
 
 export const DEFAULT_HOME_SETTINGS: HomeSettings = {
   headline: 'Free Online Tools.',
-  highlight: 'Fast, Secure, Private.',
-  description: 'Create QR codes, compress PDFs, and remove image backgrounds with simple tools built for speed and privacy.',
+  highlight: 'PDF, QR, Image & Video.',
+  description: 'Free online tools to edit and compress PDFs, convert PDF to Word, create QR codes, remove image backgrounds and design cards — fast, secure and private in your browser.',
   announcement: 'Browser-first tools • Server conversion clearly labelled'
 };
 

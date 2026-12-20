@@ -1004,7 +1004,7 @@ export const PDFEditorView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="PDF Editor and Signature Tool | ToolsCresta"
+        title="Edit PDF Online Free – PDF Editor, Sign & Fill Forms | ToolsCresta"
         description="Edit PDF files online for free. Rearrange pages, rotate pages, add words, text boxes, and digital signatures directly on your documents with 100% on-device privacy."
         canonicalPath="/edit-pdf"
         jsonLd={{
@@ -1026,7 +1026,7 @@ export const PDFEditorView: React.FC = () => {
               <span>Full Page Management • Add Words &amp; Signatures • 100% On-Device Privacy</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Free PDF Editor &amp; Signer
+              Edit PDF Online Free
             </h1>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
               Edit PDF pages, rotate, reorder, add words, stamp calligraphy signatures, and place stamps.
