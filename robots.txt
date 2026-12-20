@@ -1,4 +1,49 @@
+# ToolsCresta welcomes search and AI answer-engine crawlers.
 User-agent: *
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: GPTBot
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: OAI-SearchBot
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: ChatGPT-User
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: ClaudeBot
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: Claude-User
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: anthropic-ai
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: PerplexityBot
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: Perplexity-User
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: Google-Extended
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: Applebot-Extended
+Allow: /tools-website/
+Disallow: /tools-website/api/
+
+User-agent: CCBot
 Allow: /tools-website/
 Disallow: /tools-website/api/
 
