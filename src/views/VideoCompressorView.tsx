@@ -465,9 +465,9 @@ export const VideoCompressorView: React.FC = () => {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 group-hover:scale-105 transition">
                   <Video className="h-8 w-8" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900">
+                <h2 className="mt-4 text-base font-bold text-slate-900">
                   Select or drag &amp; drop your video to compress
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs text-slate-500">
                   Supports MP4, WebM, MOV, and MKV files up to 500 MB. Processed entirely within your browser memory; encoding runs in real time.
                 </p>

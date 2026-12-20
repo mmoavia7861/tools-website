@@ -619,10 +619,10 @@ export const QRGeneratorView: React.FC = () => {
               {/* Design controls */}
               <div className="border-t border-slate-200/80 pt-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                     <Palette className="h-4 w-4 text-blue-600" />
                     <span>Design &amp; Styling</span>
-                  </h3>
+                  </h2>
                   <button type="button" onClick={handleReset}
                     className="text-xs text-slate-400 hover:text-slate-600 flex items-center gap-1">
                     <RotateCcw className="h-3 w-3" />

@@ -10,7 +10,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
   return (
     <footer className="border-t border-slate-200 bg-white text-slate-600 mt-20">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-28 sm:px-6 sm:pb-32 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-1">
@@ -136,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 border-t border-slate-100 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div className="mt-8 border-t border-slate-100 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} ToolsCresta. All rights reserved. Built by <a href="https://moaviaseo.com/" className="hover:text-blue-600 transition">Moavia Hassan</a></p>
           <div className="flex items-center gap-6">
             <span className="inline-flex items-center gap-1.5 text-slate-500">
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
                 }
                 window.location.reload();
               }}
-              className="text-slate-400 hover:text-slate-600 hover:underline"
+              className="text-slate-500 hover:text-slate-700 hover:underline"
             >
               Reset Cookie Preferences
             </button>

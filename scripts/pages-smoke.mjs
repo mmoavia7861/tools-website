@@ -76,6 +76,21 @@ try {
   assert.equal(assetErrors.length, 0, 'Compiled asset 404s: ' + JSON.stringify(assetErrors));
   assert.equal(runtimeErrors.length, 0, 'Homepage JavaScript crashes: ' + JSON.stringify(runtimeErrors));
 
+  // Final-audit fixes: homepage tool search filters the directory, and the
+  // footer keeps clearance so the fixed Ask button never covers its links.
+  await page.getByLabel('Search tools').fill('wedding');
+  await page.waitForTimeout(300);
+  const directoryLinks = await page.evaluate(() =>
+    [...document.querySelectorAll('section[aria-labelledby="all-tools-heading"] a')].map(a => a.innerText));
+  assert.ok(directoryLinks.some(t => t.includes('Wedding Card Maker')), 'Tool search lost the matching tool');
+  assert.ok(!directoryLinks.some(t => t.includes('Video Compressor')), 'Tool search did not filter out non-matching tools');
+  await page.getByLabel('Search tools').fill('');
+  const footerPad = await page.evaluate(() => {
+    const el = document.querySelector('footer > div');
+    return el ? parseFloat(getComputedStyle(el).paddingBottom) : 0;
+  });
+  assert.ok(footerPad >= 100, 'Footer bottom padding must clear the fixed Ask button, got ' + footerPad);
+
   await page.locator('header nav button').filter({ hasText: /QR (Code )?Generator/ }).click();
   assert.equal(new URL(page.url()).pathname, '/tools-website/qr-code-generator/', 'App navigation lost project base path');
   assert.ok((await page.locator('#root').innerText()).includes('QR'), 'QR tool page did not render');

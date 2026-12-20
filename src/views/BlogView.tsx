@@ -50,6 +50,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ navigate }) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles by topic..."
+                aria-label="Search articles by topic"
                 className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 bg-white"
               />
             </div>
