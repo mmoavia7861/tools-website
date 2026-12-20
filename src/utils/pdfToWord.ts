@@ -96,68 +96,76 @@ export function splitLineSegments<T extends { x: number; width: number; size: nu
   return segments;
 }
 
-// --- minimal PNG encoder (RGBA) so extracted images work in any browser ---
-const CRC_TABLE = (() => {
-  const table = new Int32Array(256);
-  for (let n = 0; n < 256; n++) {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    table[n] = c;
-  }
-  return table;
-})();
-
-function crc32(bytes: Uint8Array): number {
-  let crc = -1;
-  for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xff];
-  return (crc ^ -1) >>> 0;
+export interface PdfToWordProgress {
+  stage: 'scanning' | 'converting' | 'packaging' | 'done';
+  page: number;
+  totalPages: number;
+  /** 0-100, based on pages actually finished. */
+  percent: number;
+  message: string;
 }
 
-async function encodePng(rgba: Uint8Array, width: number, height: number): Promise<Uint8Array> {
-  const raw = new Uint8Array((width * 4 + 1) * height);
-  for (let y = 0; y < height; y++) {
-    raw[y * (width * 4 + 1)] = 0;
-    raw.set(rgba.subarray(y * width * 4, (y + 1) * width * 4), y * (width * 4 + 1) + 1);
-  }
-  const compressed = new Uint8Array(
-    await new Response(
-      new Blob([raw as BlobPart]).stream().pipeThrough(new CompressionStream('deflate')),
-    ).arrayBuffer(),
-  );
-  const chunk = (type: string, data: Uint8Array) => {
-    const out = new Uint8Array(12 + data.length);
-    const view = new DataView(out.buffer);
-    view.setUint32(0, data.length);
-    out.set(new TextEncoder().encode(type), 4);
-    out.set(data, 8);
-    view.setUint32(8 + data.length, crc32(out.subarray(4, 8 + data.length)));
-    return out;
+export interface PdfToWordOptions {
+  onProgress?: (progress: PdfToWordProgress) => void;
+  signal?: AbortSignal;
+}
+
+function abortError(): Error {
+  const error = new Error('Conversion cancelled.');
+  error.name = 'AbortError';
+  return error;
+}
+
+/** Let the browser paint progress / handle Cancel between heavy steps. */
+const yieldToBrowser = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+// --- image encoding -------------------------------------------------------
+// Images are drawn onto a canvas capped at their placed size (~200 DPI is
+// plenty for Word) and encoded natively: JPEG for opaque photos (small and
+// fast), PNG only when real transparency must survive. The old path encoded
+// every image at full source resolution as a lossless PNG with a JS pixel
+// loop, which made image-heavy PDFs take minutes and ballooned the .docx.
+const MAX_IMAGE_DPI = 200;
+
+export function cappedPixelSize(pixelWidth: number, pixelHeight: number, placedWidthPt: number, placedHeightPt: number) {
+  const capW = Math.max(1, Math.round((placedWidthPt * MAX_IMAGE_DPI) / 72));
+  const capH = Math.max(1, Math.round((placedHeightPt * MAX_IMAGE_DPI) / 72));
+  const scale = Math.min(1, capW / pixelWidth, capH / pixelHeight);
+  return {
+    width: Math.max(1, Math.round(pixelWidth * scale)),
+    height: Math.max(1, Math.round(pixelHeight * scale)),
   };
-  const ihdr = new Uint8Array(13);
-  const ihdrView = new DataView(ihdr.buffer);
-  ihdrView.setUint32(0, width);
-  ihdrView.setUint32(4, height);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 6; // RGBA
-  const parts = [
-    new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]),
-    chunk('IHDR', ihdr),
-    chunk('IDAT', compressed),
-    chunk('IEND', new Uint8Array(0)),
-  ];
-  const png = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
-  let offset = 0;
-  for (const part of parts) {
-    png.set(part, offset);
-    offset += part.length;
+}
+
+function makeCanvas(width: number, height: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+}
+
+function canvasHasAlpha(canvas: HTMLCanvasElement): boolean {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return true;
+  const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  for (let i = 3; i < data.length; i += 16) {
+    if (data[i] < 250) return true;
   }
-  return png;
+  return false;
+}
+
+async function encodeCanvas(canvas: HTMLCanvasElement, hasAlpha: boolean): Promise<{ data: Uint8Array; type: 'png' | 'jpg' }> {
+  const type = hasAlpha ? 'png' : 'jpg';
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, hasAlpha ? 'image/png' : 'image/jpeg', 0.88),
+  );
+  if (!blob) throw new Error('Could not encode an image from this PDF.');
+  return { data: new Uint8Array(await blob.arrayBuffer()), type };
 }
 
 interface PlacedImage {
-  rgba: Uint8Array;
-  pixelWidth: number;
-  pixelHeight: number;
+  canvas: HTMLCanvasElement;
+  hasAlpha: boolean;
   x: number; // points from page left
   y: number; // points from page top
   width: number;
@@ -246,7 +254,16 @@ async function fontNamesByPage(data: Uint8Array): Promise<string[][]> {
   }
 }
 
-export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array): Promise<Blob> {
+export async function convertPdfBytesToDocxBlob(
+  bytes: ArrayBuffer | Uint8Array,
+  options: PdfToWordOptions = {},
+): Promise<Blob> {
+  const { onProgress, signal } = options;
+  const report = (progress: PdfToWordProgress) => {
+    try { onProgress?.(progress); } catch { /* progress UI must not sink conversion */ }
+  };
+  const checkCancelled = () => { if (signal?.aborted) throw abortError(); };
+  checkCancelled();
   const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   // The %PDF- header may legally sit within the first 1024 bytes.
   if (!new TextDecoder('latin1').decode(data.slice(0, 1024)).includes('%PDF-')) {
@@ -284,16 +301,54 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
   }
   try {
     if (pdf.numPages > 60) throw new Error('This free converter supports up to 60 PDF pages.');
+    const totalPages = pdf.numPages;
     const sections = [];
     let characters = 0;
 
-    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+    // Fast text pre-scan FIRST. A scanned/image PDF has no selectable text;
+    // fail in well under a second with the honest OCR message instead of
+    // extracting and encoding every full-page image and only then erroring
+    // (that wasted work is what made scanned PDFs hang for minutes).
+    // Page objects and text content are cached and reused below.
+    const pageCache: { page: Awaited<ReturnType<typeof pdf.getPage>>; content: Awaited<ReturnType<Awaited<ReturnType<typeof pdf.getPage>>['getTextContent']>> }[] = [];
+    for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+      checkCancelled();
+      report({
+        stage: 'scanning', page: pageNum, totalPages,
+        percent: Math.round(((pageNum - 1) / totalPages) * 10),
+        message: `Checking page ${pageNum} of ${totalPages} for selectable text…`,
+      });
       const page = await pdf.getPage(pageNum);
+      const content = await page.getTextContent();
+      pageCache.push({ page, content });
+      for (const item of content.items) {
+        if ('str' in item) characters += item.str.length;
+      }
+      if (characters > 300000) throw new Error('Document contains too much text for browser conversion.');
+      if (pageNum % 4 === 0) await yieldToBrowser();
+    }
+    if (!characters) {
+      throw new Error('No selectable text found. Scanned PDFs require OCR, so Word export cannot read this file.');
+    }
+    characters = 0; // recount during conversion for the same guard
+    // The same image XObject (logo, letterhead photo) is often reused on
+    // every page. Extract it once and clone; asking pdf.js for it again on
+    // later pages can also stall forever, which hung multi-page PDFs.
+    const imageCache = new Map<string, { canvas: HTMLCanvasElement; hasAlpha: boolean }>();
+
+    for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+      checkCancelled();
+      report({
+        stage: 'converting', page: pageNum, totalPages,
+        percent: 10 + Math.round(((pageNum - 1) / totalPages) * 80),
+        message: `Converting page ${pageNum} of ${totalPages}…`,
+      });
+      const { page, content } = pageCache[pageNum - 1];
       const viewport = page.getViewport({ scale: 1 });
       const pageWidth = viewport.width;
       const pageHeight = viewport.height;
       const operatorList = await page.getOperatorList().catch(() => null);
-      const content = await page.getTextContent();
+      checkCancelled();
 
       // Walk the operator list once: text colours in show order, placed
       // images, and drawn paths (rules, borders, signature strokes).
@@ -316,6 +371,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
           return [m[4], m[5]];
         };
         for (let i = 0; i < operatorList.fnArray.length; i++) {
+          if (i % 500 === 499) checkCancelled();
           const fn = operatorList.fnArray[i];
           const args = operatorList.argsArray[i] as unknown[];
           if (fn === OPS.setFont) {
@@ -338,11 +394,25 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
             if (text.trim()) showEvents.push({ text: text.trim(), color: fill || '000000' });
           } else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
             try {
-              const img = (await new Promise<unknown>((resolve) => {
-                if (fn === OPS.paintInlineImageXObject) resolve(args[0]);
-                else page.objs.get(args[0] as string, resolve);
-              })) as { width: number; height: number; kind: number; data?: Uint8Array; bitmap?: ImageBitmap } | null;
-              if (img && img.width > 0 && img.height > 0 && images.length < 250) {
+              const cacheKey = fn === OPS.paintInlineImageXObject ? '' : String(args[0] || '');
+              const cached = cacheKey ? imageCache.get(cacheKey) : undefined;
+              const img = cached ? null : (await Promise.race([
+                new Promise<unknown>((resolve) => {
+                  if (fn === OPS.paintInlineImageXObject) resolve(args[0]);
+                  else {
+                    // Reused images on later pages live in commonObjs
+                    // ("g_d…" ids); asking page.objs for them never
+                    // resolves and hung multi-page PDFs page after page.
+                    const id = args[0] as string;
+                    const store = id.startsWith('g_d') ? page.commonObjs : page.objs;
+                    if (store.has(id)) resolve(store.get(id));
+                    else store.get(id, resolve);
+                  }
+                }),
+                // Never hang the whole conversion on one image object.
+                new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000)),
+              ])) as { width: number; height: number; kind: number; data?: Uint8Array; bitmap?: ImageBitmap } | null;
+              if (((img && img.width > 0 && img.height > 0) || cached) && images.length < 250) {
                 const corners = [toPage(0, 0), toPage(1, 0), toPage(0, 1), toPage(1, 1)];
                 const xs = corners.map((c) => c[0]);
                 const ys = corners.map((c) => c[1]);
@@ -351,37 +421,55 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
                 const w = Math.max(...xs) - x;
                 const h = Math.max(...ys) - y;
                 if (w > 2 && h > 2) {
-                  const rgba = new Uint8Array(img.width * img.height * 4);
-                  if (img.bitmap && typeof document !== 'undefined') {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    if (ctx) {
-                      ctx.drawImage(img.bitmap, 0, 0);
-                      rgba.set(ctx.getImageData(0, 0, img.width, img.height).data);
-                    }
-                  } else if (img.data) {
-                    const src = img.data;
-                    for (let p = 0; p < img.width * img.height; p++) {
-                      if (img.kind === 3) rgba.set(src.subarray(p * 4, p * 4 + 4), p * 4);
-                      else if (img.kind === 2) {
-                        rgba[p * 4] = src[p * 3];
-                        rgba[p * 4 + 1] = src[p * 3 + 1];
-                        rgba[p * 4 + 2] = src[p * 3 + 2];
-                        rgba[p * 4 + 3] = 255;
+                  // Draw straight onto a canvas capped at placed size; the
+                  // browser does the scaling natively instead of a JS
+                  // pixel loop over the full-resolution source.
+                  const target = cappedPixelSize(cached ? cached.canvas.width : img!.width, cached ? cached.canvas.height : img!.height, w, h);
+                  const canvas = makeCanvas(target.width, target.height);
+                  const ctx = canvas.getContext('2d');
+                  if (ctx) {
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    let opaque = false;
+                    if (cached) {
+                      ctx.drawImage(cached.canvas, 0, 0, target.width, target.height);
+                      opaque = !cached.hasAlpha;
+                    } else if (img!.bitmap) {
+                      ctx.drawImage(img!.bitmap!, 0, 0, target.width, target.height);
+                    } else if (img!.data) {
+                      const imgData = img!;
+                      const src = imgData.data!;
+                      const rgba = new Uint8ClampedArray(imgData.width * imgData.height * 4);
+                      if (imgData.kind === 3) {
+                        rgba.set(src.subarray(0, rgba.length));
+                      } else if (imgData.kind === 2) {
+                        opaque = true;
+                        for (let px = 0, n = imgData.width * imgData.height; px < n; px++) {
+                          rgba[px * 4] = src[px * 3];
+                          rgba[px * 4 + 1] = src[px * 3 + 1];
+                          rgba[px * 4 + 2] = src[px * 3 + 2];
+                          rgba[px * 4 + 3] = 255;
+                        }
                       } else {
-                        const byte = src[Math.floor(p / 8)] || 0;
-                        const bit = (byte >> (7 - (p % 8))) & 1;
-                        const v = bit ? 0 : 255;
-                        rgba[p * 4] = v;
-                        rgba[p * 4 + 1] = v;
-                        rgba[p * 4 + 2] = v;
-                        rgba[p * 4 + 3] = 255;
+                        opaque = true;
+                        for (let px = 0, n = imgData.width * imgData.height; px < n; px++) {
+                          const byte = src[Math.floor(px / 8)] || 0;
+                          const bit = (byte >> (7 - (px % 8))) & 1;
+                          const v = bit ? 0 : 255;
+                          rgba[px * 4] = v;
+                          rgba[px * 4 + 1] = v;
+                          rgba[px * 4 + 2] = v;
+                          rgba[px * 4 + 3] = 255;
+                        }
                       }
+                      const source = makeCanvas(imgData.width, imgData.height);
+                      source.getContext('2d')?.putImageData(new ImageData(rgba, imgData.width, imgData.height), 0, 0);
+                      ctx.drawImage(source, 0, 0, target.width, target.height);
                     }
+                    const hasAlpha = opaque ? false : canvasHasAlpha(canvas);
+                    if (cacheKey && !cached) imageCache.set(cacheKey, { canvas, hasAlpha });
+                    images.push({ canvas, hasAlpha, x, y, width: w, height: h });
                   }
-                  images.push({ rgba, pixelWidth: img.width, pixelHeight: img.height, x, y, width: w, height: h });
                 }
               }
             } catch {
@@ -467,57 +555,30 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
       // Rasterize drawn paths (rules/borders/strokes) into one transparent
       // overlay image per page, placed exactly over the page.
       if (paths.length) {
-        const scale = 3;
-        const w = Math.ceil(pageWidth * scale);
-        const h = Math.ceil(pageHeight * scale);
-        const rgba = new Uint8Array(w * h * 4);
-        const paint = (px: number, py: number, hex: string) => {
-          const x = Math.round(px * scale);
-          const y = Math.round(py * scale);
-          if (x < 0 || y < 0 || x >= w || y >= h) return;
-          const o = (y * w + x) * 4;
-          rgba[o] = parseInt(hex.slice(0, 2), 16);
-          rgba[o + 1] = parseInt(hex.slice(2, 4), 16);
-          rgba[o + 2] = parseInt(hex.slice(4, 6), 16);
-          rgba[o + 3] = 255;
-        };
-        for (const path of paths) {
-          const pts = path.close ? [...path.pts, path.pts[0]] : path.pts;
-          if (path.fill && pts.length > 2) {
-            const ys = pts.map((p) => p[1]);
-            for (let y = Math.min(...ys); y <= Math.max(...ys); y += 1 / scale) {
-              const nodes: number[] = [];
-              for (let s = 0; s < pts.length - 1; s++) {
-                const [x1, y1] = pts[s];
-                const [x2, y2] = pts[s + 1];
-                if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) nodes.push(x1 + ((y - y1) / (y2 - y1)) * (x2 - x1));
-              }
-              nodes.sort((a, b) => a - b);
-              for (let n = 0; n + 1 < nodes.length; n += 2) {
-                for (let x = nodes[n]; x <= nodes[n + 1]; x += 1 / scale) paint(x, y, path.fill);
-              }
+        // Canvas 2D paints rules/borders natively; the old JS scanline +
+        // per-pixel stroke brush blocked the main thread on every page.
+        const scale = 2;
+        const canvas = makeCanvas(Math.ceil(pageWidth * scale), Math.ceil(pageHeight * scale));
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.scale(scale, scale);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          for (const path of paths) {
+            ctx.beginPath();
+            path.pts.forEach(([px, py], idx) => (idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+            if (path.close) ctx.closePath();
+            if (path.fill && path.pts.length > 2) {
+              ctx.fillStyle = `#${path.fill}`;
+              ctx.fill();
+            }
+            if (path.stroke) {
+              ctx.strokeStyle = `#${path.stroke}`;
+              ctx.lineWidth = Math.max(0.4, path.lineWidth);
+              ctx.stroke();
             }
           }
-          if (path.stroke) {
-            const radius = Math.max(0.4, path.lineWidth / 2);
-            for (let s = 0; s < pts.length - 1; s++) {
-              const [x1, y1] = pts[s];
-              const [x2, y2] = pts[s + 1];
-              const steps = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) * scale * 2));
-              for (let step = 0; step <= steps; step++) {
-                const cx = x1 + ((x2 - x1) * step) / steps;
-                const cy = y1 + ((y2 - y1) * step) / steps;
-                for (let dy = -radius; dy <= radius; dy += 1 / scale) {
-                  for (let dx = -radius; dx <= radius; dx += 1 / scale) {
-                    if (dx * dx + dy * dy <= radius * radius) paint(cx + dx, cy + dy, path.stroke);
-                  }
-                }
-              }
-            }
-          }
-        }
-        if (rgba.some((v, idx) => idx % 4 === 3 && v > 0)) {
-          images.unshift({ rgba, pixelWidth: w, pixelHeight: h, x: 0, y: 0, width: pageWidth, height: pageHeight });
+          images.unshift({ canvas, hasAlpha: true, x: 0, y: 0, width: pageWidth, height: pageHeight });
         }
       }
 
@@ -611,20 +672,19 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
       const totalChars = runs.reduce((n, r) => n + r.str.length, 0);
       if (totalChars > 0 && verticalChars / totalChars > 0.6) {
         const down = runs.filter((r) => r.dirY > 0.7).length >= runs.filter((r) => r.dirY < -0.7).length;
-        const rotateRgba = (img: PlacedImage) => {
-          const { rgba, pixelWidth: pw, pixelHeight: ph } = img;
-          const out = new Uint8Array(rgba.length);
-          for (let y = 0; y < ph; y++) {
-            for (let x = 0; x < pw; x++) {
-              const src = (y * pw + x) * 4;
-              const dx = down ? y : ph - 1 - y;
-              const dy = down ? pw - 1 - x : x;
-              out.set(rgba.subarray(src, src + 4), (dy * ph + dx) * 4);
-            }
+        const rotateCanvas = (img: PlacedImage) => {
+          const rotated = makeCanvas(img.canvas.height, img.canvas.width);
+          const ctx = rotated.getContext('2d');
+          if (!ctx) return;
+          if (down) {
+            ctx.translate(0, rotated.height);
+            ctx.rotate(-Math.PI / 2);
+          } else {
+            ctx.translate(rotated.width, 0);
+            ctx.rotate(Math.PI / 2);
           }
-          img.rgba = out;
-          img.pixelWidth = ph;
-          img.pixelHeight = pw;
+          ctx.drawImage(img.canvas, 0, 0);
+          img.canvas = rotated;
         };
         for (const run of runs) {
           const { x, baseline } = run;
@@ -649,7 +709,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
           }
           img.width = height;
           img.height = width;
-          rotateRgba(img);
+          rotateCanvas(img);
         }
         outWidth = pageHeight;
         outHeight = pageWidth;
@@ -667,13 +727,15 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
       }
 
       const children: InstanceType<typeof Paragraph>[] = [];
-      const floatingImage = async (img: PlacedImage) =>
-        new Paragraph({
+      const floatingImage = async (img: PlacedImage) => {
+        checkCancelled();
+        const encoded = await encodeCanvas(img.canvas, img.hasAlpha);
+        return new Paragraph({
           spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' as never },
           children: [
             new ImageRun({
-              type: 'png',
-              data: await encodePng(img.rgba, img.pixelWidth, img.pixelHeight),
+              type: encoded.type,
+              data: encoded.data,
               transformation: {
                 width: Math.max(1, Math.round((img.width * 96) / 72)),
                 height: Math.max(1, Math.round((img.height * 96) / 72)),
@@ -687,6 +749,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
             }),
           ],
         });
+      };
       for (const img of images) children.push(await floatingImage(img));
 
       // Split each visual line into segments at wide gaps (table cells,
@@ -753,13 +816,21 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
         },
         children,
       });
+      report({
+        stage: 'converting', page: pageNum, totalPages,
+        percent: 10 + Math.round((pageNum / totalPages) * 80),
+        message: `Converted page ${pageNum} of ${totalPages}…`,
+      });
+      await yieldToBrowser();
     }
 
-    if (!characters) {
-      throw new Error('No selectable text found. Scanned PDFs require OCR, so Word export cannot read this file.');
-    }
+    checkCancelled();
+    report({ stage: 'packaging', page: totalPages, totalPages, percent: 95, message: 'Packaging the Word document…' });
+    await yieldToBrowser();
     const doc = new Document({ sections });
-    return await Packer.toBlob(doc);
+    const blob = await Packer.toBlob(doc);
+    report({ stage: 'done', page: totalPages, totalPages, percent: 100, message: 'Done.' });
+    return blob;
   } finally {
     await loadingTask.destroy();
   }

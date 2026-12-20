@@ -9,11 +9,19 @@ const MAX_BYTES = 50 * 1024 * 1024;
 const FALLBACK_TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
 
 
-async function convertLocally(file: File, mode: Mode): Promise<Blob> {
+async function convertLocally(
+  file: File,
+  mode: Mode,
+  onProgress?: (percent: number, message: string) => void,
+  signal?: AbortSignal,
+): Promise<Blob> {
   const bytes = await file.arrayBuffer();
   if (mode === 'pdf-to-word') {
     const { convertPdfBytesToDocxBlob } = await import('../utils/pdfToWord');
-    return convertPdfBytesToDocxBlob(bytes);
+    return convertPdfBytesToDocxBlob(bytes, {
+      signal,
+      onProgress: (p) => onProgress?.(p.percent, p.message),
+    });
   }
   const { convertDocxBytesToPdfBlob } = await import('../utils/wordToPdf');
   return convertDocxBytesToPdfBlob(bytes);
@@ -23,6 +31,10 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
   const toWord = mode === 'pdf-to-word';
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<{ percent: number; message: string } | null>(null);
+  const [etaSeconds, setEtaSeconds] = useState<number | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const startedRef = useRef(0);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [method, setMethod] = useState<'browser' | 'adobe'>('browser');
@@ -102,7 +114,8 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
 
   const convert = async () => {
     if (!file || busy) return;
-    setBusy(true); setError(''); setNotice('');
+    setBusy(true); setError(''); setNotice(''); setProgress(null); setEtaSeconds(null);
+    startedRef.current = Date.now();
     try {
       let blob: Blob;
       if (method === 'adobe') {
@@ -130,7 +143,18 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
           throw new Error('Adobe did not return a valid converted file.');
         }
       } else {
-        blob = await convertLocally(file, mode);
+        const controller = new AbortController();
+        abortRef.current = controller;
+        try {
+          blob = await convertLocally(file, mode, (percent, message) => {
+            setProgress({ percent, message });
+            // Honest estimate from real elapsed time and real percent done.
+            const elapsed = (Date.now() - startedRef.current) / 1000;
+            setEtaSeconds(percent >= 10 && percent < 100 ? Math.max(1, Math.round((elapsed * (100 - percent)) / percent)) : null);
+          }, controller.signal);
+        } finally {
+          abortRef.current = null;
+        }
       }
 
       if (!blob.size) throw new Error('Conversion produced an empty file.');
@@ -142,8 +166,12 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
       window.setTimeout(() => URL.revokeObjectURL(url), 30000);
       setNotice(method === 'adobe' ? 'Adobe conversion completed. Review the downloaded document before sharing it.' : 'Free browser conversion completed. Review the downloaded file for formatting differences.');
     } catch (e) {
-      setError(e instanceof Error && e.name === 'AbortError' ? 'Adobe cloud conversion timed out. Try browser mode or a smaller file; large documents can require more processing time.' : e instanceof Error ? e.message : 'Conversion failed. Please try another document.');
-    } finally { setBusy(false); }
+      if (e instanceof Error && e.name === 'AbortError' && method !== 'adobe') {
+        setNotice('Conversion cancelled. No file was created.');
+      } else {
+        setError(e instanceof Error && e.name === 'AbortError' ? 'Adobe cloud conversion timed out. Try browser mode or a smaller file; large documents can require more processing time.' : e instanceof Error ? e.message : 'Conversion failed. Please try another document.');
+      }
+    } finally { setBusy(false); setProgress(null); setEtaSeconds(null); }
   };
 
   return <section className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
@@ -187,6 +215,21 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
         {verificationStatus && <p className="mt-2 text-xs text-slate-600">{verificationStatus}</p>}
       </>}
       <button type="button" disabled={!file || busy || (method === 'adobe' && !turnstileToken)} onClick={convert} className="mt-5 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Converting…' : method === 'adobe' ? 'Convert with Adobe & download' : 'Convert in browser & download'}</button>
+      {busy && method === 'browser' && toWord && (
+        <div className="mt-4">
+          <div className="flex items-center justify-between text-xs text-slate-600">
+            <span role="status">{progress?.message || 'Reading the PDF…'}</span>
+            <span className="font-semibold">{progress?.percent ?? 0}%</span>
+          </div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress?.percent ?? 0} aria-label="Conversion progress">
+            <div className="h-full bg-blue-600 transition-all" style={{ width: `${progress?.percent ?? 0}%` }} />
+          </div>
+          <div className="mt-2 flex items-center justify-between">
+            <span className="text-xs text-slate-500">{etaSeconds !== null ? `About ${etaSeconds} second${etaSeconds === 1 ? '' : 's'} left (estimate)` : 'Large or image-heavy PDFs take longer; progress shows each page.'}</span>
+            <button type="button" onClick={() => abortRef.current?.abort()} className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel conversion</button>
+          </div>
+        </div>
+      )}
       {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
       {notice && <p role="status" className="mt-3 text-sm text-emerald-700">{notice}</p>}
     </div>

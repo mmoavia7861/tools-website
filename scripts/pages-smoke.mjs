@@ -133,6 +133,23 @@ trailer<</Root 1 0 R>>
   assert.ok(wordBytes.includes('word/document.xml'), 'Converted .docx has no document.xml');
   assert.ok(wordBytes.includes('word/media/'), 'Converted .docx lost the drawn band/rule overlay image');
 
+  // Scanned/image-only PDF (no selectable text) must fail fast with the
+  // honest OCR message, not hang extracting images first.
+  const scannedPdf = Buffer.from(`%PDF-1.4
+1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
+2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj
+3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R>>endobj
+4 0 obj<</Length 44>>stream
+0.2 0.2 0.2 rg 40 40 515 762 re f
+endstream endobj
+trailer<</Root 1 0 R>>
+%%EOF`);
+  await page.locator('#document-upload').setInputFiles({ name: 'scanned.pdf', mimeType: 'application/pdf', buffer: scannedPdf });
+  const scanStart = Date.now();
+  await page.getByRole('button', { name: 'Convert in browser & download' }).click();
+  await page.locator('[role="alert"]').filter({ hasText: 'Scanned PDFs require OCR' }).waitFor({ timeout: 10000 });
+  assert.ok(Date.now() - scanStart < 10000, 'Scanned PDF did not fail fast with OCR message');
+
   // Word to PDF: a styled DOCX (heading, colour, table, Urdu) must download
   // a real styled PDF, not the old plain-text-only output.
   const wordToPdfResponse = await page.goto(rootUrl + 'word-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
