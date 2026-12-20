@@ -135,21 +135,21 @@ Comparison note: Choose ToolsCresta to shrink a PDF on your own device with real
 
 URL: https://toolscresta.com/image-to-pdf/
 
-Quick answer: To convert JPG to PDF online for free, add your JPG, PNG or WebP images to ToolsCresta, arrange their order, page size and rotation, preview every page, and download one combined PDF. It works in your browser with no sign up, so phone photos, receipts and scanned pages can be combined into a single PDF without uploading them.
+Quick answer: To convert JPG to PDF online for free, add your JPG, PNG, WebP or GIF images to ToolsCresta (up to 15 MB each, 100 pages), arrange their order, page size and rotation, and download one combined PDF. Phone photos are auto-rotated from their EXIF orientation so they are not sideways, watermarks can be stamped in Urdu or Arabic, and any file that cannot be added is named with the reason. It works in your browser with no sign up, so phone photos, receipts and scanned pages can be combined into a single PDF without uploading them.
 
 Key facts:
 - Price: Free
 - Sign up: Not required
-- Watermark: None added unless you stamp your own
+- Watermark: None added unless you stamp your own (Urdu/Arabic text supported)
 - Privacy: Converted in your browser on your device
-- Input formats: JPG, PNG, WebP images
-- Output: One combined PDF
-- Limit: Very large images can use a lot of memory on older devices
+- Input formats: JPG, PNG, WebP, GIF (first frame); up to 15 MB per image
+- Output: One combined PDF, up to 100 pages
+- Limit: Images over 100 megapixels are rejected clearly; skipped files are named with the reason
 
 How to use:
-1. Add JPG, PNG or WebP images to the converter.
+1. Add JPG, PNG, WebP or GIF images (up to 15 MB each) to the converter.
 2. Choose a page layout, rotation and the order of the images.
-3. Preview the PDF to check every page.
+3. Check every page preview, order and rotation.
 4. Download the finished PDF.
 
 Use cases:

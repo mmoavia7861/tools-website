@@ -113,7 +113,7 @@ export const routeFaqs = {
     },
     {
       q: 'Which image formats can I convert to PDF?',
-      a: 'JPG, PNG and WebP images. Add your images, choose a page layout and their order, then export a PDF in your browser.'
+      a: 'JPG, PNG, WebP and GIF images (a GIF contributes its first frame), up to 15 MB per image and 100 pages per PDF. Add your images, choose a page layout and their order, then export a PDF in your browser. Any file that cannot be added is named with the reason.'
     },
     {
       q: 'Can I change the page size, rotation or order of the images?',
@@ -121,11 +121,11 @@ export const routeFaqs = {
     },
     {
       q: 'My images are very large. Is there anything to watch out for?',
-      a: 'Yes. Very large source images can exhaust memory on older devices. Preview the PDF before downloading it.'
+      a: 'Each image can be up to 15 MB. Images over 100 megapixels are rejected with a clear message, and very large images that need processing (WebP, GIF, rotated phone photos, B&W filter) are resized to a print-sharp 4096px maximum so the tab does not freeze.'
     },
     {
       q: 'How do I convert an image to PDF?',
-      a: 'Add JPG, PNG or WebP images, choose a page layout and their order, then preview the PDF and download it. The conversion runs in your browser.'
+      a: 'Add JPG, PNG, WebP or GIF images, choose a page layout and their order, then download the PDF. Phone photos are auto-rotated using their EXIF orientation, and the conversion runs in your browser.'
     },
     {
       q: 'Can I combine multiple images into one PDF?',
