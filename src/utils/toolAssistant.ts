@@ -78,7 +78,7 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   const pdf = includesAny(s, ['pdf', 'document', 'file', 'scan', 'signature', 'sign ', 'dastkhat', 'docx', 'word']);
   if (pdf && includesAny(s, ['word to pdf', 'word ko pdf', 'word se pdf', 'docx to pdf', 'docx ko pdf'])) {
-    return { reply: 'Word to PDF: DOCX upload karein aur browser mein basic text PDF download karein. Complex layout, fonts aur kuch Unicode scripts preserve na bhi hon. Cloud conversion tabhi available hogi jab Adobe backend activate ho.', toolPath: '/word-to-pdf', actionLabel: 'Word to PDF kholein' };
+    return { reply: 'Word to PDF: DOCX upload karein aur browser mein PDF download karein — headings, colour, tables, images, lists, header/footer aur Urdu text preserve hota hai. Exact Word fonts aur floating shapes farq ho sakte hain, PDF check kar lein.', toolPath: '/word-to-pdf', actionLabel: 'Word to PDF kholein' };
   }
   if (pdf && includesAny(s, ['pdf to word', 'pdf ko word', 'pdf se word', 'pdf into word', 'pdf to docx', 'pdf edit in word', 'word mein'])) {
     return { reply: 'PDF to Word: Text-based PDF upload karein aur editable DOCX download karein. Scanned/photo PDFs mein OCR support nahi hai; tables aur complex layouts badal sakte hain. Adobe cloud mode alag se activate karna hota hai.', toolPath: '/pdf-to-word', actionLabel: 'PDF to Word kholein' };

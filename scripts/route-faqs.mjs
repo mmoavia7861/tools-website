@@ -329,23 +329,23 @@ export const routeFaqs = {
     },
     {
       q: 'What can I convert to PDF?',
-      a: 'Basic Word document text, converted into a downloadable PDF without uploading files.'
+      a: 'A DOCX Word document, converted into a downloadable PDF without uploading files. Headings, colour, lists, tables, images and headers/footers are preserved.'
     },
     {
       q: 'Will complex formatting survive the conversion?',
-      a: 'Not always. Complex tables, fonts and some non-Latin formatting are not guaranteed to match the source document.'
+      a: 'Most formatting survives: headings, bold/italic, colour, sizes, alignment, lists, tables, images, page size, margins, headers/footers and Urdu/Arabic text. Exact Word fonts, floating text boxes, shapes and footnotes may differ, so check the PDF after converting.'
     },
     {
       q: 'Do I need to upload my Word file?',
-      a: 'No. The conversion works on basic Word document text without uploading files.'
+      a: 'No. The conversion runs in your browser on your DOCX file without uploading it.'
     },
     {
       q: 'How do I convert a Word document to PDF for free?',
-      a: 'Select a DOCX file and the tool converts the basic document text into a downloadable PDF in your browser. The core tool is available without a subscription.'
+      a: 'Select a DOCX file and the tool converts it — formatting, tables and images included — into a downloadable PDF in your browser. The core tool is available without a subscription.'
     },
     {
       q: 'Can I convert Word to PDF without uploading?',
-      a: 'Yes. The conversion runs in your browser, so your Word file is not uploaded to a server. Check the resulting PDF after converting, since complex tables, fonts and some non-Latin formatting may not match the source.'
+      a: 'Yes. The conversion runs in your browser, so your Word file is not uploaded to a server. Check the resulting PDF after converting, since exact Word fonts and floating shapes may differ.'
     }
   ],
   '/compress-video/': [

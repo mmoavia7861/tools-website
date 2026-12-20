@@ -175,10 +175,10 @@ export const routeCopy = {
     ]
   },
   '/word-to-pdf/': {
-    intro: 'This Word to PDF converter turns basic Word document text into a downloadable PDF, without uploading your file. Convert Word to PDF in your browser: this DOCX to PDF conversion takes a DOCX file and returns a PDF when it is ready. It is a free Word to PDF converter for letters, CVs and simple reports — but complex tables, fonts and some non-Latin formatting are not guaranteed to match the source, so check the PDF after converting. Your file stays on your device during the conversion.',
+    intro: 'This Word to PDF converter turns a DOCX file into a downloadable PDF in your browser, without uploading your file. Headings, bold and italic, colour, font sizes, alignment, lists, tables with borders and shading, images, page size, margins and headers/footers are preserved, and Urdu and Arabic text is rendered with your browser fonts. It is a free Word to PDF converter for letters, CVs and reports. Exact Word fonts, floating text boxes, shapes and footnotes may differ from the source, so check the PDF after converting. Your file stays on your device during the conversion.',
     steps: [
       'Select a DOCX file to convert.',
-      'Let the tool convert the document text into a PDF.',
+      'Let the tool convert the document — formatting, tables and images included — into a PDF.',
       'Download the PDF and open it to check the result.',
       'Keep the original Word file in case any formatting needs fixing.'
     ],

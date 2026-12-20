@@ -3,6 +3,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, sep, extname } from 'node:path';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, HeadingLevel } from 'docx';
 
 const root = resolve('dist');
 const mime = {
@@ -108,6 +109,38 @@ trailer<</Root 1 0 R>>
   assert.equal(wordBytes.subarray(0, 2).toString(), 'PK', 'Converted file is not a zip/docx');
   assert.ok(wordBytes.includes('word/document.xml'), 'Converted .docx has no document.xml');
   assert.ok(wordBytes.includes('word/media/'), 'Converted .docx lost the drawn band/rule overlay image');
+
+  // Word to PDF: a styled DOCX (heading, colour, table, Urdu) must download
+  // a real styled PDF, not the old plain-text-only output.
+  const wordToPdfResponse = await page.goto(rootUrl + 'word-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(wordToPdfResponse?.status(), 200);
+  await page.getByRole('heading', { name: 'Word to PDF Converter' }).waitFor({ timeout: 25000 });
+  const smokeDocx = new Document({ sections: [{ children: [
+    new Paragraph({ text: 'Smoke Heading', heading: HeadingLevel.HEADING_1 }),
+    new Paragraph({ children: [
+      new TextRun({ text: 'Bold red ', bold: true, color: 'C00000', size: 24 }),
+      new TextRun({ text: 'plain text', size: 24 }),
+    ] }),
+    new Table({ rows: [
+      new TableRow({ children: [new TableCell({ children: [new Paragraph('Product')] }), new TableCell({ children: [new Paragraph('Units')] })] }),
+      new TableRow({ children: [new TableCell({ children: [new Paragraph('Widgets')] }), new TableCell({ children: [new Paragraph('120')] })] }),
+    ] }),
+    new Paragraph({ children: [new TextRun({ text: 'یہ اردو متن ہے', size: 28 })] }),
+  ] }] });
+  const smokeDocxBytes = Buffer.from(await Packer.toBuffer(smokeDocx));
+  await page.locator('#document-upload').setInputFiles({
+    name: 'smoke.docx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    buffer: smokeDocxBytes,
+  });
+  const wordPdfDownloadPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Convert in browser & download' }).click();
+  const wordPdfDownload = await wordPdfDownloadPromise;
+  assert.match(wordPdfDownload.suggestedFilename(), /\.pdf$/, 'Word to PDF did not download a .pdf');
+  const wordPdfBytes = readFileSync(await wordPdfDownload.path());
+  assert.equal(wordPdfBytes.subarray(0, 5).toString(), '%PDF-', 'Word to PDF output is not a PDF');
+  assert.ok(wordPdfBytes.length > 3000, 'Styled PDF suspiciously small: ' + wordPdfBytes.length);
+  assert.match(wordPdfBytes.toString('latin1'), /Helvetica-Bold|Times-Bold/, 'Styled PDF lost bold formatting');
 
   // These deep links must return actual 200 pages, not SEO-hostile 404 fallbacks.
   const qrResponse = await page.goto(rootUrl + 'qr-code-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
