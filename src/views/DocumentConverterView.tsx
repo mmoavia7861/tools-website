@@ -15,44 +15,8 @@ async function convertLocally(file: File, mode: Mode): Promise<Blob> {
     const { convertPdfBytesToDocxBlob } = await import('../utils/pdfToWord');
     return convertPdfBytesToDocxBlob(bytes);
   }
-  if (new Uint8Array(bytes).slice(0, 2).some((n, i) => n !== [80, 75][i])) throw new Error('Invalid DOCX file.');
-  const mammoth = await import('mammoth');
-  const result = await mammoth.extractRawText({ arrayBuffer: bytes });
-  const text = result.value.trim();
-  if (!text) throw new Error('No readable text found in this Word document.');
-  if (text.length > 300000) throw new Error('Document contains too much text for browser conversion.');
-  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
-  const doc = await PDFDocument.create();
-  const font = await doc.embedFont(StandardFonts.Helvetica);
-  const size = 11, margin = 46, lineHeight = 16, maxWidth = 595 - 2 * margin;
-  let page = doc.addPage([595, 842]);
-  let y = 842 - margin;
-  const write = (line: string) => {
-    if (y < margin + lineHeight) { page = doc.addPage([595, 842]); y = 842 - margin; }
-    page.drawText(line, { x: margin, y, size, font, color: rgb(0.1, 0.15, 0.22) });
-    y -= lineHeight;
-  };
-  for (const raw of text.split(/\r?\n/)) {
-    if (!raw.trim()) { write(''); continue; }
-    // Built-in Helvetica cannot represent arbitrary Unicode. Never silently replace characters.
-    // The PDF standard font supports WinAnsi, not full Unicode; normalize typical Word punctuation.
-    const normalized = raw.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
-      .replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u00A0/g, ' ')
-      .replace(/\u2022/g, '*').replace(/\u200B/g, '');
-    if (/[^\x09\x20-\x7e\xa0-\xff]/.test(normalized)) {
-      throw new Error('This free text converter cannot render some characters in the document. For Urdu, Arabic and complex Unicode fonts, use a full-fidelity converter.');
-    }
-    let line = '';
-    for (const word of normalized.trim().split(/\s+/)) {
-      const candidate = line ? line + ' ' + word : word;
-      if (font.widthOfTextAtSize(candidate, size) > maxWidth && line) { write(line); line = word; }
-      else line = candidate;
-      if (font.widthOfTextAtSize(line, size) > maxWidth) throw new Error('A word is too long for the basic converter.');
-    }
-    write(line);
-  }
-  const output = await doc.save();
-  return new Blob([new Uint8Array(output)], { type: 'application/pdf' });
+  const { convertDocxBytesToPdfBlob } = await import('../utils/wordToPdf');
+  return convertDocxBytesToPdfBlob(bytes);
 }
 
 export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
@@ -182,15 +146,17 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
   };
 
   return <section className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-    <SEOHead title={title + ' | ToolsCresta'} description={toWord ? 'Convert PDF text to editable DOCX privately in your browser without signup or an API key. Scanned PDFs and complex formatting are not supported.' : 'Convert Word DOCX text into PDF using free browser processing or optional Adobe cloud conversion. Basic text only; complex formatting and non-Latin scripts are not supported.'} canonicalPath={'/' + mode} />
+    <SEOHead title={title + ' | ToolsCresta'} description={toWord ? 'Convert PDF text to editable DOCX privately in your browser without signup or an API key. Scanned PDFs and complex formatting are not supported.' : 'Convert Word DOCX to PDF in your browser with headings, colour, tables, images, lists and headers/footers preserved. Urdu and Arabic text is rendered with your browser fonts.'} canonicalPath={'/' + mode} />
     <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
-    <p className="mt-3 text-slate-600">{toWord ? 'Convert PDFs into editable DOCX that keeps the original layout: text position, size, bold, colour and images stay where they were. Scanned PDFs need OCR and are not supported.' : 'Convert basic DOCX text into PDF. Images, tables, styles and complex layouts are not preserved in basic browser mode; some non-Latin scripts are unsupported.'}</p>
+    <p className="mt-3 text-slate-600">{toWord ? 'Convert PDFs into editable DOCX that keeps the original layout: text position, size, bold, colour and images stay where they were. Scanned PDFs need OCR and are not supported.' : 'Convert DOCX to PDF keeping headings, bold/italic, colour, font sizes, alignment, lists, tables, images, page size, margins and headers/footers — including Urdu and Arabic text. Exact Word fonts, floating text boxes, shapes and footnotes may differ, so check the PDF after converting.'}</p>
     <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <label htmlFor="document-upload" className="block text-sm font-semibold text-slate-900">Select {ext.toUpperCase()} file (maximum 50 MB)</label>
-      <input id="document-upload" className="mt-3 block w-full text-sm" type="file" accept={toWord ? '.pdf,application/pdf' : '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document'} onChange={e => {
+      <input id="document-upload" className="mt-3 block w-full text-sm" type="file" accept={toWord ? '.pdf,application/pdf' : '.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document'} onChange={e => {
         setError(''); setNotice(''); const selected = e.target.files?.[0] || null;
         if (!selected) { setFile(null); return; }
-        if ((!selected.name.toLowerCase().endsWith(ext) && selected.type !== (toWord ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')) || selected.size > MAX_BYTES || selected.size === 0) {
+        const nameOk = toWord ? selected.name.toLowerCase().endsWith(ext)
+          : /\.(docx|doc)$/i.test(selected.name);
+        if ((!nameOk && selected.type !== (toWord ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')) || selected.size > MAX_BYTES || selected.size === 0) {
           setFile(null); setError('Choose a valid ' + ext + ' file up to 50 MB.'); return;
         }
         setFile(selected);
