@@ -52,3 +52,31 @@ test('compression presets genuinely differ in image settings', () => {
   assert.ok(COMPRESSION_PRESETS.light.jpegQuality > COMPRESSION_PRESETS.balanced.jpegQuality);
   assert.ok(COMPRESSION_PRESETS.balanced.jpegQuality > COMPRESSION_PRESETS.strong.jpegQuality);
 });
+
+import { formatReduction, parseDecodeArray } from './pdf';
+
+test('validatePdfBytes accepts a header within the first 1024 bytes', () => {
+  const junk = new TextEncoder().encode('JUNKJUNK\n%PDF-1.7\n%%EOF');
+  assert.equal(validatePdfBytes(junk).valid, true);
+  const late = new Uint8Array(2000).fill(0x41);
+  late.set(new TextEncoder().encode('%PDF-'), 1500);
+  assert.equal(validatePdfBytes(late).valid, false);
+});
+
+test('formatReduction never calls a real saving 0% or Already Optimized', () => {
+  assert.equal(formatReduction(0, true), '<0.1%');
+  assert.equal(formatReduction(41.4, true), '-41.4%');
+  assert.equal(formatReduction(0, false), 'Already Optimized');
+});
+
+test('formatBytes survives negative and huge values', () => {
+  assert.equal(formatBytes(-5), '0 Bytes');
+  assert.equal(formatBytes(5 * 1024 ** 4), '5 TB');
+});
+
+test('parseDecodeArray detects inverted mappings and ignores defaults', () => {
+  assert.deepEqual(parseDecodeArray([1, 0, 1, 0, 1, 0]), [[1, 0], [1, 0], [1, 0]]);
+  assert.equal(parseDecodeArray([0, 1, 0, 1, 0, 1]), null);
+  assert.equal(parseDecodeArray(null), null);
+  assert.equal(parseDecodeArray([1]), null);
+});
