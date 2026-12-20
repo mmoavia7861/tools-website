@@ -30,7 +30,29 @@ for (const url of urls) {
   assert.match(html, /<meta property="og:image" content="https:\/\/toolscresta\.com\/assets\/og-image\.jpg"/, route + ' lacks og:image');
   assert.match(html, /<meta name="twitter:image" content="https:\/\/toolscresta\.com\/assets\/og-image\.jpg"/, route + ' lacks twitter:image');
   assert.equal([...html.matchAll(/<meta name="twitter:card"/g)].length, 1, route + ' must have exactly one twitter:card');
-  assert.match(html, /"@type":"WebPage"/, route + ' lacks WebPage structured data');
+  assert.match(html, /"@type":"(WebPage|AboutPage)"/, route + ' lacks WebPage structured data');
+  // AEO entity graph on every public route.
+  assert.match(html, /"@type":"Organization"/, route + ' lacks Organization entity');
+  assert.match(html, /"@type":"Person"/, route + ' lacks founder Person entity');
+  assert.match(html, /Moavia Hassan/, route + ' does not name the founder');
+  assert.match(html, /"@type":"WebSite"/, route + ' lacks WebSite entity');
+  // Every JSON-LD block must parse — broken schema is worse than none.
+  for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    JSON.parse(block[1]);
+  }
+  const toolRoutes = ['/qr-code-generator/', '/compress-pdf/', '/image-to-pdf/', '/edit-pdf/',
+    '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
+    '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
+  if (route === '/' || toolRoutes.includes(route)) {
+    assert.match(html, /<h2>Quick answer<\/h2>/, route + ' lacks visible Quick answer block');
+    assert.match(html, /<caption>Key facts<\/caption>/, route + ' lacks visible facts table');
+    assert.match(html, /"@type":"FAQPage"/, route + ' lacks FAQPage structured data');
+  }
+  if (toolRoutes.includes(route)) {
+    assert.match(html, /"@type":"SoftwareApplication"/, route + ' lacks SoftwareApplication structured data');
+    assert.match(html, /"@type":"HowTo"/, route + ' lacks HowTo structured data');
+    assert.match(html, /"@type":"HowToStep"/, route + ' lacks HowTo steps');
+  }
   const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
   assert.equal(canonical.length, 1, route + ' must have exactly one canonical');
   assert.equal(canonical[0][1], url, route + ' canonical differs from sitemap');

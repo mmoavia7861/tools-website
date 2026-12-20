@@ -1010,7 +1010,7 @@ export const PDFEditorView: React.FC = () => {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'ToolsCresta PDF Editor',
+          name: 'ToolsCresta Edit PDF Online Free',
           applicationCategory: 'UtilityApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }

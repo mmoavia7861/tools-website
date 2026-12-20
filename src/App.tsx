@@ -32,6 +32,7 @@ const DocumentConverterView = React.lazy(() => import('./views/DocumentConverter
 const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView').then(module => ({ default: module.VideoCompressorView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 import { NotFoundView } from './views/NotFoundView';
+import { ToolAnswerSection } from './components/ToolAnswerSection';
 
 // Vite BASE_URL is /tools-website/ on GitHub Pages and / on standalone hosting.
 const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -206,6 +207,10 @@ export default function App() {
         )}>
           {renderCurrentRoute()}
         </React.Suspense>
+        {/* Answer-first Quick answer + facts table on the homepage and tool
+            pages (same data as the static HTML/schema; renders nothing on
+            blog, legal, admin or unknown routes). */}
+        <ToolAnswerSection path={currentPath} />
       </main>
       <Footer navigate={navigate} tools={liveTools} />
       <CookieBanner />

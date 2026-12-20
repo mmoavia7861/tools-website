@@ -147,7 +147,15 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
   };
 
   return <section className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-    <SEOHead title={seoTitle} description={toWord ? 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser and keep text position, size, bold, colour and images in place. Scanned PDFs need OCR.' : 'Word to PDF converter online free: convert Word to PDF (DOCX to PDF) in your browser keeping headings, colour, tables, images, lists and headers/footers. Urdu and Arabic supported.'} canonicalPath={'/' + mode} />
+    <SEOHead title={seoTitle} description={toWord ? 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser and keep text position, size, bold, colour and images in place. Scanned PDFs need OCR.' : 'Word to PDF converter online free: convert Word to PDF (DOCX to PDF) in your browser keeping headings, colour, tables, images, lists and headers/footers. Urdu and Arabic supported.'} canonicalPath={'/' + mode} jsonLd={{
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'ToolsCresta ' + title,
+      applicationCategory: 'UtilityApplication',
+      operatingSystem: 'Any (web browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'ToolsCresta', url: 'https://toolscresta.com/' }
+    }} />
     <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
     <p className="mt-3 text-slate-600">{toWord ? 'Convert PDFs into editable DOCX that keeps the original layout: text position, size, bold, colour and images stay where they were. Scanned PDFs need OCR and are not supported.' : 'Convert DOCX to PDF keeping headings, bold/italic, colour, font sizes, alignment, lists, tables, images, page size, margins and headers/footers — including Urdu and Arabic text. Exact Word fonts, floating text boxes, shapes and footnotes may differ, so check the PDF after converting.'}</p>
     <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

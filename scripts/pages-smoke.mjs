@@ -65,6 +65,11 @@ try {
   await page.waitForSelector('#root header', { timeout: 25000 });
   assert.equal(response?.status(), 200, 'Project home URL returned non-200');
   assert.ok((await page.locator('#root').innerText()).includes('QR'), 'Home page did not render real React content');
+  // AEO: Quick answer + facts table must be visible in React, matching the
+  // static HTML/schema (same aeoContent.json source).
+  await page.getByRole('heading', { name: 'Quick answer', exact: true }).waitFor({ timeout: 25000 });
+  assert.ok((await page.locator('#root').innerText()).includes('Moavia Hassan'),
+    'Homepage Quick answer/facts must name the founder');
 
   const compiledSrc = await page.locator('script[type="module"]').getAttribute('src');
   assert.match(compiledSrc || '', /^\/tools-website\/assets\/.+\.js$/, 'Bundle is not loaded from project base path');
@@ -74,6 +79,9 @@ try {
   await page.locator('header nav button').filter({ hasText: /QR (Code )?Generator/ }).click();
   assert.equal(new URL(page.url()).pathname, '/tools-website/qr-code-generator/', 'App navigation lost project base path');
   assert.ok((await page.locator('#root').innerText()).includes('QR'), 'QR tool page did not render');
+  await page.getByRole('heading', { name: 'Quick answer', exact: true }).waitFor({ timeout: 25000 });
+  assert.ok((await page.locator('#root').innerText()).includes('static, so it never expires'),
+    'QR Quick answer must state the static-code limit');
 
   // PDF to Word must be reachable from the top navbar (desktop + mobile menu
   // share the same navItems list) and open the real converter page.

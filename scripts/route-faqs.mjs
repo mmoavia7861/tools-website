@@ -423,3 +423,33 @@ export const routeFaqs = {
     }
   ]
 };
+
+// AEO: the two questions people ask answer engines about every tool —
+// "is it safe/private?" and "without sign up / watermark?" — answered per
+// tool with its real processing model, never a blanket claim.
+const safetyFaqs = {
+  '/qr-code-generator/': 'Yes. The QR code is generated in your browser from the content you enter; it is not sent to a server, and the static code has no redirect tracker.',
+  '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
+  '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
+  '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
+  '/background-remover/': 'Yes. Your photo is processed on your device by the downloaded AI model and is never uploaded. The model (about 54MB) downloads from this site on first use and is then cached.',
+  '/visiting-card-generator/': 'Yes. Your card is designed in your browser and the contact details you type stay on your device. Fields start empty, so only details you enter appear on the card.',
+  '/ai-card-generator/': 'The free templates run in your browser with no sign up. Optional AI features are verified, rate-limited and labelled before use, and they are never required to finish a card.',
+  '/wedding-card-maker/': 'Yes. Your card is designed in your browser. The animated invitation link carries the details inside the link itself with no server storage, so send it only to your guests.',
+  '/birthday-card-maker/': 'Yes. Your card is designed in your browser. The animated invitation link carries the details inside the link itself with no server storage, so send it only to your guests.',
+  '/pdf-to-word/': 'The free browser conversion runs on your device and does not upload your PDF. The optional Adobe cloud conversion does upload the file to Adobe and is clearly labelled before you choose it.',
+  '/word-to-pdf/': 'The free browser conversion runs on your device and does not upload your Word file. The optional Adobe cloud conversion does upload the file to Adobe and is clearly labelled before you choose it.',
+  '/compress-video/': 'Yes. Your video is compressed in your browser on your own device and is not uploaded. Files up to 500 MB are accepted.'
+};
+for (const [route, answer] of Object.entries(safetyFaqs)) {
+  routeFaqs[route].push(
+    { q: 'Is it safe and private to use this tool online?', a: answer },
+    {
+      q: 'Can I use it without sign up and without a watermark?',
+      a: 'Yes. This tool is free with no sign up and no watermark on the download. ' +
+        (route === '/ai-card-generator/'
+          ? 'Free templates need no verification; only the optional AI features are verified and rate-limited.'
+          : 'Open the tool, follow the steps and download the result.')
+    }
+  );
+}

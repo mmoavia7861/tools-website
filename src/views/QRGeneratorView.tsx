@@ -301,7 +301,7 @@ export const QRGeneratorView: React.FC = () => {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'ToolsCresta Free QR Code Generator',
+          name: 'ToolsCresta Free QR Code Generator Online',
           applicationCategory: 'UtilityApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }

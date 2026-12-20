@@ -9,6 +9,9 @@ import { routeFaqs } from './route-faqs.mjs';
 import { routeCopy } from './route-copy.mjs';
 import { blogArticles } from './blog-articles.mjs';
 import { join } from 'node:path';
+// AEO answer-first content: the same data file the React ToolAnswerSection
+// renders, so visible Quick answer/facts and structured data never disagree.
+const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
 
 // The publishing workflow sets these only after the Pages custom domain is configured.
 const origin = process.env.TOOLCRESTA_SITE_ORIGIN || 'https://mmoavia7861.github.io';
@@ -162,15 +165,73 @@ for (const [route, title, description, introduction, heading] of routes) {
         .map(([path, post]) => '<li><a href="' + escapeText(absoluteUrl(path)) + '">' +
           escapeText(post.title) + '</a></li>').join('') + '</ul></section>'
     : '';
+  // AEO: answer-first Quick answer + facts table right after the intro,
+  // before the longer copy — the block answer engines quote.
+  const aeo = aeoContent[route] || null;
+  const aeoHtml = aeo
+    ? '<section><h2>Quick answer</h2><p>' + escapeText(aeo.quickAnswer) + '</p>' +
+      '<table><caption>Key facts</caption><tbody>' +
+      aeo.facts.map(([label, value]) => '<tr><th scope="row">' + escapeText(label) +
+        '</th><td>' + escapeText(value) + '</td></tr>').join('') +
+      '</tbody></table></section>'
+    : '';
   const fallback = '<div id="root"><main><h1>' + escapeText(heading || title.split(' | ')[0]) +
-    '</h1><p>' + escapeText(introduction) + '</p>' + copyHtml + usefulText + sectionsHtml + blogListHtml + articleHtml + faqHtml +
+    '</h1><p>' + escapeText(introduction) + '</p>' + aeoHtml + copyHtml + usefulText + sectionsHtml + blogListHtml + articleHtml + faqHtml +
     relatedNav(route) + '</main></div>';
   // The schema mirrors visible page content. No review counts or fictitious ratings.
-  const webPageSchema = {
-    '@context': 'https://schema.org', '@type': 'WebPage',
-    name: title, description, url: loc,
-    isPartOf: { '@type': 'WebSite', name: 'ToolsCresta', url: canonicalOrigin + '/' }
+  // Entity graph: Organization (ToolsCresta) founded by Person (Moavia Hassan,
+  // named on About and in the footer), WebSite published by the Organization.
+  const organization = {
+    '@type': 'Organization', '@id': canonicalOrigin + '/#organization',
+    name: 'ToolsCresta', url: canonicalOrigin + '/',
+    description: 'Free online tools for PDF files, QR codes, images, video and cards that run in your browser.',
+    founder: { '@id': canonicalOrigin + '/#founder' }
   };
+  const founder = {
+    '@type': 'Person', '@id': canonicalOrigin + '/#founder',
+    name: 'Moavia Hassan', url: canonicalOrigin + '/about/',
+    sameAs: ['https://moaviaseo.com/'],
+    worksFor: { '@id': canonicalOrigin + '/#organization' }
+  };
+  const website = {
+    '@type': 'WebSite', '@id': canonicalOrigin + '/#website',
+    name: 'ToolsCresta', url: canonicalOrigin + '/',
+    publisher: { '@id': canonicalOrigin + '/#organization' }
+  };
+  const graph = [
+    organization, founder, website,
+    {
+      '@type': route === '/about/' ? 'AboutPage' : 'WebPage',
+      '@id': loc + '#webpage', name: title, description, url: loc,
+      isPartOf: { '@id': canonicalOrigin + '/#website' },
+      publisher: { '@id': canonicalOrigin + '/#organization' },
+      ...(route === '/about/' ? { about: { '@id': canonicalOrigin + '/#organization' } } : {})
+    }
+  ];
+  // Tool pages: SoftwareApplication + HowTo from the visible steps. The
+  // homepage is not a single application, so it gets neither.
+  if (aeo && route !== '/' && copy) {
+    graph.push({
+      '@type': 'SoftwareApplication', '@id': loc + '#app',
+      name: 'ToolsCresta ' + (heading || title.split(' | ')[0]),
+      description: aeo.quickAnswer, url: loc,
+      applicationCategory: aeo.applicationCategory || 'UtilityApplication',
+      operatingSystem: 'Any (web browser)',
+      browserRequirements: 'Requires a modern web browser with JavaScript',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': canonicalOrigin + '/#organization' },
+      featureList: aeo.facts.map(([label, value]) => label + ': ' + value)
+    });
+    graph.push({
+      '@type': 'HowTo', '@id': loc + '#howto',
+      name: 'How to use ' + (heading || title.split(' | ')[0]),
+      description: aeo.quickAnswer,
+      step: copy.steps.map((step, i) => ({
+        '@type': 'HowToStep', position: i + 1, name: 'Step ' + (i + 1), text: step
+      }))
+    });
+  }
+  const webPageSchema = { '@context': 'https://schema.org', '@graph': graph };
   const crumbs = route.startsWith('/blog/') && route !== '/blog/'
     ? [['/', 'Home'], ['/blog/', 'Guides'], [route, title.split(' | ')[0]]]
     : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
@@ -188,8 +249,9 @@ for (const [route, title, description, introduction, heading] of routes) {
   const articleSchema = article ? '<script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article',
       headline: article.title, author: { '@type': 'Organization', name: article.author },
+      publisher: { '@id': canonicalOrigin + '/#organization' },
       datePublished: article.datePublished, dateModified: article.dateModified, url: loc,
-      isPartOf: { '@type': 'WebSite', name: 'ToolsCresta', url: canonicalOrigin + '/' }
+      isPartOf: { '@id': canonicalOrigin + '/#website' }
     }).replace(/</g, '\\u003c') + '</script>' : '';
   // og:image is added only when a 1200x630 branded image exists at public/assets/assets/og-image.jpg
   // (copied to dist by the build). Until then, no image tag is emitted — never a broken one.
