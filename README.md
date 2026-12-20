@@ -1,0 +1,20 @@
+# ToolsCresta — Free Online Tools
+
+[ToolsCresta](https://toolscresta.com/) is a free collection of browser-based tools for PDFs, QR codes, images, video and cards. No sign-up and no watermark; most tools process files privately in your browser.
+
+## Popular free tools
+
+- [Edit PDF online free](https://toolscresta.com/edit-pdf/) — PDF editor to add text, sign and fill forms
+- [PDF to Word converter online free](https://toolscresta.com/pdf-to-word/) — convert PDF to an editable DOCX
+- [Word to PDF converter online free](https://toolscresta.com/word-to-pdf/) — convert DOCX to PDF with layout
+- [Free QR code generator online](https://toolscresta.com/qr-code-generator/) — WhatsApp, Wi-Fi, vCard and logo QR codes
+- [Remove background from image online free](https://toolscresta.com/background-remover/) — AI background remover
+- [Compress PDF online free](https://toolscresta.com/compress-pdf/) — reduce PDF file size
+- [JPG to PDF converter online free](https://toolscresta.com/image-to-pdf/) — combine images into one PDF
+- [Compress video online free](https://toolscresta.com/compress-video/) — reduce video file size
+- [Visiting card maker online free](https://toolscresta.com/visiting-card-maker/)
+- [Wedding card maker online free](https://toolscresta.com/wedding-card-maker/)
+- [Birthday card maker online free](https://toolscresta.com/birthday-card-maker/)
+- [AI card generator online free](https://toolscresta.com/ai-card-generator/)
+
+Built by [Moavia Hassan](https://moaviaseo.com/).
