@@ -24,3 +24,22 @@ test('classifyFontName maps subset BaseFonts to Word families with weight/style'
   assert.deepEqual(classifyFontName('/Helvetica-BoldOblique'), { family: 'Arial', bold: true, italic: true });
   assert.deepEqual(classifyFontName('', 'serif'), { family: 'Times New Roman', bold: false, italic: false });
 });
+
+import { splitLineSegments } from './pdfToWord.ts';
+
+test('splitLineSegments keeps table cells and columns at their own x', () => {
+  const segments = splitLineSegments([
+    { x: 430, width: 38, size: 12 },
+    { x: 50, width: 37, size: 12 },
+    { x: 320, width: 13, size: 12 },
+  ]);
+  assert.deepEqual(segments.map((s) => s.map((i) => i.x)), [[50], [320], [430]]);
+});
+
+test('splitLineSegments keeps normal word gaps in one segment', () => {
+  const segments = splitLineSegments([
+    { x: 50, width: 40, size: 12 },
+    { x: 94, width: 40, size: 12 },
+  ]);
+  assert.equal(segments.length, 1);
+});
