@@ -125,7 +125,7 @@ export const PDFCompressorView: React.FC = () => {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'ToolsCresta PDF Compressor',
+          name: 'ToolsCresta Compress PDF Online Free',
           applicationCategory: 'UtilityApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }

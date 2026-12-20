@@ -433,7 +433,7 @@ export const BackgroundRemoverView: React.FC = () => {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'ToolsCresta AI Background Remover Pro',
+          name: 'ToolsCresta Remove Background From Image Online Free',
           applicationCategory: 'MultimediaApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }

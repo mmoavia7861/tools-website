@@ -418,7 +418,7 @@ export const VideoCompressorView: React.FC = () => {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'ToolsCresta Video Compressor',
+          name: 'ToolsCresta Compress Video Online Free',
           applicationCategory: 'MultimediaApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }

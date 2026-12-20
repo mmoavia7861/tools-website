@@ -54,12 +54,22 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': 'https://toolscresta.com/#website',
     name: 'ToolsCresta',
     url: 'https://toolscresta.com/',
     description: home.description,
     publisher: {
       '@type': 'Organization',
-      name: 'ToolsCresta'
+      '@id': 'https://toolscresta.com/#organization',
+      name: 'ToolsCresta',
+      url: 'https://toolscresta.com/',
+      founder: {
+        '@type': 'Person',
+        '@id': 'https://toolscresta.com/#founder',
+        name: 'Moavia Hassan',
+        url: 'https://toolscresta.com/about/',
+        sameAs: ['https://moaviaseo.com/']
+      }
     }
   };
 

@@ -268,7 +268,7 @@ export const ImageToPdfView: React.FC = () => {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'ToolsCresta Image to PDF Converter and Editor',
+          name: 'ToolsCresta JPG to PDF Converter Online Free',
           applicationCategory: 'UtilityApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
