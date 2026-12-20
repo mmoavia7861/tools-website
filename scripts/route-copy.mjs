@@ -30,10 +30,15 @@ export const routeCopy = {
       'Make a QR code for a shop, menu or event poster.',
       'Shrink a PDF to email it, or turn phone photos into one PDF.',
       'Design a visiting card or a wedding invitation without paid software.'
+    ],
+    detailsHeading: 'Why use free online tools in your browser?',
+    details: [
+      'ToolsCresta groups the jobs people search for most — free PDF tools online, a free QR code generator, online image tools and card makers — into one place, so you do not need separate apps for each task. Core tools run in your browser with no sign up, and many process files on your own device instead of uploading them to a server.',
+      'Every tool states its real limits before you start: scanned PDFs need OCR, the background remover downloads its AI model on first use, and optional AI card features are verified and rate-limited. That honesty is deliberate — the free browser tools stay free, and anything optional is labelled.'
     ]
   },
   '/qr-code-generator/': {
-    intro: 'This free QR code generator creates static QR codes in your browser — no account and no sign up needed. Make a QR code for a website link, a WhatsApp chat with a prefilled message, Wi-Fi access, a vCard contact, an email, a phone call, an SMS, a map location, a calendar event or plain text. Style it with colour palettes, module and corner shapes, a Scan me frame and your own logo, then download PNG, JPG or vector SVG. The code is static, so it never expires and has no scan limit, but the content inside cannot be changed after you print it.',
+    intro: 'This free QR code generator online creates static QR codes in your browser — no account and no sign up needed. Make a QR code for a website link, a WhatsApp chat with a prefilled message, Wi-Fi access, a vCard contact, an email, a phone call, an SMS, a map location, a calendar event or plain text. Style it with colour palettes, module and corner shapes, a Scan me frame and your own logo, then download PNG, JPG or vector SVG. The code is static, so it never expires and has no scan limit, but the content inside cannot be changed after you print it.',
     steps: [
       'Choose a type — URL, WhatsApp, Wi-Fi, vCard, email, phone, SMS, location, event or text — and enter your content.',
       'Style the code with colours, shapes, a frame and an optional logo, and check the live preview.',
@@ -46,10 +51,15 @@ export const routeCopy = {
       'Add a QR code to a visiting card so people can save your contact in one scan.',
       'Put a WhatsApp QR on packaging or a shop counter so customers start a chat in one scan.',
       'Add an event QR to an invitation so guests save the date to their calendar.'
+    ],
+    detailsHeading: 'WhatsApp, Wi-Fi and logo QR codes',
+    details: [
+      'A WhatsApp QR code generator is built in: enter your number and a prefilled message, and anyone who scans starts a chat with you in one tap. The Wi-Fi QR code generator does the same for guests — they scan and join your network without typing the password, which stays masked on screen while you enter it.',
+      'You can also create a QR code with logo in the centre, choose module and corner shapes, and pick from colour palettes with a contrast warning if the code may not scan. Because these are static codes, the content is inside the image itself: there is no expiry date and no scan limit, but you cannot edit the destination after printing, so check the link before you print.'
     ]
   },
   '/compress-pdf/': {
-    intro: 'Use this tool to compress PDF online in your browser, with real before-and-after file sizes instead of estimates. The PDF compressor works on your own device: select a PDF, check its original byte size, and download the smaller file when the result is ready. Reduce PDF file size for emailing, uploading or archiving — but keep in mind that some already-optimized files will not shrink further, and the tool says so honestly instead of damaging your text to force a smaller file.',
+    intro: 'Use this tool to compress PDF online free in your browser, with real before-and-after file sizes instead of estimates. The PDF compressor works on your own device: select a PDF, check its original byte size, and download the smaller file when the result is ready. Reduce PDF file size for emailing, uploading or archiving — but keep in mind that some already-optimized files will not shrink further, and the tool says so honestly instead of damaging your text to force a smaller file.',
     steps: [
       'Select a PDF and review its original byte size.',
       'Let the tool optimize the PDF structure on your device.',
@@ -60,10 +70,15 @@ export const routeCopy = {
       'Shrink a PDF so it fits an email attachment or upload limit.',
       'Archive large reports and scans in less space.',
       'Prepare a PDF for sharing when the original is too big to send.'
+    ],
+    detailsHeading: 'Reduce PDF file size without ruining readability',
+    details: [
+      'Most large PDFs are large because of images. This PDF compressor online free recompresses embedded images at three levels — Light, Balanced and Strong — while keeping text selectable and vector content untouched, so the document stays sharp where it matters. You see the real before-and-after sizes, measured in bytes, not an estimate.',
+      'If a PDF is already optimized, or contains no images to recompress, the tool returns your original file unchanged and says so instead of damaging quality to force a smaller number. That makes it safe for contracts, reports and scanned documents you need to email or upload under a size limit.'
     ]
   },
   '/image-to-pdf/': {
-    intro: 'This JPG to PDF converter turns your photos and images into a downloadable PDF, right in your browser. Convert image to PDF from JPG, PNG or WebP files: add your images, choose a page layout and their order, then preview the PDF before you download it. It also works as a photo to PDF tool for pictures taken on your phone. Combine multiple images into one PDF for a photo album or a set of receipts. Very large images can use a lot of memory on older devices.',
+    intro: 'This JPG to PDF converter online free turns your photos and images into a downloadable PDF, right in your browser. Convert image to PDF from JPG, PNG or WebP files: add your images, choose a page layout and their order, then preview the PDF before you download it. It also works as a photo to PDF tool for pictures taken on your phone. Combine multiple images into one PDF for a photo album or a set of receipts. Very large images can use a lot of memory on older devices.',
     steps: [
       'Add JPG, PNG or WebP images to the converter.',
       'Choose a page layout, rotation and the order of the images.',
@@ -74,10 +89,15 @@ export const routeCopy = {
       'Turn phone photos into one PDF to share or print.',
       'Combine receipts or scanned pages into a single document.',
       'Make a PDF album from holiday or event pictures.'
+    ],
+    detailsHeading: 'Convert JPG to PDF and combine images into one PDF',
+    details: [
+      'Use this image to PDF converter online free to turn phone photos, screenshots and scanned pages into a single tidy PDF. Add JPG, PNG or WebP images, arrange them in the order you want, choose a page size and rotation for each, preview every page, then download. PNG to PDF works the same way for graphics and documents with sharp text.',
+      'Combining images into one PDF is ideal for receipts, ID documents, homework pages and photo sets that are easier to share as one file than as many attachments. Very large images can use a lot of memory on older devices, so if a photo is huge, compress it first or add fewer images at a time.'
     ]
   },
   '/edit-pdf/': {
-    intro: 'Edit PDF online with this free browser tool — no download and no sign up needed. The PDF editor online free lets you upload a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
+    intro: 'Edit PDF online free with this browser PDF editor — no download and no sign up needed. The PDF editor online free lets you upload a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
     steps: [
       'Upload the PDF you want to change (up to 25 MB, not password-protected).',
       'Arrange pages, add blank pages, and add text, signature, highlight or stamp annotations.',
@@ -88,10 +108,15 @@ export const routeCopy = {
       'Sign a form or letter by adding your signature to the PDF.',
       'Add notes, labels or corrections to a document before sending it.',
       'Reorder the pages of a PDF into the right sequence.'
+    ],
+    detailsHeading: 'Sign PDF online and fill PDF forms',
+    details: [
+      'Beyond adding text, this free PDF editor lets you sign PDF online by placing your signature on the page, fill PDF form fields, highlight important lines, add stamps such as APPROVED, and put page numbers and a watermark on every page. Replacing existing words matches the original bold, size and colour, so an edited date or name does not stand out.',
+      'Pages can be reordered, rotated, duplicated, deleted or added blank, with undo and redo while you work and a page-only zoom up to 300% for precise placement. Urdu, Arabic and emoji text is placed as a crisp image so the script renders correctly, and Export as Word produces a layout-preserving DOCX. Password-protected PDFs must be unlocked first — the tool never asks for your password.'
     ]
   },
   '/background-remover/': {
-    intro: 'Remove background from image files in your browser, with no upload to a server. This background remover uses browser-based processing to cut out the subject of a photo, then lets you export a transparent PNG or WebP, or a solid-background JPG. Use it to remove background from photo portraits, product shots or logos, and refine difficult edges manually when the automatic cut is not clean. The first use downloads the AI model (about 54MB from this site, then cached), so it can take longer than later uses.',
+    intro: 'Remove background from image online free, in your browser, with no upload to a server. This background remover uses browser-based processing to cut out the subject of a photo, then lets you export a transparent PNG or WebP, or a solid-background JPG. Use it to remove background from photo portraits, product shots or logos, and refine difficult edges manually when the automatic cut is not clean. The first use downloads the AI model (about 54MB from this site, then cached), so it can take longer than later uses.',
     steps: [
       'Select a photo to process in your browser.',
       'Let the tool remove the background and preview the cutout.',
@@ -102,10 +127,15 @@ export const routeCopy = {
       'Make a clean product photo for an online shop listing.',
       'Create a transparent PNG logo or sticker from a photo.',
       'Cut out a portrait for a card, poster or profile picture.'
+    ],
+    detailsHeading: 'AI background remover for a transparent PNG',
+    details: [
+      'This background remover online free uses an on-device ISNet AI model to separate the subject from the background, which works well for portraits, product photos and logos. Export a transparent PNG maker result as PNG or WebP for design work, or flatten it onto a solid colour as JPG for listings and documents.',
+      'The first AI run downloads the model (about 54MB from this site, then cached by your browser), so later removals start faster, and your photo is never uploaded. Hair, glass and busy backgrounds can leave rough edges — use the manual refinement and erase tools to clean them before exporting.'
     ]
   },
   '/visiting-card-generator/': {
-    intro: 'This visiting card maker is the business-card tab of the ToolsCresta Card Maker. Design front and back in your browser with 18 themes, layouts and typography, add a QR code so people can save your number in one scan, and export print-ready 300 DPI PNG, JPG or PDF. The same Card Maker also makes wedding, birthday and AI-designed cards from the tabs at the top. Check the QR code, spelling and print dimensions before exporting, then send the finished file to your print shop or print it yourself.',
+    intro: 'This visiting card maker online free is the business-card tab of the ToolsCresta Card Maker. Design front and back in your browser with 18 themes, layouts and typography, add a QR code so people can save your number in one scan, and export print-ready 300 DPI PNG, JPG or PDF. The same Card Maker also makes wedding, birthday and AI-designed cards from the tabs at the top. Check the QR code, spelling and print dimensions before exporting, then send the finished file to your print shop or print it yourself.',
     steps: [
       'Enter your name, phone, email and business details.',
       'Choose a layout, typography and card size, and add a QR code if you like.',
@@ -116,10 +146,15 @@ export const routeCopy = {
       'Make a card for your shop, clinic or freelance work.',
       'Print cards to hand out at a market, event or meeting.',
       'Send the exported file to a print shop for a full batch.'
+    ],
+    detailsHeading: 'Business card maker with print-ready export',
+    details: [
+      'As a business card maker online free, the visiting card tab gives you front and back designs, 18 themes, layouts and typography, and a QR vCard so people can save your number with one scan. Fields start empty, so only the details you type ever appear on the card.',
+      'Export at 300 DPI as PNG or JPG, or as a two-page print PDF with front and back, ready for a print shop. Check spelling, phone numbers and the QR code by scanning the preview with your own phone before you print a full batch.'
     ]
   },
   '/ai-card-generator/': {
-    intro: 'The AI card generator is the AI Design tab of the ToolsCresta Card Maker. Describe your visiting, wedding or birthday card, start from a free editable template or one of 18 ready designs per card type, and download a real PNG, JPG or PDF. Optional Gemini editable design and Cloudflare AI backgrounds need verification and are rate-limited, so they are never required: you can design a complete card free without AI. Your typed details are never overwritten by a template or AI suggestion.',
+    intro: 'This AI card generator online free is the AI Design tab of the ToolsCresta Card Maker. Describe your visiting, wedding or birthday card, start from a free editable template or one of 18 ready designs per card type, and download a real PNG, JPG or PDF. Optional Gemini editable design and Cloudflare AI backgrounds need verification and are rate-limited, so they are never required: you can design a complete card free without AI. Your typed details are never overwritten by a template or AI suggestion.',
     steps: [
       'Pick a visiting, wedding or birthday card template.',
       'Follow the guided prompts and edit the names, dates and colours.',
@@ -130,10 +165,15 @@ export const routeCopy = {
       'Design a birthday card with the AI birthday card maker templates.',
       'Make a wedding invitation from an editable template.',
       'Create a visiting card with a guided design, no design skills needed.'
+    ],
+    detailsHeading: 'AI greeting card generator with free templates',
+    details: [
+      'Start from a prompt, a style suggestion or one of 18 ready designs per card type, then edit every name, date and colour yourself. The free templates need no AI at all, so you can finish a complete greeting card, wedding invitation or visiting card without waiting for a provider.',
+      'Optional Gemini editable design and Cloudflare AI backgrounds are verified and rate-limited, and the page says so plainly. Your typed details are never overwritten by a template or an AI suggestion, and the finished card downloads as a real PNG, JPG or PDF.'
     ]
   },
   '/wedding-card-maker/': {
-    intro: 'This wedding card maker lets you make a wedding invitation online free from 18 ready designs. Add your photo, names, date, time and venue, preview the invitation, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card to send to guests. It is the wedding tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template. No design experience is needed.',
+    intro: 'This wedding card maker online free lets you make a wedding invitation from 18 ready designs. Add your photo, names, date, time and venue, preview the invitation, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card to send to guests. It is the wedding tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template. No design experience is needed.',
     steps: [
       'Choose a wedding invitation design from the templates.',
       'Enter the names, date, time and location.',
@@ -144,12 +184,17 @@ export const routeCopy = {
       'Make an invitation for your own wedding or a family wedding.',
       'Print invitations at home or send the file to a print shop.',
       'Share the downloaded card file with guests by message or email.'
+    ],
+    detailsHeading: 'Wedding invitation maker with animated invitation link',
+    details: [
+      'Choose from 18 wedding invitation templates, add your photo, names, date, time and venue, and download a print invitation or a WhatsApp 1080x1920 card sized for phone screens. Your typed details are never overwritten when you change designs, so you can compare templates safely.',
+      'You can also create a free animated wedding invitation link: guests tap to open a cover, hear music, scratch to reveal the date, and see a countdown and venue map. The details travel inside the link itself, so there is no account and nothing stored on a server — send the link only to your guests.'
     ]
   },
   '/birthday-card-maker/': {
-    intro: 'This birthday card maker lets you make a birthday invitation online free from 18 ready designs. Add the age and a photo, enter the name, date, venue and message, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card. It is the birthday tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template.',
+    intro: 'This birthday card maker online free lets you make a birthday invitation from 18 ready designs. Add the age and a photo, enter the name, date, venue and message, then download a print-size PNG, JPG or PDF — or a WhatsApp 1080x1920 card. It is the birthday tab of the ToolsCresta Card Maker, and your typed details are never overwritten when you apply a template.',
     steps: [
-      'Select one of the 12 birthday designs.',
+      'Select one of the 18 birthday designs.',
       'Enter the name, age, date and venue, and add a photo if you like.',
       'Adjust the colours and preview the card.',
       'Export as JPG, PNG or PDF and share the file with your guests.'
@@ -158,10 +203,15 @@ export const routeCopy = {
       'Invite friends and family to a birthday party at home.',
       'Make a card for a birthday dinner or surprise party.',
       'Print the invitation or send the file to guests by message.'
+    ],
+    detailsHeading: 'Birthday card with name, age and photo',
+    details: [
+      'Make a birthday card with name and photo from 18 ready designs: add the age so the card says how old they are turning, upload a favourite photo, and set the date, venue and message. Download a print invitation or a WhatsApp 1080x1920 card to send to guests.',
+      'The free animated birthday invitation link adds a tap-to-open cover, music, a scratch-to-reveal date and a countdown, with the details carried inside the link and no server storage. Fields start empty, so only the name and details you type ever appear.'
     ]
   },
   '/pdf-to-word/': {
-    intro: 'This PDF to Word converter turns text-based PDFs into editable Word documents, in your browser and without uploading your file. Convert PDF to Word by selecting a document that contains selectable text. The tool handles the PDF to DOCX conversion in your browser, producing a file you can edit. Use it free for reports, letters and forms, but scanned PDFs are not supported: a scan has no selectable text, so it needs OCR, which this tool does not offer. Check the DOCX after converting, since complex layouts may change.',
+    intro: 'This PDF to Word converter online free turns text-based PDFs into editable Word documents, in your browser and without uploading your file. Convert PDF to Word by selecting a document that contains selectable text. The tool handles the PDF to DOCX conversion in your browser, producing a file you can edit. Use it free for reports, letters and forms, but scanned PDFs are not supported: a scan has no selectable text, so it needs OCR, which this tool does not offer. Check the DOCX after converting, since complex layouts may change.',
     steps: [
       'Choose a text-based PDF that contains selectable text.',
       'Let the tool extract the text into an editable DOCX file.',
@@ -172,10 +222,15 @@ export const routeCopy = {
       'Turn a PDF report into an editable Word document.',
       'Reuse the text of a letter or form without retyping it.',
       'Convert a PDF you received into a file you can edit and send back.'
+    ],
+    detailsHeading: 'Convert PDF to Word online free into an editable DOCX',
+    details: [
+      'This PDF to DOCX converter keeps the original layout: each page keeps its size, and text stays in place with its size, bold, colour and images where they were, so a letterhead, heading, signature and footer look like the PDF. The result is an editable Word document you can change and send back.',
+      'The PDF must contain selectable text. A scanned PDF is only a picture of text, so it needs OCR, which this free browser conversion does not offer — the tool tells you clearly instead of producing an empty file. Complex vector artwork and embedded fonts are matched to the nearest Word font, so always check the DOCX after converting.'
     ]
   },
   '/word-to-pdf/': {
-    intro: 'This Word to PDF converter turns a DOCX file into a downloadable PDF in your browser, without uploading your file. Headings, bold and italic, colour, font sizes, alignment, lists, tables with borders and shading, images, page size, margins and headers/footers are preserved, and Urdu and Arabic text is rendered with your browser fonts. It is a free Word to PDF converter for letters, CVs and reports. Exact Word fonts, floating text boxes, shapes and footnotes may differ from the source, so check the PDF after converting. Your file stays on your device during the conversion.',
+    intro: 'This Word to PDF converter online free turns a DOCX file into a downloadable PDF in your browser, without uploading your file. Headings, bold and italic, colour, font sizes, alignment, lists, tables with borders and shading, images, page size, margins and headers/footers are preserved, and Urdu and Arabic text is rendered with your browser fonts. It is a free Word to PDF converter for letters, CVs and reports. Exact Word fonts, floating text boxes, shapes and footnotes may differ from the source, so check the PDF after converting. Your file stays on your device during the conversion.',
     steps: [
       'Select a DOCX file to convert.',
       'Let the tool convert the document — formatting, tables and images included — into a PDF.',
@@ -186,10 +241,15 @@ export const routeCopy = {
       'Send a CV or letter as a PDF so it looks the same everywhere.',
       'Turn a Word report into a PDF for sharing or archiving.',
       'Convert a document to PDF before emailing it to someone without Word.'
+    ],
+    detailsHeading: 'Convert Word to PDF online free, layout kept',
+    details: [
+      'Headings, bold and italic, colour, font sizes, alignment, bulleted and numbered lists, tables with borders and shading, images, page size, margins and headers and footers are preserved, including Page X of Y fields. Urdu and Arabic text is rendered with your browser fonts in the correct right-to-left order.',
+      'Exact Word fonts are matched to the nearest standard font, so line wrapping can shift slightly, and floating text boxes, shapes and footnotes may differ. Check the PDF after converting, especially for CVs and formal letters, and keep your original DOCX as the editable master.'
     ]
   },
   '/compress-video/': {
-    intro: 'Use this tool to compress video online in your browser, and check the real resulting file size before you save. The video compressor lets you select a video, choose the available compression settings, and verify the actual output size — the size shown is measured, not estimated. Output is an MP4 file where your browser supports recording it, otherwise WebM — the format is shown before you start and on the download button. Encoding runs in real time in your browser, files up to 500 MB are accepted, and results vary with browser codecs and device memory, so always verify playback before you keep the smaller file.',
+    intro: 'Use this tool to compress video online free in your browser, and check the real resulting file size before you save. The video compressor lets you select a video, choose the available compression settings, and verify the actual output size — the size shown is measured, not estimated. Output is an MP4 file where your browser supports recording it, otherwise WebM — the format is shown before you start and on the download button. Encoding runs in real time in your browser, files up to 500 MB are accepted, and results vary with browser codecs and device memory, so always verify playback before you keep the smaller file.',
     steps: [
       'Select a video from your device.',
       'Choose the available size or quality options.',
@@ -200,6 +260,11 @@ export const routeCopy = {
       'Shrink a video so you can send it by message or email.',
       'Make a large recording small enough to upload.',
       'Free up space by compressing videos before archiving them.'
+    ],
+    detailsHeading: 'Compress MP4 online and reduce video file size',
+    details: [
+      'Choose a preset for Discord and email, WhatsApp and messenger, balanced 720p or maximum archival 480p, or set a custom bitrate and resolution. The output format — MP4 where your browser supports recording it, otherwise WebM — is shown before you start and on the download button, with an estimated size first and the real measured size after.',
+      'Encoding runs in real time in your browser, so a six-minute video takes about six minutes, and files up to 500 MB are accepted with a warning above 100 MB. Cancel really cancels, with no partial file. Results vary with the source video, browser codecs and device memory, so play the compressed video back before you delete the original.'
     ]
   }
 };

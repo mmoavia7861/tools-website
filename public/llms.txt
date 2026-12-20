@@ -8,18 +8,18 @@
 
 ## Tools
 
-- [QR Code Generator](https://toolscresta.com/qr-code-generator/): Generate downloadable static QR codes in 10 types (URL, WhatsApp, Wi-Fi, vCard, email, phone, SMS, location, event, text) with logo, frame, shape and color styling in the browser; export PNG, JPG or SVG.
-- [Compress PDF](https://toolscresta.com/compress-pdf/): Compress PDF files on-device by recompressing embedded images, with real measured before-and-after file sizes. Text stays selectable.
-- [Image to PDF](https://toolscresta.com/image-to-pdf/): Combine JPG, PNG and WebP images into a PDF with page size, rotation and order options.
-- [PDF Editor](https://toolscresta.com/edit-pdf/): Reorder, rotate, duplicate, delete and add blank pages; add text (including Urdu/emoji as crisp images), signatures, images, highlights, stamps, watermark and page numbers with undo/redo, in the browser. Password-protected PDFs must be unlocked first.
-- [Background Remover](https://toolscresta.com/background-remover/): Remove photo backgrounds in the browser with an on-device ISNet AI model (about 54MB download on first use, served from this site and then cached) or instant Smart Vision color-key; export transparent PNG/WebP or solid-background JPG.
+- [QR Code Generator](https://toolscresta.com/qr-code-generator/): Free QR code generator online — Generate downloadable static QR codes in 10 types (URL, WhatsApp, Wi-Fi, vCard, email, phone, SMS, location, event, text) with logo, frame, shape and color styling in the browser; export PNG, JPG or SVG.
+- [Compress PDF](https://toolscresta.com/compress-pdf/): Compress PDF online free to reduce PDF file size — compress PDF files on-device by recompressing embedded images, with real measured before-and-after file sizes. Text stays selectable.
+- [Image to PDF](https://toolscresta.com/image-to-pdf/): JPG to PDF converter online free — combine JPG, PNG and WebP images into a PDF with page size, rotation and order options.
+- [PDF Editor](https://toolscresta.com/edit-pdf/): Edit PDF online free — reorder, rotate, duplicate, delete and add blank pages; add text (including Urdu/emoji as crisp images), signatures, images, highlights, stamps, watermark and page numbers with undo/redo, in the browser. Password-protected PDFs must be unlocked first.
+- [Background Remover](https://toolscresta.com/background-remover/): Remove background from image online free — remove photo backgrounds in the browser with an on-device ISNet AI model (about 54MB download on first use, served from this site and then cached) or instant Smart Vision color-key; export transparent PNG/WebP or solid-background JPG.
 - [Visiting Card Maker](https://toolscresta.com/visiting-card-generator/): Visiting tab of the unified Card Maker — front/back business cards, 18 themes, QR vCard, 300 DPI PNG/JPG and two-page print PDF.
 - [AI Card Generator](https://toolscresta.com/ai-card-generator/): AI Design tab of the unified Card Maker — prompt-based visiting, wedding and birthday cards, 18 ready designs per type, free templates; optional Gemini/Cloudflare AI is verified and rate-limited.
 - [Wedding Card Maker](https://toolscresta.com/wedding-card-maker/): Wedding tab of the unified Card Maker — 18 designs, photo upload, print invitation, WhatsApp 1080x1920 export, and a free animated invitation link in 7 wedding themes (tap-to-open, music, scratch-to-reveal date, countdown, venue map); fields start empty so guests only ever see names the host wrote whose data travels inside the link hash with no server storage.
 - [Birthday Card Maker](https://toolscresta.com/birthday-card-maker/): Birthday tab of the unified Card Maker — 18 designs, age and photo fields, print and WhatsApp 1080x1920 export as JPG, PNG or PDF, and a free animated invitation link in 5 birthday themes whose data travels inside the link hash with no server storage.
-- [Video Compressor](https://toolscresta.com/compress-video/): Compress supported videos locally in the browser with real output-size feedback.
-- [PDF to Word](https://toolscresta.com/pdf-to-word/): Convert text-based PDFs to editable DOCX in the browser. Scanned PDFs require OCR and are not supported.
-- [Word to PDF](https://toolscresta.com/word-to-pdf/): Convert basic DOCX text to PDF in the browser. Complex formatting may not be preserved.
+- [Video Compressor](https://toolscresta.com/compress-video/): Compress video online free to reduce video file size — compress supported videos locally in the browser with real output-size feedback.
+- [PDF to Word](https://toolscresta.com/pdf-to-word/): PDF to Word converter online free — convert text-based PDFs to editable DOCX in the browser keeping text position, size, bold, colour and images in place. Scanned PDFs require OCR and are not supported.
+- [Word to PDF](https://toolscresta.com/word-to-pdf/): Word to PDF converter online free — convert DOCX to PDF in the browser keeping headings, colour, tables, images, lists and headers/footers; Urdu/Arabic supported. Exact Word fonts and floating shapes may differ.
 
 ## Guides
 

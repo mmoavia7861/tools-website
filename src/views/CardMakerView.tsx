@@ -20,29 +20,29 @@ const TABS: {
 
 const PAGE: Record<CardMakerTab, { h1: string; title: string; description: string; intro: string; canonicalPath: string }> = {
   visiting: {
-    h1: 'Visiting Card Maker',
-    title: 'Visiting Card Maker | ToolsCresta',
+    h1: 'Visiting Card Maker Online Free',
+    title: 'Visiting Card Maker Online Free – Business Card Design | ToolsCresta',
     description: 'Design professional visiting cards with 18 themes, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads.',
     intro: 'Create professional business cards with front and back designs, QR vCard integration, custom branding and print-perfect 300 DPI exports. Switch tabs above for wedding, birthday or AI-designed cards — it is one Card Maker.',
     canonicalPath: '/visiting-card-generator'
   },
   wedding: {
-    h1: 'Wedding Card Maker',
-    title: 'Wedding Card Maker Online Free | ToolsCresta',
+    h1: 'Wedding Card Maker Online Free',
+    title: 'Wedding Card Maker Online Free – Invitation Templates | ToolsCresta',
     description: 'Make a wedding invitation card online free with 18 ready designs, your photo, editable names, date and venue, and download PNG, JPG or PDF — including a WhatsApp 1080x1920 size.',
-    intro: 'Pick from 12 wedding designs, add your photo and details, and download a print invitation or a WhatsApp-size card. Your typed details are never overwritten by a template.',
+    intro: 'Pick from 18 wedding designs, add your photo and details, and download a print invitation or a WhatsApp-size card. Your typed details are never overwritten by a template.',
     canonicalPath: '/wedding-card-maker'
   },
   birthday: {
-    h1: 'Birthday Card Maker',
-    title: 'Birthday Card Maker Online Free | ToolsCresta',
+    h1: 'Birthday Card Maker Online Free',
+    title: 'Birthday Card Maker Online Free – Name & Photo | ToolsCresta',
     description: 'Make a birthday invitation card online free with 18 ready designs, age and photo fields, editable party details, and download PNG, JPG or PDF — including a WhatsApp 1080x1920 size.',
-    intro: 'Pick from 12 birthday designs, add the age and a photo, and download a print invitation or a WhatsApp-size card. Your typed details are never overwritten by a template.',
+    intro: 'Pick from 18 birthday designs, add the age and a photo, and download a print invitation or a WhatsApp-size card. Your typed details are never overwritten by a template.',
     canonicalPath: '/birthday-card-maker'
   },
   ai: {
-    h1: 'AI Card Generator',
-    title: 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta',
+    h1: 'AI Card Generator Online Free',
+    title: 'AI Card Generator Online Free – Greeting Card Maker | ToolsCresta',
     description: 'Design visiting, wedding and birthday cards from a prompt with free editable templates and 18 ready designs per card type. Optional Gemini design and Cloudflare AI backgrounds are rate-limited; export PNG, JPG and PDF.',
     intro: 'Describe your card and start from a free template, or use optional AI design and AI backgrounds when available. Every name, date and contact stays editable before you download.',
     canonicalPath: '/ai-card-generator'

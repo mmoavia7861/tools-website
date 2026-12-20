@@ -412,7 +412,7 @@ export const VideoCompressorView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Video Compressor Online | ToolsCresta"
+        title="Compress Video Online Free – Reduce Video File Size | ToolsCresta"
         description="Compress MP4, WebM, and MOV videos online for free. Shrink video file sizes for Discord, WhatsApp, and email without uploading files to cloud servers. 100% on-device."
         canonicalPath="/compress-video"
         jsonLd={{
@@ -434,7 +434,7 @@ export const VideoCompressorView: React.FC = () => {
               <span>Hardware-Accelerated Client Video Compression • 100% On-Device Privacy</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Free Video Compressor
+              Compress Video Online Free
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
               Reduce video size for Discord, WhatsApp, and email. Downscale resolution, tune bitrate,

@@ -70,6 +70,10 @@ export const routeFaqs = {
     {
       q: 'How do I make a QR code for my business?',
       a: 'Create a static QR code with your website link, WhatsApp number or contact details, add your logo and a Scan me frame, download it as PNG, JPG or SVG, and print it on a menu, poster, shop counter or visiting card. Test the printed code with your phone before using it publicly.'
+    },
+    {
+      q: 'How do I make a WhatsApp QR code?',
+      a: 'Choose the WhatsApp type, enter your number and an optional prefilled message, style the code, and download PNG, JPG or SVG. Anyone who scans it starts a WhatsApp chat with you.'
     }
   ],
   '/compress-pdf/': [
@@ -96,6 +100,10 @@ export const routeFaqs = {
     {
       q: 'How can I reduce PDF file size?',
       a: 'Select a PDF, review its original byte size, and download the smaller file after processing. Some already-optimized files will not shrink further; the tool shows the real before-and-after sizes so you can see exactly what changed.'
+    },
+    {
+      q: 'How do I make a PDF smaller for email?',
+      a: 'Compress the PDF with the Balanced preset, check the real before-and-after sizes, and download the smaller file. If it is still too large, try Strong, which recompresses images further.'
     }
   ],
   '/image-to-pdf/': [
@@ -122,6 +130,10 @@ export const routeFaqs = {
     {
       q: 'Can I combine multiple images into one PDF?',
       a: 'Yes. Add several images, arrange them in the order you want, choose a page layout, and export them all as a single PDF.'
+    },
+    {
+      q: 'How do I convert JPG to PDF on my phone?',
+      a: 'Open this JPG to PDF converter in your phone browser, add your JPG, PNG or WebP images, arrange the order, preview, and download one combined PDF.'
     }
   ],
   '/edit-pdf/': [
@@ -156,6 +168,10 @@ export const routeFaqs = {
     {
       q: 'Can I edit a password-protected PDF?',
       a: 'No. Remove the password in your PDF reader first, then upload the unlocked file. ToolsCresta never asks for your PDF password, and files up to 25 MB are processed in your browser.'
+    },
+    {
+      q: 'Can I fill in a PDF form online?',
+      a: 'Yes. Upload the PDF and use the text and form tools to fill fields, add notes and place your signature, then download the completed document. Password-protected PDFs must be unlocked first.'
     }
   ],
   '/background-remover/': [
@@ -182,6 +198,10 @@ export const routeFaqs = {
     {
       q: 'How do I make a transparent PNG?',
       a: 'Remove the background from a photo and export it as PNG, which supports transparency. JPEG does not support transparency, so a JPG export flattens the subject onto a solid background.'
+    },
+    {
+      q: 'Can I remove the background from a product photo?',
+      a: 'Yes. Upload the product photo, let the AI background remover cut out the product, refine the edges if needed, then export a transparent PNG or a solid-background JPG for your shop listing.'
     }
   ],
   '/visiting-card-generator/': [
@@ -208,6 +228,10 @@ export const routeFaqs = {
     {
       q: 'How do I send my visiting card to a print shop?',
       a: 'Export the finished card as a print-friendly image or PDF file, then send that file to your print shop. Check the QR code, spelling and print dimensions before exporting.'
+    },
+    {
+      q: 'Can I design a business card online for free?',
+      a: 'Yes. Design front and back with 18 themes, add a QR vCard, and export 300 DPI PNG, JPG or a two-page print PDF — free, with no watermark.'
     }
   ],
   '/ai-card-generator/': [
@@ -234,6 +258,10 @@ export const routeFaqs = {
     {
       q: 'Can AI generate a wedding invitation card?',
       a: 'You can design a wedding invitation from an editable template with guided prompts, and optional AI assistance is available when a provider is configured. The finished card downloads as a real PNG, JPG or PDF.'
+    },
+    {
+      q: 'Can I make a greeting card with AI for free?',
+      a: 'Yes. Start from a free template or a style suggestion and edit everything yourself. Optional AI design is verified and rate-limited, and is never required to finish a card.'
     }
   ],
   '/wedding-card-maker/': [
@@ -243,7 +271,7 @@ export const routeFaqs = {
     },
     {
       q: 'What can I customize on a wedding invitation?',
-      a: 'Choose one of 12 wedding designs, add your photo, names, date, time and venue, then preview the result.'
+      a: 'Choose one of 18 wedding designs, add your photo, names, date, time and venue, then preview the result.'
     },
     {
       q: 'What should I check before sharing my invitation?',
@@ -264,6 +292,10 @@ export const routeFaqs = {
     {
       q: 'Can I make an animated wedding invitation link?',
       a: 'Yes, free. The Animated Invitation Link builder creates a shareable page with a tap-to-open cover, music, a scratch-to-reveal date, countdown and venue map. The invitation details travel inside the link itself, so there is no account and nothing is stored on a server. Anyone with the link can open it, so send it only to your guests.'
+    },
+    {
+      q: 'Are the wedding invitation templates really free?',
+      a: 'Yes. All 18 wedding designs, the WhatsApp size export and the animated invitation link are free, with no watermark and no sign up.'
     }
   ],
   '/birthday-card-maker/': [
@@ -273,7 +305,7 @@ export const routeFaqs = {
     },
     {
       q: 'What can I customize on a birthday invitation?',
-      a: 'Select one of 12 birthday designs and customize the name, age, photo, date, venue and message.'
+      a: 'Select one of 18 birthday designs and customize the name, age, photo, date, venue and message.'
     },
     {
       q: 'What should I check before exporting my card?',
@@ -294,6 +326,10 @@ export const routeFaqs = {
     {
       q: 'Can I make an animated birthday invitation link?',
       a: 'Yes, free. The Animated Invitation Link builder creates a shareable page with a tap-to-open cover, music, a scratch-to-reveal date, countdown and venue map. The details travel inside the link itself with no account and no server storage, and anyone with the link can open it.'
+    },
+    {
+      q: 'Can I add a photo and age to a birthday card?',
+      a: 'Yes. Add the age and upload a photo, then enter the name, date and venue. Download a print card, a WhatsApp 1080x1920 card, or share an animated invitation link.'
     }
   ],
   '/pdf-to-word/': [
@@ -320,6 +356,10 @@ export const routeFaqs = {
     {
       q: 'Can I convert PDF to Word without uploading?',
       a: 'Yes. The conversion runs in your browser, so your PDF is not uploaded to a server. Some optional services may transmit data for server-side processing, so check the privacy notice shown by the tool before converting sensitive content.'
+    },
+    {
+      q: 'Can I convert PDF to DOCX without sign up?',
+      a: 'Yes. The free browser conversion needs no account: choose a text-based PDF and download the editable DOCX. Scanned PDFs need OCR and are not supported.'
     }
   ],
   '/word-to-pdf/': [
@@ -346,6 +386,10 @@ export const routeFaqs = {
     {
       q: 'Can I convert Word to PDF without uploading?',
       a: 'Yes. The conversion runs in your browser, so your Word file is not uploaded to a server. Check the resulting PDF after converting, since exact Word fonts and floating shapes may differ.'
+    },
+    {
+      q: 'Can I convert DOCX to PDF on my phone?',
+      a: 'Yes. Open this Word to PDF converter in your phone browser, select the DOCX file, and download the PDF. Headings, tables and images are preserved; check the result before sending.'
     }
   ],
   '/compress-video/': [
@@ -372,6 +416,10 @@ export const routeFaqs = {
     {
       q: 'How do I compress a video for WhatsApp?',
       a: 'Compress the video with the tool, verify the playback and the actual output size, then share the saved file on WhatsApp yourself.'
+    },
+    {
+      q: 'How do I reduce video file size without an app?',
+      a: 'Open this video compressor in your browser, select the video, choose a preset such as Balanced 720p, and download the smaller MP4 or WebM. Encoding runs in real time on your device.'
     }
   ]
 };

@@ -162,7 +162,7 @@ trailer<</Root 1 0 R>>
   const cardResponse = await page.goto(rootUrl + 'visiting-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(cardResponse?.status(), 200, 'Visiting card deep link must be indexable');
   // Current Visiting Card Maker uses tabbed controls instead of legacy input IDs.
-  await page.getByRole('heading', { name: 'Visiting Card Maker', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Visiting Card Maker Online Free', exact: true }).waitFor();
   const selectAfterLabel = (label) => page.locator('label')
     .filter({ hasText: label }).locator('xpath=following-sibling::select[1]');
 
@@ -190,7 +190,7 @@ trailer<</Root 1 0 R>>
   // Wedding Card Maker free template, field parsing and real download.
   const weddingResponse = await page.goto(rootUrl + 'wedding-card-maker/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(weddingResponse?.status(), 200, 'Wedding card route must load directly');
-  await page.getByRole('heading', { name: 'Wedding Card Maker', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Wedding Card Maker Online Free', exact: true }).waitFor();
   assert.equal(await page.getByRole('tab', { name: /Wedding Card/ }).getAttribute('aria-selected'), 'true',
     'Wedding route should open the wedding editor');
   // No sample names: prompt and fields start empty, template adds none.
@@ -235,11 +235,11 @@ trailer<</Root 1 0 R>>
     'Birthday template must not fill a sample name or inherit wedding names');
   const birthdayThemes = page.getByRole('group', { name: 'Invitation theme' }).getByRole('button');
   assert.ok(await birthdayThemes.count() >= 4, 'Birthday invitation needs at least four themes');
-  await page.getByRole('heading', { name: 'Birthday Card Maker', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Birthday Card Maker Online Free', exact: true }).waitFor();
 
   const aiResponse = await page.goto(rootUrl + 'ai-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(aiResponse?.status(), 200, 'AI card route must load directly');
-  await page.getByRole('heading', { name: 'AI Card Generator', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'AI Card Generator Online Free', exact: true }).waitFor();
   assert.equal(await page.getByRole('tab', { name: /AI Design/ }).getAttribute('aria-selected'), 'true',
     'AI route should open the AI design tab');
   // AI Design improvements: style chips add design words only, no sample data.
@@ -278,7 +278,7 @@ trailer<</Root 1 0 R>>
   const pdfResponse = await page.goto(rootUrl + 'compress-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(pdfResponse?.status(), 200);
   await page.waitForSelector('#root header', { timeout: 25000 });
-  await page.getByRole('heading', { name: 'Compress PDF Documents' }).waitFor({ timeout: 25000 });
+  await page.getByRole('heading', { name: 'Compress PDF Online Free' }).waitFor({ timeout: 25000 });
   const pdfText = await page.locator('#root').innerText();
   assert.ok(pdfText.includes('25 MB'), 'PDF compressor must state its 25 MB limit');
   assert.ok(/text stays selectable/i.test(pdfText), 'PDF compressor must disclose text stays selectable');
@@ -289,7 +289,7 @@ trailer<</Root 1 0 R>>
   const videoResponse = await page.goto(rootUrl + 'compress-video/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(videoResponse?.status(), 200);
   await page.waitForSelector('#root header', { timeout: 25000 });
-  await page.getByRole('heading', { name: 'Free Video Compressor' }).waitFor({ timeout: 25000 });
+  await page.getByRole('heading', { name: 'Compress Video Online Free' }).waitFor({ timeout: 25000 });
   const videoText = await page.locator('#root').innerText();
   assert.ok(videoText.includes('500 MB'), 'Video compressor must state its 500 MB limit');
   assert.ok(/real time/i.test(videoText), 'Video compressor must disclose real-time encoding');
