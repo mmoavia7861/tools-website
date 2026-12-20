@@ -3,6 +3,11 @@
 # Google sign-in, Turnstile, PDF/AI processing and AdSense are tested.
 # HSTS is deliberately deferred until full HTTPS and subdomains are verified.
 /*
+  # HTML (and every non-hashed file) must never be cached: a cached page
+  # keeps pointing at the previous deployment's hashed chunks, so visitors
+  # silently run old code or hit deleted-chunk load failures after a deploy.
+  # Only /assets/* below is cacheable, because Vite content-hashes those URLs.
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
@@ -23,5 +28,8 @@ https://:version.:subdomain.workers.dev/*
 
 # Vite emits content-hashed JS, CSS, workers and media into /assets/.
 # Cache them on repeat visits; each deployment changes the URL on content changes.
+# The detach line removes the no-store Cache-Control set by /* above;
+# without it the two values would be joined into one conflicting header.
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
