@@ -487,9 +487,9 @@ export const ImageToPdfView: React.FC = () => {
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 group-hover:scale-105 transition">
                   <UploadCloud className="h-6 w-6" />
                 </div>
-                <h3 className="mt-3 text-sm font-bold text-slate-900">
+                <h2 className="mt-3 text-sm font-bold text-slate-900">
                   Click to select images or drag &amp; drop here
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs text-slate-500">
                   PNG, JPG, WebP or GIF (first frame) • up to 15 MB per image • maximum 100 pages. Phone photos are auto-rotated to match how they look in your gallery.
                 </p>

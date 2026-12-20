@@ -88,7 +88,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
           <div className="rounded-2xl bg-white border border-slate-200/90 shadow-xs p-8 sm:p-12 space-y-8">
             {/* Header */}
             <div className="border-b border-slate-200 pb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Official Document
               </span>
               <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
@@ -104,7 +104,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
               <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
               <p>
                 <strong>Legal Notice:</strong> These terms describe how the current ToolsCresta website operates.
-                They should be reviewed for accuracy and local legal compliance before a commercial launch.
+                If anything here is unclear, please ask us through the contact page before relying on it.
               </p>
             </div>
 

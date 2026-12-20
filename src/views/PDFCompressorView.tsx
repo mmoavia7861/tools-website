@@ -173,9 +173,9 @@ export const PDFCompressorView: React.FC = () => {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 group-hover:scale-105 transition">
                   <UploadCloud className="h-8 w-8" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900">
+                <h2 className="mt-4 text-base font-bold text-slate-900">
                   Click to select or drag & drop your PDF
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs text-slate-500">
                   Standard PDF files up to 25 MB supported. Evaluated client-side.
                 </p>

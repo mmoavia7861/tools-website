@@ -1057,9 +1057,9 @@ export const PDFEditorView: React.FC = () => {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 group-hover:scale-105 transition">
                   <UploadCloud className="h-8 w-8" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900">
+                <h2 className="mt-4 text-base font-bold text-slate-900">
                   Select or drag &amp; drop your PDF to edit
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs text-slate-500">
                   Supports standard unencrypted PDF documents up to 25 MB. Files stay in your browser.
                 </p>

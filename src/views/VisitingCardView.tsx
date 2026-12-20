@@ -1558,6 +1558,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.fullName}
                         onChange={e => setCardData({ ...cardData, fullName: e.target.value })}
                         placeholder="e.g. Alexander Vance"
+                        aria-label="Full Name"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1568,6 +1569,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.jobTitle}
                         onChange={e => setCardData({ ...cardData, jobTitle: e.target.value })}
                         placeholder="e.g. Founder & Principal Architect"
+                        aria-label="Job Title"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1578,6 +1580,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.companyName}
                         onChange={e => setCardData({ ...cardData, companyName: e.target.value })}
                         placeholder="e.g. Nova Dynamics"
+                        aria-label="Company Name"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1588,6 +1591,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.tagline}
                         onChange={e => setCardData({ ...cardData, tagline: e.target.value })}
                         placeholder="e.g. Engineering Tomorrow, Today."
+                        aria-label="Tagline"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1598,6 +1602,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.phone}
                         onChange={e => setCardData({ ...cardData, phone: e.target.value })}
                         placeholder="e.g. +1 (415) 890-2341"
+                        aria-label="Phone Number"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1608,6 +1613,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.email}
                         onChange={e => setCardData({ ...cardData, email: e.target.value })}
                         placeholder="e.g. alexander@novadynamics.io"
+                        aria-label="Email Address"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1622,6 +1628,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           value={cardData.website}
                           onChange={e => setCardData({ ...cardData, website: e.target.value })}
                           placeholder="e.g. https://novadynamics.io"
+                        aria-label="Website"
                           className="w-full rounded-xl border border-slate-200 pl-9 pr-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                         />
                       </div>
@@ -1686,6 +1693,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         value={cardData.address}
                         onChange={e => setCardData({ ...cardData, address: e.target.value })}
                         placeholder="e.g. 100 Montgomery St, San Francisco, CA"
+                        aria-label="Address"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
@@ -1704,6 +1712,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           value={cardData.linkedIn || ''}
                           onChange={e => setCardData({ ...cardData, linkedIn: e.target.value })}
                           placeholder="linkedin.com/in/username"
+                        aria-label="LinkedIn"
                           className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs"
                         />
                       </div>
@@ -1714,6 +1723,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           value={cardData.twitter || ''}
                           onChange={e => setCardData({ ...cardData, twitter: e.target.value })}
                           placeholder="@handle"
+                        aria-label="Twitter / X"
                           className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs"
                         />
                       </div>
@@ -1724,6 +1734,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           value={cardData.whatsapp || ''}
                           onChange={e => setCardData({ ...cardData, whatsapp: e.target.value })}
                           placeholder="+15551234567"
+                        aria-label="WhatsApp Number"
                           className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs"
                         />
                       </div>

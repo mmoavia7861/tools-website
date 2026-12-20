@@ -46,6 +46,17 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   ].filter(group => group.tools.length > 0);
   const { posts: blogPosts, loading: blogLoading } = usePublicBlogPosts();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [toolQuery, setToolQuery] = useState('');
+  const normalizedQuery = toolQuery.trim().toLowerCase();
+  const visibleToolGroups = normalizedQuery
+    ? toolGroups
+        .map(group => ({
+          ...group,
+          tools: group.tools.filter(tool =>
+            `${tool.title} ${tool.description} ${tool.path}`.toLowerCase().includes(normalizedQuery))
+        }))
+        .filter(group => group.tools.length > 0)
+    : toolGroups;
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -156,8 +167,24 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="all-tools-heading" className="text-2xl font-bold text-slate-900 mb-2">Browse all online tools</h2>
           <p className="text-sm text-slate-600 mb-5">Choose a tool to open its dedicated page. Features depend on your browser and device.</p>
+          <div className="mb-6 max-w-md">
+            <label htmlFor="tool-search" className="sr-only">Search tools</label>
+            <input
+              id="tool-search"
+              type="search"
+              value={toolQuery}
+              onChange={event => setToolQuery(event.target.value)}
+              placeholder="Search tools — try PDF, QR, card, video…"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+            />
+          </div>
+          {visibleToolGroups.length === 0 && (
+            <p className="mb-6 text-sm text-slate-600" role="status">
+              No tool matches “{toolQuery.trim()}”. Try “PDF”, “QR”, “card” or clear the search to see all tools.
+            </p>
+          )}
           <div className="space-y-6">
-            {toolGroups.map(group => (
+            {visibleToolGroups.map(group => (
               <div key={group.title}>
                 <h3 className="mb-2 text-sm font-semibold text-slate-900">{group.title}</h3>
                 <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
