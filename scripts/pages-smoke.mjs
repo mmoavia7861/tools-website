@@ -231,6 +231,11 @@ trailer<</Root 1 0 R>>
   const aboutText = await page.goto(rootUrl + 'about/', { waitUntil: 'domcontentloaded', timeout: 25000 })
     .then(async () => { await page.waitForSelector('#root header', { timeout: 25000 }); return page.locator('#root').innerText(); });
   assert.ok(aboutText.includes('Moavia Hassan'), 'About page must name the person behind ToolsCresta');
+  const contactText = await page.goto(rootUrl + 'contact/', { waitUntil: 'domcontentloaded', timeout: 25000 })
+    .then(async () => { await page.waitForSelector('#root header', { timeout: 25000 }); return page.locator('#root').innerText(); });
+  assert.ok(contactText.includes('support@toolscresta.com'), 'Contact page must show the public support email');
+  assert.ok(await page.locator('a[href="mailto:support@toolscresta.com"]').first().isVisible(),
+    'Contact page support email must be a mailto link');
   for (const [slug, heading, linkName] of [
     ['how-to-remove-background-from-image-free', 'How to Remove Background From an Image for Free', 'background remover'],
     ['how-to-make-wedding-card-online-free-whatsapp', 'How to Make a Wedding Card Online Free for WhatsApp', 'wedding card maker'],

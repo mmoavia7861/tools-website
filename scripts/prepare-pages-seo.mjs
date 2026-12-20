@@ -43,7 +43,7 @@ const routes = [
   ['/blog/how-to-make-wedding-card-online-free-whatsapp/', 'How to Make a Wedding Card Online Free | ToolsCresta', 'Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp 1080x1920 card or animated invitation link.', 'Learn how to design a free wedding invitation sized for WhatsApp or print.'],
   ['/blog/how-to-convert-pdf-to-word-online-free/', 'How to Convert PDF to Word Online Free | ToolsCresta', 'Convert PDF to Word online free into an editable DOCX that keeps text position, size, bold, colour and images in place. Scanned PDFs need OCR. No sign up.', 'Learn how to convert a text-based PDF to an editable Word document for free.'],
   ['/about/', 'About ToolsCresta | Free Online Tools', 'About ToolsCresta: free online tools for PDF, QR codes, images, video and cards that run in your browser, built by Moavia Hassan with honest limits.', 'ToolsCresta is a collection of free online tools that run in your browser, built and maintained by Moavia Hassan.'],
-  ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta about tool errors, feature requests, copyright questions or privacy requests. Tell us the tool, your browser and what happened.', 'Contact ToolsCresta about a tool error, a feature request, a copyright question or a privacy request.'],
+  ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta at support@toolscresta.com about tool errors, feature requests, copyright questions or privacy requests. Tell us the tool, your browser and what happened.', 'Contact ToolsCresta about a tool error, a feature request, a copyright question or a privacy request. Email support@toolscresta.com or use the form on this page.'],
   ['/privacy-policy/', 'Privacy Policy | ToolsCresta', 'Read how ToolsCresta processes tool files, contact messages, cookies, Firebase data and optional AI services.', 'Our policy describes local versus cloud processing, contact data, optional advertising and your choices.'],
   ['/terms/', 'Terms of Service | ToolsCresta', 'Understand the terms governing ToolsCresta online tools, user responsibilities and service limitations.', 'Review the conditions and limitations for using ToolsCresta tools.'],
   ['/acceptable-use/', 'Acceptable Use Policy | ToolsCresta', 'Read guidelines against malware, phishing, unauthorized exploitation and other misuse of ToolsCresta.', 'Review acceptable use requirements that apply to this website.'],
@@ -114,6 +114,9 @@ const staticSections = {
     ]]
   ],
   '/contact/': [
+    ['Email support', [
+      'You can email ToolsCresta support directly at support@toolscresta.com, or use the contact form on this page. Both reach the same team; email is best if the form is not working for you.'
+    ]],
     ['What to include so we can help', [
       'For a tool error, tell us which tool you used, what kind of file it was (for example a scanned PDF or a large video), your browser and device, and the exact message you saw. Please do not attach private documents; a description of the file type and size is enough for us to reproduce most problems.',
       'For a feature request, describe the job you were trying to finish rather than only the button you expected. For copyright questions, link to the page involved. For privacy requests, say what data you believe ToolsCresta holds; most tools process files in your browser and store nothing, and the privacy policy explains the exceptions.'
@@ -186,6 +189,11 @@ for (const [route, title, description, introduction, heading] of routes) {
     name: 'ToolsCresta', url: canonicalOrigin + '/',
     description: 'Free online tools for PDF files, QR codes, images, video and cards that run in your browser.',
     logo: canonicalOrigin + '/assets/og-image.jpg',
+    email: 'support@toolscresta.com',
+    contactPoint: {
+      '@type': 'ContactPoint', email: 'support@toolscresta.com',
+      contactType: 'customer support', url: canonicalOrigin + '/contact/'
+    },
     knowsAbout: ['edit PDF online', 'PDF to Word converter', 'Word to PDF converter',
       'free QR code generator', 'remove background from image', 'compress PDF online',
       'JPG to PDF converter', 'compress video online', 'visiting card maker',
