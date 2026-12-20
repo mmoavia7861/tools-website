@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const root = resolve('dist');
 const mime = {
   '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
   '.json': 'application/json', '.woff2': 'font/woff2', '.xml': 'application/xml'
@@ -79,6 +79,35 @@ try {
   await page.locator('header nav button').filter({ hasText: 'PDF to Word' }).click();
   assert.equal(new URL(page.url()).pathname, '/tools-website/pdf-to-word/', 'Navbar PDF to Word link opened the wrong page');
   await page.getByRole('heading', { name: 'PDF to Word Converter' }).waitFor({ timeout: 25000 });
+
+  // Real conversion: a two-column PDF with a filled band and a rule must
+  // download a layout-preserving .docx (positioned frames + overlay image).
+  const smokePdf = Buffer.from(`%PDF-1.4
+1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
+2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj
+3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>/Contents 6 0 R>>endobj
+4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>endobj
+5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj
+6 0 obj<</Length 320>>stream
+0.05 0.35 0.25 rg 0 782 595 60 re f
+1 1 1 rg BT /F1 20 Tf 50 805 Td (SMOKE INSTITUTE) Tj ET
+0 0 0 rg BT /F2 12 Tf 50 720 Td (Left cell) Tj ET
+BT /F2 12 Tf 340 720 Td (Right cell) Tj ET
+0 0 0 RG 1 w 50 700 m 545 700 l S
+endstream endobj
+trailer<</Root 1 0 R>>
+%%EOF`);
+  await page.locator('#document-upload').setInputFiles({ name: 'smoke.pdf', mimeType: 'application/pdf', buffer: smokePdf });
+  const wordDownloadPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Convert in browser & download' }).click();
+  const wordDownload = await wordDownloadPromise;
+  assert.match(wordDownload.suggestedFilename(), /\.docx$/, 'PDF to Word did not download a .docx');
+  const wordPath = await wordDownload.path();
+  const wordBytes = readFileSync(wordPath);
+  assert.ok(wordBytes.length > 5000, 'Converted .docx is suspiciously small: ' + wordBytes.length);
+  assert.equal(wordBytes.subarray(0, 2).toString(), 'PK', 'Converted file is not a zip/docx');
+  assert.ok(wordBytes.includes('word/document.xml'), 'Converted .docx has no document.xml');
+  assert.ok(wordBytes.includes('word/media/'), 'Converted .docx lost the drawn band/rule overlay image');
 
   // These deep links must return actual 200 pages, not SEO-hostile 404 fallbacks.
   const qrResponse = await page.goto(rootUrl + 'qr-code-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });

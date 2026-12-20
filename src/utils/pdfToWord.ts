@@ -79,6 +79,23 @@ export function classifyFontName(baseFont: string, fallbackFamily = ''): FontSty
   return { family: cleaned || 'Calibri', bold, italic };
 }
 
+/** Split one visual line into segments at wide gaps (table cells/columns). */
+export function splitLineSegments<T extends { x: number; width: number; size: number }>(items: T[]): T[][] {
+  const sorted = [...items].sort((a, b) => a.x - b.x);
+  const segments: T[][] = [];
+  let segment: T[] = [];
+  for (const run of sorted) {
+    const prev = segment[segment.length - 1];
+    if (prev && run.x - (prev.x + prev.width) > Math.max(9, run.size * 0.85)) {
+      segments.push(segment);
+      segment = [];
+    }
+    segment.push(run);
+  }
+  if (segment.length) segments.push(segment);
+  return segments;
+}
+
 // --- minimal PNG encoder (RGBA) so extracted images work in any browser ---
 const CRC_TABLE = (() => {
   const table = new Int32Array(256);
@@ -138,7 +155,9 @@ async function encodePng(rgba: Uint8Array, width: number, height: number): Promi
 }
 
 interface PlacedImage {
-  png: Uint8Array;
+  rgba: Uint8Array;
+  pixelWidth: number;
+  pixelHeight: number;
   x: number; // points from page left
   y: number; // points from page top
   width: number;
@@ -153,6 +172,8 @@ interface TextRunData {
   size: number;
   style: FontStyle;
   color: string;
+  dirX: number;
+  dirY: number;
 }
 
 type Matrix = [number, number, number, number, number, number];
@@ -190,18 +211,30 @@ async function fontNamesByPage(data: Uint8Array): Promise<string[][]> {
     return doc.getPages().map((page) => {
       const names: string[] = [];
       try {
-        const resources = page.node.Resources();
-        const fonts = resources?.lookup(PDFName.of('Font')) as
-          | { keys: () => unknown[]; get: (key: unknown) => unknown }
-          | undefined;
-        if (fonts) {
-          for (const key of fonts.keys()) {
-            const ref = fonts.get(key);
-            const font = doc.context.lookup(ref as never) as
-              | { get: (key: unknown) => { toString: () => string } | undefined }
-              | undefined;
-            names.push(font?.get(PDFName.of('BaseFont'))?.toString() || '');
+        // Resources may be inherited from the Pages tree; walk up.
+        let node: unknown = page.node;
+        for (let depth = 0; node && depth < 8; depth++) {
+          const dict = node as {
+            Resources?: () => { lookup: (key: unknown) => unknown } | undefined;
+            get?: (key: unknown) => unknown;
+          };
+          const resources = dict.Resources?.() as
+            | { lookup: (key: unknown) => unknown }
+            | undefined;
+          const fonts = resources?.lookup(PDFName.of('Font')) as
+            | { keys: () => unknown[]; get: (key: unknown) => unknown }
+            | undefined;
+          if (fonts) {
+            for (const key of fonts.keys()) {
+              const font = doc.context.lookup(fonts.get(key) as never) as
+                | { get: (key: unknown) => { toString: () => string } | undefined }
+                | undefined;
+              const base = font?.get(PDFName.of('BaseFont'))?.toString() || '';
+              if (base && !names.includes(base)) names.push(base);
+            }
           }
+          const parentRef = dict.get?.(PDFName.of('Parent'));
+          node = parentRef ? doc.context.lookup(parentRef as never) : null;
         }
       } catch {
         /* best effort */
@@ -215,8 +248,9 @@ async function fontNamesByPage(data: Uint8Array): Promise<string[][]> {
 
 export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array): Promise<Blob> {
   const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  if (new TextDecoder('latin1').decode(data.slice(0, 5)) !== '%PDF-') {
-    throw new Error('Invalid PDF file.');
+  // The %PDF- header may legally sit within the first 1024 bytes.
+  if (!new TextDecoder('latin1').decode(data.slice(0, 1024)).includes('%PDF-')) {
+    throw new Error('This file is not a PDF. Choose a valid PDF file.');
   }
   const pdfjs = await import('pdfjs-dist');
   const { default: workerUrl } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
@@ -238,7 +272,16 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
   const OPS = pdfjs.OPS as unknown as Record<string, number>;
   const baseFonts = await fontNamesByPage(data);
   const loadingTask = pdfjs.getDocument({ data: new Uint8Array(data), useSystemFonts: true });
-  const pdf = await loadingTask.promise;
+  let pdf;
+  try {
+    pdf = await loadingTask.promise;
+  } catch (error) {
+    const name = (error as { name?: string })?.name || '';
+    if (name === 'PasswordException') {
+      throw new Error('This PDF is password-protected. Remove the password first, then convert it.');
+    }
+    throw new Error('This PDF appears to be damaged or corrupt, so it cannot be converted.');
+  }
   try {
     if (pdf.numPages > 60) throw new Error('This free converter supports up to 60 PDF pages.');
     const sections = [];
@@ -255,6 +298,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
       // Walk the operator list once: text colours in show order, placed
       // images, and drawn paths (rules, borders, signature strokes).
       const showEvents: { text: string; color: string }[] = [];
+      const fontOrder: string[] = [];
       const images: PlacedImage[] = [];
       interface PathSeg { pts: [number, number][]; stroke: string | null; fill: string | null; lineWidth: number; close: boolean }
       const paths: PathSeg[] = [];
@@ -274,7 +318,10 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
         for (let i = 0; i < operatorList.fnArray.length; i++) {
           const fn = operatorList.fnArray[i];
           const args = operatorList.argsArray[i] as unknown[];
-          if (fn === OPS.beginAnnotation) inAnnotation = true;
+          if (fn === OPS.setFont) {
+            const fontId = String(args[0] || '');
+            if (fontId && !fontOrder.includes(fontId)) fontOrder.push(fontId);
+          } else if (fn === OPS.beginAnnotation) inAnnotation = true;
           else if (fn === OPS.endAnnotation) inAnnotation = false;
           else if (fn === OPS.save) stack.push([...ctm] as Matrix);
           else if (fn === OPS.restore) ctm = stack.pop() || [1, 0, 0, 1, 0, 0];
@@ -295,7 +342,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
                 if (fn === OPS.paintInlineImageXObject) resolve(args[0]);
                 else page.objs.get(args[0] as string, resolve);
               })) as { width: number; height: number; kind: number; data?: Uint8Array; bitmap?: ImageBitmap } | null;
-              if (img && img.width > 0 && img.height > 0 && images.length < 40) {
+              if (img && img.width > 0 && img.height > 0 && images.length < 250) {
                 const corners = [toPage(0, 0), toPage(1, 0), toPage(0, 1), toPage(1, 1)];
                 const xs = corners.map((c) => c[0]);
                 const ys = corners.map((c) => c[1]);
@@ -334,22 +381,28 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
                       }
                     }
                   }
-                  images.push({ png: await encodePng(rgba, img.width, img.height), x, y, width: w, height: h });
+                  images.push({ rgba, pixelWidth: img.width, pixelHeight: img.height, x, y, width: w, height: h });
                 }
               }
             } catch {
               /* one broken image must not sink the export */
             }
           } else if (fn === OPS.constructPath && !inAnnotation && paths.length < 400) {
-            // pdfjs-dist 6: [paintOp, [op, ...coords, op, ...coords], minMax]
+            // pdfjs-dist 6: [paintOp, [[op, ...coords, op, ...coords]], minMax]
+            // Path ops are pdf.js internal codes, NOT OPS values:
+            // 0 moveTo, 1 lineTo, 2 curveTo, 3 quadraticCurveTo, 4 closePath.
             const paintOp = args[0] as number;
-            const flat = Array.from(args[1] as ArrayLike<number>);
+            const rawPaths = args[1] as unknown[];
+            const flat: number[] =
+              rawPaths?.[0] && typeof rawPaths[0] === 'object'
+                ? (rawPaths as ArrayLike<number>[]).flatMap((part) => Array.from(part))
+                : Array.from(args[1] as ArrayLike<number>);
             const pathOps: number[] = [];
             const coords: number[] = [];
             for (let fi = 0; fi < flat.length;) {
               const op = flat[fi++];
               pathOps.push(op);
-              const count = op === OPS.moveTo || op === OPS.lineTo ? 2 : op === OPS.curveTo ? 6 : op === OPS.curveTo2 || op === OPS.curveTo3 || op === OPS.rectangle ? 4 : 0;
+              const count = op === 0 || op === 1 ? 2 : op === 2 ? 6 : op === 3 || op === 5 ? 4 : 0;
               for (let k = 0; k < count; k++) coords.push(flat[fi++]);
             }
             let ci = 0;
@@ -360,7 +413,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
                 paths.push({
                   pts: current,
                   stroke: paintOp === OPS.fill || paintOp === OPS.eoFill ? null : stroke,
-                  fill: paintOp === OPS.stroke || paintOp === OPS.endPath ? null : fill,
+                  fill: paintOp === OPS.stroke || paintOp === OPS.closeStroke || paintOp === OPS.endPath ? null : fill,
                   lineWidth,
                   close,
                 });
@@ -369,11 +422,11 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
               close = false;
             };
             for (const op of pathOps) {
-              if (op === OPS.moveTo) {
+              if (op === 0) {
                 if (current.length > 1) flush(paintOp);
                 current = [toPage(coords[ci++], coords[ci++])];
-              } else if (op === OPS.lineTo) current.push(toPage(coords[ci++], coords[ci++]));
-              else if (op === OPS.curveTo) {
+              } else if (op === 1) current.push(toPage(coords[ci++], coords[ci++]));
+              else if (op === 2) {
                 const [x1, y1, x2, y2, x3, y3] = coords.slice(ci, ci + 6);
                 ci += 6;
                 const start = current[current.length - 1] || toPage(x1, y1);
@@ -384,18 +437,26 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
                   const py = mt ** 3 * start[1] + 3 * mt * mt * t * toPage(x1, y1)[1] + 3 * mt * t * t * toPage(x2, y2)[1] + t ** 3 * toPage(x3, y3)[1];
                   current.push([px, py]);
                 }
-              } else if (op === OPS.curveTo2) {
+              } else if (op === 3) {
+                const [qx, qy, ex, ey] = coords.slice(ci, ci + 4);
                 ci += 4;
-                current.push(toPage(coords[ci - 2], coords[ci - 1]));
-              } else if (op === OPS.curveTo3) {
-                ci += 4;
-                current.push(toPage(coords[ci - 2], coords[ci - 1]));
-              } else if (op === OPS.rectangle) {
+                const start = current[current.length - 1] || toPage(qx, qy);
+                const ctrl = toPage(qx, qy);
+                const end = toPage(ex, ey);
+                for (let s2 = 1; s2 <= 10; s2++) {
+                  const t = s2 / 10;
+                  const mt = 1 - t;
+                  current.push([
+                    mt * mt * start[0] + 2 * mt * t * ctrl[0] + t * t * end[0],
+                    mt * mt * start[1] + 2 * mt * t * ctrl[1] + t * t * end[1],
+                  ]);
+                }
+              } else if (op === 5) {
                 const [rx, ry, rw, rh] = coords.slice(ci, ci + 4);
                 ci += 4;
                 current = [toPage(rx, ry), toPage(rx + rw, ry), toPage(rx + rw, ry + rh), toPage(rx, ry + rh)];
                 close = true;
-              } else if (op === OPS.closePath) close = true;
+              } else if (op === 4) close = true;
               else flush(op);
             }
             if (current.length > 1) flush(paintOp);
@@ -456,12 +517,58 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
           }
         }
         if (rgba.some((v, idx) => idx % 4 === 3 && v > 0)) {
-          images.unshift({ png: await encodePng(rgba, w, h), x: 0, y: 0, width: pageWidth, height: pageHeight });
+          images.unshift({ rgba, pixelWidth: w, pixelHeight: h, x: 0, y: 0, width: pageWidth, height: pageHeight });
         }
       }
 
       // Text runs with original style/colour/position.
+      // pdf.js font ids do NOT index the resource dictionary (standard fonts
+      // step by two, resources may repeat), so match by traits instead:
+      // standard fonts report family + bold/italic; embedded fonts are
+      // assigned the remaining BaseFont candidates of the same class
+      // (serif/sans/mono) in first-use order.
       const pageFonts = baseFonts[pageNum - 1] || [];
+      const serifFamilies = new Set(['Times New Roman', 'Georgia', 'Garamond', 'Cambria', 'Palatino Linotype', 'Century Schoolbook']);
+      const fontClass = (family: string) => (family === 'Courier New' ? 'mono' : serifFamilies.has(family) ? 'serif' : 'sans');
+      const usedCandidates = new Set<string>();
+      const styleCache = new Map<string, FontStyle>();
+      const resolveStyle = (fontName: string): FontStyle => {
+        const cached = styleCache.get(fontName);
+        if (cached) return cached;
+        const fallback = content.styles[fontName]?.fontFamily || '';
+        let font: { loadedName?: string; bold?: boolean; black?: boolean; italic?: boolean } | undefined;
+        try {
+          font = page.commonObjs.get(fontName) as typeof font;
+        } catch {
+          /* font not resolved */
+        }
+        let style: FontStyle;
+        const loaded = font?.loadedName || '';
+        if (loaded && !/^g_d\d+_f\d+$/.test(loaded)) {
+          style = classifyFontName(loaded, fallback);
+          if (font?.bold !== undefined || font?.black !== undefined) style = { ...style, bold: Boolean(font.bold || font.black) };
+          if (font?.italic !== undefined) style = { ...style, italic: Boolean(font.italic) };
+          const match = pageFonts.find((candidate) => {
+            const c = classifyFontName(candidate, fallback);
+            return c.family === style.family && c.bold === style.bold && c.italic === style.italic;
+          });
+          if (match) usedCandidates.add(match);
+        } else {
+          const wanted = /mono/.test(fallback) ? 'mono' : /serif/.test(fallback) && !/sans/.test(fallback) ? 'serif' : 'sans';
+          const candidate =
+            pageFonts.find((c) => !usedCandidates.has(c) && fontClass(classifyFontName(c).family) === wanted) ||
+            pageFonts.find((c) => fontClass(classifyFontName(c).family) === wanted);
+          if (candidate) {
+            usedCandidates.add(candidate);
+            style = classifyFontName(candidate, fallback);
+          } else {
+            style = classifyFontName('', fallback);
+          }
+        }
+        styleCache.set(fontName, style);
+        return style;
+      };
+      for (const fontId of fontOrder) resolveStyle(fontId);
       const runs: TextRunData[] = [];
       let colorIndex = 0;
       const normalize = (t: string) => t.replace(/\s+/g, ' ').trim();
@@ -471,17 +578,8 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
         if (characters > 300000) throw new Error('Document contains too much text for browser conversion.');
         const m = pdfjs.Util.transform(viewport.transform, item.transform);
         const size = Math.max(4, Math.abs(item.height) || Math.hypot(item.transform[2], item.transform[3]) || 11);
-        const fontIndex = Number(/_f(\d+)$/.exec(item.fontName)?.[1] || 0) - 1;
-        const baseFont = pageFonts[fontIndex] || '';
-        const fallback = content.styles[item.fontName]?.fontFamily || '';
-        let style = classifyFontName(baseFont, fallback);
-        try {
-          const font = page.commonObjs.get(item.fontName) as { bold?: boolean; black?: boolean; italic?: boolean } | undefined;
-          if (font?.bold || font?.black) style = { ...style, bold: true };
-          if (font?.italic) style = { ...style, italic: true };
-        } catch {
-          /* font not resolved */
-        }
+        const style = resolveStyle(item.fontName);
+        const dirLen = Math.hypot(m[0], m[1]) || 1;
         runs.push({
           str: item.str,
           x: m[4],
@@ -489,6 +587,8 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
           width: item.width,
           size,
           style,
+          dirX: m[0] / dirLen,
+          dirY: m[1] / dirLen,
           color: (() => {
             const wanted = normalize(item.str);
             for (let look = colorIndex; look < Math.min(showEvents.length, colorIndex + 30); look++) {
@@ -503,6 +603,58 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
         });
       }
 
+      // Rotated pages (text running vertically): rotate the whole page back
+      // so Word text reads horizontally, swapping the page size.
+      let outWidth = pageWidth;
+      let outHeight = pageHeight;
+      const verticalChars = runs.filter((r) => Math.abs(r.dirY) > 0.7).reduce((n, r) => n + r.str.length, 0);
+      const totalChars = runs.reduce((n, r) => n + r.str.length, 0);
+      if (totalChars > 0 && verticalChars / totalChars > 0.6) {
+        const down = runs.filter((r) => r.dirY > 0.7).length >= runs.filter((r) => r.dirY < -0.7).length;
+        const rotateRgba = (img: PlacedImage) => {
+          const { rgba, pixelWidth: pw, pixelHeight: ph } = img;
+          const out = new Uint8Array(rgba.length);
+          for (let y = 0; y < ph; y++) {
+            for (let x = 0; x < pw; x++) {
+              const src = (y * pw + x) * 4;
+              const dx = down ? y : ph - 1 - y;
+              const dy = down ? pw - 1 - x : x;
+              out.set(rgba.subarray(src, src + 4), (dy * ph + dx) * 4);
+            }
+          }
+          img.rgba = out;
+          img.pixelWidth = ph;
+          img.pixelHeight = pw;
+        };
+        for (const run of runs) {
+          const { x, baseline } = run;
+          if (down) {
+            run.x = baseline;
+            run.baseline = pageWidth - x;
+          } else {
+            run.x = pageHeight - baseline;
+            run.baseline = x + run.size;
+          }
+          run.dirX = 1;
+          run.dirY = 0;
+        }
+        for (const img of images) {
+          const { x, y, width, height } = img;
+          if (down) {
+            img.x = y;
+            img.y = pageWidth - (x + width);
+          } else {
+            img.x = pageHeight - (y + height);
+            img.y = x;
+          }
+          img.width = height;
+          img.height = width;
+          rotateRgba(img);
+        }
+        outWidth = pageHeight;
+        outHeight = pageWidth;
+      }
+
       // Group runs into visual lines; each line becomes one framed paragraph.
       const sorted = [...runs].sort((a, b) => a.baseline - b.baseline || a.x - b.x);
       const lines: { baseline: number; items: TextRunData[] }[] = [];
@@ -515,13 +667,13 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
       }
 
       const children: InstanceType<typeof Paragraph>[] = [];
-      const floatingImage = (img: PlacedImage) =>
+      const floatingImage = async (img: PlacedImage) =>
         new Paragraph({
           spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' as never },
           children: [
             new ImageRun({
               type: 'png',
-              data: img.png,
+              data: await encodePng(img.rgba, img.pixelWidth, img.pixelHeight),
               transformation: {
                 width: Math.max(1, Math.round((img.width * 96) / 72)),
                 height: Math.max(1, Math.round((img.height * 96) / 72)),
@@ -535,10 +687,19 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
             }),
           ],
         });
-      for (const img of images) children.push(floatingImage(img));
+      for (const img of images) children.push(await floatingImage(img));
 
-      for (const line of lines) {
-        line.items.sort((a, b) => a.x - b.x);
+      // Split each visual line into segments at wide gaps (table cells,
+      // columns, right-aligned amounts) so every segment keeps its own
+      // x position instead of collapsing into one left-aligned frame.
+      const segments = lines.flatMap((line) =>
+        splitLineSegments(line.items).map((items) => ({
+          baseline: Math.max(...items.map((i) => i.baseline)),
+          items,
+        })),
+      );
+
+      for (const line of segments) {
         const x = Math.min(...line.items.map((i) => i.x));
         const x2 = Math.max(...line.items.map((i) => i.x + i.width));
         const size = Math.max(...line.items.map((i) => i.size));
@@ -553,7 +714,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
           }
           wordRuns.push(
             new TextRun({
-              text: run.str,
+              text: run.str.trim().replace(/ {2,}/g, (spaces) => ' ' + '\u00A0'.repeat(spaces.length - 1)),
               bold: run.style.bold,
               italics: run.style.italic,
               size: Math.round(run.size * 2),
@@ -563,7 +724,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
           );
           prev = run;
         }
-        const frameWidth = Math.min(pageWidth - x - 4, (x2 - x) * 1.08 + 12);
+        const frameWidth = Math.min(outWidth - x - 2, (x2 - x) * 1.12 + 10);
         children.push(
           new Paragraph({
             frame: {
@@ -586,7 +747,7 @@ export async function convertPdfBytesToDocxBlob(bytes: ArrayBuffer | Uint8Array)
       sections.push({
         properties: {
           page: {
-            size: { width: Math.round(pageWidth * 20), height: Math.round(pageHeight * 20) },
+            size: { width: Math.round(outWidth * 20), height: Math.round(outHeight * 20) },
             margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0 },
           },
         },

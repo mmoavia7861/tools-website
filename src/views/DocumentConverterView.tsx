@@ -190,7 +190,7 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
       <input id="document-upload" className="mt-3 block w-full text-sm" type="file" accept={toWord ? '.pdf,application/pdf' : '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document'} onChange={e => {
         setError(''); setNotice(''); const selected = e.target.files?.[0] || null;
         if (!selected) { setFile(null); return; }
-        if (!selected.name.toLowerCase().endsWith(ext) || selected.size > MAX_BYTES || selected.size === 0) {
+        if ((!selected.name.toLowerCase().endsWith(ext) && selected.type !== (toWord ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')) || selected.size > MAX_BYTES || selected.size === 0) {
           setFile(null); setError('Choose a valid ' + ext + ' file up to 50 MB.'); return;
         }
         setFile(selected);
