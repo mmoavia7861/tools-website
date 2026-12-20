@@ -4,7 +4,7 @@
  * Honors strict honesty: never fabricates reduction percentages.
  */
 
-import { PDFDocument, PDFName, PDFNumber, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
+import { PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
 
 export type CompressionPreset = 'light' | 'balanced' | 'strong';
 
@@ -51,8 +51,10 @@ export function validatePdfBytes(buffer: Uint8Array, maxBytes = 25 * 1024 * 1024
     return { valid: false, error: 'File is too small to be a valid PDF.', fileSize };
   }
 
-  const header = String.fromCharCode(...buffer.slice(0, 5));
-  if (header !== '%PDF-') {
+  // The PDF header may legally appear anywhere in the first 1024 bytes
+  // (some generators prepend junk); searching only offset 0 rejects those.
+  const head = String.fromCharCode(...buffer.slice(0, Math.min(1024, fileSize)));
+  if (!head.includes('%PDF-')) {
     return { valid: false, error: 'Invalid file signature: Not a valid PDF document.', fileSize };
   }
 
@@ -63,12 +65,18 @@ export function validatePdfBytes(buffer: Uint8Array, maxBytes = 25 * 1024 * 1024
  * Formats bytes to human-readable string.
  */
 export function formatBytes(bytes: number, decimals = 2): string {
-  if (bytes === 0) return '0 Bytes';
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 Bytes';
   const k = 1024;
   const dm = decimals < 0 ? 0 : decimals;
-  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+  const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+}
+
+/** Honest percent label: a real saving under 0.1% must not read "0%". */
+export function formatReduction(reductionPercentage: number, isReduced: boolean): string {
+  if (!isReduced) return 'Already Optimized';
+  return reductionPercentage > 0 ? `-${reductionPercentage}%` : '<0.1%';
 }
 
 /**
@@ -98,6 +106,30 @@ const MIN_IMAGE_STREAM_BYTES = 50 * 1024;
 // Only replace an image when the re-encode actually saves space (at least
 // 3%), so already well-compressed images do not lose quality for nothing.
 const MIN_SAVING_RATIO = 0.97;
+// A small compressed stream can declare enormous dimensions (a solid
+// 16000x16000 image is ~250 KB). Decoding hundreds of megapixels freezes
+// or crashes the tab, especially on mobile, so such images are left
+// unchanged and counted honestly instead.
+const MAX_IMAGE_PIXELS = 50_000_000;
+
+/**
+ * Parse an image /Decode array into per-channel [min, max] pairs.
+ * Returns null when absent (default mapping). Non-default mappings (for
+ * example [1 0 1 0 1 0], inverted) MUST be applied or colours flip.
+ */
+export function parseDecodeArray(values: number[] | null): [number, number][] | null {
+  if (!values || values.length < 2 || values.length % 2 !== 0) return null;
+  const pairs: [number, number][] = [];
+  for (let i = 0; i < values.length; i += 2) pairs.push([values[i], values[i + 1]]);
+  const isDefault = pairs.every(([min, max]) => min === 0 && max === 1);
+  return isDefault ? null : pairs;
+}
+
+function applyDecode(sample: number, pair: [number, number] | undefined): number {
+  if (!pair) return sample;
+  const [min, max] = pair;
+  return Math.max(0, Math.min(255, Math.round((min + (sample / 255) * (max - min)) * 255)));
+}
 
 async function encodeCanvasJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Uint8Array> {
   const blob = await new Promise<Blob>((resolve, reject) =>
@@ -126,7 +158,17 @@ async function decodeImageToCanvas(
   const colorSpace = dict.get(PDFName.of('ColorSpace'))?.toString() ?? '';
   const bitsPerComponent = (dict.get(PDFName.of('BitsPerComponent')) as PDFNumber | undefined)?.asNumber() ?? 8;
   if (dict.get(PDFName.of('SMask'))) return null; // alpha would be lost in JPEG
+  // Colour-key masks stop matching after JPEG re-encode (exact colours
+  // shift), leaving a visible box; image masks are 1-bit stencils.
+  if (dict.get(PDFName.of('Mask'))) return null;
+  if (dict.get(PDFName.of('ImageMask'))?.toString() === 'true') return null;
   if (bitsPerComponent !== 8) return null;
+  if (width * height > MAX_IMAGE_PIXELS) return null;
+  const decodeObj = dict.get(PDFName.of('Decode'));
+  const decodeValues = decodeObj instanceof PDFArray
+    ? decodeObj.asArray().map(v => (v as PDFNumber).asNumber?.() ?? NaN)
+    : null;
+  const decodePairs = parseDecodeArray(decodeValues && decodeValues.every(Number.isFinite) ? decodeValues : null);
 
   const target = scaledSize(width, height, maxDimension);
   const canvas = document.createElement('canvas');
@@ -143,6 +185,9 @@ async function decodeImageToCanvas(
     // The stream bytes are a JPEG file. CMYK JPEGs are inverted in PDFs and
     // browsers render them wrong, so only handle RGB/gray here.
     if (colorSpace.includes('CMYK')) return null;
+    // A browser JPEG decode ignores the PDF /Decode mapping; a non-default
+    // one would flip colours, so leave such images unchanged.
+    if (decodePairs) return null;
     const bitmap = await createImageBitmap(new Blob([stream.getContents() as BlobPart], { type: 'image/jpeg' }));
     ctx.drawImage(bitmap, 0, 0, target.width, target.height);
     bitmap.close();
@@ -167,11 +212,16 @@ async function decodeImageToCanvas(
     for (let i = 0, j = 0; i < width * height; i++, j += channels) {
       const o = i * 4;
       if (channels === 1) {
-        out[o] = out[o + 1] = out[o + 2] = pixels[j];
+        out[o] = out[o + 1] = out[o + 2] = applyDecode(pixels[j], decodePairs?.[0]);
       } else if (channels === 3) {
-        out[o] = pixels[j]; out[o + 1] = pixels[j + 1]; out[o + 2] = pixels[j + 2];
+        out[o] = applyDecode(pixels[j], decodePairs?.[0]);
+        out[o + 1] = applyDecode(pixels[j + 1], decodePairs?.[1]);
+        out[o + 2] = applyDecode(pixels[j + 2], decodePairs?.[2]);
       } else {
-        const c = pixels[j], m = pixels[j + 1], y = pixels[j + 2], k = pixels[j + 3];
+        const c = applyDecode(pixels[j], decodePairs?.[0]);
+        const m = applyDecode(pixels[j + 1], decodePairs?.[1]);
+        const y = applyDecode(pixels[j + 2], decodePairs?.[2]);
+        const k = applyDecode(pixels[j + 3], decodePairs?.[3]);
         out[o] = 255 - Math.min(255, c + k);
         out[o + 1] = 255 - Math.min(255, m + k);
         out[o + 2] = 255 - Math.min(255, y + k);
@@ -211,7 +261,13 @@ export async function optimizePdfLocally(
     });
 
     if (pdfDoc.isEncrypted) {
-      throw new Error('Password-protected or encrypted PDFs cannot be optimized without the password.');
+      throw new Error('This PDF is password-protected. Remove the password first, then compress it.');
+    }
+    // pdf-lib silently "repairs" a corrupt file into an empty document;
+    // without this check garbage in produced a 414-byte "success" at -92%.
+    const pageCount = pdfDoc.getPageCount();
+    if (pageCount === 0) {
+      throw new Error('This PDF has no pages — it appears to be damaged or empty, so there is nothing to compress.');
     }
 
     const { maxDimension, jpegQuality } = COMPRESSION_PRESETS[preset];
@@ -225,8 +281,10 @@ export async function optimizePdfLocally(
     for (let index = 0; index < imageStreams.length; index++) {
       const [ref, stream] = imageStreams[index];
       onProgress?.(index, imageStreams.length);
-      const width = (stream.dict.get(PDFName.of('Width')) as PDFNumber | undefined)?.asNumber() ?? 0;
-      const height = (stream.dict.get(PDFName.of('Height')) as PDFNumber | undefined)?.asNumber() ?? 0;
+      const num = (key: string) =>
+        (pdfDoc.context.lookup(stream.dict.get(PDFName.of(key))) as PDFNumber | undefined)?.asNumber?.() ?? 0;
+      const width = num('Width');
+      const height = num('Height');
       const oldBytes = stream.getContentsSize();
       if (!width || !height || oldBytes < MIN_IMAGE_STREAM_BYTES) { imagesSkipped++; continue; }
       try {
@@ -246,21 +304,32 @@ export async function optimizePdfLocally(
         newDict.delete(PDFName.of('DecodeParms'));
         newDict.delete(PDFName.of('Decode'));
         newDict.delete(PDFName.of('SMask'));
+        newDict.delete(PDFName.of('Mask'));
+        newDict.delete(PDFName.of('Alternates'));
+        newDict.delete(PDFName.of('OPI'));
         pdfDoc.context.assign(ref, PDFRawStream.of(newDict, jpegBytes));
         imagesRecompressed++;
       } catch {
         imagesSkipped++;
       }
+      onProgress?.(index + 1, imageStreams.length);
     }
     onProgress?.(imageStreams.length, imageStreams.length);
 
+    // Producer honestly names this tool; the original Creator is kept.
     pdfDoc.setProducer('ToolsCresta PDF Compressor (on-device)');
-    pdfDoc.setCreator('ToolsCresta');
+    if (!pdfDoc.getCreator()) pdfDoc.setCreator('ToolsCresta');
 
     const compressedBytes = await pdfDoc.save({
       useObjectStreams: true,
       addDefaultPage: false
     });
+
+    // Never hand back a file that does not reopen with every page intact.
+    const check = await PDFDocument.load(compressedBytes, { ignoreEncryption: false, updateMetadata: false });
+    if (check.getPageCount() !== pageCount) {
+      throw new Error('Compression could not be verified, so no file was produced. Your original is unchanged.');
+    }
 
     const isReduced = compressedBytes.byteLength < originalSize;
     const outputData = isReduced ? compressedBytes : data;
@@ -278,14 +347,20 @@ export async function optimizePdfLocally(
       outputData,
       method: 'on-device',
       message: isReduced
-        ? `Compressed successfully. Reduced by ${reductionPercentage}% (${formatBytes(originalSize - compressedSize)} saved).${imageNote} Text and vector content were not rasterized.`
-        : `No size reduction was possible, so your original file is returned unchanged.${imageNote} Try the Strong preset, or the file may already be well compressed.`,
+        ? `Compressed successfully. Reduced by ${reductionPercentage > 0 ? `${reductionPercentage}%` : 'less than 0.1%'} (${formatBytes(originalSize - compressedSize)} saved).${imageNote} Text and vector content were not rasterized.`
+        : `No size reduction was possible, so your original file is returned unchanged.${imageNote}${preset === 'strong' ? ' This is already the strongest preset — the file is likely already well compressed.' : ' Try the Strong preset, or the file may already be well compressed.'}`,
       isReduced,
       imagesRecompressed,
       imagesSkipped
     };
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to parse and compress PDF.';
-    throw new Error(`PDF Processing Error: ${errorMsg}`);
+    const raw = err instanceof Error ? err.message : '';
+    // Never leak raw library errors (they even suggest code changes);
+    // map them to messages a user can act on.
+    if (/encrypt/i.test(raw)) {
+      throw new Error('This PDF is password-protected. Remove the password first, then compress it.');
+    }
+    if (/no pages|damaged or empty|could not be verified/.test(raw)) throw err;
+    throw new Error('This PDF could not be read — it may be damaged or use features the browser cannot process. No file was produced.');
   }
 }

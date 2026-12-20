@@ -15,6 +15,7 @@ import { AdSlot } from '../components/AdSlot';
 import {
   validatePdfBytes,
   formatBytes,
+  formatReduction,
   optimizePdfLocally,
   type CompressionPreset,
   type CompressionResult
@@ -37,11 +38,8 @@ export const PDFCompressorView: React.FC = () => {
     setErrorMessage(null);
     setCompressionResult(null);
 
-    if (!file.name.toLowerCase().endsWith('.pdf')) {
-      setErrorMessage('Please select a valid PDF file with a .pdf extension.');
-      return;
-    }
-
+    // Judge by content, not extension: a real PDF named without ".pdf"
+    // (common from scanners/phones) must still work.
     try {
       const buffer = new Uint8Array(await file.arrayBuffer());
       const validation = validatePdfBytes(buffer);
@@ -98,7 +96,7 @@ export const PDFCompressorView: React.FC = () => {
     const blob = new Blob([compressionResult.outputData as unknown as BlobPart], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    const baseName = selectedFile.name.replace(/\.pdf$/i, '');
+    const baseName = selectedFile.name.replace(/\.[^.]+$/, '') || 'document';
     a.href = url;
     a.download = `${baseName}-compressed.pdf`;
     document.body.appendChild(a);
@@ -134,7 +132,7 @@ export const PDFCompressorView: React.FC = () => {
         }}
       />
 
-      <div className="py-10 bg-[#F8FAFC]">
+      <div className="py-10 pb-28 bg-[#F8FAFC]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -169,6 +167,7 @@ export const PDFCompressorView: React.FC = () => {
                     if (e.target.files && e.target.files[0]) {
                       handleFileSelect(e.target.files[0]);
                     }
+                    e.target.value = '';
                   }}
                 />
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 group-hover:scale-105 transition">
@@ -201,6 +200,7 @@ export const PDFCompressorView: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleReset}
+                    disabled={isProcessing}
                     className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 font-medium"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
@@ -217,7 +217,8 @@ export const PDFCompressorView: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <button
                       type="button"
-                      onClick={() => setPreset('light')}
+                      onClick={() => { setPreset('light'); setCompressionResult(null); }}
+                      disabled={isProcessing}
                       className={`p-4 rounded-xl border text-left transition ${
                         preset === 'light'
                           ? 'border-blue-600 bg-blue-50/70 shadow-xs ring-1 ring-blue-600'
@@ -232,7 +233,8 @@ export const PDFCompressorView: React.FC = () => {
 
                     <button
                       type="button"
-                      onClick={() => setPreset('balanced')}
+                      onClick={() => { setPreset('balanced'); setCompressionResult(null); }}
+                      disabled={isProcessing}
                       className={`p-4 rounded-xl border text-left transition ${
                         preset === 'balanced'
                           ? 'border-blue-600 bg-blue-50/70 shadow-xs ring-1 ring-blue-600'
@@ -252,7 +254,8 @@ export const PDFCompressorView: React.FC = () => {
 
                     <button
                       type="button"
-                      onClick={() => setPreset('strong')}
+                      onClick={() => { setPreset('strong'); setCompressionResult(null); }}
+                      disabled={isProcessing}
                       className={`p-4 rounded-xl border text-left transition ${
                         preset === 'strong'
                           ? 'border-blue-600 bg-blue-50/70 shadow-xs ring-1 ring-blue-600'
@@ -312,7 +315,7 @@ export const PDFCompressorView: React.FC = () => {
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 space-y-6">
                 <div className="flex items-center gap-2 text-emerald-700 text-sm font-bold">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                  <span>Optimization Completed</span>
+                  <span>{compressionResult.isReduced ? 'Optimization Completed' : 'Already Optimized — Original Returned'}</span>
                 </div>
 
                 {/* Before / After Metrics Grid */}
@@ -338,9 +341,7 @@ export const PDFCompressorView: React.FC = () => {
                         compressionResult.isReduced ? 'text-emerald-600' : 'text-slate-600'
                       }`}
                     >
-                      {compressionResult.reductionPercentage > 0
-                        ? `-${compressionResult.reductionPercentage}%`
-                        : 'Already Optimized'}
+                      {formatReduction(compressionResult.reductionPercentage, compressionResult.isReduced)}
                     </span>
                   </div>
                 </div>
@@ -358,7 +359,7 @@ export const PDFCompressorView: React.FC = () => {
                     className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 px-6 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 transition"
                   >
                     <Download className="h-4 w-4" />
-                    <span>Download Optimized PDF</span>
+                    <span>{compressionResult.isReduced ? 'Download Optimized PDF' : 'Download Original PDF (unchanged)'}</span>
                   </button>
 
                   <button

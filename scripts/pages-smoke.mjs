@@ -205,6 +205,17 @@ try {
     'AI design PNG should be a real browser download');
   assert.equal(runtimeErrors.length, 0, 'Card maker JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // PDF compressor must state its real limit and honest behaviour
+  // (password/corrupt files get clear errors, never fake savings).
+  const pdfResponse = await page.goto(rootUrl + 'compress-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(pdfResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Compress PDF Documents' }).waitFor({ timeout: 25000 });
+  const pdfText = await page.locator('#root').innerText();
+  assert.ok(pdfText.includes('25 MB'), 'PDF compressor must state its 25 MB limit');
+  assert.ok(/text stays selectable/i.test(pdfText), 'PDF compressor must disclose text stays selectable');
+  assert.ok(/original is returned unchanged/i.test(pdfText), 'PDF compressor must disclose the unchanged-original fallback');
+
   // Video compressor must state its real output format and size limit
   // before the user starts (it used to silently produce WebM).
   const videoResponse = await page.goto(rootUrl + 'compress-video/', { waitUntil: 'domcontentloaded', timeout: 25000 });
