@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { INSTALLED_TOOLS } from '../data/toolCatalog';
 import type { ToolEntry } from '../data/toolCatalog';
-import { Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight } from 'lucide-react';
+import { Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight, ArrowRightLeft } from 'lucide-react';
 
 interface NavbarProps {
   currentPath: string;
@@ -13,17 +13,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const available = new Map(tools.map(tool => [tool.path, tool]));
+  // Short explicit labels: catalog titles ("QR Code Generator",
+  // "Background Remover") are too long for one navbar row and used to wrap.
   const navItems = [
     { label: 'QR Generator', path: '/qr-code-generator', icon: QrCode },
     { label: 'PDF Editor', path: '/edit-pdf', icon: FileText },
+    { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
+    { label: 'Compress PDF', path: '/compress-pdf', icon: FileText },
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
-    { label: 'PDF Tools', path: '/compress-pdf', icon: FileText },
     { label: 'BG Remover', path: '/background-remover', icon: Sparkles },
     { label: 'Card Maker', path: '/visiting-card-generator', icon: CreditCard },
     { label: 'Blog', path: '/blog' },
     { label: 'About', path: '/about' },
-  ].filter(item => !INSTALLED_TOOLS.some(tool => tool.path === item.path) || available.has(item.path))
-   .map(item => ({ ...item, label: item.path === '/visiting-card-generator' ? item.label : available.get(item.path)?.title || item.label }));
+  ].filter(item => !INSTALLED_TOOLS.some(tool => tool.path === item.path) || available.has(item.path));
 
   const handleNav = (path: string) => {
     navigate(path);
@@ -57,22 +59,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main Navigation">
           {navItems.map((item) => {
             const isActive = currentPath === item.path;
-            const Icon = item.icon;
             return (
               <button
                 key={item.path}
                 type="button"
                 onClick={() => handleNav(item.path)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition ${
+                className={`flex items-center whitespace-nowrap px-2.5 py-2 rounded-lg text-sm font-medium transition ${
                   isActive
                     ? 'text-blue-600 bg-blue-50/80 font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                 }`}
               >
-                {Icon && <Icon className="h-4 w-4" />}
                 {item.label}
               </button>
             );
@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </nav>
 
         {/* Public action controls */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
           <button
             type="button"
             onClick={() => handleNav(tools[0]?.path || '/')}
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
 
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-6 space-y-1 shadow-lg animate-in slide-in-from-top-2 duration-150">
+        <div className="xl:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-6 space-y-1 shadow-lg animate-in slide-in-from-top-2 duration-150">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 py-1">
             Free Utilities
           </div>

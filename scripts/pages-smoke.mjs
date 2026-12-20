@@ -74,6 +74,12 @@ try {
   assert.equal(new URL(page.url()).pathname, '/tools-website/qr-code-generator/', 'App navigation lost project base path');
   assert.ok((await page.locator('#root').innerText()).includes('QR'), 'QR tool page did not render');
 
+  // PDF to Word must be reachable from the top navbar (desktop + mobile menu
+  // share the same navItems list) and open the real converter page.
+  await page.locator('header nav button').filter({ hasText: 'PDF to Word' }).click();
+  assert.equal(new URL(page.url()).pathname, '/tools-website/pdf-to-word/', 'Navbar PDF to Word link opened the wrong page');
+  await page.getByRole('heading', { name: 'PDF to Word Converter' }).waitFor({ timeout: 25000 });
+
   // These deep links must return actual 200 pages, not SEO-hostile 404 fallbacks.
   const qrResponse = await page.goto(rootUrl + 'qr-code-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(qrResponse?.status(), 200);
