@@ -43,3 +43,14 @@ test('splitLineSegments keeps normal word gaps in one segment', () => {
   ]);
   assert.equal(segments.length, 1);
 });
+
+import { cappedPixelSize } from './pdfToWord.ts';
+
+test('cappedPixelSize caps full-page scans at placed size (~200 DPI), never upscales', () => {
+  // 2480x3508 scan placed on A4 (595x842pt) -> about 1653x2339, not full res.
+  const capped = cappedPixelSize(2480, 3508, 595, 842);
+  assert.ok(capped.width <= 1654 && capped.height <= 2340, JSON.stringify(capped));
+  assert.ok(capped.width > 1600 && capped.height > 2300, JSON.stringify(capped));
+  // Small logo stays at source resolution.
+  assert.deepEqual(cappedPixelSize(300, 150, 120, 60), { width: 300, height: 150 });
+});

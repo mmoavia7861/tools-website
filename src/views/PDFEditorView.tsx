@@ -99,6 +99,8 @@ export const PDFEditorView: React.FC = () => {
   const [editedPdfBytes, setEditedPdfBytes] = useState<Uint8Array | null>(null);
   const [editedWordBlob, setEditedWordBlob] = useState<Blob | null>(null);
   const [isExportingWord, setIsExportingWord] = useState(false);
+  const [wordProgress, setWordProgress] = useState<{ percent: number; message: string } | null>(null);
+  const wordAbortRef = useRef<AbortController | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
   const [historyCounts, setHistoryCounts] = useState({ undo: 0, redo: 0 });
@@ -889,13 +891,25 @@ export const PDFEditorView: React.FC = () => {
     setIsExportingWord(true);
     setErrorMessage(null);
     setEditedWordBlob(null);
+    setWordProgress(null);
+    const controller = new AbortController();
+    wordAbortRef.current = controller;
     try {
       const editedBytes = await buildEditedPdfBytes();
       const { convertPdfBytesToDocxBlob } = await import('../utils/pdfToWord');
-      setEditedWordBlob(await convertPdfBytesToDocxBlob(editedBytes));
+      setEditedWordBlob(await convertPdfBytesToDocxBlob(editedBytes, {
+        signal: controller.signal,
+        onProgress: (p) => setWordProgress({ percent: p.percent, message: p.message }),
+      }));
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to export as Word.');
+      if (err instanceof Error && err.name === 'AbortError') {
+        setNoticeMessage('Word export cancelled. No file was created.');
+      } else {
+        setErrorMessage(err instanceof Error ? err.message : 'Failed to export as Word.');
+      }
     } finally {
+      wordAbortRef.current = null;
+      setWordProgress(null);
       setIsExportingWord(false);
     }
   };
@@ -1886,6 +1900,24 @@ export const PDFEditorView: React.FC = () => {
                         </>
                       )}
                     </button>
+                    {isExportingWord && (
+                      <div>
+                        <div className="flex items-center justify-between text-[11px] text-slate-600">
+                          <span role="status">{wordProgress?.message || 'Preparing the edited document…'}</span>
+                          <span className="font-semibold">{wordProgress?.percent ?? 0}%</span>
+                        </div>
+                        <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={wordProgress?.percent ?? 0} aria-label="Word export progress">
+                          <div className="h-full bg-blue-600 transition-all" style={{ width: `${wordProgress?.percent ?? 0}%` }} />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => wordAbortRef.current?.abort()}
+                          className="mt-2 rounded-lg border border-slate-300 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                        >
+                          Cancel Word export
+                        </button>
+                      </div>
+                    )}
                     <p className="text-[11px] leading-relaxed text-slate-500">
                       Word export keeps the edited document's layout: text stays in its place with its size, bold and colour, and images and lines are placed where they were. Scanned PDFs need OCR, so they cannot be read as Word text, and complex artwork may differ slightly.
                     </p>
