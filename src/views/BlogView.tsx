@@ -22,8 +22,8 @@ export const BlogView: React.FC<BlogViewProps> = ({ navigate }) => {
   return (
     <>
       <SEOHead
-        title="ToolsCresta Guides and Tutorials"
-        description="Read in-depth guides on QR code generation, PDF optimization, alpha channel raster graphics, and client-side privacy architecture."
+        title="Free Online Tools Guides and Tutorials | ToolsCresta"
+        description="Guides for free online tools: remove image backgrounds, make wedding cards for WhatsApp, convert PDF to Word, create QR codes and compress PDFs."
         canonicalPath="/blog"
       />
 

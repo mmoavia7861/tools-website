@@ -32,12 +32,15 @@ const routes = [
   ['/pdf-to-word/', 'PDF to Word Converter Online Free – Editable DOCX | ToolsCresta', 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser and keep text position, size, bold, colour and images in place. Scanned PDFs need OCR.', 'Convert PDF to Word online free into an editable DOCX that keeps the original layout.', 'PDF to Word Converter Online Free'],
   ['/word-to-pdf/', 'Word to PDF Converter Online Free – DOCX to PDF | ToolsCresta', 'Word to PDF converter online free: convert Word to PDF (DOCX to PDF) in your browser keeping headings, colour, tables, images, lists and headers/footers. Urdu and Arabic supported.', 'Convert a Word document to PDF online free without uploading your file.', 'Word to PDF Converter Online Free'],
   ['/compress-video/', 'Compress Video Online Free – Reduce Video File Size | ToolsCresta', 'Compress video online free to reduce video file size in your browser. Compress MP4 and other supported videos with the output format and real resulting size shown before you save.', 'Reduce video file size online free and verify the real output size before saving.', 'Compress Video Online Free'],
-  ['/blog/', 'ToolsCresta Guides and Tutorials', 'Read guides explaining QR codes, PDF optimization, transparent images and private online tools.', 'Browse educational articles on QR codes, documents and image formats.'],
+  ['/blog/', 'Free Online Tools Guides and Tutorials | ToolsCresta', 'Guides for free online tools: remove image backgrounds, make wedding cards for WhatsApp, convert PDF to Word, create QR codes and compress PDFs.', 'Practical guides for the free ToolsCresta tools, written with honest limits and real steps.'],
   ['/blog/how-qr-codes-work-and-when-to-use-them/', 'How QR Codes Work and When to Use Them | ToolsCresta', 'An introduction to QR codes, their uses and how to create a safe static code.', 'Learn the basics of static QR codes and everyday use cases.'],
   ['/blog/how-to-reduce-pdf-file-size-without-ruining-readability/', 'How to Reduce PDF File Size Without Ruining Readability | ToolsCresta', 'Learn why PDFs can be difficult to compress and how to preserve readable document quality.', 'Understand PDF file structure and sensible compression tradeoffs.'],
   ['/blog/transparent-png-vs-jpeg-which-format-should-you-use/', 'Transparent PNG vs JPEG: Which Should You Use? | ToolsCresta', 'Compare PNG transparency and JPEG compression for images and background removal.', 'Understand the advantages and limitations of PNG and JPEG.'],
-  ['/about/', 'About ToolsCresta | Online Tools', 'Learn about ToolsCresta, our online utility tools, local browser processing and clear limitations.', 'Learn about our tools, browser-first design and our approach to privacy.'],
-  ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta about tool issues, copyright questions, privacy requests or website feedback.', 'Send a support inquiry using our contact form. Messages are saved to Firebase when submission succeeds.'],
+  ['/blog/how-to-remove-background-from-image-free/', 'How to Remove Background From an Image Free | ToolsCresta', 'Remove background from image online free: make a transparent PNG in your browser, refine hair and product edges, and export PNG, WebP or JPG. No sign up.', 'Learn how to remove a photo background for free and export a transparent PNG.'],
+  ['/blog/how-to-make-wedding-card-online-free-whatsapp/', 'How to Make a Wedding Card Online Free | ToolsCresta', 'Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp 1080x1920 card or animated invitation link.', 'Learn how to design a free wedding invitation sized for WhatsApp or print.'],
+  ['/blog/how-to-convert-pdf-to-word-online-free/', 'How to Convert PDF to Word Online Free | ToolsCresta', 'Convert PDF to Word online free into an editable DOCX that keeps text position, size, bold, colour and images in place. Scanned PDFs need OCR. No sign up.', 'Learn how to convert a text-based PDF to an editable Word document for free.'],
+  ['/about/', 'About ToolsCresta | Free Online Tools', 'About ToolsCresta: free online tools for PDF, QR codes, images, video and cards that run in your browser, built by Moavia Hassan with honest limits.', 'ToolsCresta is a collection of free online tools that run in your browser, built and maintained by Moavia Hassan.'],
+  ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta about tool errors, feature requests, copyright questions or privacy requests. Tell us the tool, your browser and what happened.', 'Contact ToolsCresta about a tool error, a feature request, a copyright question or a privacy request.'],
   ['/privacy-policy/', 'Privacy Policy | ToolsCresta', 'Read how ToolsCresta processes tool files, contact messages, cookies, Firebase data and optional AI services.', 'Our policy describes local versus cloud processing, contact data, optional advertising and your choices.'],
   ['/terms/', 'Terms of Service | ToolsCresta', 'Understand the terms governing ToolsCresta online tools, user responsibilities and service limitations.', 'Review the conditions and limitations for using ToolsCresta tools.'],
   ['/acceptable-use/', 'Acceptable Use Policy | ToolsCresta', 'Read guidelines against malware, phishing, unauthorized exploitation and other misuse of ToolsCresta.', 'Review acceptable use requirements that apply to this website.'],
@@ -79,7 +82,43 @@ const relatedTools = {
   '/birthday-card-maker/': ['/wedding-card-maker/', '/ai-card-generator/', '/visiting-card-generator/', '/qr-code-generator/'],
   '/pdf-to-word/': ['/word-to-pdf/', '/edit-pdf/', '/compress-pdf/', '/image-to-pdf/'],
   '/word-to-pdf/': ['/pdf-to-word/', '/edit-pdf/', '/compress-pdf/', '/image-to-pdf/'],
-  '/compress-video/': ['/compress-pdf/', '/background-remover/', '/image-to-pdf/', '/qr-code-generator/']
+  '/compress-video/': ['/compress-pdf/', '/background-remover/', '/image-to-pdf/', '/qr-code-generator/'],
+  '/blog/': ['/background-remover/', '/wedding-card-maker/', '/pdf-to-word/', '/qr-code-generator/'],
+  '/blog/how-to-remove-background-from-image-free/': ['/background-remover/', '/image-to-pdf/', '/visiting-card-generator/', '/ai-card-generator/'],
+  '/blog/how-to-make-wedding-card-online-free-whatsapp/': ['/wedding-card-maker/', '/birthday-card-maker/', '/qr-code-generator/', '/ai-card-generator/'],
+  '/blog/how-to-convert-pdf-to-word-online-free/': ['/pdf-to-word/', '/word-to-pdf/', '/edit-pdf/', '/compress-pdf/'],
+  '/about/': ['/edit-pdf/', '/pdf-to-word/', '/qr-code-generator/', '/background-remover/'],
+  '/contact/': ['/edit-pdf/', '/pdf-to-word/', '/background-remover/', '/qr-code-generator/']
+};
+// Deeper static copy for the non-tool pages crawlers and AI assistants read:
+// blog index, About and Contact. Mirrors what the React views show; the About
+// page names the real person behind the site. No invented claims.
+const staticSections = {
+  '/blog/': [
+    ['Guides for free online tools', [
+      'These guides explain how the free ToolsCresta tools work, where their real limits are, and how to get a clean result the first time: removing an image background into a transparent PNG, designing a wedding card sized for WhatsApp, converting a PDF to an editable Word document, creating static QR codes, and reducing PDF file size without ruining readability.',
+      'Every guide links to the tool it describes, states what the tool cannot do (for example, scanned PDFs need OCR, and JPG cannot hold transparency), and avoids invented statistics. If a guide and a tool ever disagree, the tool page is the source of truth.'
+    ]]
+  ],
+  '/about/': [
+    ['Who builds ToolsCresta', [
+      'ToolsCresta is built and maintained by Moavia Hassan. It is a collection of free online tools for PDF files, QR codes, images, video and cards: edit PDF online free, convert PDF to Word and Word to PDF, compress PDF and video files, generate QR codes, remove image backgrounds, and design visiting, wedding and birthday cards.',
+      'Most tools process your files directly in your browser on your own device instead of uploading them to a server. Where an optional AI or server-assisted feature exists, the tool says so before you use it, and the privacy policy describes exactly what is transmitted.'
+    ]],
+    ['Honest limits, stated up front', [
+      'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
+      'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
+    ]]
+  ],
+  '/contact/': [
+    ['What to include so we can help', [
+      'For a tool error, tell us which tool you used, what kind of file it was (for example a scanned PDF or a large video), your browser and device, and the exact message you saw. Please do not attach private documents; a description of the file type and size is enough for us to reproduce most problems.',
+      'For a feature request, describe the job you were trying to finish rather than only the button you expected. For copyright questions, link to the page involved. For privacy requests, say what data you believe ToolsCresta holds; most tools process files in your browser and store nothing, and the privacy policy explains the exceptions.'
+    ]],
+    ['Before you write', [
+      'Many answers are already on the tool pages: scanned PDFs need OCR before PDF to Word conversion, JPG cannot hold a transparent background, the background remover downloads its model on first use, and some PDFs are already optimized and will not compress further. The guides on the blog explain these cases step by step.'
+    ]]
+  ]
 };
 const routeByPath = Object.fromEntries(routes.map(route => [route[0], route]));
 const relatedNav = route => {
@@ -114,8 +153,17 @@ for (const [route, title, description, introduction, heading] of routes) {
       '<h3>' + escapeText(q) + '</h3><p>' + escapeText(a) + '</p>').join('') + '</section>' : '';
   const article = blogArticles[route];
   const articleHtml = article ? '<article>' + article.html + '</article>' : '';
+  const sectionsHtml = (staticSections[route] || []).map(([heading, paragraphs]) =>
+    '<section><h2>' + escapeText(heading) + '</h2>' +
+    paragraphs.map(paragraph => '<p>' + escapeText(paragraph) + '</p>').join('') + '</section>').join('');
+  const blogListHtml = route === '/blog/'
+    ? '<section><h2>Latest guides</h2><ul>' + Object.entries(blogArticles)
+        .sort((a, b) => b[1].datePublished.localeCompare(a[1].datePublished))
+        .map(([path, post]) => '<li><a href="' + escapeText(absoluteUrl(path)) + '">' +
+          escapeText(post.title) + '</a></li>').join('') + '</ul></section>'
+    : '';
   const fallback = '<div id="root"><main><h1>' + escapeText(heading || title.split(' | ')[0]) +
-    '</h1><p>' + escapeText(introduction) + '</p>' + copyHtml + usefulText + articleHtml + faqHtml +
+    '</h1><p>' + escapeText(introduction) + '</p>' + copyHtml + usefulText + sectionsHtml + blogListHtml + articleHtml + faqHtml +
     relatedNav(route) + '</main></div>';
   // The schema mirrors visible page content. No review counts or fictitious ratings.
   const webPageSchema = {
@@ -215,8 +263,8 @@ writeFileSync(join(root, '404.html'), notFoundHtml);
 
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc>' +
-    (blogArticles[route] ? '<lastmod>' + blogArticles[route].dateModified + '</lastmod>' : '') + '</url>').join('\n') +
+  routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
+    (blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 // Allow crawlers to read the admin page's noindex header; do not index API routes.

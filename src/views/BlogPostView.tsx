@@ -33,6 +33,36 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ slug, navigate }) =>
     );
   }
 
+  // Inline **bold** and [text](/internal-path/) links inside a line of text.
+  const renderInline = (text: string): React.ReactNode[] => {
+    const parts: React.ReactNode[] = [];
+    const pattern = /\[([^\]]+)\]\((\/[^)]+)\)|\*\*([^*]+)\*\*/g;
+    let last = 0;
+    let match: RegExpExecArray | null;
+    let key = 0;
+    while ((match = pattern.exec(text)) !== null) {
+      if (match.index > last) parts.push(text.slice(last, match.index));
+      if (match[1] !== undefined) {
+        const href = match[2];
+        parts.push(
+          <a
+            key={key++}
+            href={href}
+            onClick={(event) => { event.preventDefault(); navigate(href.replace(/\/$/, '') || '/'); }}
+            className="font-semibold text-blue-600 hover:text-blue-700 underline underline-offset-2"
+          >
+            {match[1]}
+          </a>
+        );
+      } else {
+        parts.push(<strong key={key++} className="font-semibold text-slate-900">{match[3]}</strong>);
+      }
+      last = match.index + match[0].length;
+    }
+    if (last < text.length) parts.push(text.slice(last));
+    return parts;
+  };
+
   // Simple Markdown renderer helper for headings, bold, tables, and lists
   const renderFormattedContent = (content: string) => {
     const lines = content.split('\n');
@@ -87,25 +117,25 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ slug, navigate }) =>
       if (trimmed.startsWith('### ')) {
         elements.push(
           <h3 key={idx} className="text-lg font-bold text-slate-900 mt-6 mb-2">
-            {trimmed.replace('### ', '')}
+            {renderInline(trimmed.replace('### ', ''))}
           </h3>
         );
       } else if (trimmed.startsWith('## ')) {
         elements.push(
           <h2 key={idx} className="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-3">
-            {trimmed.replace('## ', '')}
+            {renderInline(trimmed.replace('## ', ''))}
           </h2>
         );
       } else if (trimmed.startsWith('- ')) {
         elements.push(
           <li key={idx} className="ml-5 list-disc text-sm text-slate-700 leading-relaxed mb-1">
-            {trimmed.replace('- ', '')}
+            {renderInline(trimmed.replace('- ', ''))}
           </li>
         );
       } else if (/^\d+\.\s/.test(trimmed)) {
         elements.push(
           <li key={idx} className="ml-5 list-decimal text-sm text-slate-700 leading-relaxed mb-1">
-            {trimmed.replace(/^\d+\.\s/, '')}
+            {renderInline(trimmed.replace(/^\d+\.\s/, ''))}
           </li>
         );
       } else if (trimmed === '') {
@@ -113,7 +143,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ slug, navigate }) =>
       } else {
         elements.push(
           <p key={idx} className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-            {trimmed}
+            {renderInline(trimmed)}
           </p>
         );
       }

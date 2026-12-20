@@ -23,14 +23,17 @@
 
 ## Guides
 
-- [ToolsCresta Guides and Tutorials](https://toolscresta.com/blog/): Articles on QR codes, PDF optimization and image formats.
+- [Free Online Tools Guides and Tutorials](https://toolscresta.com/blog/): Guides for removing image backgrounds, wedding cards for WhatsApp, PDF to Word conversion, QR codes and PDF compression.
+- [How to Remove Background From an Image for Free](https://toolscresta.com/blog/how-to-remove-background-from-image-free/): Transparent PNG steps, edge tips, honest limits (first-use ~54MB model, JPG cannot hold transparency).
+- [How to Make a Wedding Card Online Free for WhatsApp](https://toolscresta.com/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link whose data stays in the link hash.
+- [How to Convert PDF to Word Online Free](https://toolscresta.com/blog/how-to-convert-pdf-to-word-online-free/): Text-based vs scanned PDFs (scanned needs OCR), what layout is preserved in the editable DOCX.
 - [How QR Codes Work and When to Use Them](https://toolscresta.com/blog/how-qr-codes-work-and-when-to-use-them/): Introduction to static QR codes and everyday use cases.
 - [How to Reduce PDF File Size Without Ruining Readability](https://toolscresta.com/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): Why PDFs can be hard to compress and how to preserve readable quality.
 - [Transparent PNG vs JPEG: Which Format Should You Use?](https://toolscresta.com/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG compression.
 
 ## About
 
-- [About ToolsCresta](https://toolscresta.com/about/): About the tools, browser-first design and privacy approach.
+- [About ToolsCresta](https://toolscresta.com/about/): Free online tools built and maintained by Moavia Hassan; browser-first design, privacy approach and honest limits.
 - [Contact ToolsCresta](https://toolscresta.com/contact/): Support, privacy and copyright inquiries.
 
 ## Optional

@@ -72,7 +72,7 @@ export const ContactView: React.FC = () => {
     <>
       <SEOHead
         title="Contact ToolsCresta | Support and Privacy Requests"
-        description="Contact the ToolsCresta engineering team for technical support, privacy data requests, security disclosures, and DMCA inquiries."
+        description="Contact ToolsCresta about tool errors, feature requests, copyright questions or privacy requests. Tell us the tool, your browser and what happened."
         canonicalPath="/contact"
       />
 
