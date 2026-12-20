@@ -15,6 +15,8 @@ assert.ok(urls.length >= 20, 'Missing expected public tool and legal routes');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URL');
 assert.ok(urls.every(url => url.startsWith('https://toolscresta.com/')), 'Sitemap must use primary ToolsCresta domain only');
 assert.ok(!urls.some(url => url.includes('/admin/') || url.includes('/invite/') || url.includes('/api/')), 'Sitemap exposed private/backend URL');
+const lastmods = [...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
+assert.equal(lastmods.length, urls.length, 'Every sitemap URL must carry a lastmod date');
 assert.match(robots, /Sitemap: https:\/\/toolscresta\.com\/sitemap\.xml/);
 
 const titles = new Set();
@@ -36,6 +38,10 @@ for (const url of urls) {
   assert.ok(title && title.length > 12 && !titles.has(title), 'Duplicate/missing title for ' + route);
   titles.add(title);
   assert.doesNotMatch(html, /<meta name="robots" content="noindex/i, 'Public sitemap entry incorrectly noindex: ' + route);
+  if (route.startsWith('/blog/') && route !== '/blog/') {
+    assert.match(html, /"@type":"Article"/, route + ' lacks Article structured data');
+    assert.match(html, /<meta property="og:type" content="article" \/>/, route + ' og:type must be article');
+  }
 }
 
 for (const path of ['admin/index.html', 'invite/index.html', '404.html']) {

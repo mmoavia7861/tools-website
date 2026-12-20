@@ -158,6 +158,25 @@ trailer<</Root 1 0 R>>
     await page.waitForSelector('#root header', { timeout: 25000 });
     assert.ok((await page.title()).includes(expectedTitle.split(' ')[0]), 'Missing title for ' + slug);
   }
+  // SEO blog phase: the three new guides render with working internal links,
+  // and About names the real person behind the site.
+  const aboutText = await page.goto(rootUrl + 'about/', { waitUntil: 'domcontentloaded', timeout: 25000 })
+    .then(async () => { await page.waitForSelector('#root header', { timeout: 25000 }); return page.locator('#root').innerText(); });
+  assert.ok(aboutText.includes('Moavia Hassan'), 'About page must name the person behind ToolsCresta');
+  for (const [slug, heading, linkName] of [
+    ['how-to-remove-background-from-image-free', 'How to Remove Background From an Image for Free', 'background remover'],
+    ['how-to-make-wedding-card-online-free-whatsapp', 'How to Make a Wedding Card Online Free for WhatsApp', 'wedding card maker'],
+    ['how-to-convert-pdf-to-word-online-free', 'How to Convert PDF to Word Online Free (Editable DOCX)', 'PDF to Word converter']
+  ]) {
+    const response = await page.goto(rootUrl + 'blog/' + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+    assert.equal(response?.status(), 200, 'Blog guide ' + slug + ' must be indexable');
+    await page.getByRole('heading', { name: heading, exact: true }).waitFor({ timeout: 25000 });
+    assert.ok(await page.getByRole('link', { name: linkName }).first().isVisible(),
+      'Blog guide ' + slug + ' must link to its tool');
+    assert.ok(!(await page.locator('#root').innerText()).includes('**'),
+      'Blog guide ' + slug + ' leaked raw markdown bold markers');
+  }
+
   // Real Visiting Card Maker interactions and an actual client-side download.
   const cardResponse = await page.goto(rootUrl + 'visiting-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(cardResponse?.status(), 200, 'Visiting card deep link must be indexable');

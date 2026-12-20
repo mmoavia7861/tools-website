@@ -10,8 +10,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
   return (
     <>
       <SEOHead
-        title="About ToolsCresta | Online Tools"
-        description="Learn about ToolsCresta's mission, on-device browser processing, zero file persistence policy, and engineering principles."
+        title="About ToolsCresta | Free Online Tools"
+        description="About ToolsCresta: free online tools for PDF, QR codes, images, video and cards that run in your browser, built by Moavia Hassan with honest limits."
         canonicalPath="/about"
       />
 
@@ -26,7 +26,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
               About ToolsCresta
             </h1>
             <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Fast, focused, and respectful online utilities designed for engineers, creators, and professionals who value privacy and honest metrics.
+              Fast, focused, and respectful online utilities designed for engineers, creators, and professionals who value privacy and honest metrics. ToolsCresta is built and maintained by <strong>Moavia Hassan</strong>.
             </p>
           </div>
 
