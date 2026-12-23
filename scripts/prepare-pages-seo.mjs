@@ -22,29 +22,29 @@ if (!/^https:\/\/[a-z0-9.-]+$/i.test(origin) || !/^\/(?:[a-zA-Z0-9-]+\/)?$/.test
 const root = 'dist';
 const homeHtml = readFileSync(join(root, 'index.html'), 'utf8');
 const routes = [
-  ['/', 'Free Online Tools – PDF, QR, Image & Video Tools | ToolsCresta', 'Free online tools for PDF, QR codes, images, video and cards: edit PDFs, convert PDF to Word, generate QR codes and remove backgrounds. No sign up.', 'Free online tools for PDF, QR codes, images, video and cards, ready in your browser.', 'Free Online Tools for PDF, QR Codes, Images and Video'],
-  ['/qr-code-generator/', 'Free QR Code Generator Online – WhatsApp, Wi-Fi & Logo | ToolsCresta', 'Free QR code generator online: create WhatsApp, Wi-Fi, URL and vCard QR codes with a logo and frame. Download PNG, JPG or SVG — no sign-up.', 'Create a free QR code online for a link, WhatsApp chat, Wi-Fi network or contact, then download it.', 'Free QR Code Generator Online'],
-  ['/compress-pdf/', 'Compress PDF Online Free – Reduce PDF File Size | ToolsCresta', 'Compress PDF online free to reduce PDF file size in your browser. Real measured before-and-after sizes, text stays selectable, and already-optimized files are returned unchanged.', 'Reduce PDF file size online free with real measured results; some already-optimized files will not shrink.', 'Compress PDF Online Free'],
-  ['/image-to-pdf/', 'JPG to PDF Converter Online Free – Image to PDF | ToolsCresta', 'JPG to PDF converter online free: convert JPG, PNG and WebP images to PDF, combine images into one PDF, and choose page size, rotation and order in your browser.', 'Convert JPG, PNG and WebP images to PDF online free, then download one combined PDF.', 'JPG to PDF Converter Online Free'],
-  ['/edit-pdf/', 'Edit PDF Online Free – PDF Editor, Sign & Fill Forms | ToolsCresta', 'Edit PDF online free with this PDF editor: add or replace text, sign PDF online, fill PDF forms, highlight, stamp, reorder pages and export as PDF or Word. No sign up.', 'Edit PDF online free: add text, sign, fill forms, organize pages and download the edited document.', 'Edit PDF Online Free'],
-  ['/background-remover/', 'Remove Background From Image Online Free – AI Background Remover | ToolsCresta', 'Remove background from image online free with an AI background remover in your browser. Transparent PNG/WebP or solid JPG. First use downloads the model (~54MB).', 'Remove the background from a photo online free and download a transparent PNG or WebP.', 'Remove Background From Image Online Free'],
-  ['/visiting-card-generator/', 'Visiting Card Maker Online Free – Business Card Design | ToolsCresta', 'Visiting card maker online free: design front and back business cards with 18 themes, a QR vCard and 300 DPI print-ready PNG, JPG or two-page PDF export.', 'Design a visiting card online free and download a print-ready business card.', 'Visiting Card Maker Online Free'],
-  ['/ai-card-generator/', 'AI Card Generator Online Free – Greeting Card Maker | ToolsCresta', 'AI card generator online free: design visiting, wedding, birthday and greeting cards with 18 designs per type and free templates. Download PNG, JPG or PDF.', 'Create a card online free from guided prompts and download a print-ready design.', 'AI Card Generator Online Free'],
-  ['/wedding-card-maker/', 'Wedding Card Maker Online Free – Invitation Templates | ToolsCresta', 'Wedding card maker online free: 18 invitation templates with photo, names, date and venue. Download print or WhatsApp cards, or a free animated invitation link.', 'Choose a design, add your photo and details, then download a print or WhatsApp wedding card.', 'Wedding Card Maker Online Free'],
-  ['/birthday-card-maker/', 'Birthday Card Maker Online Free – Name & Photo | ToolsCresta', 'Birthday card maker online free: 18 designs with name, age and photo. Download print or WhatsApp cards, or create a free animated birthday invitation link.', 'Choose a design, add the age, photo and party details, then download a print or WhatsApp birthday card.', 'Birthday Card Maker Online Free'],
-  ['/pdf-to-word/', 'PDF to Word Converter Online Free – Editable DOCX | ToolsCresta', 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser and keep text position, size, bold, colour and images in place. Scanned PDFs need OCR.', 'Convert PDF to Word online free into an editable DOCX that keeps the original layout.', 'PDF to Word Converter Online Free'],
-  ['/word-to-pdf/', 'Word to PDF Converter Online Free – DOCX to PDF | ToolsCresta', 'Word to PDF converter online free: convert Word to PDF (DOCX to PDF) in your browser keeping headings, colour, tables, images, lists and headers/footers. Urdu and Arabic supported.', 'Convert a Word document to PDF online free without uploading your file.', 'Word to PDF Converter Online Free'],
-  ['/compress-video/', 'Compress Video Online Free – Reduce Video File Size | ToolsCresta', 'Compress video online free to reduce video file size in your browser. Compress MP4 and other supported videos with the output format and real resulting size shown before you save.', 'Reduce video file size online free and verify the real output size before saving.', 'Compress Video Online Free'],
+  ['/', 'Free Online Tools – PDF, QR & Image | ToolsCresta', 'Free online tools for PDF, QR codes, images, video and cards: edit PDFs, convert PDF to Word, generate QR codes and remove backgrounds. No sign up.', 'Free online tools for PDF, QR codes, images, video and cards, ready in your browser.', 'Free Online Tools for PDF, QR Codes, Images and Video'],
+  ['/qr-code-generator/', 'Free QR Code Generator Online | ToolsCresta', 'Free QR code generator online: create WhatsApp, Wi-Fi, URL and vCard QR codes with a logo and frame. Download PNG, JPG or SVG — no sign-up.', 'Create a free QR code online for a link, WhatsApp chat, Wi-Fi network or contact, then download it.', 'Free QR Code Generator Online'],
+  ['/compress-pdf/', 'Compress PDF Online Free | ToolsCresta', 'Compress PDF online free to reduce PDF file size in your browser. Real measured before-and-after sizes, and text stays selectable. No sign up.', 'Reduce PDF file size online free with real measured results; some already-optimized files will not shrink.', 'Compress PDF Online Free'],
+  ['/image-to-pdf/', 'JPG to PDF Converter Online Free | ToolsCresta', 'JPG to PDF converter online free: convert JPG, PNG and WebP images to PDF, combine them into one file, and choose page size and order in your browser.', 'Convert JPG, PNG and WebP images to PDF online free, then download one combined PDF.', 'JPG to PDF Converter Online Free'],
+  ['/edit-pdf/', 'Edit PDF Online Free – Sign & Fill | ToolsCresta', 'Edit PDF online free with this PDF editor: add or replace text, sign PDF online, fill forms, highlight, stamp and reorder pages. No sign up.', 'Edit PDF online free: add text, sign, fill forms, organize pages and download the edited document.', 'Edit PDF Online Free'],
+  ['/background-remover/', 'Remove Background From Image Free | ToolsCresta', 'Remove background from image online free with an AI background remover in your browser. Download transparent PNG/WebP or solid JPG. No sign up.', 'Remove the background from a photo online free and download a transparent PNG or WebP.', 'Remove Background From Image Online Free'],
+  ['/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta', 'Visiting card maker online free: design front and back business cards with 18 themes, a QR vCard and 300 DPI print-ready PNG, JPG or two-page PDF export.', 'Design a visiting card online free and download a print-ready business card.', 'Visiting Card Maker Online Free'],
+  ['/ai-card-generator/', 'AI Card Generator Online Free | ToolsCresta', 'AI card generator online free: design visiting, wedding, birthday and greeting cards with 18 designs per type and free templates. Download PNG, JPG or PDF.', 'Create a card online free from guided prompts and download a print-ready design.', 'AI Card Generator Online Free'],
+  ['/wedding-card-maker/', 'Wedding Card Maker Online Free | ToolsCresta', 'Wedding card maker online free: 18 invitation templates with photo, names, date and venue. Download print or WhatsApp cards, or a free animated invitation link.', 'Choose a design, add your photo and details, then download a print or WhatsApp wedding card.', 'Wedding Card Maker Online Free'],
+  ['/birthday-card-maker/', 'Birthday Card Maker Online Free | ToolsCresta', 'Birthday card maker online free: 18 designs with name, age and photo. Download print or WhatsApp cards, or create a free animated birthday invitation link.', 'Choose a design, add the age, photo and party details, then download a print or WhatsApp birthday card.', 'Birthday Card Maker Online Free'],
+  ['/pdf-to-word/', 'PDF to Word Converter Online Free | ToolsCresta', 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser, keeping text position, size, colour and images in place.', 'Convert PDF to Word online free into an editable DOCX that keeps the original layout.', 'PDF to Word Converter Online Free'],
+  ['/word-to-pdf/', 'Word to PDF Converter Online Free | ToolsCresta', 'Word to PDF converter online free: convert DOCX to PDF in your browser, keeping headings, tables, images, lists and headers. Urdu supported.', 'Convert a Word document to PDF online free without uploading your file.', 'Word to PDF Converter Online Free'],
+  ['/compress-video/', 'Compress Video Online Free | ToolsCresta', 'Compress video online free to reduce video file size in your browser, with the output format and real resulting size shown before you save.', 'Reduce video file size online free and verify the real output size before saving.', 'Compress Video Online Free'],
   ['/blog/', 'Free Online Tools Guides and Tutorials | ToolsCresta', 'Guides for free online tools: remove image backgrounds, make wedding cards for WhatsApp, convert PDF to Word, create QR codes and compress PDFs.', 'Practical guides for the free ToolsCresta tools, written with honest limits and real steps.'],
   ['/blog/how-qr-codes-work-and-when-to-use-them/', 'How QR Codes Work and When to Use Them | ToolsCresta', 'An introduction to QR codes, their uses and how to create a safe static code.', 'Learn the basics of static QR codes and everyday use cases.'],
-  ['/blog/how-to-reduce-pdf-file-size-without-ruining-readability/', 'How to Reduce PDF File Size Without Ruining Readability | ToolsCresta', 'Learn why PDFs can be difficult to compress and how to preserve readable document quality.', 'Understand PDF file structure and sensible compression tradeoffs.'],
-  ['/blog/transparent-png-vs-jpeg-which-format-should-you-use/', 'Transparent PNG vs JPEG: Which Format Should You Use? | ToolsCresta', 'Compare PNG transparency and JPEG compression for images and background removal.', 'Understand the advantages and limitations of PNG and JPEG.'],
+  ['/blog/how-to-reduce-pdf-file-size-without-ruining-readability/', 'How to Reduce PDF File Size | ToolsCresta', 'Learn why PDFs can be difficult to compress and how to preserve readable document quality.', 'Understand PDF file structure and sensible compression tradeoffs.'],
+  ['/blog/transparent-png-vs-jpeg-which-format-should-you-use/', 'Transparent PNG vs JPEG | ToolsCresta', 'Compare PNG transparency and JPEG compression for images and background removal.', 'Understand the advantages and limitations of PNG and JPEG.'],
   ['/blog/how-to-remove-background-from-image-free/', 'How to Remove Background From an Image Free | ToolsCresta', 'Remove background from image online free: make a transparent PNG in your browser, refine hair and product edges, and export PNG, WebP or JPG. No sign up.', 'Learn how to remove a photo background for free and export a transparent PNG.'],
-  ['/blog/how-to-make-wedding-card-online-free-whatsapp/', 'How to Make a Wedding Card Online Free | ToolsCresta', 'Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp 1080x1920 card or animated invitation link.', 'Learn how to design a free wedding invitation sized for WhatsApp or print.'],
+  ['/blog/how-to-make-wedding-card-online-free-whatsapp/', 'How to Make a Wedding Card Online Free | ToolsCresta', 'Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp card free.', 'Learn how to design a free wedding invitation sized for WhatsApp or print.'],
   ['/blog/how-to-convert-pdf-to-word-online-free/', 'How to Convert PDF to Word Online Free | ToolsCresta', 'Convert PDF to Word online free into an editable DOCX that keeps text position, size, bold, colour and images in place. Scanned PDFs need OCR. No sign up.', 'Learn how to convert a text-based PDF to an editable Word document for free.'],
-  ['/blog/how-to-convert-jpg-to-pdf-online-free/', 'How to Convert JPG to PDF Online Free | ToolsCresta', 'Convert JPG to PDF online free and combine several photos into one PDF: add JPG or PNG images, keep the order, and download one document. 15 MB per image, up to 100 pages, no sign up.', 'Learn how to combine JPG photos into one PDF for free and check the result before sending.'],
+  ['/blog/how-to-convert-jpg-to-pdf-online-free/', 'How to Convert JPG to PDF Online Free | ToolsCresta', 'Convert JPG to PDF online free and combine several photos into one PDF: keep the order and download one document. No sign up needed.', 'Learn how to combine JPG photos into one PDF for free and check the result before sending.'],
   ['/about/', 'About ToolsCresta | Free Online Tools', 'About ToolsCresta: free online tools for PDF, QR codes, images, video and cards that run in your browser, built by Moavia Hassan with honest limits.', 'ToolsCresta is a collection of free online tools that run in your browser, built and maintained by Moavia Hassan.'],
-  ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta at support@toolscresta.com about tool errors, feature requests, copyright questions or privacy requests. Tell us the tool, your browser and what happened.', 'Contact ToolsCresta about a tool error, a feature request, a copyright question or a privacy request. Email support@toolscresta.com or use the form on this page.'],
+  ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta at support@toolscresta.com about tool errors, feature requests, copyright questions or privacy requests. We reply by email.', 'Contact ToolsCresta about a tool error, a feature request, a copyright question or a privacy request. Email support@toolscresta.com or use the form on this page.'],
   ['/privacy-policy/', 'Privacy Policy | ToolsCresta', 'Read how ToolsCresta processes tool files, contact messages, cookies, Firebase data and optional AI services.', 'Our policy describes local versus cloud processing, contact data, optional advertising and your choices.'],
   ['/terms/', 'Terms of Service | ToolsCresta', 'Understand the terms governing ToolsCresta online tools, user responsibilities and service limitations.', 'Review the conditions and limitations for using ToolsCresta tools.'],
   ['/acceptable-use/', 'Acceptable Use Policy | ToolsCresta', 'Read guidelines against malware, phishing, unauthorized exploitation and other misuse of ToolsCresta.', 'Review acceptable use requirements that apply to this website.'],
@@ -113,6 +113,11 @@ const staticSections = {
     ['Honest limits, stated up front', [
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
+    ]],
+    ['The 12 free tools', [
+      'ToolsCresta currently offers 12 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
+      'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
+      'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
   ],
   '/contact/': [
@@ -129,6 +134,22 @@ const staticSections = {
   ]
 };
 const routeByPath = Object.fromEntries(routes.map(route => [route[0], route]));
+// Tool -> its real related guide(s). Only existing posts, no forced links.
+const relatedGuides = {
+  '/qr-code-generator/': ['/blog/how-qr-codes-work-and-when-to-use-them/'],
+  '/compress-pdf/': ['/blog/how-to-reduce-pdf-file-size-without-ruining-readability/'],
+  '/image-to-pdf/': ['/blog/how-to-convert-jpg-to-pdf-online-free/'],
+  '/background-remover/': ['/blog/how-to-remove-background-from-image-free/', '/blog/transparent-png-vs-jpeg-which-format-should-you-use/'],
+  '/wedding-card-maker/': ['/blog/how-to-make-wedding-card-online-free-whatsapp/'],
+  '/pdf-to-word/': ['/blog/how-to-convert-pdf-to-word-online-free/']
+};
+const guidesNav = route => {
+  const guides = (relatedGuides[route] || []).map(path =>
+    '<li><a href="' + escapeText(absoluteUrl(path)) + '">' +
+    escapeText(routeByPath[path][1].split(' | ')[0]) + '</a></li>').join('');
+  return '<nav aria-label="ToolsCresta guides"><h2>Guides</h2><ul>' + guides +
+    '<li><a href="' + escapeText(absoluteUrl('/blog/')) + '">All free online tools guides</a></li></ul></nav>';
+};
 const relatedNav = route => {
   const paths = relatedTools[route] || routes.filter(([path]) => !path.startsWith('/blog/') && path !== route).map(([path]) => path);
   const items = paths.map(path => {
@@ -182,7 +203,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     : '';
   const fallback = '<div id="root"><main><h1>' + escapeText(heading || title.split(' | ')[0]) +
     '</h1><p>' + escapeText(introduction) + '</p>' + aeoHtml + copyHtml + usefulText + sectionsHtml + blogListHtml + articleHtml + faqHtml +
-    relatedNav(route) + '</main></div>';
+    relatedNav(route) + guidesNav(route) + '</main></div>';
   // The schema mirrors visible page content. No review counts or fictitious ratings.
   // Entity graph: Organization (ToolsCresta) founded by Person (Moavia Hassan,
   // named on About and in the footer), WebSite published by the Organization.
@@ -353,10 +374,18 @@ const notFoundHtml = homeHtml
   .replace('</head>', '<meta name="robots" content="noindex, follow" />\n</head>');
 writeFileSync(join(root, '404.html'), notFoundHtml);
 
+// Pages whose title/description/copy changed in the 2026-12-24 SEO fix.
+const changedRoutes = new Set(['/', '/qr-code-generator/', '/compress-pdf/', '/image-to-pdf/',
+  '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
+  '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/',
+  '/compress-video/', '/blog/how-to-reduce-pdf-file-size-without-ruining-readability/',
+  '/blog/transparent-png-vs-jpeg-which-format-should-you-use/',
+  '/blog/how-to-make-wedding-card-online-free-whatsapp/',
+  '/blog/how-to-convert-jpg-to-pdf-online-free/', '/about/', '/contact/']);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
-    (blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
+    (changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 // GEO: search and AI answer-engine crawlers are welcomed by name so

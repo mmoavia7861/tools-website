@@ -358,7 +358,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
   );
 
   return <div className={embedded ? 'pb-4' : 'bg-slate-50 min-h-screen pb-20'}>
-    {!embedded && <SEOHead title={kind==='wedding' ? 'Wedding Card Maker Online Free | ToolsCresta' : kind==='birthday' ? 'Birthday Card Maker Online Free | ToolsCresta' : 'AI Card Generator — Visiting Wedding Birthday | ToolsCresta'} description={description} canonicalPath={kind==='wedding'?'/wedding-card-maker':kind==='birthday'?'/birthday-card-maker':'/ai-card-generator'}/>}
+    {!embedded && <SEOHead title={kind==='wedding' ? 'Wedding Card Maker Online Free | ToolsCresta' : kind==='birthday' ? 'Birthday Card Maker Online Free | ToolsCresta' : 'AI Card Generator Online Free | ToolsCresta'} description={description} canonicalPath={kind==='wedding'?'/wedding-card-maker':kind==='birthday'?'/birthday-card-maker':'/ai-card-generator'}/>}
     <div className={embedded ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10'}>
       {!embedded && <>
       <div className="flex items-center gap-2 text-blue-700 text-xs font-bold tracking-wide uppercase"><Sparkles className="w-4 h-4"/> ToolsCresta Card Maker</div>

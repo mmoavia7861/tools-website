@@ -108,7 +108,7 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
   }, [method, ADOBE_READY, turnstileSiteKey]);
 
   const title = toWord ? 'PDF to Word Converter Online Free' : 'Word to PDF Converter Online Free';
-  const seoTitle = toWord ? 'PDF to Word Converter Online Free – Editable DOCX | ToolsCresta' : 'Word to PDF Converter Online Free – DOCX to PDF | ToolsCresta';
+  const seoTitle = toWord ? 'PDF to Word Converter Online Free | ToolsCresta' : 'Word to PDF Converter Online Free | ToolsCresta';
   const ext = toWord ? '.pdf' : '.docx';
   const outputExt = toWord ? '.docx' : '.pdf';
 
@@ -175,7 +175,7 @@ export const DocumentConverterView: React.FC<{ mode: Mode }> = ({ mode }) => {
   };
 
   return <section className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-    <SEOHead title={seoTitle} description={toWord ? 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser and keep text position, size, bold, colour and images in place. Scanned PDFs need OCR.' : 'Word to PDF converter online free: convert Word to PDF (DOCX to PDF) in your browser keeping headings, colour, tables, images, lists and headers/footers. Urdu and Arabic supported.'} canonicalPath={'/' + mode} jsonLd={{
+    <SEOHead title={seoTitle} description={toWord ? 'PDF to Word converter online free: convert PDF to Word (DOCX) in your browser, keeping text position, size, colour and images in place.' : 'Word to PDF converter online free: convert DOCX to PDF in your browser, keeping headings, tables, images, lists and headers. Urdu supported.'} canonicalPath={'/' + mode} jsonLd={{
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: 'ToolsCresta ' + title,

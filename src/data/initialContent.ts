@@ -62,7 +62,7 @@ ToolsCresta's QR Code Generator generates pure **static QR codes on-device**, en
     id: 'post-2',
     slug: 'how-to-reduce-pdf-file-size-without-ruining-readability',
     title: 'How to Reduce PDF File Size Without Ruining Readability',
-    metaTitle: 'How to Reduce PDF File Size Without Ruining Readability | ToolsCresta',
+    metaTitle: 'How to Reduce PDF File Size | ToolsCresta',
     metaDescription: 'Discover the technical mechanisms behind PDF compression: object stream compaction, metadata stripping, and image resampling.',
     excerpt: 'Bloated PDF files slow down email delivery and fail upload limits. Understand why PDFs grow so large and how modern compressors shrink them safely.',
     content: `## Why Do PDF Files Become So Large?
@@ -101,7 +101,7 @@ ToolsCresta's PDF Compressor validates every file against its original byte leng
     id: 'post-3',
     slug: 'transparent-png-vs-jpeg-which-format-should-you-use',
     title: 'Transparent PNG vs JPEG: Which Format Should You Use?',
-    metaTitle: 'Transparent PNG vs JPEG: Which Format Should You Use? | ToolsCresta',
+    metaTitle: 'Transparent PNG vs JPEG | ToolsCresta',
     metaDescription: 'A technical breakdown of raster image formats, alpha channel transparency, compression artifacts, and when to use PNG versus JPEG.',
     excerpt: 'Need a cutout for e-commerce, logos, or web graphics? Learn the fundamental differences between 32-bit PNG alpha transparency and 24-bit JPEG compression.',
     content: `## The Core Technical Difference: Alpha Transparency
@@ -204,7 +204,7 @@ No. The AI model runs in your browser on your device. The model file itself is d
     slug: 'how-to-make-wedding-card-online-free-whatsapp',
     title: "How to Make a Wedding Card Online Free for WhatsApp",
     metaTitle: "How to Make a Wedding Card Online Free | ToolsCresta",
-    metaDescription: "Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp 1080x1920 card or animated invitation link.",
+    metaDescription: "Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp card free.",
     excerpt: "Most guests now receive wedding invitations on WhatsApp, not on paper. Here is how to design a free wedding card sized for WhatsApp, plus an animated invitation link option.",
     content: `## Start with the format your guests will actually open
 
@@ -308,7 +308,7 @@ No. The free conversion runs in your browser on your device. That is also why ve
     slug: 'how-to-convert-jpg-to-pdf-online-free',
     title: "How to Convert JPG to PDF Online Free and Combine Photos Into One PDF",
     metaTitle: "How to Convert JPG to PDF Online Free | ToolsCresta",
-    metaDescription: "Convert JPG to PDF online free and combine several photos into one PDF: add JPG or PNG images, keep the order, and download one document. 15 MB per image, up to 100 pages, no sign up.",
+    metaDescription: "Convert JPG to PDF online free and combine several photos into one PDF: keep the order and download one document. No sign up needed.",
     excerpt: "Several photos as separate attachments arrive out of order and are painful to open. Here is how to combine JPG photos into one tidy PDF for free, and the limits to know.",
     content: `Sending several photos as separate attachments is messy: they arrive out of order, some apps shrink them, and the person receiving them has to open every file one by one. Converting JPG to PDF solves that in one step. A single PDF keeps your images in the order you chose, opens the same way on phones and computers, and is easier to print, email or upload to a form that asks for one document.
 

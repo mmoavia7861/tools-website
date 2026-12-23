@@ -295,7 +295,7 @@ export const QRGeneratorView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Free QR Code Generator Online – WhatsApp, Wi-Fi & Logo | ToolsCresta"
+        title="Free QR Code Generator Online | ToolsCresta"
         description="Free QR code generator for URLs, WhatsApp, Wi-Fi, vCards, email, phone, SMS, locations and events. Add a logo and frame, then download PNG, JPG or SVG — no sign-up."
         canonicalPath="/qr-code-generator"
         jsonLd={{

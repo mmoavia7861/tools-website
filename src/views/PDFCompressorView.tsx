@@ -119,7 +119,7 @@ export const PDFCompressorView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Compress PDF Online Free – Reduce PDF File Size | ToolsCresta"
+        title="Compress PDF Online Free | ToolsCresta"
         description="Compress PDF files online with adjustable quality settings. See real before-and-after file sizes and download the smaller PDF securely. On-device privacy first."
         canonicalPath="/compress-pdf"
         jsonLd={{

@@ -427,7 +427,7 @@ export const BackgroundRemoverView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Remove Background From Image Online Free – AI Background Remover | ToolsCresta"
+        title="Remove Background From Image Free | ToolsCresta"
         description="Remove image backgrounds in your browser with an on-device ISNet AI model (about 54MB download on first use) or instant Smart Vision color-key. Your photo is never uploaded."
         canonicalPath="/background-remover"
         jsonLd={{

@@ -94,7 +94,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   return (
     <>
       <SEOHead
-        title="Free Online Tools – PDF, QR, Image & Video Tools | ToolsCresta"
+        title="Free Online Tools – PDF, QR & Image | ToolsCresta"
         description={home.description}
         canonicalPath="/"
         jsonLd={jsonLd}

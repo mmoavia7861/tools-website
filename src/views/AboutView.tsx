@@ -85,6 +85,24 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
             </div>
           </div>
 
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-4">
+            <h2 className="text-xl font-bold text-slate-900">The 12 Free Tools</h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              ToolsCresta offers 12 free tools, all usable without an account: QR Code Generator,
+              Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker,
+              AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter,
+              Word to PDF Converter and Compress Video. Most run directly in your browser, and the
+              core tools carry no watermark on downloads.
+            </p>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Questions or bug reports are welcome at{' '}
+              <a className="font-semibold text-blue-600 hover:underline" href="mailto:support@toolscresta.com">
+                support@toolscresta.com
+              </a>{' '}
+              or through the contact page.
+            </p>
+          </div>
+
           {/* Technical Specifications */}
           <div className="rounded-2xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-6">
             <h2 className="text-xl font-bold text-slate-900">Technical Specifications & Limits</h2>
