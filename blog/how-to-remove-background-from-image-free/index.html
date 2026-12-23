@@ -3,33 +3,14 @@
   <head>
     <!-- ToolsCresta GA4 tag: exactly one direct Analytics destination. -->
     <!-- Consent Mode v2 defaults are applied before the Google tag loads. -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ window.dataLayer.push(arguments); }
-      gtag('consent', 'default', {
-        'analytics_storage': 'denied',
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied'
-      });
-      try {
-        var savedAnalyticsConsent = JSON.parse(localStorage.getItem('toolscresta_privacy_consent') || 'null');
-        if (savedAnalyticsConsent && savedAnalyticsConsent.analytics === true) {
-          gtag('consent', 'update', { 'analytics_storage': 'granted' });
-        }
-      } catch (_) { /* Malformed privacy setting stays denied. */ }
-      gtag('js', new Date());
-      // GA4 Web stream shown in Analytics > Admin > Data streams.
-      // Keep a single destination; Enhanced Measurement handles SPA history changes.
-      gtag('config', 'G-MG3M619V4F');
-    </script>
+    <script src="/tools-website/analytics-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MG3M619V4F"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>How to Remove Background From an Image Free | ToolsCresta</title>
     <meta name="description" content="Remove background from image online free: make a transparent PNG in your browser, refine hair and product edges, and export PNG, WebP or JPG. No sign up." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'><path d='M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z'/></svg>" />
-    <script type="module" crossorigin src="/tools-website/assets/index-BtMgbXUD.js"></script>
+    <script type="module" crossorigin src="/tools-website/assets/index-C9vOYe1P.js"></script>
     <link rel="stylesheet" crossorigin href="/tools-website/assets/index-BSf97XiO.css">
   <link rel="canonical" href="https://toolscresta.com/blog/how-to-remove-background-from-image-free/" />
 <meta property="og:title" content="How to Remove Background From an Image Free | ToolsCresta" />
