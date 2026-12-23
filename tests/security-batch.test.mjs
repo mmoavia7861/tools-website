@@ -59,6 +59,22 @@ test('contact form cannot write Firestore directly; rules deny public create', (
   assert.match(block, /allow create: if false;/);
 });
 
+test('contact Turnstile site key is wired like AI Card (build-time fallback)', () => {
+  // Regression: production Worker has no TURNSTILE_SITE_KEY env, so the
+  // status endpoint returns turnstileSiteKey:"" and the contact widget
+  // never rendered. AI Card and Document Converter work because they use
+  // the build-time public key; contact must fall back to the same source.
+  const contact = read('src/views/ContactView.tsx');
+  assert.match(contact, /import\.meta\.env\.VITE_TURNSTILE_SITE_KEY/);
+  assert.match(contact, /runtimeKey \|\| FALLBACK_TURNSTILE_SITE_KEY/);
+  assert.match(contact, /catch\(\(\) => start\(FALLBACK_TURNSTILE_SITE_KEY\)\)/);
+  // Same wiring as the known-working surfaces.
+  assert.match(read('src/views/AICardGeneratorView.tsx'), /import\.meta\.env\.VITE_TURNSTILE_SITE_KEY/);
+  assert.match(read('src/views/DocumentConverterView.tsx'), /FALLBACK_TURNSTILE_SITE_KEY/);
+  // The secret must never reach the browser bundle sources.
+  assert.doesNotMatch(contact, /TURNSTILE_SECRET/);
+});
+
 const contactRequest = (body) => new Request('https://toolscresta.com/api/contact', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', Origin: 'https://toolscresta.com' },

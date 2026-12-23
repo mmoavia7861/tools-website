@@ -2,6 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 
+// Same public Turnstile site key source as AI Card / Document Converter:
+// the build-time VITE_TURNSTILE_SITE_KEY. The Worker status endpoint may
+// override it at runtime (key rotation without a rebuild), but production
+// does not set TURNSTILE_SITE_KEY on the Worker, so the build-time key is
+// the one that must work. This is the PUBLIC site key, never the secret.
+const FALLBACK_TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
+
 export const ContactView: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -45,27 +52,30 @@ export const ContactView: React.FC = () => {
         'error-callback': () => { setTurnstileToken(''); setTurnstileStatus('Verification failed. Please try again.'); }
       });
     };
+    const start = (siteKey: string) => {
+      if (!siteKey || cancelled) { setTurnstileStatus('Verification is unavailable right now. Please email support@toolscresta.com instead.'); return; }
+      let script = document.querySelector<HTMLScriptElement>('script[data-ranknova-turnstile]');
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true; script.defer = true;
+        script.dataset.ranknovaTurnstile = '1';
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', () => render(siteKey));
+      let checks = 0;
+      interval = window.setInterval(() => {
+        render(siteKey);
+        if (++checks >= 60 || widgetId.current) window.clearInterval(interval);
+      }, 500);
+    };
     fetch('/api/integrations/status')
       .then((r) => r.json())
       .then((data) => {
-        const siteKey = typeof data?.turnstileSiteKey === 'string' ? data.turnstileSiteKey.trim() : '';
-        if (!siteKey || cancelled) { setTurnstileStatus('Verification is unavailable right now. Please email support@toolscresta.com instead.'); return; }
-        let script = document.querySelector<HTMLScriptElement>('script[data-ranknova-turnstile]');
-        if (!script) {
-          script = document.createElement('script');
-          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-          script.async = true; script.defer = true;
-          script.dataset.ranknovaTurnstile = '1';
-          document.head.appendChild(script);
-        }
-        script.addEventListener('load', () => render(siteKey));
-        let checks = 0;
-        interval = window.setInterval(() => {
-          render(siteKey);
-          if (++checks >= 60 || widgetId.current) window.clearInterval(interval);
-        }, 500);
+        const runtimeKey = typeof data?.turnstileSiteKey === 'string' ? data.turnstileSiteKey.trim() : '';
+        start(runtimeKey || FALLBACK_TURNSTILE_SITE_KEY);
       })
-      .catch(() => { if (!cancelled) setTurnstileStatus('Verification is unavailable right now. Please email support@toolscresta.com instead.'); });
+      .catch(() => start(FALLBACK_TURNSTILE_SITE_KEY));
     return () => {
       cancelled = true;
       window.clearInterval(interval);
