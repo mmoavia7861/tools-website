@@ -193,5 +193,9 @@ test('contact exact live payload: Firestore PERMISSION_DENIED is logged sanitize
   assert.equal(logged.length, 1);
   assert.match(logged[0], /contact_firestore_write_failed/);
   assert.match(logged[0], /PERMISSION_DENIED/);
+  // Log must name the exact service account needing the IAM grant and
+  // Google's message, so granting a different account is diagnosable.
+  assert.match(logged[0], /contact@gen-lang-client-0295520231\.iam\.gserviceaccount\.com/);
+  assert.match(logged[0], /Missing or insufficient permissions/);
   assert.doesNotMatch(logged[0], /TEST Muse check|support@toolscresta|test-access-token/);
 });

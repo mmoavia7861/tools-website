@@ -167,14 +167,27 @@ export async function handleContact(request, env, deps) {
     // content, sender details, or any token) so a PERMISSION_DENIED from a
     // missing roles/datastore.user grant is diagnosable in Workers Logs.
     let googleStatus = "network";
+    let googleMessage = "";
     if (res) {
       const data = await res.json().catch(() => null);
       if (typeof data?.error?.status === "string") googleStatus = data.error.status;
+      // Google's message names the missing permission / principal; it never
+      // contains the submitted message. Truncate defensively.
+      if (typeof data?.error?.message === "string")
+        googleMessage = data.error.message.slice(0, 300);
     }
+    // The service-account email is an identifier, not a secret: logging it
+    // shows exactly which principal needs roles/datastore.user (granting
+    // the role to a different Firebase service account does not help).
+    const saEmail = typeof env.FIREBASE_SERVICE_ACCOUNT_EMAIL === "string"
+      ? env.FIREBASE_SERVICE_ACCOUNT_EMAIL.trim() : "";
     console.error(JSON.stringify({
       event: "contact_firestore_write_failed",
       httpStatus: res ? res.status : 0,
       googleStatus,
+      googleMessage,
+      serviceAccount: saEmail.endsWith("@" + PROJECT_ID + ".iam.gserviceaccount.com")
+        ? saEmail : "unknown",
     }));
     return fail("We could not save your message. Please try again shortly, or email support@toolscresta.com instead.", 502);
   }
