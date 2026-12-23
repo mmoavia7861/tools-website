@@ -431,7 +431,7 @@ export const ImageToPdfView: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="JPG to PDF Converter Online Free – Image to PDF | ToolsCresta"
+        title="JPG to PDF Converter Online Free | ToolsCresta"
         description="Convert JPG, PNG, WebP and GIF images to PDF free online: reorder, rotate, add page numbers and watermarks (including Urdu text), on-device with zero uploads. Up to 15 MB per image."
         canonicalPath="/image-to-pdf"
         jsonLd={{

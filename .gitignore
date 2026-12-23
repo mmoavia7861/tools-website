@@ -10,3 +10,7 @@ coverage/
 .playwright-cli/
 # Generated at build time by scripts/generate-og-image.mjs
 public/assets/og-image.jpg
+# Generated at build time by scripts/generate-favicon.mjs
+public/favicon.ico
+public/icon-192.png
+public/icon-512.png
