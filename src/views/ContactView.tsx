@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
-import { db, collection, setDoc, doc } from '../services/firebase';
 
 export const ContactView: React.FC = () => {
   const [name, setName] = useState('');
@@ -12,6 +11,10 @@ export const ContactView: React.FC = () => {
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState(''); // Anti-bot honeypot
 
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileStatus, setTurnstileStatus] = useState('');
+  const widgetRef = useRef<HTMLDivElement | null>(null);
+  const widgetId = useRef<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -27,42 +30,92 @@ export const ContactView: React.FC = () => {
     } catch { /* Browser storage might be disabled. Manual contact still works. */ }
   }, []);
 
+  // Anti-spam: the Worker verifies this Turnstile token server-side before
+  // storing the message; the browser cannot write to Firestore directly.
+  useEffect(() => {
+    let cancelled = false;
+    let interval = 0;
+    const render = (siteKey: string) => {
+      const ts = (window as any).turnstile;
+      if (cancelled || !widgetRef.current || widgetId.current || !ts?.render) return;
+      widgetId.current = ts.render(widgetRef.current, {
+        sitekey: siteKey,
+        callback: (token: string) => { setTurnstileToken(token); setTurnstileStatus('Verification complete.'); },
+        'expired-callback': () => { setTurnstileToken(''); setTurnstileStatus('Verification expired. Please verify again.'); },
+        'error-callback': () => { setTurnstileToken(''); setTurnstileStatus('Verification failed. Please try again.'); }
+      });
+    };
+    fetch('/api/integrations/status')
+      .then((r) => r.json())
+      .then((data) => {
+        const siteKey = typeof data?.turnstileSiteKey === 'string' ? data.turnstileSiteKey.trim() : '';
+        if (!siteKey || cancelled) { setTurnstileStatus('Verification is unavailable right now. Please email support@toolscresta.com instead.'); return; }
+        let script = document.querySelector<HTMLScriptElement>('script[data-ranknova-turnstile]');
+        if (!script) {
+          script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.async = true; script.defer = true;
+          script.dataset.ranknovaTurnstile = '1';
+          document.head.appendChild(script);
+        }
+        script.addEventListener('load', () => render(siteKey));
+        let checks = 0;
+        interval = window.setInterval(() => {
+          render(siteKey);
+          if (++checks >= 60 || widgetId.current) window.clearInterval(interval);
+        }, 500);
+      })
+      .catch(() => { if (!cancelled) setTurnstileStatus('Verification is unavailable right now. Please email support@toolscresta.com instead.'); });
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+      try { (window as any).turnstile?.remove(widgetId.current); } catch { /* widget already removed */ }
+      widgetId.current = null;
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
-    // If bot filled the honeypot, silently succeed
-    if (honeypot.trim() !== '') {
-      setSubmitted(true);
-      return;
-    }
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setErrorMessage('Please fill in all required fields.');
+      return;
+    }
+    if (!turnstileToken) {
+      setErrorMessage('Please complete the verification below before sending.');
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      const messageId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-      const messageData = {
-        name: name.trim().slice(0, 120),
-        email: email.trim().slice(0, 256),
-        category,
-        message: message.trim().slice(0, 5000),
-        status: 'new',
-        createdAt: new Date().toISOString()
-      };
-
-      // Show success only after the inquiry is genuinely stored.
-      // GitHub Pages has no /api/contact backend, and the old API fallback
-      // acknowledged messages without persisting them.
-      await setDoc(doc(db, 'contact_messages', messageId), messageData);
+      // Show success only after the Worker confirms the inquiry is stored.
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim().slice(0, 120),
+          email: email.trim().slice(0, 256),
+          category,
+          message: message.trim().slice(0, 5000),
+          website: honeypot,
+          token: turnstileToken
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success !== true) {
+        throw new Error(typeof data?.error === 'string' ? data.error : 'Message was not saved.');
+      }
       setSubmitted(true);
     } catch (err: unknown) {
       console.warn('Contact message was not saved:', err);
-      setErrorMessage('We could not save your message. Please try again shortly, or email support@toolscresta.com instead; no submission was confirmed.');
+      setErrorMessage(err instanceof Error && err.message
+        ? err.message
+        : 'We could not save your message. Please try again shortly, or email support@toolscresta.com instead; no submission was confirmed.');
+      try { (window as any).turnstile?.reset(widgetId.current); } catch { /* widget closed */ }
+      setTurnstileToken('');
     } finally {
       setIsSubmitting(false);
     }
@@ -205,6 +258,11 @@ export const ContactView: React.FC = () => {
                   <p className="mt-1 text-[11px] text-slate-400">
                     Maximum 5,000 characters. Never submit passwords or confidential document contents.
                   </p>
+                </div>
+
+                <div>
+                  <div ref={widgetRef} />
+                  {turnstileStatus && <p className="mt-1 text-[11px] text-slate-500">{turnstileStatus}</p>}
                 </div>
 
                 <button

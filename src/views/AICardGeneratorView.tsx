@@ -384,6 +384,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
               placeholder={PROMPT_PLACEHOLDERS[kind]}/>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-slate-500">{prompt.length}/1500 characters</span>
+              <span className="text-xs text-amber-700">Do not enter personal or private details (passwords, ID numbers, private addresses) in the prompt.</span>
               <span className="text-xs text-slate-500">Starts empty — write your own names and details.</span>
             </div>
             <div>

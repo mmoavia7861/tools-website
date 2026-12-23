@@ -484,7 +484,7 @@ export const BackgroundRemoverView: React.FC = () => {
                   Select or drag & drop an image
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  Supports PNG, JPEG, and WebP up to 4096px (portrait photos, products, logos).
+                  Supports PNG, JPEG, and WebP up to 15 MB and 4096px (portrait photos, products, logos).
                 </p>
               </div>
             ) : (

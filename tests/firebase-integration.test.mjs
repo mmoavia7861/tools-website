@@ -30,15 +30,19 @@ test('Admin access requires verified Gmail/password plus a server-issued email O
   assert.doesNotMatch(rules, /exists\(\/databases\/\$\(database\)\/documents\/admins\//);
 });
 
-test('Contact messages are not readable by visitors and use a strict create schema', () => {
+test('Contact messages are written only by the Worker after anti-spam checks', () => {
   const block = rules.split('match /contact_messages/{messageId} {')[1].split('\n    }')[0];
   assert.match(block, /allow get, list: if isAdmin\(\)/);
-  assert.match(block, /keys\(\)\.hasOnly/);
-  assert.match(block, /createdAt/);
-  assert.match(block, /incoming\(\)\.status == 'new'/);
+  // Public clients can no longer create messages directly (scriptable spam);
+  // worker/contact.mjs writes with the service account after Turnstile,
+  // honeypot and rate-limit checks.
+  assert.match(block, /allow create: if false;/);
   assert.match(block, /affectedKeys\(\)\.hasOnly\(\['status'\]\)/);
+  assert.doesNotMatch(contact, /setDoc|contact_messages/);
+  assert.match(contact, /fetch\('\/api\/contact'/);
+  const worker = source('worker/contact.mjs');
   for (const key of ['name', 'email', 'category', 'message', 'status', 'createdAt']) {
-    assert.ok(contact.includes(key + ':') || contact.includes(key + ','), 'Contact payload must include ' + key);
+    assert.ok(worker.includes(key + ': { stringValue:'), 'Worker payload must include ' + key);
   }
 });
 

@@ -19,7 +19,8 @@ OTP_FROM_EMAIL = "security@toolscresta.com"
 directory = "./dist"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
-not_found_handling = "single-page-application"
+# Every real route is prerendered; unknown paths must be a real 404.
+not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
 
 # Cloudflare Workers AI (included in Workers Free plan within daily free Neurons).
