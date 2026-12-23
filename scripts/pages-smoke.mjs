@@ -239,7 +239,8 @@ trailer<</Root 1 0 R>>
   for (const [slug, heading, linkName] of [
     ['how-to-remove-background-from-image-free', 'How to Remove Background From an Image for Free', 'background remover'],
     ['how-to-make-wedding-card-online-free-whatsapp', 'How to Make a Wedding Card Online Free for WhatsApp', 'wedding card maker'],
-    ['how-to-convert-pdf-to-word-online-free', 'How to Convert PDF to Word Online Free (Editable DOCX)', 'PDF to Word converter']
+    ['how-to-convert-pdf-to-word-online-free', 'How to Convert PDF to Word Online Free (Editable DOCX)', 'PDF to Word converter'],
+    ['how-to-convert-jpg-to-pdf-online-free', 'How to Convert JPG to PDF Online Free and Combine Photos Into One PDF', 'JPG to PDF converter']
   ]) {
     const response = await page.goto(rootUrl + 'blog/' + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
     assert.equal(response?.status(), 200, 'Blog guide ' + slug + ' must be indexable');
