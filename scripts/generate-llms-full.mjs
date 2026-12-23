@@ -15,7 +15,7 @@ import { routeCopy } from './route-copy.mjs';
 
 const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
 const ORIGIN = 'https://toolscresta.com';
-export const LAST_UPDATED = '2026-12-20';
+export const LAST_UPDATED = '2026-12-23';
 
 // Honest comparison notes: when this tool fits, and when another kind of
 // tool is the better answer. No competitor claims, no invented numbers.
@@ -101,6 +101,7 @@ lines.push('');
 lines.push('- [How to Remove Background From an Image for Free](' + ORIGIN + '/blog/how-to-remove-background-from-image-free/): transparent PNG steps, edge tips, honest limits.');
 lines.push('- [How to Make a Wedding Card Online Free for WhatsApp](' + ORIGIN + '/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link.');
 lines.push('- [How to Convert PDF to Word Online Free](' + ORIGIN + '/blog/how-to-convert-pdf-to-word-online-free/): text-based vs scanned PDFs, layout preserved in editable DOCX.');
+lines.push('- [How to Convert JPG to PDF Online Free](' + ORIGIN + '/blog/how-to-convert-jpg-to-pdf-online-free/): combine JPG/PNG photos into one PDF, honest limits.');
 lines.push('- [How QR Codes Work and When to Use Them](' + ORIGIN + '/blog/how-qr-codes-work-and-when-to-use-them/): static QR code basics.');
 lines.push('- [How to Reduce PDF File Size Without Ruining Readability](' + ORIGIN + '/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): PDF compression tradeoffs.');
 lines.push('- [Transparent PNG vs JPEG: Which Format Should You Use?](' + ORIGIN + '/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG.');

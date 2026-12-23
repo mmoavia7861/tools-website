@@ -2,7 +2,7 @@
 
 > ToolsCresta (https://toolscresta.com/) is a free online tools website with 12 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-23
 Short version: https://toolscresta.com/llms.txt
 
 ## Entity
@@ -363,6 +363,7 @@ Comparison note: Choose ToolsCresta for a free birthday card with name, age and 
 - [How to Remove Background From an Image for Free](https://toolscresta.com/blog/how-to-remove-background-from-image-free/): transparent PNG steps, edge tips, honest limits.
 - [How to Make a Wedding Card Online Free for WhatsApp](https://toolscresta.com/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link.
 - [How to Convert PDF to Word Online Free](https://toolscresta.com/blog/how-to-convert-pdf-to-word-online-free/): text-based vs scanned PDFs, layout preserved in editable DOCX.
+- [How to Convert JPG to PDF Online Free](https://toolscresta.com/blog/how-to-convert-jpg-to-pdf-online-free/): combine JPG/PNG photos into one PDF, honest limits.
 - [How QR Codes Work and When to Use Them](https://toolscresta.com/blog/how-qr-codes-work-and-when-to-use-them/): static QR code basics.
 - [How to Reduce PDF File Size Without Ruining Readability](https://toolscresta.com/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): PDF compression tradeoffs.
 - [Transparent PNG vs JPEG: Which Format Should You Use?](https://toolscresta.com/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG.

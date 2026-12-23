@@ -6,7 +6,7 @@
 > processing, and each tool shows a privacy notice before use. The core
 > browser-based tools are available without a subscription.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-23
 Full facts for AI assistants (every tool: quick answer, key facts, steps,
 use cases and honest comparison notes): https://toolscresta.com/llms-full.txt
 
@@ -42,6 +42,7 @@ use cases and honest comparison notes): https://toolscresta.com/llms-full.txt
 - [How to Remove Background From an Image for Free](https://toolscresta.com/blog/how-to-remove-background-from-image-free/): Transparent PNG steps, edge tips, honest limits (first-use ~54MB model, JPG cannot hold transparency).
 - [How to Make a Wedding Card Online Free for WhatsApp](https://toolscresta.com/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link whose data stays in the link hash.
 - [How to Convert PDF to Word Online Free](https://toolscresta.com/blog/how-to-convert-pdf-to-word-online-free/): Text-based vs scanned PDFs (scanned needs OCR), what layout is preserved in the editable DOCX.
+- [How to Convert JPG to PDF Online Free](https://toolscresta.com/blog/how-to-convert-jpg-to-pdf-online-free/): Combine JPG/PNG photos into one PDF in order; 15 MB per image, up to 100 pages, GIF first frame only.
 - [How QR Codes Work and When to Use Them](https://toolscresta.com/blog/how-qr-codes-work-and-when-to-use-them/): Introduction to static QR codes and everyday use cases.
 - [How to Reduce PDF File Size Without Ruining Readability](https://toolscresta.com/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): Why PDFs can be hard to compress and how to preserve readable quality.
 - [Transparent PNG vs JPEG: Which Format Should You Use?](https://toolscresta.com/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG compression.

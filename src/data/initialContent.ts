@@ -302,6 +302,66 @@ No. The free conversion runs in your browser on your device. That is also why ve
     readTime: '5 min read',
     createdAt: '2026-12-20T10:00:00Z',
     updatedAt: '2026-12-20T10:00:00Z'
+  },
+  {
+    id: 'post-7',
+    slug: 'how-to-convert-jpg-to-pdf-online-free',
+    title: "How to Convert JPG to PDF Online Free and Combine Photos Into One PDF",
+    metaTitle: "How to Convert JPG to PDF Online Free | ToolsCresta",
+    metaDescription: "Convert JPG to PDF online free and combine several photos into one PDF: add JPG or PNG images, keep the order, and download one document. 15 MB per image, up to 100 pages, no sign up.",
+    excerpt: "Several photos as separate attachments arrive out of order and are painful to open. Here is how to combine JPG photos into one tidy PDF for free, and the limits to know.",
+    content: `Sending several photos as separate attachments is messy: they arrive out of order, some apps shrink them, and the person receiving them has to open every file one by one. Converting JPG to PDF solves that in one step. A single PDF keeps your images in the order you chose, opens the same way on phones and computers, and is easier to print, email or upload to a form that asks for one document.
+
+This guide shows how to use the free JPG to PDF converter on ToolsCresta to combine images into one PDF, what to check before you convert, and the honest limits to know about.
+
+## When JPG to PDF is the right choice
+
+Use it when you need one tidy file instead of many photos: scanned pages photographed on a phone, receipts, homework pages, product photos for a client, or screenshots that belong together. PDF is also the safer choice when a website, school or office asks for a document upload and does not accept image files. If you only need to share one picture quickly in a chat, sending the JPG itself is fine; PDF earns its keep when order, printing or a single upload matters.
+
+## How to convert JPG to PDF online free
+
+1. Open the [JPG to PDF converter](/image-to-pdf/) on ToolsCresta. No sign-up is needed to use the tool.
+2. Add your images. You can add several JPG or PNG photos at once; each image becomes one page of the PDF, in the order shown.
+3. Check the order and remove anything you added by mistake. If a file cannot be used, the tool lists skipped files by name with the reason, so nothing disappears silently.
+4. Choose your options. Turn on black-and-white only if you want a document-style result; turning it off restores colour. Add a watermark only if you actually need one.
+5. Convert and download the PDF, then open it once to check every page before you send it. This last check catches a rotated photo or a missing page while it is still easy to fix.
+
+Phone photos carry orientation information, and the converter honours it, so portrait photos should not end up sideways. A GIF is accepted as its first frame only, which the tool discloses; if you need every frame, a PDF is the wrong format for that job.
+
+## Limits to know before you start
+
+Each image can be up to 15 MB, and one PDF can hold up to 100 pages. Very large photos make a large PDF, so if the finished file is too big to email, run it through [Compress PDF](/compress-pdf/) afterwards instead of re-photographing everything at lower quality. Converting to PDF does not make a blurry photo sharp, and it does not turn a photo of text into editable text. If you need to edit the words, you need OCR first; if you need to add text, a signature or page numbers on top, open the result in the [PDF Editor](/edit-pdf/) after converting.
+
+## Tips for a clean result
+
+Photograph pages straight-on in even light, keep the whole page inside the frame, and add the images in reading order the first time. Name the downloaded PDF clearly before sending it, so the receiver knows what it is without opening it. If the PDF will be printed, check that nothing important sits right at the edge of a photo, because printers leave a small margin.
+
+## Frequently asked questions
+
+### Can I combine several JPG photos into one PDF?
+
+Yes. Add all the images in one batch and each becomes a page of a single PDF, up to 100 pages.
+
+### Is the JPG to PDF converter free?
+
+Yes, the ToolsCresta converter is free to use online without sign-up.
+
+### Can I convert PNG images too?
+
+Yes, PNG photos can be added the same way as JPG files.
+
+### Why was one of my images skipped?
+
+The tool lists skipped files by name with the reason, for example a file over the 15 MB per-image limit.
+
+### How do I make the PDF smaller for email?
+
+Convert first, then use Compress PDF to reduce the file size while keeping pages readable.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '4 min read',
+    createdAt: '2026-12-23T10:00:00Z',
+    updatedAt: '2026-12-23T10:00:00Z'
   }
 ];
 
