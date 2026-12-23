@@ -1,4 +1,5 @@
 import { AdminOtpState, handleAdminOtp } from "./admin-otp.mjs";
+import { handleContact } from "./contact.mjs";
 export { AdminOtpState };
 
 /**
@@ -588,6 +589,7 @@ export default {
     if (request.method !== "POST") return error("Unsupported method.", 405);
     const origin = request.headers.get("Origin");
     if (origin && origin !== url.origin) return error("This API accepts same-origin requests only.", 403);
+    if (path === "/api/contact") return handleContact(request, env, { verifyTurnstile, limitRequests });
     if (path === "/api/cards/generate-background") return handleCloudflareCardBackground(request, env);
     if (path === "/api/cards/generate-image") return handleImageCard(request, env);
     if (path === "/api/assistant/chat" || path === "/api/cards/generate") return handleAi(request, env, path);

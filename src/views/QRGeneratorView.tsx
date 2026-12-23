@@ -546,6 +546,10 @@ export const QRGeneratorView: React.FC = () => {
                         </div>
                       </div>
                     )}
+                    <p className="flex items-start gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                      <TriangleAlert className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                      <span>Anyone who scans this QR code can see the Wi-Fi password. Share it only with people you trust.</span>
+                    </p>
                     <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 mt-2">
                       <input type="checkbox" checked={wifiData.hidden}
                         onChange={(e) => setWifiData({ ...wifiData, hidden: e.target.checked })}
@@ -601,6 +605,10 @@ export const QRGeneratorView: React.FC = () => {
                     </div>
                     <div>
                       <label htmlFor="vc-website" className={labelCls}>Website (optional)</label>
+                      <p className="flex items-start gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-3">
+                        <TriangleAlert className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                        <span>Anyone who scans this QR code can see these contact details. Share it only with people you trust.</span>
+                      </p>
                       <input id="vc-website" type="url" value={vcardData.website}
                         onChange={(e) => setVcardData({ ...vcardData, website: e.target.value })}
                         placeholder="https://example.com" className={inputCls} />

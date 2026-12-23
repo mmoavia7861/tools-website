@@ -332,6 +332,20 @@ const inviteHtml = homeHtml
 mkdirSync(join(root, 'invite'), { recursive: true });
 writeFileSync(join(root, 'invite', 'index.html'), inviteHtml);
 
+// Legacy alias routes the SPA router still accepts need real entrypoints,
+// otherwise the Worker's 404-page handling would 404 a working alias.
+// They canonicalize to the primary route and stay out of the sitemap.
+for (const [alias, primary, title] of [
+  ['visiting-card', '/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta'],
+  ['video-compressor', '/compress-video/', 'Compress Video Online Free | ToolsCresta'],
+]) {
+  const aliasHtml = homeHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
+    .replace(/<link rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonicalOrigin + primary + '" />');
+  mkdirSync(join(root, alias), { recursive: true });
+  writeFileSync(join(root, alias, 'index.html'), aliasHtml);
+}
+
 // A real 404 must not look like an indexable copy of the homepage.
 const notFoundHtml = homeHtml
   .replace(/<title>[\s\S]*?<\/title>/i, '<title>Page not found | ToolsCresta</title>')
