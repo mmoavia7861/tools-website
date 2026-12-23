@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+// Run by both CI workflows via `npm run test:api`.
 const html = readFileSync(new URL('../index.source.html', import.meta.url), 'utf8');
 // The GA consent bootstrap lives in a same-origin external script (not inline
 // in the HTML) so the Content-Security-Policy in public/_headers needs no
