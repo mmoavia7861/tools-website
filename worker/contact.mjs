@@ -12,6 +12,13 @@
  * Secrets (Cloudflare Worker runtime only, shared with admin OTP):
  * TURNSTILE_SECRET, FIREBASE_SERVICE_ACCOUNT_EMAIL,
  * FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY.
+ *
+ * IAM requirement: unlike admin OTP (which only signs a custom token
+ * locally), this endpoint calls the Firestore REST API, so the service
+ * account MUST also hold roles/datastore.user (Cloud Datastore User) on
+ * the Firebase project. Without it Google returns PERMISSION_DENIED and
+ * every submission fails with the 502 below — see
+ * docs/admin-email-otp-setup.md.
  */
 const PROJECT_ID = "gen-lang-client-0295520231";
 const DATABASE_ID = "ai-studio-ranknova-c6bc0a00-49ea-4084-aede-e1345d18a608";
@@ -155,7 +162,21 @@ export async function handleContact(request, env, deps) {
     body: JSON.stringify({ fields }),
     redirect: "manual",
   }).catch(() => null);
-  if (!res || !res.ok)
+  if (!res || !res.ok) {
+    // Log only the upstream status + Google error code (never the message
+    // content, sender details, or any token) so a PERMISSION_DENIED from a
+    // missing roles/datastore.user grant is diagnosable in Workers Logs.
+    let googleStatus = "network";
+    if (res) {
+      const data = await res.json().catch(() => null);
+      if (typeof data?.error?.status === "string") googleStatus = data.error.status;
+    }
+    console.error(JSON.stringify({
+      event: "contact_firestore_write_failed",
+      httpStatus: res ? res.status : 0,
+      googleStatus,
+    }));
     return fail("We could not save your message. Please try again shortly, or email support@toolscresta.com instead.", 502);
+  }
   return reply({ success: true });
 }

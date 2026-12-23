@@ -78,6 +78,24 @@ policy**. Use a Google-managed signing service with Workload Identity/IAM
 instead of deploying a key, and adapt the signing implementation before
 activation. Never put an admin key in client-side Vite environment variables.
 
+**Required IAM role for the contact form:** admin OTP only signs a token
+locally, but `POST /api/contact` writes to Firestore through the REST API
+with this same service account. The account must therefore also hold the
+**Cloud Datastore User** role (`roles/datastore.user`) on project
+`gen-lang-client-0295520231`; without it Google returns
+`PERMISSION_DENIED` and every contact submission fails with "We could not
+save your message." To grant it: Google Cloud Console → select project
+`gen-lang-client-0295520231` → IAM & Admin → IAM → find the service
+account named in `FIREBASE_SERVICE_ACCOUNT_EMAIL` → Edit principal → Add
+another role → **Cloud Datastore User** → Save. (If the account is not
+listed, use Grant access, paste its email, and assign that one role.)
+Wait a minute for IAM to propagate, then send one test message from
+`/contact/` and confirm it appears in the admin Contact Inbox. Only after
+that, publish the updated `firestore.rules` in the Firebase Console for
+the named database — the Worker write uses IAM and bypasses rules, so
+publishing rules neither fixes nor breaks this endpoint; it only closes
+direct public creates.
+
 ### C. Durable Object binding and Worker deployment
 
 The repository's `wrangler.production.toml` declares:

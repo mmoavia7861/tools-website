@@ -8,6 +8,12 @@ workers_dev = true
 # Preserve dashboard-configured non-secret runtime variables across Wrangler deployments.
 keep_vars = true
 
+# Persist Worker logs (contact-form upstream failures log a sanitized
+# Google error code; without this they are invisible after the fact).
+[observability]
+enabled = true
+head_sampling_rate = 1
+
 # Public/non-secret Adobe OAuth scope configuration.
 # Keep this in sync with Cloudflare Dashboard > Runtime variables.
 [vars]

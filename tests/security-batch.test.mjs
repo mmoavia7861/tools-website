@@ -146,3 +146,52 @@ test('contact stores via Firestore REST after verification', async () => {
   assert.equal(fields.message.stringValue, 'Hello');
   assert.equal(calls[1].options.headers.Authorization, 'Bearer test-access-token');
 });
+
+test('contact exact live payload: Firestore PERMISSION_DENIED is logged sanitized and returns 502', async () => {
+  // Regression for 2026-12-23 live failure: Turnstile passed, OAuth token
+  // was issued, but the Firestore REST create was rejected (service
+  // account missing roles/datastore.user), showing "We could not save
+  // your message." The failure must log the Google error code only.
+  const pair = await crypto.subtle.generateKey(
+    { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+    true, ['sign', 'verify']);
+  const der = new Uint8Array(await crypto.subtle.exportKey('pkcs8', pair.privateKey));
+  const pem = '-----BEGIN PRIVATE KEY-----\n' +
+    Buffer.from(der).toString('base64').replace(/(.{64})/g, '$1\n') +
+    '\n-----END PRIVATE KEY-----';
+  const env = {
+    FIREBASE_SERVICE_ACCOUNT_EMAIL:
+      'contact@gen-lang-client-0295520231.iam.gserviceaccount.com',
+    FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY: pem,
+  };
+  const fetchImpl = async (url) => {
+    if (String(url).includes('oauth2.googleapis.com'))
+      return Response.json({ access_token: '<redacted>' });
+    return Response.json(
+      { error: { code: 403, status: 'PERMISSION_DENIED', message: 'Missing or insufficient permissions.' } },
+      { status: 403 });
+  };
+  const logged = [];
+  const originalError = console.error;
+  console.error = (...args) => logged.push(args.join(' '));
+  let res;
+  try {
+    res = await handleContact(contactRequest({
+      name: 'TEST Muse check',
+      email: 'support@toolscresta.com',
+      category: 'General question',
+      message: 'TEST Muse check - security live check, please delete',
+      website: '',
+      token: 'token-1234567890',
+    }), env, { ...okDeps, fetchImpl });
+  } finally {
+    console.error = originalError;
+  }
+  assert.equal(res.status, 502);
+  const body = await res.json();
+  assert.match(body.error, /We could not save your message/);
+  assert.equal(logged.length, 1);
+  assert.match(logged[0], /contact_firestore_write_failed/);
+  assert.match(logged[0], /PERMISSION_DENIED/);
+  assert.doesNotMatch(logged[0], /TEST Muse check|support@toolscresta|test-access-token/);
+});
