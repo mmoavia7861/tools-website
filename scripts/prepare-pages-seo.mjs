@@ -28,6 +28,7 @@ const routes = [
   ['/merge-pdf/', 'Merge PDF Online Free – Combine PDF Files | ToolsCresta', 'Merge PDF online free: combine PDF files into one document in your browser, in your chosen order. No sign up, no watermark, files never uploaded.', 'Combine several PDF files into one document online free, in the order you choose.', 'Merge PDF Online Free'],
   ['/split-pdf/', 'Split PDF Online Free – Extract PDF Pages | ToolsCresta', 'Split PDF online free: extract pages or split by page ranges in your browser into separate PDFs. No sign up, no watermark, file never uploaded.', 'Split a PDF online free into separate pages or ranges, or extract the pages you need.', 'Split PDF Online Free'],
   ['/rotate-pdf/', 'Rotate PDF Online Free – Turn PDF Pages | ToolsCresta', 'Rotate PDF online free: turn all pages or selected pages 90, 180 or 270 degrees in your browser. No sign up, no watermark, file never uploaded.', 'Rotate PDF pages online free to fix sideways or upside-down pages.', 'Rotate PDF Online Free'],
+  ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free | ToolsCresta', 'PDF to JPG converter online free: turn PDF pages into JPG or PNG images in your browser at 72, 150 or 300 DPI. No sign up, no watermark, file never uploaded.', 'Convert PDF pages to JPG or PNG images online free, one page or all pages in a ZIP.', 'PDF to JPG Converter Online Free'],
   ['/image-to-pdf/', 'JPG to PDF Converter Online Free | ToolsCresta', 'JPG to PDF converter online free: convert JPG, PNG and WebP images to PDF, combine them into one file, and choose page size and order in your browser.', 'Convert JPG, PNG and WebP images to PDF online free, then download one combined PDF.', 'JPG to PDF Converter Online Free'],
   ['/edit-pdf/', 'Edit PDF Online Free – Sign & Fill | ToolsCresta', 'Edit PDF online free with this PDF editor: add or replace text, sign PDF online, fill forms, highlight, stamp and reorder pages. No sign up.', 'Edit PDF online free: add text, sign, fill forms, organize pages and download the edited document.', 'Edit PDF Online Free'],
   ['/background-remover/', 'Remove Background From Image Free | ToolsCresta', 'Remove background from image online free with an AI background remover in your browser. Download transparent PNG/WebP or solid JPG. No sign up.', 'Remove the background from a photo online free and download a transparent PNG or WebP.', 'Remove Background From Image Online Free'],
@@ -66,6 +67,7 @@ const routeGuidance = {
   '/merge-pdf/': ['Add two or more PDFs, check each page count, and drag them into the order you want.', 'Download one combined PDF; password-protected PDFs must be unlocked first.'],
   '/split-pdf/': ['Select one PDF, check its page count, and extract pages or split by ranges.', 'Download the extracted PDF or a ZIP of separate PDFs; password-protected PDFs must be unlocked first.'],
   '/rotate-pdf/': ['Select one PDF, check its page count, and choose 90, 180 or 270 degrees for all or selected pages.', 'Download the fixed PDF; password-protected PDFs must be unlocked first.'],
+  '/pdf-to-jpg/': ['Select one PDF, check its page count, and choose JPG or PNG at 72, 150 or 300 DPI.', 'Download one page image or all pages in a ZIP; password-protected PDFs must be unlocked first.'],
   '/image-to-pdf/': ['Add JPG, PNG or WebP images, select a page layout and choose their order.', 'Preview the PDF before downloading it; very large source images can exhaust memory on older devices.'],
   '/edit-pdf/': ['Upload a PDF to arrange pages, add text and signature annotations, and preview edits.', 'Download the resulting PDF and check changes in a PDF reader.'],
   '/background-remover/': ['Select a photo and allow the browser to process its background; first-time AI model downloads may be large.', 'Refine difficult edges manually if necessary. PNG supports transparency, while JPEG does not.'],
@@ -83,10 +85,11 @@ const relatedTools = {
   '/': ['/merge-pdf/', '/edit-pdf/', '/pdf-to-word/', '/qr-code-generator/', '/background-remover/', '/compress-pdf/'],
   '/qr-code-generator/': ['/visiting-card-generator/', '/background-remover/', '/wedding-card-maker/', '/birthday-card-maker/'],
   '/merge-pdf/': ['/split-pdf/', '/compress-pdf/', '/edit-pdf/', '/image-to-pdf/'],
-  '/split-pdf/': ['/merge-pdf/', '/rotate-pdf/', '/compress-pdf/', '/edit-pdf/'],
+  '/split-pdf/': ['/merge-pdf/', '/rotate-pdf/', '/pdf-to-jpg/', '/compress-pdf/', '/edit-pdf/'],
   '/rotate-pdf/': ['/merge-pdf/', '/split-pdf/', '/edit-pdf/', '/compress-pdf/'],
   '/compress-pdf/': ['/merge-pdf/', '/edit-pdf/', '/pdf-to-word/', '/image-to-pdf/'],
-  '/image-to-pdf/': ['/merge-pdf/', '/compress-pdf/', '/edit-pdf/', '/pdf-to-word/'],
+  '/pdf-to-jpg/': ['/image-to-pdf/', '/split-pdf/', '/compress-pdf/', '/edit-pdf/'],
+  '/image-to-pdf/': ['/pdf-to-jpg/', '/merge-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/edit-pdf/': ['/merge-pdf/', '/pdf-to-word/', '/compress-pdf/', '/image-to-pdf/'],
   '/background-remover/': ['/image-to-pdf/', '/qr-code-generator/', '/visiting-card-generator/', '/ai-card-generator/'],
   '/visiting-card-generator/': ['/qr-code-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/'],
@@ -123,8 +126,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 15 free tools', [
-      'ToolsCresta currently offers 15 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
+    ['The 16 free tools', [
+      'ToolsCresta currently offers 16 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, PDF to JPG Converter, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]

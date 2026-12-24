@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 15 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 16 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,10 +11,10 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 15 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 16 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, PDF to JPG, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
-- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF and Rotate PDF: up to 500 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
+- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF and Rotate PDF: up to 500 pages; PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
 
 ## How to cite ToolsCresta
 
@@ -187,6 +187,34 @@ Use cases:
 - Straighten only the rotated pages in a mixed document.
 
 Comparison note: Choose ToolsCresta to turn sideways or upside-down PDF pages 90, 180 or 270 degrees in your browser, all pages or selected ones, with no upload and no watermark. Choose a desktop PDF suite instead for rotating very large files, visual page thumbnails, or password-protected PDFs you cannot unlock.
+
+## PDF to JPG Converter Online Free
+
+URL: https://toolscresta.com/pdf-to-jpg/
+
+Quick answer: To convert PDF to JPG online for free, select the PDF in ToolsCresta, choose JPG or PNG and 72, 150 or 300 DPI, and download the page images — no sign up and no watermark. Conversion runs in your browser, so your file is never uploaded, and multiple pages arrive in one ZIP. One PDF at a time, up to 25 MB and 200 pages; the images are pictures of pages, so text will not be selectable.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Converted in your browser on your device; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Output: JPG or PNG image per page at 72, 150 or 300 DPI; all pages in one ZIP
+- Limit: Images are pictures of pages, so text is not selectable; password-protected PDFs must be unlocked first
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 200 pages) and check its page count.
+2. Choose JPG or PNG, the DPI, and JPG quality if you picked JPG.
+3. Click convert and watch the real progress.
+4. Download the ZIP of all page images, or any single page on its own.
+
+Use cases:
+- Share one PDF page as a picture on WhatsApp or social media.
+- Put a document page into a presentation or web page as an image.
+- Upload a page image to a form that accepts JPG but not PDF.
+
+Comparison note: Choose ToolsCresta to turn PDF pages into JPG or PNG images at 72, 150 or 300 DPI in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for extracting embedded images at original quality, OCR, or converting very large files.
 
 ## Compress PDF Online Free
 

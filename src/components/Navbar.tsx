@@ -23,6 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Merge PDF', path: '/merge-pdf', icon: FileText },
     { label: 'Split PDF', path: '/split-pdf', icon: FileText },
     { label: 'Rotate PDF', path: '/rotate-pdf', icon: FileText },
+    { label: 'PDF to JPG', path: '/pdf-to-jpg', icon: FileText },
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
     { label: 'BG Remover', path: '/background-remover', icon: Sparkles },
     { label: 'Card Maker', path: '/visiting-card-generator', icon: CreditCard },
@@ -70,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
                 key={item.path}
                 type="button"
                 onClick={() => handleNav(item.path)}
-                className={`flex items-center whitespace-nowrap px-1.5 py-2 rounded-lg text-[13px] font-medium transition ${
+                className={`flex items-center whitespace-nowrap px-1 py-2 rounded-lg text-[12.5px] font-medium transition ${
                   isActive
                     ? 'text-blue-600 bg-blue-50/80 font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'

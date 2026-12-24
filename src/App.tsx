@@ -22,6 +22,7 @@ const ImageToPdfView = React.lazy(() => import('./views/ImageToPdfView').then(mo
 const MergePdfView = React.lazy(() => import('./views/MergePdfView').then(module => ({ default: module.MergePdfView })));
 const SplitPdfView = React.lazy(() => import('./views/SplitPdfView').then(module => ({ default: module.SplitPdfView })));
 const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(module => ({ default: module.RotatePdfView })));
+const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
 const BlogView = React.lazy(() => import('./views/BlogView').then(module => ({ default: module.BlogView })));
 const BlogPostView = React.lazy(() => import('./views/BlogPostView').then(module => ({ default: module.BlogPostView })));
@@ -124,6 +125,10 @@ export default function App() {
 
     if (path === '/rotate-pdf') {
       return <RotatePdfView />;
+    }
+
+    if (path === '/pdf-to-jpg') {
+      return <PdfToJpgView />;
     }
 
     if (path === '/image-to-pdf') {

@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/pdf-to-jpg', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -94,6 +94,9 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (pdf && includesAny(s, ['compress', 'reduce', 'small', 'smaller', 'chota', 'chhota', 'size', 'mb', 'kb', 'kam karo', 'ghata'])) {
     return { reply: 'PDF Compressor upload ke baad actual before/after file size dikhata hai. Har PDF chhoti nahi hoti, khaas kar pehle se optimized files. Download se pehle readability aur file size check karein.', toolPath: '/compress-pdf', actionLabel: 'PDF Compressor kholein' };
+  }
+  if (pdf && includesAny(s, ['jpg', 'jpeg', 'png', 'pdf to image', 'page ki tasveer', 'photo banana'])) {
+    return { reply: 'PDF to JPG: PDF select karein, JPG ya PNG aur DPI choose karein, har page ki image download karein ya saari ZIP mein lein. Sab browser mein hota hai, file upload nahi hoti.', toolPath: '/pdf-to-jpg', actionLabel: 'PDF to JPG kholein' };
   }
   if (pdf && includesAny(s, ['edit', 'signature', 'sign', 'dastkhat', 'text add', 'write', 'likh', 'rotate', 'reorder', 'page number', 'watermark', 'fill'])) {
     return { reply: 'PDF Editor mein file upload karke text, signature, watermark aur page changes add kar sakte hain. Preview karein, phir edited PDF download karein. Yeh browser mein hota hai; agent aapki file khud read nahi karta.', toolPath: '/edit-pdf', actionLabel: 'PDF Editor kholein' };
