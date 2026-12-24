@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 16 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 18 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,10 +11,10 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 16 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, PDF to JPG, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 18 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
-- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF and Rotate PDF: up to 500 pages; PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
+- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
 
 ## How to cite ToolsCresta
 
@@ -215,6 +215,62 @@ Use cases:
 - Upload a page image to a form that accepts JPG but not PDF.
 
 Comparison note: Choose ToolsCresta to turn PDF pages into JPG or PNG images at 72, 150 or 300 DPI in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for extracting embedded images at original quality, OCR, or converting very large files.
+
+## Protect PDF Online Free – Add Password
+
+URL: https://toolscresta.com/protect-pdf/
+
+Quick answer: To protect a PDF online for free, select the PDF in ToolsCresta, type a password twice, and download the protected file — no sign up and no watermark. Encryption is AES-256 and runs in your browser, so your file and password are never uploaded. One PDF at a time, up to 25 MB and 500 pages; keep the password safe, because without it the file cannot be opened.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Protected in your browser on your device; file and password are not uploaded
+- Input: One PDF up to 25 MB and 500 pages
+- Output: Password-protected PDF with AES-256 encryption
+- Limit: Keep the password safe — without it the file cannot be opened; already-protected PDFs must be unlocked first
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.
+2. Type a new password of at least 4 characters, then type it again to confirm.
+3. Click protect and watch the real progress.
+4. Download the protected PDF and test that it asks for your password when opened.
+
+Use cases:
+- Password-protect a contract or salary slip before emailing it.
+- Lock ID scans and bank statements before sharing them.
+- Send a report that only the person with the password can open.
+
+Comparison note: Choose ToolsCresta to add an AES-256 password to a PDF in your browser, with the file and password never uploaded. Choose a desktop PDF suite instead for permission-only restrictions, certificate encryption, or very large files.
+
+## Unlock PDF Online Free – Remove Password
+
+URL: https://toolscresta.com/unlock-pdf/
+
+Quick answer: To unlock a PDF online for free, select your PDF in ToolsCresta, type its correct password, and download the unlocked copy — no sign up and no watermark. Unlocking runs in your browser, so your file and password are never uploaded. One PDF at a time, up to 25 MB and 500 pages; it only works with the correct password and cannot crack or bypass an unknown one.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Unlocked in your browser on your device; file and password are not uploaded
+- Input: One password-protected PDF up to 25 MB and 500 pages, plus its correct password
+- Output: PDF that opens without a password
+- Limit: Only works with the correct password — it cannot crack or bypass an unknown password
+
+How to use:
+1. Select or drag in one password-protected PDF (up to 25 MB and 500 pages).
+2. Type the correct current password for this PDF.
+3. Click unlock and watch the real progress.
+4. Download the unlocked PDF and check it opens without a password.
+
+Use cases:
+- Remove the password from your own bank statement before filing it.
+- Unlock a document so other tools can merge, split or edit it.
+- Stop typing the same password every time you open your own file.
+
+Comparison note: Choose ToolsCresta to remove a password you know from your own PDF in your browser, with the file and password never uploaded. It cannot crack or bypass an unknown password — no honest tool can promise that.
 
 ## Compress PDF Online Free
 

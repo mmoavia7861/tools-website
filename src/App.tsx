@@ -23,6 +23,7 @@ const MergePdfView = React.lazy(() => import('./views/MergePdfView').then(module
 const SplitPdfView = React.lazy(() => import('./views/SplitPdfView').then(module => ({ default: module.SplitPdfView })));
 const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(module => ({ default: module.RotatePdfView })));
 const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
+const ProtectUnlockPdfView = React.lazy(() => import('./views/ProtectUnlockPdfView').then(module => ({ default: module.ProtectUnlockPdfView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
 const BlogView = React.lazy(() => import('./views/BlogView').then(module => ({ default: module.BlogView })));
 const BlogPostView = React.lazy(() => import('./views/BlogPostView').then(module => ({ default: module.BlogPostView })));
@@ -129,6 +130,14 @@ export default function App() {
 
     if (path === '/pdf-to-jpg') {
       return <PdfToJpgView />;
+    }
+
+    if (path === '/protect-pdf') {
+      return <ProtectUnlockPdfView mode="protect" />;
+    }
+
+    if (path === '/unlock-pdf') {
+      return <ProtectUnlockPdfView mode="unlock" />;
     }
 
     if (path === '/image-to-pdf') {
