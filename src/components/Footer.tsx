@@ -7,13 +7,85 @@ interface FooterProps {
   tools: ToolEntry[];
 }
 
+// Same grouping as the navbar mega-menu, so the footer stays a set of
+// short columns instead of one long list as the tool count grows.
+// Any tool not listed here lands in "More Tools", so a new tool can
+// never silently disappear from the footer.
+const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
+  {
+    heading: 'PDF Tools',
+    paths: [
+      '/edit-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf',
+      '/compress-pdf', '/crop-pdf', '/add-page-numbers', '/watermark-pdf',
+    ],
+  },
+  {
+    heading: 'Convert',
+    paths: [
+      '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/pdf-to-excel',
+      '/excel-to-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf',
+      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf',
+    ],
+  },
+  {
+    heading: 'Security & More',
+    paths: [
+      '/sign-pdf', '/protect-pdf', '/unlock-pdf', '/redact-pdf',
+      '/compare-pdf', '/repair-pdf',
+    ],
+  },
+  {
+    heading: 'More Tools',
+    paths: [
+      '/qr-code-generator', '/background-remover', '/compress-video',
+      '/visiting-card-generator', '/wedding-card-maker',
+      '/birthday-card-maker', '/ai-card-generator',
+    ],
+  },
+];
+
+const RESOURCE_LINKS = [
+  { label: 'Guides & Blog', path: '/blog' },
+  { label: 'About ToolsCresta', path: '/about' },
+  { label: 'Contact & Support', path: '/contact' },
+];
+
+const LEGAL_LINKS = [
+  { label: 'Privacy Policy', path: '/privacy-policy' },
+  { label: 'Terms of Service', path: '/terms' },
+  { label: 'Acceptable Use Policy', path: '/acceptable-use' },
+  { label: 'Copyright & DMCA', path: '/copyright-dmca' },
+];
+
 export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
+  const byPath = new Map(tools.map(tool => [tool.path, tool]));
+  const grouped = new Set(TOOL_GROUPS.flatMap(group => group.paths));
+  const groups = TOOL_GROUPS.map(group => ({
+    heading: group.heading,
+    items: group.paths
+      .map(path => byPath.get(path))
+      .filter((tool): tool is ToolEntry => Boolean(tool)),
+  }));
+  const ungrouped = tools.filter(tool => !grouped.has(tool.path));
+  if (ungrouped.length > 0) {
+    groups[groups.length - 1].items.push(...ungrouped);
+  }
+
+  const go = (path: string) => (event: React.MouseEvent) => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      navigate(path);
+    }
+  };
+  const linkClass = 'text-slate-600 hover:text-blue-600 transition';
+  const headingClass = 'text-xs font-semibold uppercase tracking-wider text-slate-900';
+
   return (
     <footer className="border-t border-slate-200 bg-white text-slate-600 mt-20">
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-28 sm:px-6 sm:pb-32 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand Info */}
-          <div className="space-y-4 md:col-span-1">
+        {/* Brand row */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="max-w-md space-y-3">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
                 <svg
@@ -32,121 +104,81 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
             <p className="text-xs text-slate-500 leading-relaxed">
               Fast, secure, and private online utilities. Browser-first tools with optional server processing. See our Privacy Policy for details.
             </p>
-            <div className="flex items-center gap-2 text-xs text-emerald-700 font-medium">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Browser processing where supported</span>
-            </div>
           </div>
-
-          {/* Launch Tools - EXACTLY 3 Launch Tools */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Online Utilities
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              {tools.map(tool => <li key={tool.id}>
-                <a href={import.meta.env.BASE_URL + tool.path.slice(1) + '/'}
-                  onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(tool.path); } }}
-                  className="text-slate-600 hover:text-blue-600 transition">{tool.title}</a>
-              </li>)}
-            </ul>
-          </div>
-
-          {/* Company & Resources */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Resources & Support
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}blog/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/blog'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  Guides & Blog
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}about/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/about'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  About ToolsCresta
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}contact/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/contact'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  Contact & Support
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:support@toolscresta.com"
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  support@toolscresta.com
-                </a>
-              </li>
-
-            </ul>
-          </div>
-
-          {/* Legal & Governance */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Legal & Privacy
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}privacy-policy/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/privacy-policy'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}terms/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/terms'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  Terms of Service
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}acceptable-use/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/acceptable-use'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  Acceptable Use Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}copyright-dmca/`}
-                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate('/copyright-dmca'); } }}
-                  className="text-slate-600 hover:text-blue-600 transition"
-                >
-                  Copyright & DMCA
-                </a>
-              </li>
-            </ul>
+          <div className="flex items-center gap-2 text-xs text-emerald-700 font-medium sm:pt-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+            <span>Browser processing where supported</span>
           </div>
         </div>
 
+        {/* Grouped link columns */}
+        <nav
+          aria-label="Footer"
+          className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6"
+        >
+          {groups.filter(group => group.items.length > 0).map(group => (
+            <div key={group.heading}>
+              <h3 className={headingClass}>{group.heading}</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {group.items.map(tool => (
+                  <li key={tool.id}>
+                    <a
+                      href={import.meta.env.BASE_URL + tool.path.slice(1) + '/'}
+                      onClick={go(tool.path)}
+                      className={linkClass}
+                    >
+                      {tool.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div>
+            <h3 className={headingClass}>Resources</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              {RESOURCE_LINKS.map(link => (
+                <li key={link.path}>
+                  <a
+                    href={`${import.meta.env.BASE_URL}${link.path.slice(1)}/`}
+                    onClick={go(link.path)}
+                    className={linkClass}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="mailto:support@toolscresta.com" className={`${linkClass} text-[13px] whitespace-nowrap`}>
+                  support@toolscresta.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className={headingClass}>Legal & Privacy</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              {LEGAL_LINKS.map(link => (
+                <li key={link.path}>
+                  <a
+                    href={`${import.meta.env.BASE_URL}${link.path.slice(1)}/`}
+                    onClick={go(link.path)}
+                    className={linkClass}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
         {/* Bottom Bar */}
-        <div className="mt-8 border-t border-slate-100 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="mt-10 border-t border-slate-100 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} ToolsCresta. All rights reserved. Built by <a href="https://moaviaseo.com/" className="hover:text-blue-600 transition">Moavia Hassan</a></p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-1.5 text-slate-500">
               <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
               Free tools • Privacy information available
