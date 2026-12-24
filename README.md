@@ -9,6 +9,7 @@
 - [Word to PDF converter online free](https://toolscresta.com/word-to-pdf/) — convert DOCX to PDF with layout
 - [Free QR code generator online](https://toolscresta.com/qr-code-generator/) — WhatsApp, Wi-Fi, vCard and logo QR codes
 - [Remove background from image online free](https://toolscresta.com/background-remover/) — AI background remover
+- [Merge PDF online free](https://toolscresta.com/merge-pdf/) — combine PDF files into one
 - [Compress PDF online free](https://toolscresta.com/compress-pdf/) — reduce PDF file size
 - [JPG to PDF converter online free](https://toolscresta.com/image-to-pdf/) — combine images into one PDF
 - [Compress video online free](https://toolscresta.com/compress-video/) — reduce video file size

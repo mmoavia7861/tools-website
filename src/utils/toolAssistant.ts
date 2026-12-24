@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -82,6 +82,9 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (pdf && includesAny(s, ['pdf to word', 'pdf ko word', 'pdf se word', 'pdf into word', 'pdf to docx', 'pdf edit in word', 'word mein'])) {
     return { reply: 'PDF to Word: Text-based PDF upload karein aur editable DOCX download karein. Scanned/photo PDFs mein OCR support nahi hai; tables aur complex layouts badal sakte hain. Adobe cloud mode alag se activate karna hota hai.', toolPath: '/pdf-to-word', actionLabel: 'PDF to Word kholein' };
+  }
+  if (pdf && includesAny(s, ['merge', 'combine', 'join pdf', 'pdf jod', 'pdf jorna', 'aik pdf', 'ek pdf banana', 'one pdf'])) {
+    return { reply: 'Merge PDF: do ya zyada PDF files select karein, order drag karke set karein, aur ek combined PDF download karein. Sab browser mein hota hai, files upload nahi hotin. Password wali PDF pehle unlock karni hogi.', toolPath: '/merge-pdf', actionLabel: 'Merge PDF kholein' };
   }
   if (pdf && includesAny(s, ['compress', 'reduce', 'small', 'smaller', 'chota', 'chhota', 'size', 'mb', 'kb', 'kam karo', 'ghata'])) {
     return { reply: 'PDF Compressor upload ke baad actual before/after file size dikhata hai. Har PDF chhoti nahi hoti, khaas kar pehle se optimized files. Download se pehle readability aur file size check karein.', toolPath: '/compress-pdf', actionLabel: 'PDF Compressor kholein' };

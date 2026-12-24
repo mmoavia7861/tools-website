@@ -1,7 +1,7 @@
 /**
  * Keyword-rich page copy for ToolsCresta's static (no-JS) page HTML. (Batch 2)
  *
- * One entry per route: the homepage and the 12 tool pages. Each entry has an
+ * One entry per route: the homepage and the 13 tool pages. Each entry has an
  * intro (60-90 words, primary keyword in the first sentence), 3-4 short
  * how-to steps, and 2-3 real use cases. Rendered into the static HTML
  * fallback by scripts/prepare-pages-seo.mjs, after the existing intro
@@ -75,6 +75,25 @@ export const routeCopy = {
     details: [
       'Most large PDFs are large because of images. This PDF compressor online free recompresses embedded images at three levels — Light, Balanced and Strong — while keeping text selectable and vector content untouched, so the document stays sharp where it matters. You see the real before-and-after sizes, measured in bytes, not an estimate.',
       'If a PDF is already optimized, or contains no images to recompress, the tool returns your original file unchanged and says so instead of damaging quality to force a smaller number. That makes it safe for contracts, reports and scanned documents you need to email or upload under a size limit.'
+    ]
+  },
+  '/merge-pdf/': {
+    intro: 'Use this tool to merge PDF online free and combine PDF files into one document, right in your browser. Add two or more PDFs, see the real page count and size of each file, drag them into the order you want, and download a single combined PDF. There is no sign up and no watermark, and your files are never uploaded to a server. Pages are copied exactly as they are, so text stays selectable and images keep their quality. You can merge up to 20 PDFs at a time, 25 MB each and 100 MB in total.',
+    steps: [
+      'Select or drag in two or more PDF files (up to 20, 25 MB each).',
+      'Check each file page count and size, then drag files into the order you want.',
+      'Click Merge and watch the real progress as each file is added.',
+      'Download the combined PDF and check the page order before sharing.'
+    ],
+    uses: [
+      'Combine a cover letter, CV and certificates into one application PDF.',
+      'Join scanned pages, invoices or statements into a single document to email.',
+      'Put chapters or report sections together in reading order.'
+    ],
+    detailsHeading: 'Combine PDF files without uploading them',
+    details: [
+      'Most merge PDF tools upload your documents to their server before combining them. This PDF merger runs entirely in your browser: the files you select stay on your own device, which matters for contracts, bank statements and ID scans. Every file shows its real page count and size before you merge, a damaged or password-protected file is named with the reason instead of failing silently, and the finished PDF is verified page by page before download.',
+      'Because pages are copied rather than re-rendered, selectable text, links, images and page sizes are preserved exactly, and different page sizes can sit in the same document. If the combined file is too large to email, run it through the free Compress PDF tool afterwards. Password-protected PDFs must be unlocked first — the tool never asks for your password.'
     ]
   },
   '/image-to-pdf/': {

@@ -387,6 +387,44 @@ trailer<</Root 1 0 R>>
   assert.ok(videoText.includes('500 MB'), 'Video compressor must state its 500 MB limit');
   assert.ok(/real time/i.test(videoText), 'Video compressor must disclose real-time encoding');
 
+
+  // Merge PDF: two real PDFs in, reorder, one combined PDF out with the
+  // verified page count; a non-PDF is named and skipped, never silent.
+  const mergeResponse = await page.goto(rootUrl + 'merge-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(mergeResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Merge PDF Online Free' }).waitFor({ timeout: 25000 });
+  const { PDFDocument: SmokePdf, StandardFonts: SmokeFonts } = await import('pdf-lib');
+  const makeSmokePdf = async (label, pages) => {
+    const doc = await SmokePdf.create();
+    const font = await doc.embedFont(SmokeFonts.Helvetica);
+    for (let i = 0; i < pages; i++) {
+      doc.addPage([300, 400]).drawText(label + ' page ' + (i + 1), { x: 40, y: 350, size: 14, font });
+    }
+    return Buffer.from(await doc.save());
+  };
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'first.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('First', 2) },
+    { name: 'second.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Second', 1) },
+    { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not a pdf at all') }
+  ]);
+  await page.getByText('Files to merge (2)').waitFor({ timeout: 25000 });
+  const mergeText = await page.locator('#root').innerText();
+  assert.ok(mergeText.includes('notes.txt'), 'Merge PDF must name skipped non-PDF files');
+  assert.ok(mergeText.includes('3 pages'), 'Merge PDF must show the real total page count');
+  await page.getByRole('button', { name: 'Move second.pdf up' }).click();
+  await page.getByRole('button', { name: /Merge 2 PDFs into one/ }).click();
+  await page.getByText(/Merged PDF ready/).waitFor({ timeout: 25000 });
+  const mergeDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Merged PDF' }).click();
+  const mergedFile = await mergeDownload;
+  assert.equal(mergedFile.suggestedFilename(), 'toolscresta-merged.pdf');
+  const mergedPath = await mergedFile.path();
+  const { readFileSync: readMerged } = await import('node:fs');
+  const mergedDoc = await SmokePdf.load(readMerged(mergedPath));
+  assert.equal(mergedDoc.getPageCount(), 3, 'Merged PDF must contain all 3 pages');
+  assert.equal(runtimeErrors.length, 0, 'Merge PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();

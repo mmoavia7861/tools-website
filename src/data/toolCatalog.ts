@@ -18,6 +18,7 @@ type InstalledTool = { id: string; title: string; description: string; path: str
 export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'qr-code-generator', title: 'QR Code Generator', description: 'Generate downloadable QR codes in your browser.', path: '/qr-code-generator' },
   { id: 'compress-pdf', title: 'Compress PDF', description: 'Optimize PDF files and report actual file-size changes.', path: '/compress-pdf' },
+  { id: 'merge-pdf', title: 'Merge PDF', description: 'Combine multiple PDF files into one document in your browser.', path: '/merge-pdf' },
   { id: 'image-to-pdf', title: 'Image to PDF', description: 'Combine JPG, PNG and WebP images into a PDF.', path: '/image-to-pdf' },
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },
@@ -33,7 +34,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
 const pathById = new Map(INSTALLED_TOOLS.map(item => [item.id, item.path]));
 
 export const DEFAULT_TOOLS: ToolEntry[] = INSTALLED_TOOLS.map((tool, index) => ({
-  ...tool, enabled: true, featured: index < 7, sortOrder: index, status: 'installed'
+  ...tool, enabled: true, featured: index < 8, sortOrder: index, status: 'installed'
 }));
 
 const idPattern = /^[a-z][a-z0-9-]{0,62}$/;
