@@ -196,6 +196,15 @@ export const routeFaqs = {
       a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
     }
   ],
+  '/pdf-to-jpg/': [
+    {q:'How do I convert a PDF to JPG?',a:'Select your PDF, choose JPG or PNG and 72, 150 or 300 DPI, click convert, and download the page images — all pages in one ZIP, or any single page on its own.'},
+    {q:'Should I choose JPG or PNG?',a:'JPG gives smaller files and suits sharing and uploads. PNG is lossless and keeps small text sharper, but files are larger.'},
+    {q:'Which DPI should I choose?',a:'72 DPI is small and fine for screens, 150 DPI balances quality and size for most uses, and 300 DPI is print quality with the largest files.'},
+    {q:'Is the PDF to JPG converter free?',a:'Yes. Converting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Pages are rendered in your browser on your own device, so your file never leaves it.'},
+    {q:'Will text stay selectable in the images?',a:'No. JPG and PNG are pictures of pages, so text becomes part of the image. Use PDF to Word when you need editable text.'},
+    {q:'Can I convert a password-protected PDF?',a:'Not directly. Remove the password first, then select the file. The tool never asks for your password.'}
+  ],
   '/image-to-pdf/': [
     {
       q: 'Is the Image to PDF Converter free?',
@@ -523,6 +532,7 @@ const safetyFaqs = {
   '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
+  '/pdf-to-jpg/': 'Yes. Your PDF pages are rendered to images in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
   '/background-remover/': 'Yes. Your photo is processed on your device by the downloaded AI model and is never uploaded. The model (about 54MB) downloads from this site on first use and is then cached.',

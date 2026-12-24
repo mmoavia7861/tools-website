@@ -475,6 +475,26 @@ trailer<</Root 1 0 R>>
     'Only the selected page must be rotated');
   assert.equal(runtimeErrors.length, 0, 'Rotate PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // PDF to JPG: convert a real PDF and verify ZIP of images.
+  const jpgResponse = await page.goto(rootUrl + 'pdf-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(jpgResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'PDF to JPG Converter Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'pages.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Pages', 2) }
+  ]);
+  await page.getByText(/pages\.pdf — 2 pages/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: /Convert PDF to JPG/ }).click();
+  await page.getByText(/JPG images ready — 2 pages converted/).waitFor({ timeout: 25000 });
+  const jpgDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download ZIP of JPG Images' }).click();
+  const jpgFile = await jpgDownload;
+  assert.equal(jpgFile.suggestedFilename(), 'pages-jpg-pages.zip');
+  const jpgBytes = readMerged(await jpgFile.path());
+  assert.equal(jpgBytes.subarray(0, 2).toString(), 'PK', 'PDF to JPG download must be a real ZIP');
+  assert.ok(jpgBytes.includes(Buffer.from([0xff, 0xd8])), 'ZIP must contain JPEG data');
+  assert.equal(runtimeErrors.length, 0, 'PDF to JPG JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
