@@ -26,34 +26,52 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
 
   // Grouped menus keep the desktop bar to one clean row as tools grow:
   // PDF tools and card makers live in dropdowns, the rest stay as links.
-  const pdfItems = visible([
-    { label: 'PDF Editor', path: '/edit-pdf', icon: FileText },
-    { label: 'Merge PDF', path: '/merge-pdf', icon: Files },
-    { label: 'Split PDF', path: '/split-pdf', icon: Scissors },
-    { label: 'Rotate PDF', path: '/rotate-pdf', icon: RotateCw },
-    { label: 'Organize PDF', path: '/organize-pdf', icon: LayoutGrid },
-    { label: 'Compress PDF', path: '/compress-pdf', icon: FileOutput },
-    { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
-    { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },
-    { label: 'Image to PDF', path: '/image-to-pdf', icon: ImagePlus },
-    { label: 'PDF to Excel', path: '/pdf-to-excel', icon: Table2 },
-    { label: 'Excel to PDF', path: '/excel-to-pdf', icon: Table2 },
-    { label: 'Sign PDF', path: '/sign-pdf', icon: PenLine },
-    { label: 'OCR PDF', path: '/ocr-pdf', icon: ScanText },
-    { label: 'PDF to PowerPoint', path: '/pdf-to-powerpoint', icon: Presentation },
-    { label: 'PowerPoint to PDF', path: '/powerpoint-to-pdf', icon: Presentation },
-    { label: 'Extract Images', path: '/extract-images-from-pdf', icon: Images },
-    { label: 'Watermark PDF', path: '/watermark-pdf', icon: Droplets },
-    { label: 'Add Page Numbers', path: '/add-page-numbers', icon: Hash },
-    { label: 'Crop PDF', path: '/crop-pdf', icon: Crop },
-    { label: 'HTML to PDF', path: '/html-to-pdf', icon: Code2 },
-    { label: 'Repair PDF', path: '/repair-pdf', icon: Wrench },
-    { label: 'Compare PDF', path: '/compare-pdf', icon: GitCompareArrows },
-    { label: 'Redact PDF', path: '/redact-pdf', icon: EyeOff },
-    { label: 'PDF to JPG', path: '/pdf-to-jpg', icon: FileImage },
-    { label: 'Protect PDF', path: '/protect-pdf', icon: Lock },
-    { label: 'Unlock PDF', path: '/unlock-pdf', icon: LockOpen },
-  ]);
+  // PDF tools grouped for the desktop mega-menu: three short columns
+  // instead of one long list that ran past the bottom of the screen.
+  const pdfGroups: { heading: string; items: NavItem[] }[] = [
+    {
+      heading: 'Organize & Edit',
+      items: visible([
+        { label: 'PDF Editor', path: '/edit-pdf', icon: FileText },
+        { label: 'Merge PDF', path: '/merge-pdf', icon: Files },
+        { label: 'Split PDF', path: '/split-pdf', icon: Scissors },
+        { label: 'Rotate PDF', path: '/rotate-pdf', icon: RotateCw },
+        { label: 'Organize PDF', path: '/organize-pdf', icon: LayoutGrid },
+        { label: 'Compress PDF', path: '/compress-pdf', icon: FileOutput },
+        { label: 'Crop PDF', path: '/crop-pdf', icon: Crop },
+        { label: 'Add Page Numbers', path: '/add-page-numbers', icon: Hash },
+        { label: 'Watermark PDF', path: '/watermark-pdf', icon: Droplets },
+      ]),
+    },
+    {
+      heading: 'Convert',
+      items: visible([
+        { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
+        { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },
+        { label: 'Image to PDF', path: '/image-to-pdf', icon: ImagePlus },
+        { label: 'PDF to Excel', path: '/pdf-to-excel', icon: Table2 },
+        { label: 'Excel to PDF', path: '/excel-to-pdf', icon: Table2 },
+        { label: 'PDF to PowerPoint', path: '/pdf-to-powerpoint', icon: Presentation },
+        { label: 'PowerPoint to PDF', path: '/powerpoint-to-pdf', icon: Presentation },
+        { label: 'PDF to JPG', path: '/pdf-to-jpg', icon: FileImage },
+        { label: 'Extract Images', path: '/extract-images-from-pdf', icon: Images },
+        { label: 'HTML to PDF', path: '/html-to-pdf', icon: Code2 },
+        { label: 'OCR PDF', path: '/ocr-pdf', icon: ScanText },
+      ]),
+    },
+    {
+      heading: 'Security & More',
+      items: visible([
+        { label: 'Sign PDF', path: '/sign-pdf', icon: PenLine },
+        { label: 'Protect PDF', path: '/protect-pdf', icon: Lock },
+        { label: 'Unlock PDF', path: '/unlock-pdf', icon: LockOpen },
+        { label: 'Redact PDF', path: '/redact-pdf', icon: EyeOff },
+        { label: 'Compare PDF', path: '/compare-pdf', icon: GitCompareArrows },
+        { label: 'Repair PDF', path: '/repair-pdf', icon: Wrench },
+      ]),
+    },
+  ].filter(group => group.items.length > 0);
+  const pdfItems = pdfGroups.flatMap(group => group.items);
   const cardItems = visible([
     { label: 'Visiting Card Maker', path: '/visiting-card-generator', icon: CreditCard },
     { label: 'Wedding Card Maker', path: '/wedding-card-maker', icon: Heart },
@@ -107,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
           type="button"
           aria-haspopup="true"
           aria-expanded={open}
-          onClick={() => setOpenMenu(open ? null : id)}
+          onClick={() => setOpenMenu(id)}
           className={linkClass(groupActive)}
         >
           {label}
@@ -134,6 +152,68 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
                   </button>
                 );
               })}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const menuItem = (item: NavItem) => {
+    const Icon = item.icon;
+    const active = currentPath === item.path;
+    return (
+      <button
+        key={item.path}
+        type="button"
+        role="menuitem"
+        onClick={() => handleNav(item.path)}
+        className={`w-full flex items-center gap-2.5 px-2.5 py-[7px] rounded-lg text-left text-[13px] leading-tight font-medium whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+          active ? 'text-blue-600 bg-blue-50 font-semibold' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+        }`}
+      >
+        {Icon && <Icon className="h-4 w-4 shrink-0 text-blue-600" />}
+        <span>{item.label}</span>
+      </button>
+    );
+  };
+
+  // Wide three-column panel so every PDF tool is visible at once,
+  // with no scrolling and nothing running off the screen.
+  const megaMenu = () => {
+    const groupActive = pdfItems.some(item => item.path === currentPath);
+    const open = openMenu === 'pdf';
+    return (
+      <div
+        className="relative"
+        onMouseEnter={() => setOpenMenu('pdf')}
+        onMouseLeave={() => setOpenMenu(current => (current === 'pdf' ? null : current))}
+      >
+        <button
+          type="button"
+          aria-haspopup="true"
+          aria-expanded={open}
+          onClick={() => setOpenMenu('pdf')}
+          className={linkClass(groupActive)}
+        >
+          PDF Tools
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+        {open && (
+          <div
+            className="absolute left-0 top-full z-50 w-[44rem] max-w-[calc(100vw-2rem)] pt-1"
+            role="menu"
+            aria-label="PDF Tools"
+          >
+            <div className="grid grid-cols-3 gap-x-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-900/5">
+              {pdfGroups.map(group => (
+                <div key={group.heading} className="min-w-0">
+                  <div className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {group.heading}
+                  </div>
+                  {group.items.map(menuItem)}
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -192,8 +272,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </button>
 
         {/* Desktop Navigation: grouped dropdowns, one clean row */}
-        <nav ref={navRef} className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-          {dropdown('pdf', 'PDF Tools', pdfItems)}
+        <nav ref={navRef} className="hidden xl:flex items-center gap-1" aria-label="Main Navigation">
+          {megaMenu()}
           {linkItems.slice(0, 3).map(item => (
             <button
               key={item.path}
@@ -218,7 +298,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </nav>
 
         {/* Public action controls */}
-        <div className="hidden lg:flex shrink-0 items-center gap-3">
+        <div className="hidden xl:flex shrink-0 items-center gap-3">
           <button
             type="button"
             onClick={() => handleNav('/')}
@@ -230,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -245,8 +325,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
 
       {/* Mobile menu: grouped sections, scrollable */}
       {mobileMenuOpen && (
-        <div className="lg:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-2 pb-6 shadow-lg">
-          {mobileSection('PDF Tools', pdfItems)}
+        <div className="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-2 pb-6 shadow-lg">
+          {pdfGroups.map(group => mobileSection(`PDF Tools — ${group.heading}`, group.items))}
           {mobileSection('More Tools', linkItems.slice(0, 3))}
           {mobileSection('Card Maker', cardItems)}
           {mobileSection('Explore', linkItems.slice(3))}
