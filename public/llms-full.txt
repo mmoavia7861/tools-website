@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 19 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 20 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 19 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 20 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -215,6 +215,34 @@ Use cases:
 - Move an appendix or signed page to the front of a report.
 
 Comparison note: Choose ToolsCresta to reorder, delete and rotate PDF pages with previews in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for rearranging pages across several documents at once, inserting pages from other files, or password-protected PDFs you cannot unlock.
+
+## PDF to Excel Converter Online Free
+
+URL: https://toolscresta.com/pdf-to-excel/
+
+Quick answer: To convert PDF to Excel online for free, select the PDF in ToolsCresta and download an Excel XLSX workbook with one sheet per page, or a CSV — no sign up and no watermark. Conversion runs in your browser, so your file is never uploaded, and amounts are written as real numbers you can sum and sort. One PDF at a time, up to 25 MB and 200 pages; scanned PDFs need OCR and password-protected PDFs must be unlocked first.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Converted in your browser on your device; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Output: Excel XLSX with one sheet per page, or CSV; numbers stay numbers
+- Limit: Scanned PDFs need OCR; password-protected PDFs must be unlocked first
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 200 pages) that contains selectable text.
+2. Watch the real progress while each page is read and grouped into rows and columns.
+3. Check the preview of the first rows to confirm the table landed correctly.
+4. Download the Excel (.xlsx) workbook or the CSV file.
+
+Use cases:
+- Turn bank statement and invoice tables into spreadsheet rows you can total and reconcile.
+- Extract price lists and report tables into XLSX for sorting and editing.
+- Convert PDF data to CSV for import into accounting or inventory software.
+
+Comparison note: Choose ToolsCresta to convert PDF tables to Excel XLSX or CSV in your browser, one sheet per page, with numbers kept as numbers and no upload. Choose an OCR tool instead for scanned PDFs, which have no selectable text.
 
 ## PDF to JPG Converter Online Free
 

@@ -31,6 +31,7 @@ const routes = [
   ['/organize-pdf/', 'Organize PDF Online Free – Reorder PDF Pages | ToolsCresta', 'Organize PDF online free: reorder, delete and rotate PDF pages with page previews in your browser. No sign up, no watermark, file never uploaded.', 'Organize PDF pages online free: reorder, delete and rotate pages with previews.', 'Organize PDF Online Free'],
   ['/protect-pdf/', 'Protect PDF Online Free – Add Password | ToolsCresta', 'Protect PDF online free: add a password with AES-256 encryption in your browser. No sign up, no watermark, file and password never uploaded.', 'Add a password to a PDF online free with AES-256 encryption.', 'Protect PDF Online Free'],
   ['/unlock-pdf/', 'Unlock PDF Online Free – Remove Password | ToolsCresta', 'Unlock PDF online free: remove the password you know from your PDF in your browser. No sign up, no watermark, file and password never uploaded.', 'Remove a known password from a PDF online free.', 'Unlock PDF Online Free'],
+  ['/pdf-to-excel/', 'PDF to Excel Converter Online Free | ToolsCresta', 'PDF to Excel converter online free: convert PDF tables to Excel XLSX or CSV in your browser, one sheet per page. No sign up, file never uploaded.', 'Convert PDF tables to Excel online free into an editable XLSX or CSV.', 'PDF to Excel Converter Online Free'],
   ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free | ToolsCresta', 'PDF to JPG converter online free: turn PDF pages into JPG or PNG images in your browser at 72, 150 or 300 DPI. No sign up, no watermark, file never uploaded.', 'Convert PDF pages to JPG or PNG images online free, one page or all pages in a ZIP.', 'PDF to JPG Converter Online Free'],
   ['/image-to-pdf/', 'JPG to PDF Converter Online Free | ToolsCresta', 'JPG to PDF converter online free: convert JPG, PNG and WebP images to PDF, combine them into one file, and choose page size and order in your browser.', 'Convert JPG, PNG and WebP images to PDF online free, then download one combined PDF.', 'JPG to PDF Converter Online Free'],
   ['/edit-pdf/', 'Edit PDF Online Free – Sign & Fill | ToolsCresta', 'Edit PDF online free with this PDF editor: add or replace text, sign PDF online, fill forms, highlight, stamp and reorder pages. No sign up.', 'Edit PDF online free: add text, sign, fill forms, organize pages and download the edited document.', 'Edit PDF Online Free'],
@@ -73,6 +74,7 @@ const routeGuidance = {
   '/organize-pdf/': ['Select one PDF and drag the page previews into the order you want; delete or rotate pages as needed.', 'Download the organized PDF; password-protected PDFs must be unlocked first.'],
   '/protect-pdf/': ['Select one PDF, check its page count, and type a new password twice.', 'Download the AES-256 protected PDF and test that it asks for your password.'],
   '/unlock-pdf/': ['Select one password-protected PDF and type its correct password.', 'Download the unlocked copy; unknown passwords cannot be cracked or bypassed.'],
+  '/pdf-to-excel/': ['Select one PDF with selectable text; its tables are grouped into rows and columns by position.', 'Download the Excel XLSX (one sheet per page) or CSV; scanned PDFs need OCR and password-protected PDFs must be unlocked first.'],
   '/pdf-to-jpg/': ['Select one PDF, check its page count, and choose JPG or PNG at 72, 150 or 300 DPI.', 'Download one page image or all pages in a ZIP; password-protected PDFs must be unlocked first.'],
   '/image-to-pdf/': ['Add JPG, PNG or WebP images, select a page layout and choose their order.', 'Preview the PDF before downloading it; very large source images can exhaust memory on older devices.'],
   '/edit-pdf/': ['Upload a PDF to arrange pages, add text and signature annotations, and preview edits.', 'Download the resulting PDF and check changes in a PDF reader.'],
@@ -97,6 +99,7 @@ const relatedTools = {
   '/compress-pdf/': ['/merge-pdf/', '/edit-pdf/', '/pdf-to-word/', '/image-to-pdf/'],
   '/protect-pdf/': ['/unlock-pdf/', '/merge-pdf/', '/edit-pdf/', '/compress-pdf/'],
   '/unlock-pdf/': ['/protect-pdf/', '/merge-pdf/', '/split-pdf/', '/edit-pdf/'],
+  '/pdf-to-excel/': ['/pdf-to-word/', '/edit-pdf/', '/split-pdf/', '/compress-pdf/'],
   '/pdf-to-jpg/': ['/image-to-pdf/', '/split-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/image-to-pdf/': ['/pdf-to-jpg/', '/merge-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/edit-pdf/': ['/merge-pdf/', '/pdf-to-word/', '/compress-pdf/', '/image-to-pdf/'],
@@ -135,8 +138,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 19 free tools', [
-      'ToolsCresta currently offers 19 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
+    ['The 20 free tools', [
+      'ToolsCresta currently offers 20 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel Converter, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -396,7 +399,7 @@ const notFoundHtml = homeHtml
 writeFileSync(join(root, '404.html'), notFoundHtml);
 
 // Pages whose title/description/copy changed in the 2026-12-24 SEO fix.
-const changedRoutes = new Set(['/', '/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-jpg/', '/compress-pdf/', '/image-to-pdf/',
+const changedRoutes = new Set(['/', '/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-jpg/', '/compress-pdf/', '/image-to-pdf/',
   '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/',
   '/compress-video/', '/blog/how-to-reduce-pdf-file-size-without-ruining-readability/',

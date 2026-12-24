@@ -226,6 +226,14 @@ export const routeFaqs = {
       a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
     }
   ],
+  '/pdf-to-excel/': [
+    {q:'How do I convert a PDF to Excel?',a:'Select your PDF, wait for the conversion, check the preview rows, then download the Excel (.xlsx) workbook — one sheet per page — or the CSV version.'},
+    {q:'Will numbers stay as numbers in Excel?',a:'Yes. Amounts with commas, decimals, percentages and bracketed negatives are written as real numeric cells, so you can sum, sort and filter them right away.'},
+    {q:'Is the PDF to Excel converter free?',a:'Yes. Converting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Conversion runs in your browser on your own device, so your file never leaves it. That makes it safe for bank statements and invoices.'},
+    {q:'Can I convert a scanned PDF to Excel?',a:'Not directly. Scanned PDFs are images with no selectable text and need OCR first. The tool reports this plainly instead of returning an empty spreadsheet.'},
+    {q:'Can I convert a password-protected PDF?',a:'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason.'}
+  ],
   '/protect-pdf/': [
     {q:'How do I add a password to a PDF?',a:'Select your PDF, type a new password twice, click protect, and download the protected file. It will ask for that password every time it is opened.'},
     {q:'How strong is the encryption?',a:'The protected PDF uses AES-256 encryption (ISO 32000-2 revision 6), the current standard for PDF passwords. A long, unique password is still important.'},
@@ -576,6 +584,7 @@ const safetyFaqs = {
   '/merge-pdf/': 'Yes. Your PDFs are merged in your browser on your own device and are not uploaded. Up to 20 files, 25 MB each and 100 MB in total.',
   '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
+  '/pdf-to-excel/': 'Yes. Your PDF is converted to Excel in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages; scanned PDFs need OCR.',
   '/organize-pdf/': 'Yes. Your PDF is organized in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/protect-pdf/': 'Yes. Your PDF is encrypted in your browser on your own device; the file and password are not uploaded. One PDF up to 25 MB and 500 pages.',

@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -94,6 +94,9 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (pdf && includesAny(s, ['protect', 'add password', 'password lagao', 'password set', 'encrypt', 'lock pdf'])) {
     return { reply: 'Protect PDF: PDF select karein, password likhein aur AES-256 encryption ke saath protected PDF download karein. Password yaad rakhein — bhool gaye to file nahi khulegi. Sab browser mein hota hai.', toolPath: '/protect-pdf', actionLabel: 'Protect PDF kholein' };
+  }
+  if (pdf && includesAny(s, ['excel', 'xlsx', 'spreadsheet', 'csv', 'table to excel'])) {
+    return { reply: 'PDF to Excel: PDF select karein, table rows/columns mein badal kar Excel (.xlsx) ya CSV download karein, har page ki alag sheet. Sab browser mein hota hai, file upload nahi hoti. Scanned PDF ke liye OCR chahiye hoga.', toolPath: '/pdf-to-excel', actionLabel: 'PDF to Excel kholein' };
   }
   if (pdf && includesAny(s, ['organize', 'reorder', 'page order', 'pages ki tarteeb', 'tarteeb badal', 'delete page', 'page delete', 'pages delete', 'remove page'])) {
     return { reply: 'Organize PDF: PDF select karein, har page ki preview dekhein, pages drag karke tarteeb badlein, extra pages delete karein, sideways page rotate karein aur organized PDF download karein. Sab browser mein hota hai, file upload nahi hoti. Password wali PDF pehle unlock karni hogi.', toolPath: '/organize-pdf', actionLabel: 'Organize PDF kholein' };

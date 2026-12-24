@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid,
+  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -36,6 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
     { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },
     { label: 'Image to PDF', path: '/image-to-pdf', icon: ImagePlus },
+    { label: 'PDF to Excel', path: '/pdf-to-excel', icon: Table2 },
     { label: 'PDF to JPG', path: '/pdf-to-jpg', icon: FileImage },
     { label: 'Protect PDF', path: '/protect-pdf', icon: Lock },
     { label: 'Unlock PDF', path: '/unlock-pdf', icon: LockOpen },

@@ -23,6 +23,7 @@ const MergePdfView = React.lazy(() => import('./views/MergePdfView').then(module
 const SplitPdfView = React.lazy(() => import('./views/SplitPdfView').then(module => ({ default: module.SplitPdfView })));
 const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(module => ({ default: module.RotatePdfView })));
 const OrganizePdfView = React.lazy(() => import('./views/OrganizePdfView').then(module => ({ default: module.OrganizePdfView })));
+const PdfToExcelView = React.lazy(() => import('./views/PdfToExcelView').then(module => ({ default: module.PdfToExcelView })));
 const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
 const ProtectUnlockPdfView = React.lazy(() => import('./views/ProtectUnlockPdfView').then(module => ({ default: module.ProtectUnlockPdfView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
@@ -131,6 +132,10 @@ export default function App() {
 
     if (path === '/organize-pdf') {
       return <OrganizePdfView />;
+    }
+
+    if (path === '/pdf-to-excel') {
+      return <PdfToExcelView />;
     }
 
     if (path === '/pdf-to-jpg') {
