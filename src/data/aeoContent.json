@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "22 tools: PDF, QR code, image, video and card makers"
+        "23 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 22 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 23 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -775,5 +775,39 @@
       ]
     ],
     "quickAnswer": "To sign a PDF online for free, select your PDF in ToolsCresta, draw your signature, type it, or upload a signature image, drag it to the right spot on the page preview, and download the signed PDF — with no sign up and no watermark. Signing runs in your browser, so your document and signature are never uploaded. One PDF at a time, up to 25 MB and 200 pages. This adds a visible signature image, not a certified digital signature."
+  },
+  "/ocr-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "OCR runs in your browser on your device; the document is not uploaded. First use downloads the OCR engine (about 6 MB) from this site, then it is cached"
+      ],
+      [
+        "Input",
+        "One scanned PDF up to 25 MB and 20 pages; English, Urdu, or both"
+      ],
+      [
+        "Output",
+        "Searchable PDF (original pages plus invisible text layer) and plain text (.txt)"
+      ],
+      [
+        "Limit",
+        "Accuracy depends on scan quality; handwriting is not recognised; password-protected PDFs must be unlocked first"
+      ]
+    ],
+    "quickAnswer": "To OCR a PDF online for free, select your scanned PDF in ToolsCresta, choose English, Urdu, or both, and press Run OCR — then download a searchable PDF and the plain text, with no sign up and no watermark. OCR runs in your browser, so your document is never uploaded; the first use downloads the OCR engine (about 6 MB), then it is cached. One PDF at a time, up to 25 MB and 20 pages. Accuracy depends on scan quality, and handwriting is not recognised."
   }
 }

@@ -14,6 +14,7 @@
 - [Rotate PDF online free](https://toolscresta.com/rotate-pdf/) — turn sideways or upside-down PDF pages the right way up
 - [Organize PDF online free](https://toolscresta.com/organize-pdf/) — reorder, delete and rotate PDF pages with previews
 - [PDF to Excel converter online free](https://toolscresta.com/pdf-to-excel/) — convert PDF tables to XLSX or CSV, one sheet per page
+- [OCR PDF online free](https://toolscresta.com/ocr-pdf/) — scanned PDF to searchable PDF and text, English and Urdu
 - [Sign PDF online free](https://toolscresta.com/sign-pdf/) — draw, type or upload a signature and place it on a PDF page
 - [Excel to PDF converter online free](https://toolscresta.com/excel-to-pdf/) — convert XLSX or CSV spreadsheets to a clean PDF table
 - [PDF to JPG converter online free](https://toolscresta.com/pdf-to-jpg/) — turn PDF pages into JPG or PNG images

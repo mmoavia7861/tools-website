@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -77,11 +77,14 @@ export function suggestTool(input: string): AssistantAdvice {
     return card('visiting', 'Professional visiting card ke liye name, job title, business, phone, email aur website likhein. Navy-blue/white minimalist style readable hoti hai. Prompt ready karke editable card maker khol sakte hain.', 'Visiting card banayein');
   }
   const pdf = includesAny(s, ['pdf', 'document', 'file', 'scan', 'signature', 'sign ', 'dastkhat', 'docx', 'word']);
+  if (includesAny(s, ['ocr', 'scanned pdf', 'scan pdf', 'scanned document', 'pdf to text', 'text nikaal', 'text nikal', 'searchable pdf', 'searchable banana'])) {
+    return { reply: 'OCR PDF: scanned PDF select karein, language choose karein (English, Urdu ya dono) aur Run OCR dabayein. Searchable PDF aur text file dono download hongay. Sab browser mein hota hai, file upload nahi hoti. Saaf, seedha scan sab se achha parha jata hai; handwriting nahi parhi jati. Ek PDF, 25 MB aur 20 pages tak.', toolPath: '/ocr-pdf', actionLabel: 'OCR PDF kholein' };
+  }
   if (pdf && includesAny(s, ['word to pdf', 'word ko pdf', 'word se pdf', 'docx to pdf', 'docx ko pdf'])) {
     return { reply: 'Word to PDF: DOCX upload karein aur browser mein PDF download karein — headings, colour, tables, images, lists, header/footer aur Urdu text preserve hota hai. Exact Word fonts aur floating shapes farq ho sakte hain, PDF check kar lein.', toolPath: '/word-to-pdf', actionLabel: 'Word to PDF kholein' };
   }
   if (pdf && includesAny(s, ['pdf to word', 'pdf ko word', 'pdf se word', 'pdf into word', 'pdf to docx', 'pdf edit in word', 'word mein'])) {
-    return { reply: 'PDF to Word: Text-based PDF upload karein aur editable DOCX download karein. Scanned/photo PDFs mein OCR support nahi hai; tables aur complex layouts badal sakte hain. Adobe cloud mode alag se activate karna hota hai.', toolPath: '/pdf-to-word', actionLabel: 'PDF to Word kholein' };
+    return { reply: 'PDF to Word: Text-based PDF upload karein aur editable DOCX download karein. Scanned/photo PDF ho to pehle OCR PDF tool se searchable banayein; tables aur complex layouts badal sakte hain. Adobe cloud mode alag se activate karna hota hai.', toolPath: '/pdf-to-word', actionLabel: 'PDF to Word kholein' };
   }
   if (pdf && includesAny(s, ['merge', 'combine', 'join pdf', 'pdf jod', 'pdf jorna', 'aik pdf', 'ek pdf banana', 'one pdf'])) {
     return { reply: 'Merge PDF: do ya zyada PDF files select karein, order drag karke set karein, aur ek combined PDF download karein. Sab browser mein hota hai, files upload nahi hotin. Password wali PDF pehle unlock karni hogi.', toolPath: '/merge-pdf', actionLabel: 'Merge PDF kholein' };
@@ -102,7 +105,7 @@ export function suggestTool(input: string): AssistantAdvice {
     return { reply: 'Excel to PDF: apni .xlsx ya .csv file select karein, har sheet saaf PDF table ban jayegi, wide table khud landscape ho jayegi. Sab browser mein hota hai, file upload nahi hoti. Formula ka last calculated value aayega, chart nahi bane ga.', toolPath: '/excel-to-pdf', actionLabel: 'Excel to PDF kholein' };
   }
   if (pdf && includesAny(s, ['excel', 'xlsx', 'spreadsheet', 'csv', 'table to excel'])) {
-    return { reply: 'PDF to Excel: PDF select karein, table rows/columns mein badal kar Excel (.xlsx) ya CSV download karein, har page ki alag sheet. Sab browser mein hota hai, file upload nahi hoti. Scanned PDF ke liye OCR chahiye hoga.', toolPath: '/pdf-to-excel', actionLabel: 'PDF to Excel kholein' };
+    return { reply: 'PDF to Excel: PDF select karein, table rows/columns mein badal kar Excel (.xlsx) ya CSV download karein, har page ki alag sheet. Sab browser mein hota hai, file upload nahi hoti. Scanned PDF ho to pehle OCR PDF tool istemal karein.', toolPath: '/pdf-to-excel', actionLabel: 'PDF to Excel kholein' };
   }
   if (pdf && includesAny(s, ['organize', 'reorder', 'page order', 'pages ki tarteeb', 'tarteeb badal', 'delete page', 'page delete', 'pages delete', 'remove page'])) {
     return { reply: 'Organize PDF: PDF select karein, har page ki preview dekhein, pages drag karke tarteeb badlein, extra pages delete karein, sideways page rotate karein aur organized PDF download karein. Sab browser mein hota hai, file upload nahi hoti. Password wali PDF pehle unlock karni hogi.', toolPath: '/organize-pdf', actionLabel: 'Organize PDF kholein' };

@@ -250,6 +250,14 @@ export const routeFaqs = {
     {q:'Is this a certified digital signature?',a:'No. This adds a visible signature image, like signing a printed page and scanning it. It is not a certificate-based digital signature; for contracts that legally require one, use a certified signing service.'},
     {q:'Can I sign a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then sign the unlocked copy.'}
   ],
+  '/ocr-pdf/': [
+    {q:'How do I OCR a scanned PDF?',a:'Select your scanned PDF, choose English, Urdu, or both, and click Run OCR. Each page is read on your device, then you can download a searchable PDF and a plain text file.'},
+    {q:'What is a searchable PDF?',a:'It looks exactly like your scan, but an invisible text layer sits over each page, so you can search for words and select or copy text in any PDF reader.'},
+    {q:'Does OCR work for Urdu?',a:'Yes. Choose Urdu, or English + Urdu for mixed documents. Urdu words are included in the text download; the PDF text layer covers Latin/English words.'},
+    {q:'Is the OCR PDF tool free?',a:'Yes. OCR is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 20 pages. The first use downloads the OCR engine (about 6 MB), then it is cached.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. OCR runs in your browser on your own device, so your document never leaves it.'},
+    {q:'How accurate is the OCR?',a:'It depends on the scan. Clear, straight, high-contrast printed pages read well; blurry, tilted or handwritten pages will contain mistakes. Always check the recognised text before relying on it.'}
+  ],
   '/protect-pdf/': [
     {q:'How do I add a password to a PDF?',a:'Select your PDF, type a new password twice, click protect, and download the protected file. It will ask for that password every time it is opened.'},
     {q:'How strong is the encryption?',a:'The protected PDF uses AES-256 encryption (ISO 32000-2 revision 6), the current standard for PDF passwords. A long, unique password is still important.'},
@@ -602,6 +610,7 @@ const safetyFaqs = {
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/pdf-to-excel/': 'Yes. Your PDF is converted to Excel in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages; scanned PDFs need OCR.',
   '/excel-to-pdf/': 'Yes. Your spreadsheet is converted to PDF in your browser on your own device and is not uploaded. One .xlsx or .csv file up to 25 MB.',
+  '/ocr-pdf/': 'Yes. Your PDF is OCR\'d in your browser on your own device and is not uploaded; the first use downloads the OCR engine (about 6 MB) from this site. One PDF up to 25 MB and 20 pages, English and Urdu. Accuracy depends on scan quality and handwriting is not recognised.',
   '/sign-pdf/': 'Yes. Your PDF is signed in your browser on your own device; the document and signature are not uploaded. One PDF up to 25 MB and 200 pages. It is a visible signature, not a certified digital signature.',
   '/organize-pdf/': 'Yes. Your PDF is organized in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
