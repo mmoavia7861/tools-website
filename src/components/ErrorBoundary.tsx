@@ -1,0 +1,38 @@
+import { Component, type ReactNode } from 'react';
+
+/** Never leave the user on a blank page: show a recoverable message instead. */
+export default class ErrorBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error('ToolsCresta render error', error);
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <main style={{ maxWidth: 560, margin: '12vh auto', padding: 24, fontFamily: 'system-ui, sans-serif', textAlign: 'center' }}>
+        <h1 style={{ fontSize: 26, marginBottom: 12 }}>Something went wrong</h1>
+        <p style={{ color: '#475569', lineHeight: 1.6 }}>
+          This page hit an error. Your files were not uploaded anywhere. Reload the page to
+          continue — if it keeps happening, email support@toolscresta.com with the tool name
+          and your browser.
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          style={{ marginTop: 18, padding: '12px 22px', borderRadius: 10, border: 0, background: '#1d4ed8', color: '#fff', fontWeight: 600, cursor: 'pointer' }}
+        >
+          Reload page
+        </button>
+      </main>
+    );
+  }
+}

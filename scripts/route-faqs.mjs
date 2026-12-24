@@ -231,7 +231,7 @@ export const routeFaqs = {
     {q:'Will numbers stay as numbers in Excel?',a:'Yes. Amounts with commas, decimals, percentages and bracketed negatives are written as real numeric cells, so you can sum, sort and filter them right away.'},
     {q:'Is the PDF to Excel converter free?',a:'Yes. Converting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Conversion runs in your browser on your own device, so your file never leaves it. That makes it safe for bank statements and invoices.'},
-    {q:'Can I convert a scanned PDF to Excel?',a:'Not directly. Scanned PDFs are images with no selectable text and need OCR first. The tool reports this plainly instead of returning an empty spreadsheet.'},
+    {q:'Can I convert a scanned PDF to Excel?',a:'Not directly. Scanned PDFs are images with no selectable text and need OCR first with the OCR PDF tool. The tool reports this plainly instead of returning an empty spreadsheet.'},
     {q:'Can I convert a password-protected PDF?',a:'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason.'}
   ],
   '/excel-to-pdf/': [
@@ -286,9 +286,9 @@ export const routeFaqs = {
   ],
   '/html-to-pdf/': [
     {q:'How do I use HTML to PDF?',a:'Paste HTML code or plain text; headings, paragraphs and lists are kept. Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.'},
-    {q:'Is HTML to PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
-    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
-    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+    {q:'Is HTML to PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. Paste up to 500,000 characters of HTML or text.'},
+    {q:'Is my text uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your pasted text never leaves it.'},
+    {q:'Does it keep Urdu or Arabic text?',a:'Yes. Urdu and Arabic lines are rendered as crisp images inside the PDF so the script shows correctly; English text stays selectable.'}
   ],
   '/repair-pdf/': [
     {q:'How do I use Repair PDF?',a:'Select the damaged PDF; readable pages are copied into a clean new document. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'},
@@ -298,7 +298,7 @@ export const routeFaqs = {
   ],
   '/compare-pdf/': [
     {q:'How do I use Compare PDF?',a:'Select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first.'},
-    {q:'Is Compare PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is Compare PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. Two PDFs, each up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
@@ -601,7 +601,7 @@ export const routeFaqs = {
     },
     {
       q: 'Can I convert PDF to DOCX without sign up?',
-      a: 'Yes. The free browser conversion needs no account: choose a text-based PDF and download the editable DOCX. Scanned PDFs need OCR and are not supported.'
+      a: 'Yes. The free browser conversion needs no account: choose a text-based PDF and download the editable DOCX. Scanned PDFs need OCR first — use the free OCR PDF tool on this site, then convert the searchable PDF.'
     }
   ],
   '/word-to-pdf/': [

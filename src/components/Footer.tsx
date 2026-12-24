@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
             <button
               type="button"
               onClick={() => {
-                localStorage.removeItem('toolscresta_privacy_consent');
+                try { localStorage.removeItem('toolscresta_privacy_consent'); } catch { /* storage blocked */ }
                 const tag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
                 if (typeof tag === 'function') {
                   tag('consent', 'update', { analytics_storage: 'denied' });

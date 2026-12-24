@@ -303,7 +303,7 @@ export const routeCopy = {
     ]
   },
   '/html-to-pdf/': {
-    intro: 'Use this tool to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Use this tool to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. There is no sign up and no watermark on downloads, and your pasted text is never uploaded to a server. Paste up to 500,000 characters; Urdu and Arabic text is rendered so the script shows correctly.',
     steps: [
       'Paste HTML code or plain text; headings, paragraphs and lists are kept.',
       'Wait for the real progress to finish in your browser.',
@@ -339,7 +339,7 @@ export const routeCopy = {
     ]
   },
   '/compare-pdf/': {
-    intro: 'Use this tool to compare two PDFs in your browser and see changed pages and added or removed words, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Use this tool to compare two PDFs in your browser and see changed pages and added or removed words, no upload. There is no sign up and no watermark on downloads, and your files are never uploaded to a server. Two PDFs, each up to 25 MB and 200 pages.',
     steps: [
       'Select the original PDF and the new version, then click Compare.',
       'Wait for the real progress to finish in your browser.',
@@ -394,7 +394,7 @@ export const routeCopy = {
     ]
   },
   '/ocr-pdf/': {
-    intro: 'Use this tool to OCR a PDF online free and turn a scanned PDF into text, right in your browser. Select one scanned PDF, choose English, Urdu, or both, and press Run OCR. You get a searchable PDF — your original scanned pages with an invisible text layer, so words can be searched, selected and copied — plus a plain text file of everything recognised. There is no sign up and no watermark, and your document is never uploaded to a server. One PDF at a time, up to 25 MB and 20 pages; the first use downloads the OCR engine (about 6 MB), then it is cached.',
+    intro: 'Use this tool to OCR a PDF online free and turn a scanned PDF into text, right in your browser. Select one scanned PDF, choose English, Urdu, or both, and press Run OCR. You get a searchable PDF — your original scanned pages with an invisible English/Latin text layer, so those words can be searched, selected and copied — plus a plain text file (Urdu words are included in the text file) of everything recognised. There is no sign up and no watermark, and your document is never uploaded to a server. One PDF at a time, up to 25 MB and 20 pages; the first use downloads the OCR engine (about 6 MB), then it is cached.',
     steps: [
       'Select or drag in one scanned PDF file (up to 25 MB and 20 pages).',
       'Choose the document language: English, Urdu, or English + Urdu.',

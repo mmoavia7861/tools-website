@@ -36,6 +36,30 @@ async function finish(doc: PDFDocument, fileName: string, producer: string, summ
 }
 const tick = async (i: number) => { if (i % 25 === 24) await new Promise(r => setTimeout(r, 0)); };
 
+/** WinAnsi (pdf-lib standard fonts) cannot encode Urdu/Arabic/emoji. */
+export const needsCanvasText = (text: string) => /[^\x20-\x7E\xA0-\xFF]/.test(text);
+
+/** Render text (any script) to a transparent PNG via canvas, browser only. */
+async function renderTextPng(text: string, fontPx: number, color: string, bold = false): Promise<{ bytes: Uint8Array; width: number; height: number } | null> {
+  if (typeof document === 'undefined') return null;
+  const scale = 3;
+  const measure = document.createElement('canvas').getContext('2d');
+  if (!measure) return null;
+  const font = `${bold ? '700 ' : ''}${fontPx * scale}px system-ui, "Noto Nastaliq Urdu", sans-serif`;
+  measure.font = font;
+  const w = Math.max(1, Math.ceil(measure.measureText(text).width) + 8 * scale);
+  const h = Math.ceil(fontPx * scale * 1.9);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 4 * scale, h / 2);
+  const blob = await new Promise<Blob | null>(r => canvas.toBlob(r, 'image/png'));
+  if (!blob) return null;
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), width: w / scale, height: h / scale };
+}
+
 // ------------------------------------------------------------ Watermark
 export async function watermarkPdf(name: string, bytes: Uint8Array, text: string, opacity: number, angle: number, image?: { bytes: Uint8Array; type: string } | null, onProgress?: Progress): Promise<PdfResult> {
   if (!image && !text.trim()) throw new Error('Type watermark text or choose a watermark image first.');
@@ -52,6 +76,14 @@ export async function watermarkPdf(name: string, bytes: Uint8Array, text: string
     if (embedded) {
       const w = width * 0.5; const h = w * embedded.height / embedded.width;
       page.drawImage(embedded, { x: (width - w) / 2, y: (height - h) / 2, width: w, height: h, opacity, rotate: degrees(angle) });
+    } else if (needsCanvasText(text)) {
+      const size = Math.max(24, Math.min(72, width / Math.max(6, text.length) * 1.6));
+      const rendered = await renderTextPng(text, size, '#8c8c8c', true);
+      if (!rendered) throw new Error('That watermark text could not be rendered in this browser. Try English text or a watermark image.');
+      const img = await doc.embedPng(rendered.bytes);
+      const w = Math.min(rendered.width, width * 0.85);
+      const h = w * rendered.height / rendered.width;
+      page.drawImage(img, { x: (width - w) / 2, y: (height - h) / 2, width: w, height: h, opacity, rotate: degrees(angle) });
     } else {
       const size = Math.max(24, Math.min(72, width / Math.max(6, text.length) * 1.6));
       const tw = font.widthOfTextAtSize(text, size);
@@ -70,11 +102,20 @@ export async function addPageNumbers(name: string, bytes: Uint8Array, position: 
   const pages = doc.getPages();
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i]; const { width, height } = page.getSize();
-    const label = format.replace('{n}', String(startAt + i)).replace('{total}', String(startAt + pages.length - 1));
-    const size = 11; const tw = font.widthOfTextAtSize(label, size);
-    const x = position.endsWith('center') ? (width - tw) / 2 : position.endsWith('right') ? width - tw - 36 : 36;
+    const label = format.replaceAll('{n}', String(startAt + i)).replaceAll('{total}', String(pages.length));
+    const size = 11;
     const y = position.startsWith('top') ? height - 30 : 24;
-    page.drawText(label, { x, y, size, font, color: rgb(0.25, 0.25, 0.25) });
+    if (needsCanvasText(label)) {
+      const rendered = await renderTextPng(label, size, '#404040');
+      if (!rendered) throw new Error('That page-number format could not be rendered in this browser. Try a format like Page {n} of {total}.');
+      const img = await doc.embedPng(rendered.bytes);
+      const x = position.endsWith('center') ? (width - rendered.width) / 2 : position.endsWith('right') ? width - rendered.width - 36 : 36;
+      page.drawImage(img, { x, y: y - rendered.height / 2 + size / 2, width: rendered.width, height: rendered.height });
+    } else {
+      const tw = font.widthOfTextAtSize(label, size);
+      const x = position.endsWith('center') ? (width - tw) / 2 : position.endsWith('right') ? width - tw - 36 : 36;
+      page.drawText(label, { x, y, size, font, color: rgb(0.25, 0.25, 0.25) });
+    }
     onProgress?.(i + 1, pages.length); await tick(i);
   }
   return finish(doc, `${baseName(name)}-numbered.pdf`, 'ToolsCresta Add Page Numbers', `Page numbers added to ${pages.length} pages`);
@@ -109,8 +150,10 @@ export function htmlToLines(html: string): { text: string; heading: boolean }[] 
   return withBreaks.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean)
     .map(l => l.startsWith('## ') ? { text: l.slice(3), heading: true } : { text: l, heading: false });
 }
+export const HTML_MAX_CHARS = 500_000;
 export async function htmlToPdf(html: string, onProgress?: Progress): Promise<PdfResult> {
   if (!html.trim()) throw new Error('Paste some HTML or type text first.');
+  if (html.length > HTML_MAX_CHARS) throw new Error(`That text is too long (${html.length.toLocaleString()} characters). This tool accepts up to ${HTML_MAX_CHARS.toLocaleString()} characters at a time.`);
   const lines = htmlToLines(html);
   if (!lines.length) throw new Error('No readable text was found in that HTML.');
   const doc = await PDFDocument.create();
@@ -126,9 +169,21 @@ export async function htmlToPdf(html: string, onProgress?: Progress): Promise<Pd
   for (let i = 0; i < lines.length; i++) {
     const { text, heading } = lines[i];
     const font = heading ? bold : regular; const size = heading ? 17 : 11.5;
-    for (const part of wrap(text.replace(/[^\x20-\x7E]/g, ''), font, size)) {
+    // Non-Latin lines (Urdu/Arabic/emoji) render via canvas so nothing is
+    // silently dropped; Latin lines stay selectable text.
+    const parts = needsCanvasText(text) ? [text] : wrap(text, font, size);
+    for (const part of parts) {
       if (y < M + size) { page = doc.addPage([W, H]); y = H - M; }
-      if (part.trim()) page.drawText(part, { x: M, y, size, font, color: rgb(0.12, 0.14, 0.18) });
+      if (part.trim() && needsCanvasText(part)) {
+        const rendered = await renderTextPng(part, size, '#1f2430', heading);
+        if (!rendered) throw new Error('That text could not be rendered in this browser. Try removing special characters and converting again.');
+        const img = await doc.embedPng(rendered.bytes);
+        const w = Math.min(rendered.width, W - M * 2);
+        const h = w * rendered.height / rendered.width;
+        page.drawImage(img, { x: W - M - w, y: y - h / 2 + size / 2, width: w, height: h });
+      } else if (part.trim()) {
+        page.drawText(part, { x: M, y, size, font, color: rgb(0.12, 0.14, 0.18) });
+      }
       y -= size * 1.45;
     }
     y -= heading ? 8 : 5;
@@ -139,6 +194,8 @@ export async function htmlToPdf(html: string, onProgress?: Progress): Promise<Pd
 
 // ------------------------------------------------------------ Repair
 export async function repairPdf(name: string, bytes: Uint8Array, onProgress?: Progress): Promise<PdfResult> {
+  if (bytes.length > SEVEN_MAX_BYTES) throw new Error(`${name}: this file is ${(bytes.length / 1024 / 1024).toFixed(1)} MB. Repair supports up to 25 MB at a time.`);
+  if (!new TextDecoder('latin1').decode(bytes.slice(0, 1024)).includes('%PDF-')) throw new Error(`${name}: this is not a PDF file, so there is nothing to repair.`);
   // Rebuild: copy every readable page into a fresh document (new xref).
   let source: PDFDocument;
   try { source = await PDFDocument.load(bytes, { ignoreEncryption: false, throwOnInvalidObject: false }); }
@@ -165,13 +222,18 @@ async function pdfWords(bytes: Uint8Array): Promise<{ pages: number; perPage: st
   const { default: workerUrl } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
   const doc = await pdfjs.getDocument({ data: bytes.slice(), useSystemFonts: true }).promise;
-  const perPage: string[][] = [];
-  for (let i = 1; i <= doc.numPages; i++) {
-    const page = await doc.getPage(i);
-    const tc = await page.getTextContent();
-    perPage.push(tc.items.map((it: unknown) => (it as { str?: string }).str || '').join(' ').split(/\s+/).filter(Boolean));
+  try {
+    if (doc.numPages > SEVEN_MAX_PAGES) throw new Error(`too-many-pages:${doc.numPages}`);
+    const perPage: string[][] = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      const tc = await page.getTextContent();
+      perPage.push(tc.items.map((it: unknown) => (it as { str?: string }).str || '').join(' ').split(/\s+/).filter(Boolean));
+    }
+    return { pages: doc.numPages, perPage };
+  } finally {
+    await doc.loadingTask.destroy().catch(() => undefined);
   }
-  return { pages: doc.numPages, perPage };
 }
 export function diffWords(a: string[], b: string[]): { added: string[]; removed: string[] } {
   const count = (arr: string[]) => { const m = new Map<string, number>(); arr.forEach(w => m.set(w, (m.get(w) || 0) + 1)); return m; };
@@ -185,9 +247,17 @@ export async function comparePdfs(nameA: string, bytesA: Uint8Array, nameB: stri
     const v = validatePdfBytes(b, SEVEN_MAX_BYTES);
     if (!v.valid) throw new Error(`${n}: ${v.error || 'Not a valid PDF file.'}`);
   }
-  let a, b;
-  try { a = await pdfWords(bytesA); onProgress?.(1, 2); b = await pdfWords(bytesB); onProgress?.(2, 2); }
-  catch { throw new Error('One of these PDFs is damaged or password-protected and cannot be compared. Remove the password first.'); }
+  const read = async (n: string, bytes: Uint8Array) => {
+    try { return await pdfWords(bytes); }
+    catch (e) {
+      if (e instanceof Error && e.message.startsWith('too-many-pages:')) {
+        throw new Error(`${n}: this PDF has ${e.message.split(':')[1]} pages. Compare supports up to ${SEVEN_MAX_PAGES} pages per file.`);
+      }
+      throw new Error(`${n}: this PDF is damaged or password-protected and cannot be compared. Remove the password first, or try Repair PDF.`);
+    }
+  };
+  const a = await read(nameA, bytesA); onProgress?.(1, 2);
+  const b = await read(nameB, bytesB); onProgress?.(2, 2);
   const changed: number[] = [];
   const max = Math.max(a.pages, b.pages);
   for (let i = 0; i < max; i++) {
@@ -233,6 +303,7 @@ export async function redactPdf(name: string, bytes: Uint8Array, boxes: RedactBo
     }
     onProgress?.(i + 1, pages.length); await tick(i);
   }
+  await src.loadingTask.destroy().catch(() => undefined);
   return finish(out, `${baseName(name)}-redacted.pdf`, 'ToolsCresta Redact PDF',
     `Redacted ${boxes.length} ${boxes.length === 1 ? 'area' : 'areas'} on ${redactedPages.size} ${redactedPages.size === 1 ? 'page' : 'pages'} — hidden text removed`);
 }
