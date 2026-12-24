@@ -96,6 +96,25 @@ export const routeCopy = {
       'Because pages are copied rather than re-rendered, selectable text, links, images and page sizes are preserved exactly, and different page sizes can sit in the same document. If the combined file is too large to email, run it through the free Compress PDF tool afterwards. Password-protected PDFs must be unlocked first — the tool never asks for your password.'
     ]
   },
+  '/split-pdf/': {
+    intro: 'Use this tool to split PDF online free and extract PDF pages, right in your browser. Select one PDF, then extract pages like 1-3, 5 into a single file, split every page into its own PDF, or cut the document into ranges like 1-3; 4-6 — multiple files download together in one ZIP. There is no sign up and no watermark, and your file is never uploaded to a server. Pages are copied exactly as they are, so text stays selectable and images keep their quality. One PDF at a time, up to 25 MB and 500 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.',
+      'Choose extract pages, every page separate, or split by ranges.',
+      'Type the pages or ranges you want, for example 1-3, 5 or 1-3; 4-6.',
+      'Click split, watch the real progress, and download the PDF or ZIP.'
+    ],
+    uses: [
+      'Extract one chapter, invoice or signed page from a long PDF to email.',
+      'Split a scanned bundle into one PDF per page for filing or upload forms.',
+      'Cut a report into sections so each team gets only its part.'
+    ],
+    detailsHeading: 'Extract PDF pages without uploading the document',
+    details: [
+      'Most split PDF tools upload your document to their server before cutting it. This PDF splitter runs entirely in your browser: the file you select stays on your own device, which matters for contracts, bank statements and ID scans. The real page count is shown before you split, page selections outside the document are rejected with a clear message, and every output file is verified page by page before download.',
+      'Because pages are copied rather than re-rendered, selectable text, links, images and page sizes are preserved exactly. Extract mode makes one PDF from the pages you pick; every-page and ranges modes pack the separate PDFs into a single ZIP so nothing is lost. Password-protected PDFs must be unlocked first — the tool never asks for your password. To put pieces back together, use the free Merge PDF tool.'
+    ]
+  },
   '/image-to-pdf/': {
     intro: 'This JPG to PDF converter online free turns your photos and images into a downloadable PDF, right in your browser. Convert image to PDF from JPG, PNG, WebP or GIF files (GIF uses its first frame): add your images, choose a page layout and their order, then download one PDF. It also works as a photo to PDF tool for pictures taken on your phone — EXIF orientation is applied automatically so phone photos are not sideways. Combine multiple images into one PDF for a photo album or a set of receipts, up to 15 MB per image and 100 pages. Files that cannot be added are named with the reason instead of being silently skipped.',
     steps: [

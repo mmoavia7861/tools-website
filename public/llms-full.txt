@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 13 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 14 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,10 +11,10 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 13 free online tools — PDF editor, merge PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 14 free online tools — PDF editor, merge PDF, split PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
-- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
+- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF: up to 500 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
 
 ## How to cite ToolsCresta
 
@@ -131,6 +131,34 @@ Use cases:
 - Put chapters or report sections together in reading order.
 
 Comparison note: Choose ToolsCresta to combine up to 20 PDFs into one in your browser, in your chosen order, with no upload and no watermark. Choose a desktop PDF suite instead for merging very large files, page-level rearranging across documents, or password-protected PDFs you cannot unlock.
+
+## Split PDF Online Free – Extract PDF Pages
+
+URL: https://toolscresta.com/split-pdf/
+
+Quick answer: To split a PDF online for free, select the PDF in ToolsCresta and choose how to cut it: extract pages like 1-3, 5 into one PDF, split every page into its own PDF, or split by ranges like 1-3; 4-6 — no sign up and no watermark. Splitting runs in your browser, so your file is never uploaded, pages are copied exactly with text still selectable, and multiple output files arrive in one ZIP. One PDF at a time, up to 25 MB and 500 pages; password-protected PDFs must be unlocked first.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Split in your browser on your device; the file is not uploaded
+- Input: One PDF up to 25 MB and 500 pages
+- Output: Extracted-pages PDF, or a ZIP of separate PDFs (every page or by ranges); text stays selectable
+- Limit: Password-protected PDFs must be unlocked first; damaged files are named with the reason
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.
+2. Choose extract pages, every page separate, or split by ranges.
+3. Type the pages or ranges you want, for example 1-3, 5 or 1-3; 4-6.
+4. Click split, watch the real progress, and download the PDF or ZIP.
+
+Use cases:
+- Extract one chapter, invoice or signed page from a long PDF to email.
+- Split a scanned bundle into one PDF per page for filing or upload forms.
+- Cut a report into sections so each team gets only its part.
+
+Comparison note: Choose ToolsCresta to extract pages or split a PDF into separate files in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for splitting very large files, visual page thumbnails, or password-protected PDFs you cannot unlock.
 
 ## Compress PDF Online Free
 

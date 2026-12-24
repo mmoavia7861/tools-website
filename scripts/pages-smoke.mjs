@@ -425,6 +425,34 @@ trailer<</Root 1 0 R>>
   assert.equal(mergedDoc.getPageCount(), 3, 'Merged PDF must contain all 3 pages');
   assert.equal(runtimeErrors.length, 0, 'Merge PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Split PDF: extract pages from a real PDF, then every-page ZIP.
+  const splitResponse = await page.goto(rootUrl + 'split-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(splitResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Split PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'report.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Report', 4) }
+  ]);
+  await page.getByText(/report\.pdf — 4 pages/).waitFor({ timeout: 25000 });
+  await page.getByLabel('Pages to extract').fill('2-3');
+  await page.getByRole('button', { name: 'Extract Selected Pages' }).click();
+  await page.getByText(/Split PDF ready — 1 file, 2 pages/).waitFor({ timeout: 25000 });
+  const extractDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Extracted PDF' }).click();
+  const extractedFile = await extractDownload;
+  const extractedDoc = await SmokePdf.load(readMerged(await extractedFile.path()));
+  assert.equal(extractedDoc.getPageCount(), 2, 'Extracted PDF must contain the 2 chosen pages');
+  await page.getByRole('radio', { name: /Every page separate/ }).click();
+  await page.getByRole('button', { name: /Split Into 4 Separate PDFs/ }).click();
+  await page.getByText(/Split PDF ready — 4 files, 4 pages/).waitFor({ timeout: 25000 });
+  const zipDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download ZIP of Split PDFs' }).click();
+  const zipFile = await zipDownload;
+  assert.equal(zipFile.suggestedFilename(), 'toolscresta-split.zip');
+  const zipBytes = readMerged(await zipFile.path());
+  assert.equal(zipBytes.subarray(0, 2).toString(), 'PK', 'Split download must be a real ZIP');
+  assert.equal(runtimeErrors.length, 0, 'Split PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
