@@ -511,6 +511,34 @@ trailer<</Root 1 0 R>>
     'Only page 1 must be rotated in the organized PDF');
   assert.equal(runtimeErrors.length, 0, 'Organize PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // PDF to Excel: convert a real table PDF and verify XLSX cells.
+  const excelResponse = await page.goto(rootUrl + 'pdf-to-excel/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(excelResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'PDF to Excel Converter Online Free' }).waitFor({ timeout: 25000 });
+  const excelSource = await (async () => {
+    const doc = await SmokePdf.create();
+    const font = await doc.embedFont(SmokeFonts.Helvetica);
+    const pg = doc.addPage([612, 792]);
+    const rows = [['Item', 'Qty', 'Price'], ['Apples', '5', '1250'], ['Pears', '3', '900']];
+    rows.forEach((row, r) => row.forEach((cell, c) =>
+      pg.drawText(cell, { x: 50 + c * 150, y: 700 - r * 24, size: 12, font })));
+    return Buffer.from(await doc.save());
+  })();
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'table.pdf', mimeType: 'application/pdf', buffer: excelSource }
+  ]);
+  await page.getByText(/Excel file ready — 1 sheet, 3 rows/).waitFor({ timeout: 25000 });
+  const excelDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download Excel/ }).click();
+  const excelFile = await excelDownload;
+  assert.equal(excelFile.suggestedFilename(), 'table.xlsx');
+  const excelBytes = readMerged(await excelFile.path());
+  assert.equal(excelBytes.subarray(0, 2).toString(), 'PK', 'PDF to Excel download must be a real XLSX zip');
+  assert.ok(excelBytes.includes(Buffer.from('Apples')), 'XLSX must contain the table text');
+  assert.ok(excelBytes.includes(Buffer.from('<v>1250</v>')), 'XLSX must keep amounts as numeric cells');
+  assert.equal(runtimeErrors.length, 0, 'PDF to Excel JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   // PDF to JPG: convert a real PDF and verify ZIP of images.
   const jpgResponse = await page.goto(rootUrl + 'pdf-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(jpgResponse?.status(), 200);

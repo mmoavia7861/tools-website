@@ -153,6 +153,25 @@ export const routeCopy = {
       'Because pages are copied rather than re-rendered, selectable text, links, images and page sizes are preserved exactly, and rotating a page only changes its orientation. Password-protected PDFs must be unlocked first — the tool never asks for your password. To combine several documents, use the free Merge PDF tool; to cut pages into separate files, use Split PDF.'
     ]
   },
+  '/pdf-to-excel/': {
+    intro: 'Use this tool to convert PDF to Excel online free, right in your browser. Select one PDF and its selectable text is grouped into rows and columns by position, then written as an Excel XLSX workbook with one sheet per page, plus a CSV version. Amounts are kept as real numbers you can sum and sort. There is no sign up and no watermark, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 200 pages) that contains selectable text.',
+      'Watch the real progress while each page is read and grouped into rows and columns.',
+      'Check the preview of the first rows to confirm the table landed correctly.',
+      'Download the Excel (.xlsx) workbook or the CSV file.'
+    ],
+    uses: [
+      'Turn bank statement and invoice tables into spreadsheet rows you can total and reconcile.',
+      'Extract price lists and report tables into XLSX for sorting and editing.',
+      'Convert PDF data to CSV for import into accounting or inventory software.'
+    ],
+    detailsHeading: 'Convert PDF tables to Excel without uploading the document',
+    details: [
+      'Most PDF to Excel tools upload your document to their server before converting it. This converter runs entirely in your browser: the file you select stays on your own device, which matters for bank statements, invoices and salary slips. Each page becomes its own sheet, numbers stay numbers, and a preview shows the first rows before you download.',
+      'Honest limit: the PDF must contain selectable text. Scanned or image-only PDFs need OCR, which this tool does not offer, and it says so plainly instead of returning an empty spreadsheet. Complex layouts with merged cells may need tidying in Excel afterwards. Password-protected PDFs must be unlocked first — the tool never asks for your password.'
+    ]
+  },
   '/protect-pdf/': {
     intro: 'Use this tool to protect PDF online free and add a password to a PDF, right in your browser. Select one PDF, type a password twice, and download the protected file with strong AES-256 encryption. There is no sign up and no watermark, and your file and password are never uploaded to a server. One PDF at a time, up to 25 MB and 500 pages. Keep the password safe: without it, the protected file cannot be opened by anyone.',
     steps: ['Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.','Type a new password of at least 4 characters, then type it again to confirm.','Click protect and watch the real progress.','Download the protected PDF and test that it asks for your password when opened.'],

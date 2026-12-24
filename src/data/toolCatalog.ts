@@ -22,6 +22,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'split-pdf', title: 'Split PDF', description: 'Extract pages or split a PDF into separate files in your browser.', path: '/split-pdf' },
   { id: 'rotate-pdf', title: 'Rotate PDF', description: 'Turn sideways or upside-down PDF pages the right way up in your browser.', path: '/rotate-pdf' },
   { id: 'organize-pdf', title: 'Organize PDF', description: 'Reorder, delete and rotate PDF pages with previews in your browser.', path: '/organize-pdf' },
+  { id: 'pdf-to-excel', title: 'PDF to Excel', description: 'Convert PDF tables to Excel XLSX or CSV in your browser.', path: '/pdf-to-excel' },
   { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG or PNG images in your browser.', path: '/pdf-to-jpg' },
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
   { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
