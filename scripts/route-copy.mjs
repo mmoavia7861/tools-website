@@ -134,6 +134,25 @@ export const routeCopy = {
       'Existing page rotation is respected, so a page that is already sideways turned 90 degrees becomes upright instead of going further around. Because only the rotation changes, selectable text, links, images and page sizes are preserved exactly. Password-protected PDFs must be unlocked first — the tool never asks for your password. To rearrange or cut pages afterwards, use the free Split PDF or Merge PDF tools.'
     ]
   },
+  '/organize-pdf/': {
+    intro: 'Use this tool to organize PDF online free and reorder PDF pages, right in your browser. Select one PDF and every page appears as a preview: drag pages into the right order, delete pages you do not need, and rotate sideways pages 90 degrees at a time. There is no sign up and no watermark, and your file is never uploaded to a server. Pages are copied exactly as they are, so text stays selectable and images keep their quality. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 200 pages) and wait for the page previews.',
+      'Drag pages into the order you want, or use the arrow buttons on each page.',
+      'Delete extra pages and rotate any sideways pages; restore deleted pages if you change your mind.',
+      'Click create, watch the real progress, and download the organized PDF.'
+    ],
+    uses: [
+      'Put scanned pages back into reading order before sharing the document.',
+      'Delete blank pages, cover sheets or pages that should not be sent.',
+      'Move an appendix or signed page to the front of a report.'
+    ],
+    detailsHeading: 'Reorder PDF pages without uploading the document',
+    details: [
+      'Most organize PDF tools upload your document to their server before rearranging it. This PDF organizer runs entirely in your browser: the file you select stays on your own device, which matters for contracts, bank statements and ID scans. Every page is previewed before you change anything, deleted pages can be restored before download, and the final page order is verified before the file is offered.',
+      'Because pages are copied rather than re-rendered, selectable text, links, images and page sizes are preserved exactly, and rotating a page only changes its orientation. Password-protected PDFs must be unlocked first — the tool never asks for your password. To combine several documents, use the free Merge PDF tool; to cut pages into separate files, use Split PDF.'
+    ]
+  },
   '/protect-pdf/': {
     intro: 'Use this tool to protect PDF online free and add a password to a PDF, right in your browser. Select one PDF, type a password twice, and download the protected file with strong AES-256 encryption. There is no sign up and no watermark, and your file and password are never uploaded to a server. One PDF at a time, up to 25 MB and 500 pages. Keep the password safe: without it, the protected file cannot be opened by anyone.',
     steps: ['Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.','Type a new password of at least 4 characters, then type it again to confirm.','Click protect and watch the real progress.','Download the protected PDF and test that it asks for your password when opened.'],

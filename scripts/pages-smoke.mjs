@@ -476,6 +476,41 @@ trailer<</Root 1 0 R>>
     'Only the selected page must be rotated');
   assert.equal(runtimeErrors.length, 0, 'Rotate PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Organize PDF: reorder, delete and rotate pages of a real PDF.
+  // Distinct page widths make the downloaded order verifiable.
+  const organizeResponse = await page.goto(rootUrl + 'organize-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(organizeResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Organize PDF Online Free' }).waitFor({ timeout: 25000 });
+  const organizeSource = await (async () => {
+    const doc = await SmokePdf.create();
+    const font = await doc.embedFont(SmokeFonts.Helvetica);
+    for (let i = 0; i < 4; i++) {
+      doc.addPage([300 + i * 10, 400]).drawText('Organize page ' + (i + 1), { x: 40, y: 350, size: 14, font });
+    }
+    return Buffer.from(await doc.save());
+  })();
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'order.pdf', mimeType: 'application/pdf', buffer: organizeSource }
+  ]);
+  await page.getByText(/order\.pdf — 4 pages/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Move page 3 earlier' }).click();
+  await page.getByRole('button', { name: 'Move page 3 earlier' }).click();
+  await page.getByRole('button', { name: 'Delete page 2' }).click();
+  await page.getByRole('button', { name: 'Rotate page 1 90 degrees' }).click();
+  await page.getByRole('button', { name: /Create Organized PDF \(3 pages\)/ }).click();
+  await page.getByText(/Organized PDF ready — 3 pages, 1 removed/).waitFor({ timeout: 25000 });
+  const organizeDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Organized PDF', exact: true }).click();
+  const organizedFile = await organizeDownload;
+  assert.equal(organizedFile.suggestedFilename(), 'order-organized.pdf');
+  const organizedDoc = await SmokePdf.load(readMerged(await organizedFile.path()));
+  assert.deepEqual(organizedDoc.getPages().map(pg => pg.getSize().width), [320, 300, 330],
+    'Organized PDF must hold pages 3, 1, 4 in that order');
+  assert.deepEqual(organizedDoc.getPages().map(pg => pg.getRotation().angle), [0, 90, 0],
+    'Only page 1 must be rotated in the organized PDF');
+  assert.equal(runtimeErrors.length, 0, 'Organize PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   // PDF to JPG: convert a real PDF and verify ZIP of images.
   const jpgResponse = await page.goto(rootUrl + 'pdf-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(jpgResponse?.status(), 200);
