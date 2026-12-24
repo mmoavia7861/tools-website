@@ -1,1 +1,0 @@
-import{j as e}from"./index-DIuCW6fa.js";var t=e({default:()=>n}),n=`/tools-website/assets/pdf.worker.min-CjEcRF4W.mjs`;export{t as n,n as t};
