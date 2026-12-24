@@ -747,6 +747,72 @@ trailer<</Root 1 0 R>>
   assert.equal(imgBytes[1], 0x50, 'Extracted image must be a real PNG');
   assert.equal(runtimeErrors.length, 0, 'Extract Images JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+
+  // Seven tools: watermark, page numbers, crop, repair (upload -> download).
+  for (const [route, heading, ready] of [
+    ['watermark-pdf/', 'Watermark PDF Online Free', /Watermark added to 2 pages/],
+    ['add-page-numbers/', 'Add Page Numbers to PDF Online Free', /Page numbers added to 2 pages/],
+    ['crop-pdf/', 'Crop PDF Online Free', /Cropped 2 pages/],
+    ['repair-pdf/', 'Repair PDF Online Free', /Repaired — all 2 pages/]
+  ]) {
+    const resp = await page.goto(rootUrl + route, { waitUntil: 'domcontentloaded', timeout: 25000 });
+    assert.equal(resp?.status(), 200, route);
+    await page.waitForSelector('#root header', { timeout: 25000 });
+    await page.getByRole('heading', { name: heading }).waitFor({ timeout: 25000 });
+    await page.locator('input[type="file"][accept*="pdf"]').first().setInputFiles([
+      { name: 'seven.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Seven', 2) }
+    ]);
+    await page.getByText(ready).waitFor({ timeout: 25000 });
+    const dl = page.waitForEvent('download', { timeout: 25000 });
+    await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+    const f = await dl;
+    const d = await SmokePdf.load(readMerged(await f.path()));
+    assert.equal(d.getPageCount(), 2, route + ' output pages');
+    assert.equal(runtimeErrors.length, 0, route + ' errors: ' + JSON.stringify(runtimeErrors));
+  }
+
+  // HTML to PDF: paste HTML, convert, download.
+  await page.goto(rootUrl + 'html-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'HTML to PDF Converter Online Free' }).waitFor({ timeout: 25000 });
+  await page.getByLabel('HTML input').fill('<h1>Smoke Title</h1><p>Hello smoke world</p>');
+  await page.getByRole('button', { name: 'Convert to PDF' }).click();
+  await page.getByText(/PDF created — 1 page/).waitFor({ timeout: 25000 });
+  const htmlDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const htmlDoc = await SmokePdf.load(readMerged(await (await htmlDl).path()));
+  assert.equal(htmlDoc.getPageCount(), 1);
+
+  // Compare PDF: two versions, difference reported.
+  await page.goto(rootUrl + 'compare-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Compare PDF Online Free' }).waitFor({ timeout: 25000 });
+  const fileInputs = page.locator('input[type="file"]');
+  await fileInputs.nth(0).setInputFiles([{ name: 'a.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Alpha', 1) }]);
+  await fileInputs.nth(1).setInputFiles([{ name: 'b.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Beta', 1) }]);
+  await page.getByRole('button', { name: 'Compare PDFs' }).click();
+  await page.getByText(/Differences found on page 1/).waitFor({ timeout: 25000 });
+
+  // Redact PDF: draw a box on the preview, download flattened page.
+  await page.goto(rootUrl + 'redact-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Redact PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'secret.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Secret', 1) }
+  ]);
+  const preview = page.getByAltText('Preview of page 1');
+  await preview.waitFor({ timeout: 25000 });
+  const box = await preview.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.05);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.2, { steps: 5 });
+  await page.mouse.up();
+  await page.getByText(/Boxes: 1/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Redact and Download' }).click();
+  await page.getByText(/Redacted 1 area on 1 page/).waitFor({ timeout: 25000 });
+  const redactDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const redactDoc = await SmokePdf.load(readMerged(await (await redactDl).path()));
+  assert.equal(redactDoc.getPageCount(), 1);
+  assert.equal(runtimeErrors.length, 0, 'Seven tools errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();

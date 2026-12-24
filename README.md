@@ -18,6 +18,13 @@
 - [PDF to PowerPoint converter online free](https://toolscresta.com/pdf-to-powerpoint/) — PDF pages to PowerPoint slides with editable page text
 - [PowerPoint to PDF converter online free](https://toolscresta.com/powerpoint-to-pdf/) — PPTX slides to a PDF with text and pictures
 - [Extract images from PDF online free](https://toolscresta.com/extract-images-from-pdf/) — embedded images out at stored resolution
+- [Watermark PDF online free](https://toolscresta.com/watermark-pdf/) — add a text or image watermark to every pdf page in your browser.
+- [Add Page Numbers online free](https://toolscresta.com/add-page-numbers/) — add page numbers to a pdf with position, format and starting number.
+- [Crop PDF online free](https://toolscresta.com/crop-pdf/) — crop pdf margins from every page in your browser.
+- [HTML to PDF online free](https://toolscresta.com/html-to-pdf/) — convert pasted html or text to a clean a4 pdf in your browser.
+- [Repair PDF online free](https://toolscresta.com/repair-pdf/) — repair a damaged pdf by rebuilding readable pages into a clean file.
+- [Compare PDF online free](https://toolscresta.com/compare-pdf/) — compare two pdfs and see changed pages and added or removed words.
+- [Redact PDF online free](https://toolscresta.com/redact-pdf/) — black out sensitive parts of a pdf and truly remove the hidden text.
 - [Sign PDF online free](https://toolscresta.com/sign-pdf/) — draw, type or upload a signature and place it on a PDF page
 - [Excel to PDF converter online free](https://toolscresta.com/excel-to-pdf/) — convert XLSX or CSV spreadsheets to a clean PDF table
 - [PDF to JPG converter online free](https://toolscresta.com/pdf-to-jpg/) — turn PDF pages into JPG or PNG images

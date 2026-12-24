@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -82,6 +82,28 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (includesAny(s, ['powerpoint to pdf', 'ppt to pdf', 'pptx to pdf', 'slides to pdf'])) {
     return { reply: 'PowerPoint to PDF: .pptx file select karein, har slide ek PDF page ban jayegi text aur pictures ke saath. Animations aur exact design nahi aata, ye saaf reading copy hai. Sab browser mein hota hai. Ek file, 25 MB aur 200 slides tak.', toolPath: '/powerpoint-to-pdf', actionLabel: 'PowerPoint to PDF kholein' };
+  }
+
+  if (includesAny(s, ['watermark'])) {
+    return { reply: 'Watermark PDF: text ya logo image har page par lagayein, transparency aur angle set karke. Sab browser mein hota hai.', toolPath: '/watermark-pdf', actionLabel: 'Watermark PDF kholein' };
+  }
+  if (includesAny(s, ['page number', 'page numbers', 'numbering'])) {
+    return { reply: 'Add Page Numbers: position, format aur starting number chun kar har page par number lagayein. Sab browser mein hota hai.', toolPath: '/add-page-numbers', actionLabel: 'Page Numbers kholein' };
+  }
+  if (includesAny(s, ['crop pdf', 'margin trim', 'margins'])) {
+    return { reply: 'Crop PDF: har side se margin percentage trim karke pages chotay karein. Sab browser mein hota hai.', toolPath: '/crop-pdf', actionLabel: 'Crop PDF kholein' };
+  }
+  if (includesAny(s, ['html to pdf', 'html se pdf'])) {
+    return { reply: 'HTML to PDF: HTML code ya text paste karein, saaf A4 PDF download hogi. Sab browser mein hota hai.', toolPath: '/html-to-pdf', actionLabel: 'HTML to PDF kholein' };
+  }
+  if (includesAny(s, ['repair pdf', 'damaged pdf', 'corrupt pdf', 'pdf kharab', 'pdf nahi khul'])) {
+    return { reply: 'Repair PDF: kharab PDF ke readable pages saaf nayi file mein rebuild ho jayen ge. Sab browser mein hota hai.', toolPath: '/repair-pdf', actionLabel: 'Repair PDF kholein' };
+  }
+  if (includesAny(s, ['compare pdf', 'difference', 'farq'])) {
+    return { reply: 'Compare PDF: do PDFs select karein, changed pages aur added/removed words nazar aayen ge. Sab browser mein hota hai.', toolPath: '/compare-pdf', actionLabel: 'Compare PDF kholein' };
+  }
+  if (includesAny(s, ['redact', 'black out', 'hide text', 'chhupana', 'chupana'])) {
+    return { reply: 'Redact PDF: sensitive hisay par black box banayein, hidden text asal mein remove ho jata hai. Sab browser mein hota hai.', toolPath: '/redact-pdf', actionLabel: 'Redact PDF kholein' };
   }
   if (includesAny(s, ['extract images', 'images nikaal', 'images nikal', 'pdf se tasveer', 'pdf se image', 'images from pdf'])) {
     return { reply: 'Extract Images from PDF: PDF select karein, andar ki saari embedded images asal resolution mein PNG ban kar download hongi, ek ek ya ZIP mein. Sab browser mein hota hai. Ek PDF, 25 MB aur 200 pages tak.', toolPath: '/extract-images-from-pdf', actionLabel: 'Extract Images kholein' };
