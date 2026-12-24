@@ -172,6 +172,25 @@ export const routeCopy = {
       'Honest limit: the PDF must contain selectable text. Scanned or image-only PDFs need OCR, which this tool does not offer, and it says so plainly instead of returning an empty spreadsheet. Complex layouts with merged cells may need tidying in Excel afterwards. Password-protected PDFs must be unlocked first — the tool never asks for your password.'
     ]
   },
+  '/excel-to-pdf/': {
+    intro: 'Use this tool to convert Excel to PDF online free, right in your browser. Select one .xlsx or .csv file and every sheet is fitted to an A4 page as a clean table — wide tables turn landscape automatically — with the header row repeated on each page and page numbers in the footer. There is no sign up and no watermark, and your spreadsheet is never uploaded to a server. One file at a time, up to 25 MB.',
+    steps: [
+      'Select or drag in one Excel .xlsx or .csv file (up to 25 MB).',
+      'Choose Auto, Landscape or Portrait page orientation.',
+      'Check the preview of the first rows to confirm the sheet read correctly.',
+      'Download the PDF table and share it anywhere.'
+    ],
+    uses: [
+      'Send an invoice or price list as a PDF whose layout cannot shift.',
+      'Share marks sheets, attendance and sales reports that cannot be edited by mistake.',
+      'Archive a spreadsheet as a fixed PDF record.'
+    ],
+    detailsHeading: 'Convert Excel to PDF without uploading the spreadsheet',
+    details: [
+      'Most Excel to PDF tools upload your spreadsheet to their server before converting it. This converter runs entirely in your browser: the file you select stays on your own device, which matters for salary sheets, accounts and customer lists. Every sheet is converted, Excel dates come out as real dates, and a preview shows the first rows before you download.',
+      'Honest limits: formulas show their last calculated value, and charts, images and exact Excel styling are not reproduced — the output is a clean table. Old .xls files must be saved as .xlsx in Excel first, and password-protected workbooks must have their password removed.'
+    ]
+  },
   '/protect-pdf/': {
     intro: 'Use this tool to protect PDF online free and add a password to a PDF, right in your browser. Select one PDF, type a password twice, and download the protected file with strong AES-256 encryption. There is no sign up and no watermark, and your file and password are never uploaded to a server. One PDF at a time, up to 25 MB and 500 pages. Keep the password safe: without it, the protected file cannot be opened by anyone.',
     steps: ['Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.','Type a new password of at least 4 characters, then type it again to confirm.','Click protect and watch the real progress.','Download the protected PDF and test that it asks for your password when opened.'],

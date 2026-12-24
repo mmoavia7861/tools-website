@@ -37,6 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },
     { label: 'Image to PDF', path: '/image-to-pdf', icon: ImagePlus },
     { label: 'PDF to Excel', path: '/pdf-to-excel', icon: Table2 },
+    { label: 'Excel to PDF', path: '/excel-to-pdf', icon: Table2 },
     { label: 'PDF to JPG', path: '/pdf-to-jpg', icon: FileImage },
     { label: 'Protect PDF', path: '/protect-pdf', icon: Lock },
     { label: 'Unlock PDF', path: '/unlock-pdf', icon: LockOpen },
