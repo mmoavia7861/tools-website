@@ -30,6 +30,13 @@ const OcrPdfView = React.lazy(() => import('./views/OcrPdfView').then(module => 
 const PdfToPowerpointView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PdfToPowerpointView })));
 const PowerpointToPdfView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PowerpointToPdfView })));
 const ExtractImagesView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.ExtractImagesView })));
+const WatermarkPdfView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.WatermarkPdfView })));
+const AddPageNumbersView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.AddPageNumbersView })));
+const CropPdfView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.CropPdfView })));
+const HtmlToPdfView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.HtmlToPdfView })));
+const RepairPdfView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.RepairPdfView })));
+const ComparePdfView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.ComparePdfView })));
+const RedactPdfView = React.lazy(() => import('./views/SevenToolsViews').then(module => ({ default: module.RedactPdfView })));
 const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
 const ProtectUnlockPdfView = React.lazy(() => import('./views/ProtectUnlockPdfView').then(module => ({ default: module.ProtectUnlockPdfView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
@@ -166,6 +173,34 @@ export default function App() {
 
     if (path === '/extract-images-from-pdf') {
       return <ExtractImagesView />;
+    }
+
+    if (path === '/watermark-pdf') {
+      return <WatermarkPdfView />;
+    }
+
+    if (path === '/add-page-numbers') {
+      return <AddPageNumbersView />;
+    }
+
+    if (path === '/crop-pdf') {
+      return <CropPdfView />;
+    }
+
+    if (path === '/html-to-pdf') {
+      return <HtmlToPdfView />;
+    }
+
+    if (path === '/repair-pdf') {
+      return <RepairPdfView />;
+    }
+
+    if (path === '/compare-pdf') {
+      return <ComparePdfView />;
+    }
+
+    if (path === '/redact-pdf') {
+      return <RedactPdfView />;
     }
 
     if (path === '/pdf-to-jpg') {

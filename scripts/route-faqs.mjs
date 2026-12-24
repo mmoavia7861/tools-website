@@ -266,6 +266,48 @@ export const routeFaqs = {
     {q:'Why were no images found?',a:'The PDF may contain only text and vector drawings, which are not images. If each page is one scanned picture, use PDF to JPG to save whole pages instead.'},
     {q:'Can I extract images from a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then extract from the unlocked copy.'}
   ],
+  '/watermark-pdf/': [
+    {q:'How do I use Watermark PDF?',a:'Type watermark text or choose a logo image, set transparency and angle, then select your PDF. Stamped on every page and downloaded; password-protected PDFs must be unlocked first.'},
+    {q:'Is Watermark PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
+  '/add-page-numbers/': [
+    {q:'How do I use Add Page Numbers?',a:'Choose position, format ({n} and {total}) and starting number, then select your PDF. Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'},
+    {q:'Is Add Page Numbers free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
+  '/crop-pdf/': [
+    {q:'How do I use Crop PDF?',a:'Set margin percentages for each side, then select your PDF. Every page cropped the same way; cropping hides area, use Redact to truly remove content.'},
+    {q:'Is Crop PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
+  '/html-to-pdf/': [
+    {q:'How do I use HTML to PDF?',a:'Paste HTML code or plain text; headings, paragraphs and lists are kept. Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.'},
+    {q:'Is HTML to PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
+  '/repair-pdf/': [
+    {q:'How do I use Repair PDF?',a:'Select the damaged PDF; readable pages are copied into a clean new document. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'},
+    {q:'Is Repair PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
+  '/compare-pdf/': [
+    {q:'How do I use Compare PDF?',a:'Select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first.'},
+    {q:'Is Compare PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
+  '/redact-pdf/': [
+    {q:'How do I use Redact PDF?',a:'Select your PDF and drag black boxes over sensitive parts on each page. Download the redacted PDF; text on redacted pages is no longer selectable.'},
+    {q:'Is Redact PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
+  ],
   '/sign-pdf/': [
     {q:'How do I sign a PDF online?',a:'Select your PDF, draw your signature, type your name, or upload a signature image, drag it to the right spot on the page preview, then click Sign PDF and download the signed file.'},
     {q:'Can I sign a PDF on my phone?',a:'Yes. Draw your signature with your finger on the signature pad, place it on the page preview, and download — everything works in the mobile browser.'},

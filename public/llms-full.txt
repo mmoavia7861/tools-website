@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 26 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 33 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 26 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 33 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -411,6 +411,188 @@ Use cases:
 - Recover a logo or product picture from a PDF brochure.
 
 Comparison note: Choose ToolsCresta to pull embedded images out of a PDF at stored resolution in your browser, as PNG files or one ZIP, with no upload. Choose PDF to JPG instead when you want whole pages as images, for example scanned pages.
+
+## Watermark PDF Online Free – Add Watermark to PDF
+
+URL: https://toolscresta.com/watermark-pdf/
+
+Quick answer: To use Watermark PDF online for free, type watermark text or choose a logo image, set transparency and angle, then select your PDF. Stamped on every page and downloaded; password-protected PDFs must be unlocked first. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: Stamped on every page and downloaded; password-protected PDFs must be unlocked first.
+
+How to use:
+1. Type watermark text or choose a logo image, set transparency and angle, then select your PDF.
+2. Wait for the real progress to finish in your browser.
+3. Stamped on every page and downloaded; password-protected PDFs must be unlocked first.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to add a text or image watermark to every PDF page in your browser, transparency and angle control, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
+
+## Add Page Numbers to PDF Online Free
+
+URL: https://toolscresta.com/add-page-numbers/
+
+Quick answer: To use Add Page Numbers online for free, choose position, format ({n} and {total}) and starting number, then select your PDF. Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.
+
+How to use:
+1. Choose position, format ({n} and {total}) and starting number, then select your PDF.
+2. Wait for the real progress to finish in your browser.
+3. Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to add page numbers to a PDF in your browser with position, format and starting number, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
+
+## Crop PDF Online Free – Trim PDF Margins
+
+URL: https://toolscresta.com/crop-pdf/
+
+Quick answer: To use Crop PDF online for free, set margin percentages for each side, then select your PDF. Every page cropped the same way; cropping hides area, use Redact to truly remove content. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: Every page cropped the same way; cropping hides area, use Redact to truly remove content.
+
+How to use:
+1. Set margin percentages for each side, then select your PDF.
+2. Wait for the real progress to finish in your browser.
+3. Every page cropped the same way; cropping hides area, use Redact to truly remove content.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to crop PDF margins from every page in your browser, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
+
+## HTML to PDF Converter Online Free
+
+URL: https://toolscresta.com/html-to-pdf/
+
+Quick answer: To use HTML to PDF online for free, paste HTML code or plain text; headings, paragraphs and lists are kept. Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.
+
+How to use:
+1. Paste HTML code or plain text; headings, paragraphs and lists are kept.
+2. Wait for the real progress to finish in your browser.
+3. Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
+
+## Repair PDF Online Free – Fix Damaged PDF
+
+URL: https://toolscresta.com/repair-pdf/
+
+Quick answer: To use Repair PDF online for free, select the damaged PDF; readable pages are copied into a clean new document. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.
+
+How to use:
+1. Select the damaged PDF; readable pages are copied into a clean new document.
+2. Wait for the real progress to finish in your browser.
+3. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to repair a damaged PDF in your browser by rebuilding readable pages into a clean file, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
+
+## Compare PDF Online Free – Find Differences
+
+URL: https://toolscresta.com/compare-pdf/
+
+Quick answer: To use Compare PDF online for free, select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: See changed pages and added/removed words; scanned PDFs need OCR first.
+
+How to use:
+1. Select the original PDF and the new version, then click Compare.
+2. Wait for the real progress to finish in your browser.
+3. See changed pages and added/removed words; scanned PDFs need OCR first.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to compare two PDFs in your browser and see changed pages and added or removed words, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
+
+## Redact PDF Online Free – Hide Sensitive Text
+
+URL: https://toolscresta.com/redact-pdf/
+
+Quick answer: To use Redact PDF online for free, select your PDF and drag black boxes over sensitive parts on each page. Download the redacted PDF; text on redacted pages is no longer selectable. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None on downloads
+- Privacy: Processing runs in your browser; the file is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Limit: Download the redacted PDF; text on redacted pages is no longer selectable.
+
+How to use:
+1. Select your PDF and drag black boxes over sensitive parts on each page.
+2. Wait for the real progress to finish in your browser.
+3. Download the redacted PDF; text on redacted pages is no longer selectable.
+
+Use cases:
+- Everyday PDF work without installing software.
+- Private documents that should not be uploaded to a server.
+- Quick jobs on phone or computer, free with no account.
+
+Comparison note: Choose ToolsCresta to redact a PDF in your browser with black boxes; hidden text is truly removed by flattening, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
 ## PDF to JPG Converter Online Free
 

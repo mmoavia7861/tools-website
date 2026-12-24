@@ -248,6 +248,132 @@ export const routeCopy = {
       'Honest limits: vector drawings are not images and do not come out, and tiny spacers or masks are skipped. If a page is one scanned picture, PDF to JPG saves the whole page instead. Password-protected PDFs must be unlocked first.'
     ]
   },
+  '/watermark-pdf/': {
+    intro: 'Use this tool to add a text or image watermark to every PDF page in your browser, transparency and angle control, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Type watermark text or choose a logo image, set transparency and angle, then select your PDF.',
+      'Wait for the real progress to finish in your browser.',
+      'Stamped on every page and downloaded; password-protected PDFs must be unlocked first.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'Watermark PDF without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: Stamped on every page and downloaded; password-protected PDFs must be unlocked first.'
+    ]
+  },
+  '/add-page-numbers/': {
+    intro: 'Use this tool to add page numbers to a PDF in your browser with position, format and starting number, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Choose position, format ({n} and {total}) and starting number, then select your PDF.',
+      'Wait for the real progress to finish in your browser.',
+      'Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'Add Page Numbers without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'
+    ]
+  },
+  '/crop-pdf/': {
+    intro: 'Use this tool to crop PDF margins from every page in your browser, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Set margin percentages for each side, then select your PDF.',
+      'Wait for the real progress to finish in your browser.',
+      'Every page cropped the same way; cropping hides area, use Redact to truly remove content.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'Crop PDF without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: Every page cropped the same way; cropping hides area, use Redact to truly remove content.'
+    ]
+  },
+  '/html-to-pdf/': {
+    intro: 'Use this tool to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Paste HTML code or plain text; headings, paragraphs and lists are kept.',
+      'Wait for the real progress to finish in your browser.',
+      'Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'HTML to PDF without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.'
+    ]
+  },
+  '/repair-pdf/': {
+    intro: 'Use this tool to repair a damaged PDF in your browser by rebuilding readable pages into a clean file, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select the damaged PDF; readable pages are copied into a clean new document.',
+      'Wait for the real progress to finish in your browser.',
+      'Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'Repair PDF without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'
+    ]
+  },
+  '/compare-pdf/': {
+    intro: 'Use this tool to compare two PDFs in your browser and see changed pages and added or removed words, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select the original PDF and the new version, then click Compare.',
+      'Wait for the real progress to finish in your browser.',
+      'See changed pages and added/removed words; scanned PDFs need OCR first.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'Compare PDF without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: See changed pages and added/removed words; scanned PDFs need OCR first.'
+    ]
+  },
+  '/redact-pdf/': {
+    intro: 'Use this tool to redact a PDF in your browser with black boxes; hidden text is truly removed by flattening, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select your PDF and drag black boxes over sensitive parts on each page.',
+      'Wait for the real progress to finish in your browser.',
+      'Download the redacted PDF; text on redacted pages is no longer selectable.'
+    ],
+    uses: [
+      'Everyday PDF work without installing software.',
+      'Private documents that should not be uploaded to a server.',
+      'Quick jobs on phone or computer, free with no account.'
+    ],
+    detailsHeading: 'Redact PDF without uploading your document',
+    details: [
+      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
+      'Honest limit: Download the redacted PDF; text on redacted pages is no longer selectable.'
+    ]
+  },
   '/sign-pdf/': {
     intro: 'Use this tool to sign PDF online free and add a signature to a PDF, right in your browser. Select one PDF, draw your signature with a mouse or finger, type your name in a handwriting style, or upload a signature image, then drag it to the right spot on the page preview and download the signed file. There is no sign up and no watermark, and neither your document nor your signature is uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [

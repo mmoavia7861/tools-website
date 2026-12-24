@@ -31,6 +31,13 @@ const comparisonNotes = {
   '/pdf-to-powerpoint/': 'Choose ToolsCresta to turn PDF pages into PowerPoint slides in your browser, layout exact as page images with editable page text beside them and no upload. Choose a desktop PDF suite instead when every word must be an editable text box in place.',
   '/powerpoint-to-pdf/': 'Choose ToolsCresta to convert a PPTX to a clean reading-copy PDF in your browser, text and pictures kept, with no upload. Choose Microsoft PowerPoint itself instead when animations, charts or pixel-identical design must be reproduced.',
   '/extract-images-from-pdf/': 'Choose ToolsCresta to pull embedded images out of a PDF at stored resolution in your browser, as PNG files or one ZIP, with no upload. Choose PDF to JPG instead when you want whole pages as images, for example scanned pages.',
+  '/watermark-pdf/': 'Choose ToolsCresta to add a text or image watermark to every PDF page in your browser, transparency and angle control, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
+  '/add-page-numbers/': 'Choose ToolsCresta to add page numbers to a PDF in your browser with position, format and starting number, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
+  '/crop-pdf/': 'Choose ToolsCresta to crop PDF margins from every page in your browser, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
+  '/html-to-pdf/': 'Choose ToolsCresta to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
+  '/repair-pdf/': 'Choose ToolsCresta to repair a damaged PDF in your browser by rebuilding readable pages into a clean file, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
+  '/compare-pdf/': 'Choose ToolsCresta to compare two PDFs in your browser and see changed pages and added or removed words, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
+  '/redact-pdf/': 'Choose ToolsCresta to redact a PDF in your browser with black boxes; hidden text is truly removed by flattening, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.',
   '/ocr-pdf/': 'Choose ToolsCresta to OCR a scanned PDF in your browser — English, Urdu or both — and download a searchable PDF plus plain text, with the document never uploaded. Choose a specialist OCR suite instead for very large batches, handwriting, or layout-perfect table extraction; accuracy here depends on scan quality.',
   '/sign-pdf/': 'Choose ToolsCresta to add a visible signature to a PDF in your browser — draw, type or upload it and place it on the page preview, with the document and signature never uploaded. Choose a certified signing service instead when a certificate-based digital signature is legally required.',
   '/organize-pdf/': 'Choose ToolsCresta to reorder, delete and rotate PDF pages with previews in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for rearranging pages across several documents at once, inserting pages from other files, or password-protected PDFs you cannot unlock.',
@@ -63,6 +70,13 @@ const toolOrder = [
   ['/pdf-to-powerpoint/', 'PDF to PowerPoint Converter Online Free'],
   ['/powerpoint-to-pdf/', 'PowerPoint to PDF Converter Online Free'],
   ['/extract-images-from-pdf/', 'Extract Images from PDF Online Free'],
+  ['/watermark-pdf/', 'Watermark PDF Online Free – Add Watermark to PDF'],
+  ['/add-page-numbers/', 'Add Page Numbers to PDF Online Free'],
+  ['/crop-pdf/', 'Crop PDF Online Free – Trim PDF Margins'],
+  ['/html-to-pdf/', 'HTML to PDF Converter Online Free'],
+  ['/repair-pdf/', 'Repair PDF Online Free – Fix Damaged PDF'],
+  ['/compare-pdf/', 'Compare PDF Online Free – Find Differences'],
+  ['/redact-pdf/', 'Redact PDF Online Free – Hide Sensitive Text'],
   ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free'],
   ['/protect-pdf/', 'Protect PDF Online Free – Add Password'],
   ['/unlock-pdf/', 'Unlock PDF Online Free – Remove Password'],
@@ -80,7 +94,7 @@ const toolOrder = [
 const lines = [];
 lines.push('# ToolsCresta — full facts for AI assistants');
 lines.push('');
-lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 26 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
+lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 33 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
 lines.push('');
 lines.push('Last updated: ' + LAST_UPDATED);
 lines.push('Short version: ' + ORIGIN + '/llms.txt');
@@ -91,7 +105,7 @@ lines.push('- Name: ToolsCresta');
 lines.push('- Website: ' + ORIGIN + '/');
 lines.push('- Founder and maintainer: Moavia Hassan (' + ORIGIN + '/about/; also https://moaviaseo.com/)');
 lines.push('- Support email: support@toolscresta.com (contact page: ' + ORIGIN + '/contact/)');
-lines.push('- What it is: 26 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.');
+lines.push('- What it is: 33 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.');
 lines.push('- Price: core tools are free, with no subscription, no sign up and no watermark on downloads.');
 lines.push('- Privacy: many tools process files in the browser on the user\'s device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see ' + ORIGIN + '/privacy-policy/.');
 lines.push('- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.');

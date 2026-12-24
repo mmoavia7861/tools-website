@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images,
+  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -43,6 +43,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'PDF to PowerPoint', path: '/pdf-to-powerpoint', icon: Presentation },
     { label: 'PowerPoint to PDF', path: '/powerpoint-to-pdf', icon: Presentation },
     { label: 'Extract Images', path: '/extract-images-from-pdf', icon: Images },
+    { label: 'Watermark PDF', path: '/watermark-pdf', icon: Droplets },
+    { label: 'Add Page Numbers', path: '/add-page-numbers', icon: Hash },
+    { label: 'Crop PDF', path: '/crop-pdf', icon: Crop },
+    { label: 'HTML to PDF', path: '/html-to-pdf', icon: Code2 },
+    { label: 'Repair PDF', path: '/repair-pdf', icon: Wrench },
+    { label: 'Compare PDF', path: '/compare-pdf', icon: GitCompareArrows },
+    { label: 'Redact PDF', path: '/redact-pdf', icon: EyeOff },
     { label: 'PDF to JPG', path: '/pdf-to-jpg', icon: FileImage },
     { label: 'Protect PDF', path: '/protect-pdf', icon: Lock },
     { label: 'Unlock PDF', path: '/unlock-pdf', icon: LockOpen },
