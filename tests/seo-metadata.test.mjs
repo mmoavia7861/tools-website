@@ -8,7 +8,7 @@ test('all public route titles <=60 and descriptions <=160 chars', () => {
   const prepare = read('scripts/prepare-pages-seo.mjs');
   const routesBlock = prepare.slice(prepare.indexOf('const routes = ['), prepare.indexOf('];', prepare.indexOf('const routes = [')));
   const entries = [...routesBlock.matchAll(/\['(\/[^']*)',\s*'([^']+)',\s*'([^']+)'/g)];
-  assert.ok(entries.length >= 27, `expected 27 routes, got ${entries.length}`);
+  assert.ok(entries.length >= 28, `expected 28 routes, got ${entries.length}`);
   for (const [, route, title, description] of entries) {
     assert.ok(title.length <= 60, `${route} title ${title.length} chars: ${title}`);
     assert.ok(description.length <= 160, `${route} description ${description.length} chars`);

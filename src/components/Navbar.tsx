@@ -20,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'PDF Editor', path: '/edit-pdf', icon: FileText },
     { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
     { label: 'Compress PDF', path: '/compress-pdf', icon: FileText },
+    { label: 'Merge PDF', path: '/merge-pdf', icon: FileText },
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
     { label: 'BG Remover', path: '/background-remover', icon: Sparkles },
     { label: 'Card Maker', path: '/visiting-card-generator', icon: CreditCard },

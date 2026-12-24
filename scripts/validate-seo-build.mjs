@@ -42,7 +42,7 @@ for (const url of urls) {
   for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(block[1]);
   }
-  const toolRoutes = ['/qr-code-generator/', '/compress-pdf/', '/image-to-pdf/', '/edit-pdf/',
+  const toolRoutes = ['/qr-code-generator/', '/merge-pdf/', '/compress-pdf/', '/image-to-pdf/', '/edit-pdf/',
     '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
     '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
   if (route === '/' || toolRoutes.includes(route)) {
@@ -85,7 +85,7 @@ assert.match(llmsFull, /Moavia Hassan/, 'llms-full.txt does not name the founder
 assert.match(llms, /support@toolscresta\.com/, 'llms.txt lacks support email');
 assert.match(llmsFull, /support@toolscresta\.com/, 'llms-full.txt lacks support email');
 assert.doesNotMatch(llmsFull, /<html/i, 'llms-full.txt must be plain text, not SPA HTML');
-for (const toolRoute of ['/edit-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
+for (const toolRoute of ['/edit-pdf/', '/merge-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
   '/image-to-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
   '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/']) {
   assert.ok(llmsFull.includes('https://toolscresta.com' + toolRoute),

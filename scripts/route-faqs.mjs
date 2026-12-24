@@ -106,6 +106,36 @@ export const routeFaqs = {
       a: 'Compress the PDF with the Balanced preset, check the real before-and-after sizes, and download the smaller file. If it is still too large, try Strong, which recompresses images further.'
     }
   ],
+  '/merge-pdf/': [
+    {
+      q: 'How do I merge PDF files into one?',
+      a: 'Select or drag in two or more PDF files, check the page count of each, drag them into the order you want, and click Merge. The combined PDF downloads with pages in exactly that order.'
+    },
+    {
+      q: 'Is the Merge PDF tool free?',
+      a: 'Yes. Merging is free with no sign up and no watermark. You can combine up to 20 PDFs at a time, 25 MB each and 100 MB in total.'
+    },
+    {
+      q: 'Are my PDFs uploaded to a server?',
+      a: 'No. Merging runs in your browser on your own device, so your files never leave it. That makes it safe for contracts, statements and ID scans.'
+    },
+    {
+      q: 'Can I change the order of the files before merging?',
+      a: 'Yes. Drag a file up or down the list, or use the arrow buttons, and remove any file you added by mistake. Pages are merged in the order shown.'
+    },
+    {
+      q: 'What happens to text and quality when PDFs are combined?',
+      a: 'Pages are copied exactly as they are, not re-rendered, so selectable text stays selectable and images keep their original quality. Different page sizes can sit in the same merged document.'
+    },
+    {
+      q: 'Can I merge a password-protected PDF?',
+      a: 'Not directly. Remove the password first, then add the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
+    },
+    {
+      q: 'The merged PDF is too large to email. What can I do?',
+      a: 'Run the merged file through the free Compress PDF tool, which recompresses embedded images in your browser and shows the real before-and-after sizes.'
+    }
+  ],
   '/image-to-pdf/': [
     {
       q: 'Is the Image to PDF Converter free?',
@@ -429,6 +459,7 @@ export const routeFaqs = {
 // tool with its real processing model, never a blanket claim.
 const safetyFaqs = {
   '/qr-code-generator/': 'Yes. The QR code is generated in your browser from the content you enter; it is not sent to a server, and the static code has no redirect tracker.',
+  '/merge-pdf/': 'Yes. Your PDFs are merged in your browser on your own device and are not uploaded. Up to 20 files, 25 MB each and 100 MB in total.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
