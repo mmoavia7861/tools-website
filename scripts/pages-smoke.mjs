@@ -556,6 +556,29 @@ trailer<</Root 1 0 R>>
   assert.equal(excelPdfDoc.getPageCount(), 1, 'Excel to PDF must produce a one-page PDF for a small sheet');
   assert.equal(runtimeErrors.length, 0, 'Excel to PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Sign PDF: type a signature, place it, download signed PDF.
+  const signResponse = await page.goto(rootUrl + 'sign-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(signResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Sign PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"][accept*="pdf"]').setInputFiles([
+    { name: 'form.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Form', 2) }
+  ]);
+  await page.getByText(/form\.pdf — 2 pages/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Type signature' }).click();
+  await page.getByLabel(/Type your name/).fill('Smoke Signer');
+  await page.getByRole('button', { name: /Use typed signature/ }).click();
+  await page.getByAltText(/Signature placement/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Sign PDF', exact: true }).click();
+  await page.getByText(/Signed PDF ready — signature on page 2 of 2/).waitFor({ timeout: 25000 });
+  const signDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Signed PDF' }).click();
+  const signFile = await signDownload;
+  assert.equal(signFile.suggestedFilename(), 'form-signed.pdf');
+  const signDoc = await SmokePdf.load(readMerged(await signFile.path()));
+  assert.equal(signDoc.getPageCount(), 2, 'Signed PDF must keep both pages');
+  assert.equal(runtimeErrors.length, 0, 'Sign PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   // PDF to JPG: convert a real PDF and verify ZIP of images.
   const jpgResponse = await page.goto(rootUrl + 'pdf-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(jpgResponse?.status(), 200);

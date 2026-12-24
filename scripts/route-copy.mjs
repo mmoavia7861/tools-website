@@ -191,6 +191,25 @@ export const routeCopy = {
       'Honest limits: formulas show their last calculated value, and charts, images and exact Excel styling are not reproduced — the output is a clean table. Old .xls files must be saved as .xlsx in Excel first, and password-protected workbooks must have their password removed.'
     ]
   },
+  '/sign-pdf/': {
+    intro: 'Use this tool to sign PDF online free and add a signature to a PDF, right in your browser. Select one PDF, draw your signature with a mouse or finger, type your name in a handwriting style, or upload a signature image, then drag it to the right spot on the page preview and download the signed file. There is no sign up and no watermark, and neither your document nor your signature is uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 200 pages).',
+      'Draw your signature, type your name, or upload a signature image.',
+      'Choose the page and drag the signature to the right spot; adjust its size and add your name and date if you want.',
+      'Click Sign PDF and download the signed file.'
+    ],
+    uses: [
+      'Sign admission, job and bank forms without printing and scanning.',
+      'Add your signature, name and date to letters and everyday agreements.',
+      'Sign a document on your phone and send it back in a minute.'
+    ],
+    detailsHeading: 'Add a signature to a PDF without uploading the document',
+    details: [
+      'Most sign-PDF tools upload your document — and your signature — to their server. This tool runs entirely in your browser: the file and signature stay on your own device, which matters because a signature is sensitive. The page preview shows exactly where the signature will land before you download.',
+      'Honest limit: this adds a visible signature image, like signing a printed page and scanning it. It is not a certified, certificate-based digital signature, so for contracts that legally require one, use a certified signing service. Password-protected PDFs must be unlocked first.'
+    ]
+  },
   '/protect-pdf/': {
     intro: 'Use this tool to protect PDF online free and add a password to a PDF, right in your browser. Select one PDF, type a password twice, and download the protected file with strong AES-256 encryption. There is no sign up and no watermark, and your file and password are never uploaded to a server. One PDF at a time, up to 25 MB and 500 pages. Keep the password safe: without it, the protected file cannot be opened by anyone.',
     steps: ['Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.','Type a new password of at least 4 characters, then type it again to confirm.','Click protect and watch the real progress.','Download the protected PDF and test that it asks for your password when opened.'],

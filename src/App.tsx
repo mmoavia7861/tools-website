@@ -25,6 +25,7 @@ const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(modu
 const OrganizePdfView = React.lazy(() => import('./views/OrganizePdfView').then(module => ({ default: module.OrganizePdfView })));
 const PdfToExcelView = React.lazy(() => import('./views/PdfToExcelView').then(module => ({ default: module.PdfToExcelView })));
 const ExcelToPdfView = React.lazy(() => import('./views/ExcelToPdfView').then(module => ({ default: module.ExcelToPdfView })));
+const SignPdfView = React.lazy(() => import('./views/SignPdfView').then(module => ({ default: module.SignPdfView })));
 const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
 const ProtectUnlockPdfView = React.lazy(() => import('./views/ProtectUnlockPdfView').then(module => ({ default: module.ProtectUnlockPdfView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
@@ -141,6 +142,10 @@ export default function App() {
 
     if (path === '/excel-to-pdf') {
       return <ExcelToPdfView />;
+    }
+
+    if (path === '/sign-pdf') {
+      return <SignPdfView />;
     }
 
     if (path === '/pdf-to-jpg') {

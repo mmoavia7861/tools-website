@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {PDFDocument} from 'pdf-lib';import {inspectPdfForSign,signPdfFile} from './signPdf';
+const png=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII='),c=>c.charCodeAt(0));
+async function sample(){const d=await PDFDocument.create();d.addPage([595,842]);d.addPage([595,842]);return d.save()}
+test('signs selected page and verifies',async()=>{const src=await sample();const info=await inspectPdfForSign('doc.pdf',src);assert.equal(info.pageCount,2);const out=await signPdfFile('doc.pdf',src,{signaturePng:png,placement:{page:2,xRatio:.6,yRatio:.8,widthRatio:.3},name:'Test Name',date:'2026-12-24'});assert.equal(out.name,'doc-signed.pdf');assert.equal(out.signedPage,2);assert.ok(out.data.length>src.length)});
+test('rejects empty signature and bad page',async()=>{const src=await sample();await assert.rejects(()=>signPdfFile('doc.pdf',src,{signaturePng:new Uint8Array(),placement:{page:1,xRatio:0,yRatio:0,widthRatio:.3}}),/signature first/);await assert.rejects(()=>signPdfFile('doc.pdf',src,{signaturePng:png,placement:{page:9,xRatio:0,yRatio:0,widthRatio:.3}}),/outside/)});
+test('rejects corrupt pdf clearly',async()=>{await assert.rejects(()=>inspectPdfForSign('bad.pdf',new TextEncoder().encode('not pdf')),/bad.pdf/)});

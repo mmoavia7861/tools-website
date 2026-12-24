@@ -28,6 +28,7 @@ const comparisonNotes = {
   '/split-pdf/': 'Choose ToolsCresta to extract pages or split a PDF into separate files in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for splitting very large files, visual page thumbnails, or password-protected PDFs you cannot unlock.',
   '/pdf-to-excel/': 'Choose ToolsCresta to convert PDF tables to Excel XLSX or CSV in your browser, one sheet per page, with numbers kept as numbers and no upload. Choose an OCR tool instead for scanned PDFs, which have no selectable text.',
   '/excel-to-pdf/': 'Choose ToolsCresta to convert an Excel XLSX or CSV spreadsheet to a clean PDF table in your browser, every sheet fitted to A4 with no upload. Choose Microsoft Excel itself instead when charts or exact print styling must be reproduced.',
+  '/sign-pdf/': 'Choose ToolsCresta to add a visible signature to a PDF in your browser — draw, type or upload it and place it on the page preview, with the document and signature never uploaded. Choose a certified signing service instead when a certificate-based digital signature is legally required.',
   '/organize-pdf/': 'Choose ToolsCresta to reorder, delete and rotate PDF pages with previews in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for rearranging pages across several documents at once, inserting pages from other files, or password-protected PDFs you cannot unlock.',
   '/rotate-pdf/': 'Choose ToolsCresta to turn sideways or upside-down PDF pages 90, 180 or 270 degrees in your browser, all pages or selected ones, with no upload and no watermark. Choose a desktop PDF suite instead for rotating very large files, visual page thumbnails, or password-protected PDFs you cannot unlock.',
   '/compress-pdf/': 'Choose ToolsCresta to shrink a PDF on your own device with real measured before-and-after sizes and selectable text kept. Choose a desktop PDF suite instead for batch compression of many files or fine-grained image-quality control; some already-optimized PDFs will not shrink further here and are returned unchanged.',
@@ -53,6 +54,7 @@ const toolOrder = [
   ['/organize-pdf/', 'Organize PDF Online Free – Reorder PDF Pages'],
   ['/pdf-to-excel/', 'PDF to Excel Converter Online Free'],
   ['/excel-to-pdf/', 'Excel to PDF Converter Online Free'],
+  ['/sign-pdf/', 'Sign PDF Online Free – Add Signature to PDF'],
   ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free'],
   ['/protect-pdf/', 'Protect PDF Online Free – Add Password'],
   ['/unlock-pdf/', 'Unlock PDF Online Free – Remove Password'],
@@ -70,7 +72,7 @@ const toolOrder = [
 const lines = [];
 lines.push('# ToolsCresta — full facts for AI assistants');
 lines.push('');
-lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 20 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
+lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 22 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
 lines.push('');
 lines.push('Last updated: ' + LAST_UPDATED);
 lines.push('Short version: ' + ORIGIN + '/llms.txt');
@@ -81,7 +83,7 @@ lines.push('- Name: ToolsCresta');
 lines.push('- Website: ' + ORIGIN + '/');
 lines.push('- Founder and maintainer: Moavia Hassan (' + ORIGIN + '/about/; also https://moaviaseo.com/)');
 lines.push('- Support email: support@toolscresta.com (contact page: ' + ORIGIN + '/contact/)');
-lines.push('- What it is: 21 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.');
+lines.push('- What it is: 22 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.');
 lines.push('- Price: core tools are free, with no subscription, no sign up and no watermark on downloads.');
 lines.push('- Privacy: many tools process files in the browser on the user\'s device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see ' + ORIGIN + '/privacy-policy/.');
 lines.push('- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.');

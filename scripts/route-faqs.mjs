@@ -242,6 +242,14 @@ export const routeFaqs = {
     {q:'What happens to formulas and charts?',a:'Formulas show their last calculated value, the same number Excel last computed. Charts, images and exact Excel styling are not reproduced; the output is a clean table.'},
     {q:'Can I convert an old .xls file?',a:'Not directly. Open it in Excel, save it as .xlsx, then select the new file. Password-protected workbooks must have their password removed first.'}
   ],
+  '/sign-pdf/': [
+    {q:'How do I sign a PDF online?',a:'Select your PDF, draw your signature, type your name, or upload a signature image, drag it to the right spot on the page preview, then click Sign PDF and download the signed file.'},
+    {q:'Can I sign a PDF on my phone?',a:'Yes. Draw your signature with your finger on the signature pad, place it on the page preview, and download — everything works in the mobile browser.'},
+    {q:'Is the Sign PDF tool free?',a:'Yes. Signing is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF or signature uploaded to a server?',a:'No. Signing runs in your browser on your own device, so your document and signature never leave it.'},
+    {q:'Is this a certified digital signature?',a:'No. This adds a visible signature image, like signing a printed page and scanning it. It is not a certificate-based digital signature; for contracts that legally require one, use a certified signing service.'},
+    {q:'Can I sign a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then sign the unlocked copy.'}
+  ],
   '/protect-pdf/': [
     {q:'How do I add a password to a PDF?',a:'Select your PDF, type a new password twice, click protect, and download the protected file. It will ask for that password every time it is opened.'},
     {q:'How strong is the encryption?',a:'The protected PDF uses AES-256 encryption (ISO 32000-2 revision 6), the current standard for PDF passwords. A long, unique password is still important.'},
@@ -594,6 +602,7 @@ const safetyFaqs = {
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/pdf-to-excel/': 'Yes. Your PDF is converted to Excel in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages; scanned PDFs need OCR.',
   '/excel-to-pdf/': 'Yes. Your spreadsheet is converted to PDF in your browser on your own device and is not uploaded. One .xlsx or .csv file up to 25 MB.',
+  '/sign-pdf/': 'Yes. Your PDF is signed in your browser on your own device; the document and signature are not uploaded. One PDF up to 25 MB and 200 pages. It is a visible signature, not a certified digital signature.',
   '/organize-pdf/': 'Yes. Your PDF is organized in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/protect-pdf/': 'Yes. Your PDF is encrypted in your browser on your own device; the file and password are not uploaded. One PDF up to 25 MB and 500 pages.',
