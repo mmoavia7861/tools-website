@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 20 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 21 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -243,6 +243,34 @@ Use cases:
 - Convert PDF data to CSV for import into accounting or inventory software.
 
 Comparison note: Choose ToolsCresta to convert PDF tables to Excel XLSX or CSV in your browser, one sheet per page, with numbers kept as numbers and no upload. Choose an OCR tool instead for scanned PDFs, which have no selectable text.
+
+## Excel to PDF Converter Online Free
+
+URL: https://toolscresta.com/excel-to-pdf/
+
+Quick answer: To convert Excel to PDF online for free, select your .xlsx or .csv file in ToolsCresta and download a clean PDF table — every sheet fitted to an A4 page, wide tables in landscape automatically — with no sign up and no watermark. Conversion runs in your browser, so your spreadsheet is never uploaded. One file at a time, up to 25 MB; formulas show their last calculated value, and charts or exact Excel styling are not reproduced.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Converted in your browser on your device; the file is not uploaded
+- Input: One Excel .xlsx or .csv file up to 25 MB
+- Output: PDF table, every sheet fitted to A4, header row repeated
+- Limit: Formulas show their last calculated value; charts and exact Excel styling are not reproduced; old .xls must be saved as .xlsx
+
+How to use:
+1. Select or drag in one Excel .xlsx or .csv file (up to 25 MB).
+2. Choose Auto, Landscape or Portrait page orientation.
+3. Check the preview of the first rows to confirm the sheet read correctly.
+4. Download the PDF table and share it anywhere.
+
+Use cases:
+- Send an invoice or price list as a PDF whose layout cannot shift.
+- Share marks sheets, attendance and sales reports that cannot be edited by mistake.
+- Archive a spreadsheet as a fixed PDF record.
+
+Comparison note: Choose ToolsCresta to convert an Excel XLSX or CSV spreadsheet to a clean PDF table in your browser, every sheet fitted to A4 with no upload. Choose Microsoft Excel itself instead when charts or exact print styling must be reproduced.
 
 ## PDF to JPG Converter Online Free
 

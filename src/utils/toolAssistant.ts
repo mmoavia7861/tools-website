@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -94,6 +94,9 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (pdf && includesAny(s, ['protect', 'add password', 'password lagao', 'password set', 'encrypt', 'lock pdf'])) {
     return { reply: 'Protect PDF: PDF select karein, password likhein aur AES-256 encryption ke saath protected PDF download karein. Password yaad rakhein — bhool gaye to file nahi khulegi. Sab browser mein hota hai.', toolPath: '/protect-pdf', actionLabel: 'Protect PDF kholein' };
+  }
+  if (includesAny(s, ['excel', 'xlsx', 'spreadsheet', 'csv']) && includesAny(s, ['to pdf', 'pdf banana', 'pdf banao', 'pdf mein', 'pdf ma', 'convert to pdf', 'excel to pdf'])) {
+    return { reply: 'Excel to PDF: apni .xlsx ya .csv file select karein, har sheet saaf PDF table ban jayegi, wide table khud landscape ho jayegi. Sab browser mein hota hai, file upload nahi hoti. Formula ka last calculated value aayega, chart nahi bane ga.', toolPath: '/excel-to-pdf', actionLabel: 'Excel to PDF kholein' };
   }
   if (pdf && includesAny(s, ['excel', 'xlsx', 'spreadsheet', 'csv', 'table to excel'])) {
     return { reply: 'PDF to Excel: PDF select karein, table rows/columns mein badal kar Excel (.xlsx) ya CSV download karein, har page ki alag sheet. Sab browser mein hota hai, file upload nahi hoti. Scanned PDF ke liye OCR chahiye hoga.', toolPath: '/pdf-to-excel', actionLabel: 'PDF to Excel kholein' };

@@ -539,6 +539,23 @@ trailer<</Root 1 0 R>>
   assert.ok(excelBytes.includes(Buffer.from('<v>1250</v>')), 'XLSX must keep amounts as numeric cells');
   assert.equal(runtimeErrors.length, 0, 'PDF to Excel JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Excel to PDF: convert a real CSV and verify the PDF download.
+  const excelPdfResponse = await page.goto(rootUrl + 'excel-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(excelPdfResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Excel to PDF Converter Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'sales.csv', mimeType: 'text/csv', buffer: Buffer.from('Item,Qty,Price\nApples,5,1250\nPears,3,900\n') }
+  ]);
+  await page.getByText(/PDF ready — 1 sheet, 3 rows, 1 page/).waitFor({ timeout: 25000 });
+  const excelPdfDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const excelPdfFile = await excelPdfDownload;
+  assert.equal(excelPdfFile.suggestedFilename(), 'sales.pdf');
+  const excelPdfDoc = await SmokePdf.load(readMerged(await excelPdfFile.path()));
+  assert.equal(excelPdfDoc.getPageCount(), 1, 'Excel to PDF must produce a one-page PDF for a small sheet');
+  assert.equal(runtimeErrors.length, 0, 'Excel to PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   // PDF to JPG: convert a real PDF and verify ZIP of images.
   const jpgResponse = await page.goto(rootUrl + 'pdf-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(jpgResponse?.status(), 200);

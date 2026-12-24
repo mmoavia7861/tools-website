@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "20 tools: PDF, QR code, image, video and card makers"
+        "21 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 20 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 21 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -707,5 +707,39 @@
       ]
     ],
     "quickAnswer": "To convert PDF to Excel online for free, select the PDF in ToolsCresta and download an Excel XLSX workbook with one sheet per page, or a CSV — no sign up and no watermark. Conversion runs in your browser, so your file is never uploaded, and amounts are written as real numbers you can sum and sort. One PDF at a time, up to 25 MB and 200 pages; scanned PDFs need OCR and password-protected PDFs must be unlocked first."
+  },
+  "/excel-to-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Converted in your browser on your device; the file is not uploaded"
+      ],
+      [
+        "Input",
+        "One Excel .xlsx or .csv file up to 25 MB"
+      ],
+      [
+        "Output",
+        "PDF table, every sheet fitted to A4, header row repeated"
+      ],
+      [
+        "Limit",
+        "Formulas show their last calculated value; charts and exact Excel styling are not reproduced; old .xls must be saved as .xlsx"
+      ]
+    ],
+    "quickAnswer": "To convert Excel to PDF online for free, select your .xlsx or .csv file in ToolsCresta and download a clean PDF table — every sheet fitted to an A4 page, wide tables in landscape automatically — with no sign up and no watermark. Conversion runs in your browser, so your spreadsheet is never uploaded. One file at a time, up to 25 MB; formulas show their last calculated value, and charts or exact Excel styling are not reproduced."
   }
 }

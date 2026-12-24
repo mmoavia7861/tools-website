@@ -234,6 +234,14 @@ export const routeFaqs = {
     {q:'Can I convert a scanned PDF to Excel?',a:'Not directly. Scanned PDFs are images with no selectable text and need OCR first. The tool reports this plainly instead of returning an empty spreadsheet.'},
     {q:'Can I convert a password-protected PDF?',a:'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason.'}
   ],
+  '/excel-to-pdf/': [
+    {q:'How do I convert Excel to PDF?',a:'Select your .xlsx or .csv file, choose Auto, Landscape or Portrait, check the preview rows, then download the PDF. Every sheet is converted and fitted to an A4 page.'},
+    {q:'Will wide tables fit on the page?',a:'Yes. In Auto mode, sheets with more than six columns use landscape A4, and column widths are scaled to fit the page exactly. The header row repeats on every page.'},
+    {q:'Is the Excel to PDF converter free?',a:'Yes. Converting is free with no sign up and no watermark. One file at a time, up to 25 MB.'},
+    {q:'Is my spreadsheet uploaded to a server?',a:'No. Conversion runs in your browser on your own device, so your file never leaves it. That makes it safe for salary sheets and accounts.'},
+    {q:'What happens to formulas and charts?',a:'Formulas show their last calculated value, the same number Excel last computed. Charts, images and exact Excel styling are not reproduced; the output is a clean table.'},
+    {q:'Can I convert an old .xls file?',a:'Not directly. Open it in Excel, save it as .xlsx, then select the new file. Password-protected workbooks must have their password removed first.'}
+  ],
   '/protect-pdf/': [
     {q:'How do I add a password to a PDF?',a:'Select your PDF, type a new password twice, click protect, and download the protected file. It will ask for that password every time it is opened.'},
     {q:'How strong is the encryption?',a:'The protected PDF uses AES-256 encryption (ISO 32000-2 revision 6), the current standard for PDF passwords. A long, unique password is still important.'},
@@ -585,6 +593,7 @@ const safetyFaqs = {
   '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/pdf-to-excel/': 'Yes. Your PDF is converted to Excel in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages; scanned PDFs need OCR.',
+  '/excel-to-pdf/': 'Yes. Your spreadsheet is converted to PDF in your browser on your own device and is not uploaded. One .xlsx or .csv file up to 25 MB.',
   '/organize-pdf/': 'Yes. Your PDF is organized in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/protect-pdf/': 'Yes. Your PDF is encrypted in your browser on your own device; the file and password are not uploaded. One PDF up to 25 MB and 500 pages.',
