@@ -20,6 +20,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'compress-pdf', title: 'Compress PDF', description: 'Optimize PDF files and report actual file-size changes.', path: '/compress-pdf' },
   { id: 'merge-pdf', title: 'Merge PDF', description: 'Combine multiple PDF files into one document in your browser.', path: '/merge-pdf' },
   { id: 'split-pdf', title: 'Split PDF', description: 'Extract pages or split a PDF into separate files in your browser.', path: '/split-pdf' },
+  { id: 'rotate-pdf', title: 'Rotate PDF', description: 'Turn sideways or upside-down PDF pages the right way up in your browser.', path: '/rotate-pdf' },
   { id: 'image-to-pdf', title: 'Image to PDF', description: 'Combine JPG, PNG and WebP images into a PDF.', path: '/image-to-pdf' },
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },

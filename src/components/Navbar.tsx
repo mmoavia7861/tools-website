@@ -22,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Compress PDF', path: '/compress-pdf', icon: FileText },
     { label: 'Merge PDF', path: '/merge-pdf', icon: FileText },
     { label: 'Split PDF', path: '/split-pdf', icon: FileText },
+    { label: 'Rotate PDF', path: '/rotate-pdf', icon: FileText },
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
     { label: 'BG Remover', path: '/background-remover', icon: Sparkles },
     { label: 'Card Maker', path: '/visiting-card-generator', icon: CreditCard },
@@ -61,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main Navigation">
+        <nav className="hidden xl:flex items-center gap-0" aria-label="Main Navigation">
           {navItems.map((item) => {
             const isActive = currentPath === item.path;
             return (
@@ -69,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
                 key={item.path}
                 type="button"
                 onClick={() => handleNav(item.path)}
-                className={`flex items-center whitespace-nowrap px-2 py-2 rounded-lg text-[13px] font-medium transition ${
+                className={`flex items-center whitespace-nowrap px-1.5 py-2 rounded-lg text-[13px] font-medium transition ${
                   isActive
                     ? 'text-blue-600 bg-blue-50/80 font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
@@ -86,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
           <button
             type="button"
             onClick={() => handleNav(tools[0]?.path || '/')}
-            className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 transition"
+            className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 transition"
           >
             <span>Free Tools</span>
             <ArrowRight className="h-4 w-4" />

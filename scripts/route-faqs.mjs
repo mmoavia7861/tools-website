@@ -166,6 +166,36 @@ export const routeFaqs = {
       a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
     }
   ],
+  '/rotate-pdf/': [
+    {
+      q: 'How do I rotate a PDF page?',
+      a: 'Select your PDF, choose 90, 180 or 270 degrees, pick all pages or selected pages like 1-3, 5, and click rotate. The fixed PDF downloads with the new orientation saved in the file.'
+    },
+    {
+      q: 'Can I rotate only some pages of a PDF?',
+      a: 'Yes. Choose Selected pages only and type the pages to turn, for example 2, 5-7. The other pages stay exactly as they are.'
+    },
+    {
+      q: 'My scanned PDF is upside down. Which angle do I choose?',
+      a: 'Choose 180 degrees to flip upside-down pages upright. For sideways pages choose 90 degrees clockwise or counter-clockwise, whichever makes the text read left to right.'
+    },
+    {
+      q: 'Is the Rotate PDF tool free?',
+      a: 'Yes. Rotating is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 500 pages.'
+    },
+    {
+      q: 'Is my PDF uploaded to a server?',
+      a: 'No. Rotation runs in your browser on your own device, so your file never leaves it. That makes it safe for contracts, statements and ID scans.'
+    },
+    {
+      q: 'What happens to text and quality when a PDF is rotated?',
+      a: 'Only each page rotation changes. Pages are not re-rendered, so selectable text stays selectable and images keep their original quality.'
+    },
+    {
+      q: 'Can I rotate a password-protected PDF?',
+      a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
+    }
+  ],
   '/image-to-pdf/': [
     {
       q: 'Is the Image to PDF Converter free?',
@@ -491,6 +521,7 @@ const safetyFaqs = {
   '/qr-code-generator/': 'Yes. The QR code is generated in your browser from the content you enter; it is not sent to a server, and the static code has no redirect tracker.',
   '/merge-pdf/': 'Yes. Your PDFs are merged in your browser on your own device and are not uploaded. Up to 20 files, 25 MB each and 100 MB in total.',
   '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
+  '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
