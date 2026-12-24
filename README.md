@@ -12,6 +12,7 @@
 - [Merge PDF online free](https://toolscresta.com/merge-pdf/) — combine PDF files into one
 - [Split PDF online free](https://toolscresta.com/split-pdf/) — extract pages or split a PDF into separate files
 - [Rotate PDF online free](https://toolscresta.com/rotate-pdf/) — turn sideways or upside-down PDF pages the right way up
+- [Organize PDF online free](https://toolscresta.com/organize-pdf/) — reorder, delete and rotate PDF pages with previews
 - [PDF to JPG converter online free](https://toolscresta.com/pdf-to-jpg/) — turn PDF pages into JPG or PNG images
 - [Protect PDF online free](https://toolscresta.com/protect-pdf/) — add a password with AES-256 encryption
 - [Unlock PDF online free](https://toolscresta.com/unlock-pdf/) — remove a known password from your PDF

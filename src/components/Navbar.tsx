@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2,
+  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -31,6 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Merge PDF', path: '/merge-pdf', icon: Files },
     { label: 'Split PDF', path: '/split-pdf', icon: Scissors },
     { label: 'Rotate PDF', path: '/rotate-pdf', icon: RotateCw },
+    { label: 'Organize PDF', path: '/organize-pdf', icon: LayoutGrid },
     { label: 'Compress PDF', path: '/compress-pdf', icon: FileOutput },
     { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
     { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },

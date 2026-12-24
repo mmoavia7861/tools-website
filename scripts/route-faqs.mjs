@@ -196,6 +196,36 @@ export const routeFaqs = {
       a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
     }
   ],
+  '/organize-pdf/': [
+    {
+      q: 'How do I reorder pages in a PDF?',
+      a: 'Select your PDF, wait for the page previews, then drag pages into the order you want — or use the arrow buttons on each page. Click create and download the organized PDF in the new order.'
+    },
+    {
+      q: 'Can I delete pages from a PDF?',
+      a: 'Yes. Click the delete button on any page preview to remove it from the download. Deleted pages can be restored with one click before you download, and at least one page must remain.'
+    },
+    {
+      q: 'Can I rotate a page while organizing?',
+      a: 'Yes. Each page has a rotate button that turns it 90 degrees at a time, on top of its existing rotation, so sideways scans can be fixed in the same pass.'
+    },
+    {
+      q: 'Is the Organize PDF tool free?',
+      a: 'Yes. Organizing is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'
+    },
+    {
+      q: 'Is my PDF uploaded to a server?',
+      a: 'No. Organizing runs in your browser on your own device, so your file never leaves it. That makes it safe for contracts, statements and ID scans.'
+    },
+    {
+      q: 'What happens to text and quality when a PDF is organized?',
+      a: 'Pages are copied exactly as they are, not re-rendered, so selectable text stays selectable and images keep their original quality.'
+    },
+    {
+      q: 'Can I organize a password-protected PDF?',
+      a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
+    }
+  ],
   '/protect-pdf/': [
     {q:'How do I add a password to a PDF?',a:'Select your PDF, type a new password twice, click protect, and download the protected file. It will ask for that password every time it is opened.'},
     {q:'How strong is the encryption?',a:'The protected PDF uses AES-256 encryption (ISO 32000-2 revision 6), the current standard for PDF passwords. A long, unique password is still important.'},
@@ -546,6 +576,7 @@ const safetyFaqs = {
   '/merge-pdf/': 'Yes. Your PDFs are merged in your browser on your own device and are not uploaded. Up to 20 files, 25 MB each and 100 MB in total.',
   '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
+  '/organize-pdf/': 'Yes. Your PDF is organized in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/protect-pdf/': 'Yes. Your PDF is encrypted in your browser on your own device; the file and password are not uploaded. One PDF up to 25 MB and 500 pages.',
   '/unlock-pdf/': 'Yes. Your PDF is decrypted in your browser on your own device; the file and password are not uploaded. It only works with the correct password.',

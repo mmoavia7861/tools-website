@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "18 tools: PDF, QR code, image, video and card makers"
+        "19 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 18 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 19 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -639,5 +639,39 @@
       ]
     ],
     "quickAnswer": "To unlock a PDF online for free, select your PDF in ToolsCresta, type its correct password, and download the unlocked copy — no sign up and no watermark. Unlocking runs in your browser, so your file and password are never uploaded. One PDF at a time, up to 25 MB and 500 pages; it only works with the correct password and cannot crack or bypass an unknown one."
+  },
+  "/organize-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Organized in your browser on your device; the file is not uploaded"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 200 pages"
+      ],
+      [
+        "Output",
+        "PDF with pages reordered, deleted or rotated as you chose; text stays selectable"
+      ],
+      [
+        "Limit",
+        "Password-protected PDFs must be unlocked first; damaged files are named with the reason"
+      ]
+    ],
+    "quickAnswer": "To organize a PDF online for free, select the PDF in ToolsCresta, drag the page previews into the right order, delete pages you do not need, and rotate sideways pages — no sign up and no watermark. Organizing runs in your browser, so your file is never uploaded, and pages are copied exactly: text stays selectable and images keep their quality. One PDF at a time, up to 25 MB and 200 pages; password-protected PDFs must be unlocked first."
   }
 }

@@ -28,6 +28,7 @@ const routes = [
   ['/merge-pdf/', 'Merge PDF Online Free – Combine PDF Files | ToolsCresta', 'Merge PDF online free: combine PDF files into one document in your browser, in your chosen order. No sign up, no watermark, files never uploaded.', 'Combine several PDF files into one document online free, in the order you choose.', 'Merge PDF Online Free'],
   ['/split-pdf/', 'Split PDF Online Free – Extract PDF Pages | ToolsCresta', 'Split PDF online free: extract pages or split by page ranges in your browser into separate PDFs. No sign up, no watermark, file never uploaded.', 'Split a PDF online free into separate pages or ranges, or extract the pages you need.', 'Split PDF Online Free'],
   ['/rotate-pdf/', 'Rotate PDF Online Free – Turn PDF Pages | ToolsCresta', 'Rotate PDF online free: turn all pages or selected pages 90, 180 or 270 degrees in your browser. No sign up, no watermark, file never uploaded.', 'Rotate PDF pages online free to fix sideways or upside-down pages.', 'Rotate PDF Online Free'],
+  ['/organize-pdf/', 'Organize PDF Online Free – Reorder PDF Pages | ToolsCresta', 'Organize PDF online free: reorder, delete and rotate PDF pages with page previews in your browser. No sign up, no watermark, file never uploaded.', 'Organize PDF pages online free: reorder, delete and rotate pages with previews.', 'Organize PDF Online Free'],
   ['/protect-pdf/', 'Protect PDF Online Free – Add Password | ToolsCresta', 'Protect PDF online free: add a password with AES-256 encryption in your browser. No sign up, no watermark, file and password never uploaded.', 'Add a password to a PDF online free with AES-256 encryption.', 'Protect PDF Online Free'],
   ['/unlock-pdf/', 'Unlock PDF Online Free – Remove Password | ToolsCresta', 'Unlock PDF online free: remove the password you know from your PDF in your browser. No sign up, no watermark, file and password never uploaded.', 'Remove a known password from a PDF online free.', 'Unlock PDF Online Free'],
   ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free | ToolsCresta', 'PDF to JPG converter online free: turn PDF pages into JPG or PNG images in your browser at 72, 150 or 300 DPI. No sign up, no watermark, file never uploaded.', 'Convert PDF pages to JPG or PNG images online free, one page or all pages in a ZIP.', 'PDF to JPG Converter Online Free'],
@@ -69,6 +70,7 @@ const routeGuidance = {
   '/merge-pdf/': ['Add two or more PDFs, check each page count, and drag them into the order you want.', 'Download one combined PDF; password-protected PDFs must be unlocked first.'],
   '/split-pdf/': ['Select one PDF, check its page count, and extract pages or split by ranges.', 'Download the extracted PDF or a ZIP of separate PDFs; password-protected PDFs must be unlocked first.'],
   '/rotate-pdf/': ['Select one PDF, check its page count, and choose 90, 180 or 270 degrees for all or selected pages.', 'Download the fixed PDF; password-protected PDFs must be unlocked first.'],
+  '/organize-pdf/': ['Select one PDF and drag the page previews into the order you want; delete or rotate pages as needed.', 'Download the organized PDF; password-protected PDFs must be unlocked first.'],
   '/protect-pdf/': ['Select one PDF, check its page count, and type a new password twice.', 'Download the AES-256 protected PDF and test that it asks for your password.'],
   '/unlock-pdf/': ['Select one password-protected PDF and type its correct password.', 'Download the unlocked copy; unknown passwords cannot be cracked or bypassed.'],
   '/pdf-to-jpg/': ['Select one PDF, check its page count, and choose JPG or PNG at 72, 150 or 300 DPI.', 'Download one page image or all pages in a ZIP; password-protected PDFs must be unlocked first.'],
@@ -90,7 +92,8 @@ const relatedTools = {
   '/qr-code-generator/': ['/visiting-card-generator/', '/background-remover/', '/wedding-card-maker/', '/birthday-card-maker/'],
   '/merge-pdf/': ['/split-pdf/', '/compress-pdf/', '/edit-pdf/', '/image-to-pdf/'],
   '/split-pdf/': ['/merge-pdf/', '/rotate-pdf/', '/pdf-to-jpg/', '/compress-pdf/', '/edit-pdf/'],
-  '/rotate-pdf/': ['/merge-pdf/', '/split-pdf/', '/edit-pdf/', '/compress-pdf/'],
+  '/rotate-pdf/': ['/organize-pdf/', '/merge-pdf/', '/split-pdf/', '/edit-pdf/', '/compress-pdf/'],
+  '/organize-pdf/': ['/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/edit-pdf/', '/compress-pdf/'],
   '/compress-pdf/': ['/merge-pdf/', '/edit-pdf/', '/pdf-to-word/', '/image-to-pdf/'],
   '/protect-pdf/': ['/unlock-pdf/', '/merge-pdf/', '/edit-pdf/', '/compress-pdf/'],
   '/unlock-pdf/': ['/protect-pdf/', '/merge-pdf/', '/split-pdf/', '/edit-pdf/'],
@@ -125,15 +128,15 @@ const staticSections = {
   ],
   '/about/': [
     ['Who builds ToolsCresta', [
-      'ToolsCresta is built and maintained by Moavia Hassan. It is a collection of free online tools for PDF files, QR codes, images, video and cards: edit PDF online free, merge PDF files into one, split a PDF into pages, rotate PDF pages, protect a PDF with a password, unlock a PDF, convert PDF to Word and Word to PDF, compress PDF and video files, generate QR codes, remove image backgrounds, and design visiting, wedding and birthday cards.',
+      'ToolsCresta is built and maintained by Moavia Hassan. It is a collection of free online tools for PDF files, QR codes, images, video and cards: edit PDF online free, merge PDF files into one, split a PDF into pages, rotate PDF pages, organize PDF pages, protect a PDF with a password, unlock a PDF, convert PDF to Word and Word to PDF, compress PDF and video files, generate QR codes, remove image backgrounds, and design visiting, wedding and birthday cards.',
       'Most tools process your files directly in your browser on your own device instead of uploading them to a server. Where an optional AI or server-assisted feature exists, the tool says so before you use it, and the privacy policy describes exactly what is transmitted.'
     ]],
     ['Honest limits, stated up front', [
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 18 free tools', [
-      'ToolsCresta currently offers 18 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
+    ['The 19 free tools', [
+      'ToolsCresta currently offers 19 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -393,7 +396,7 @@ const notFoundHtml = homeHtml
 writeFileSync(join(root, '404.html'), notFoundHtml);
 
 // Pages whose title/description/copy changed in the 2026-12-24 SEO fix.
-const changedRoutes = new Set(['/', '/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-jpg/', '/compress-pdf/', '/image-to-pdf/',
+const changedRoutes = new Set(['/', '/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-jpg/', '/compress-pdf/', '/image-to-pdf/',
   '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/',
   '/compress-video/', '/blog/how-to-reduce-pdf-file-size-without-ruining-readability/',

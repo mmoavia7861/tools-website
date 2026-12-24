@@ -22,7 +22,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import { usePublicHomeSettings } from '../services/siteContent';
 
 const TOOL_GROUPS = [
-  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
+  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
   { title: 'QR, image & video tools', paths: ['/qr-code-generator', '/background-remover', '/compress-video'] },
   { title: 'Card Maker — visiting, wedding, birthday & AI', paths: ['/visiting-card-generator', '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker'] }
 ] as const;
