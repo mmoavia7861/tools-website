@@ -579,6 +579,51 @@ trailer<</Root 1 0 R>>
   assert.equal(signDoc.getPageCount(), 2, 'Signed PDF must keep both pages');
   assert.equal(runtimeErrors.length, 0, 'Sign PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // OCR PDF: a scanned (image-only, no text layer) PDF must be read by the
+  // self-hosted Tesseract engine and produce a searchable PDF + text.
+  const ocrPngBase64 = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1654; canvas.height = 600;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 92px Arial, sans-serif';
+    ctx.fillText('ToolsCresta OCR Test', 80, 180);
+    ctx.font = '72px Arial, sans-serif';
+    ctx.fillText('Invoice Number 12345', 80, 330);
+    ctx.fillText('Scanned document text', 80, 460);
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  const ocrDoc = await SmokePdf.create();
+  const ocrImage = await ocrDoc.embedPng(Buffer.from(ocrPngBase64, 'base64'));
+  const ocrPage = ocrDoc.addPage([595, 842]);
+  ocrPage.drawImage(ocrImage, { x: 20, y: 842 - 220, width: 555, height: 201 });
+  const ocrResponse = await page.goto(rootUrl + 'ocr-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(ocrResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'OCR PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"][accept*="pdf"]').setInputFiles([
+    { name: 'scan.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await ocrDoc.save()) }
+  ]);
+  await page.getByText(/scan\.pdf — 1 page/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Run OCR' }).click();
+  await page.getByText(/Searchable PDF ready — 1 page read/).waitFor({ timeout: 180000 });
+  const ocrText = await page.getByLabel('Recognised OCR text').inputValue();
+  assert.match(ocrText, /ToolsCresta/i, 'OCR text must contain the scanned heading: ' + ocrText);
+  assert.match(ocrText, /12345/, 'OCR text must contain the scanned number: ' + ocrText);
+  const ocrDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Searchable PDF' }).click();
+  const ocrFile = await ocrDownload;
+  assert.equal(ocrFile.suggestedFilename(), 'scan-ocr.pdf');
+  const ocrOut = await SmokePdf.load(readMerged(await ocrFile.path()));
+  assert.equal(ocrOut.getPageCount(), 1, 'Searchable PDF must keep the scanned page');
+  const ocrTxtDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download Text/ }).click();
+  const ocrTxtFile = await ocrTxtDownload;
+  assert.equal(ocrTxtFile.suggestedFilename(), 'scan-ocr.txt');
+  assert.match(readMerged(await ocrTxtFile.path()).toString('utf8'), /12345/, 'OCR TXT must contain the recognised number');
+  assert.equal(runtimeErrors.length, 0, 'OCR PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   // PDF to JPG: convert a real PDF and verify ZIP of images.
   const jpgResponse = await page.goto(rootUrl + 'pdf-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(jpgResponse?.status(), 200);

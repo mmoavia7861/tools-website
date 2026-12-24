@@ -24,6 +24,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'organize-pdf', title: 'Organize PDF', description: 'Reorder, delete and rotate PDF pages with previews in your browser.', path: '/organize-pdf' },
   { id: 'pdf-to-excel', title: 'PDF to Excel', description: 'Convert PDF tables to Excel XLSX or CSV in your browser.', path: '/pdf-to-excel' },
   { id: 'excel-to-pdf', title: 'Excel to PDF', description: 'Convert Excel XLSX or CSV spreadsheets to a clean PDF table in your browser.', path: '/excel-to-pdf' },
+  { id: 'ocr-pdf', title: 'OCR PDF', description: 'Turn a scanned PDF into searchable text and a searchable PDF in your browser. English and Urdu.', path: '/ocr-pdf' },
   { id: 'sign-pdf', title: 'Sign PDF', description: 'Draw, type or upload a signature and place it on a PDF page in your browser.', path: '/sign-pdf' },
   { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG or PNG images in your browser.', path: '/pdf-to-jpg' },
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },

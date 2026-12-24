@@ -210,6 +210,25 @@ export const routeCopy = {
       'Honest limit: this adds a visible signature image, like signing a printed page and scanning it. It is not a certified, certificate-based digital signature, so for contracts that legally require one, use a certified signing service. Password-protected PDFs must be unlocked first.'
     ]
   },
+  '/ocr-pdf/': {
+    intro: 'Use this tool to OCR a PDF online free and turn a scanned PDF into text, right in your browser. Select one scanned PDF, choose English, Urdu, or both, and press Run OCR. You get a searchable PDF — your original scanned pages with an invisible text layer, so words can be searched, selected and copied — plus a plain text file of everything recognised. There is no sign up and no watermark, and your document is never uploaded to a server. One PDF at a time, up to 25 MB and 20 pages; the first use downloads the OCR engine (about 6 MB), then it is cached.',
+    steps: [
+      'Select or drag in one scanned PDF file (up to 25 MB and 20 pages).',
+      'Choose the document language: English, Urdu, or English + Urdu.',
+      'Click Run OCR and watch each page being read; you can cancel at any time.',
+      'Download the searchable PDF and the text file, then check the recognised text.'
+    ],
+    uses: [
+      'Make scanned letters, forms and notes searchable instead of retyping them.',
+      'Copy text out of a scanned document into Word, email or notes.',
+      'Read Urdu and mixed English-Urdu scans into editable text.'
+    ],
+    detailsHeading: 'OCR a scanned PDF without uploading the document',
+    details: [
+      'Most OCR tools upload your document to their server before reading it. This tool runs the OCR engine entirely in your browser: the file you select stays on your own device, which matters for ID documents, contracts and records. The searchable PDF keeps your original scanned pages exactly as they were and adds the recognised words as an invisible layer.',
+      'Honest limits: OCR accuracy depends on scan quality — clear, straight, high-contrast pages read best, while blurry, tilted or handwritten pages will contain mistakes or fail. Tables keep their words but not their exact layout. Urdu words are included in the text download; the PDF text layer covers Latin/English words. Password-protected PDFs must be unlocked first.'
+    ]
+  },
   '/protect-pdf/': {
     intro: 'Use this tool to protect PDF online free and add a password to a PDF, right in your browser. Select one PDF, type a password twice, and download the protected file with strong AES-256 encryption. There is no sign up and no watermark, and your file and password are never uploaded to a server. One PDF at a time, up to 25 MB and 500 pages. Keep the password safe: without it, the protected file cannot be opened by anyone.',
     steps: ['Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.','Type a new password of at least 4 characters, then type it again to confirm.','Click protect and watch the real progress.','Download the protected PDF and test that it asks for your password when opened.'],
