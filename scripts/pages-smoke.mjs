@@ -98,8 +98,9 @@ try {
   assert.ok((await page.locator('#root').innerText()).includes('static, so it never expires'),
     'QR Quick answer must state the static-code limit');
 
-  // PDF to Word must be reachable from the top navbar (desktop + mobile menu
-  // share the same navItems list) and open the real converter page.
+  // PDF to Word must be reachable from the top navbar PDF Tools dropdown
+  // (mobile menu shares the same grouped lists) and open the converter page.
+  await page.locator('header nav button').filter({ hasText: 'PDF Tools' }).click();
   await page.locator('header nav button').filter({ hasText: 'PDF to Word' }).click();
   assert.equal(new URL(page.url()).pathname, '/tools-website/pdf-to-word/', 'Navbar PDF to Word link opened the wrong page');
   await page.getByRole('heading', { name: 'PDF to Word Converter' }).waitFor({ timeout: 25000 });
