@@ -242,6 +242,30 @@ export const routeFaqs = {
     {q:'What happens to formulas and charts?',a:'Formulas show their last calculated value, the same number Excel last computed. Charts, images and exact Excel styling are not reproduced; the output is a clean table.'},
     {q:'Can I convert an old .xls file?',a:'Not directly. Open it in Excel, save it as .xlsx, then select the new file. Password-protected workbooks must have their password removed first.'}
   ],
+  '/pdf-to-powerpoint/': [
+    {q:'How do I convert a PDF to PowerPoint?',a:'Select your PDF, choose page image plus editable text or full-page image only, wait for the conversion, then download the PowerPoint (.pptx) file — one slide per page.'},
+    {q:'Can I edit the text on the slides?',a:'The slide image matches the original page exactly and its words are not directly editable. With the text option on, the page text is added in an editable text box beside the image. For a fully editable document, use PDF to Word instead.'},
+    {q:'Is the PDF to PowerPoint converter free?',a:'Yes. Converting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Conversion runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Does it work for scanned PDFs?',a:'Yes, scanned pages become slide images. Their editable text box will be empty because a scan has no selectable text; run OCR PDF first if you need the words.'},
+    {q:'Can I convert a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then convert the unlocked copy.'}
+  ],
+  '/powerpoint-to-pdf/': [
+    {q:'How do I convert PowerPoint to PDF?',a:'Select your .pptx file, wait while each slide is read, check the preview, then download the PDF — one page per slide with text and pictures.'},
+    {q:'Will my slides look exactly the same?',a:'This is a clean reading copy: slide order, text and JPG/PNG pictures are kept, but animations, charts, SmartArt, exact fonts and background design are not reproduced.'},
+    {q:'Is the PowerPoint to PDF converter free?',a:'Yes. Converting is free with no sign up and no watermark. One file at a time, up to 25 MB and 200 slides.'},
+    {q:'Is my presentation uploaded to a server?',a:'No. Conversion runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Can I convert an old .ppt file?',a:'Not directly. Open it in PowerPoint, save it as .pptx, then select the new file.'},
+    {q:'Are speaker notes included?',a:'No. Only the visible slide text and pictures are converted, which is what you normally share or print.'}
+  ],
+  '/extract-images-from-pdf/': [
+    {q:'How do I extract images from a PDF?',a:'Select your PDF, wait while each page is checked, then download the images one by one as PNG files or all together in a ZIP.'},
+    {q:'What quality are the extracted images?',a:'Images come out at the resolution they were stored in the PDF, not as screenshots, and are saved as PNG so no further quality is lost.'},
+    {q:'Is the Extract Images tool free?',a:'Yes. Extracting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is my PDF uploaded to a server?',a:'No. Extraction runs in your browser on your own device, so your file never leaves it.'},
+    {q:'Why were no images found?',a:'The PDF may contain only text and vector drawings, which are not images. If each page is one scanned picture, use PDF to JPG to save whole pages instead.'},
+    {q:'Can I extract images from a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then extract from the unlocked copy.'}
+  ],
   '/sign-pdf/': [
     {q:'How do I sign a PDF online?',a:'Select your PDF, draw your signature, type your name, or upload a signature image, drag it to the right spot on the page preview, then click Sign PDF and download the signed file.'},
     {q:'Can I sign a PDF on my phone?',a:'Yes. Draw your signature with your finger on the signature pad, place it on the page preview, and download — everything works in the mobile browser.'},

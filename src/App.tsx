@@ -27,6 +27,9 @@ const PdfToExcelView = React.lazy(() => import('./views/PdfToExcelView').then(mo
 const ExcelToPdfView = React.lazy(() => import('./views/ExcelToPdfView').then(module => ({ default: module.ExcelToPdfView })));
 const SignPdfView = React.lazy(() => import('./views/SignPdfView').then(module => ({ default: module.SignPdfView })));
 const OcrPdfView = React.lazy(() => import('./views/OcrPdfView').then(module => ({ default: module.OcrPdfView })));
+const PdfToPowerpointView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PdfToPowerpointView })));
+const PowerpointToPdfView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PowerpointToPdfView })));
+const ExtractImagesView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.ExtractImagesView })));
 const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
 const ProtectUnlockPdfView = React.lazy(() => import('./views/ProtectUnlockPdfView').then(module => ({ default: module.ProtectUnlockPdfView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
@@ -151,6 +154,18 @@ export default function App() {
 
     if (path === '/ocr-pdf') {
       return <OcrPdfView />;
+    }
+
+    if (path === '/pdf-to-powerpoint') {
+      return <PdfToPowerpointView />;
+    }
+
+    if (path === '/powerpoint-to-pdf') {
+      return <PowerpointToPdfView />;
+    }
+
+    if (path === '/extract-images-from-pdf') {
+      return <ExtractImagesView />;
     }
 
     if (path === '/pdf-to-jpg') {

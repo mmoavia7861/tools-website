@@ -31,6 +31,9 @@ const routes = [
   ['/organize-pdf/', 'Organize PDF Online Free – Reorder PDF Pages | ToolsCresta', 'Organize PDF online free: reorder, delete and rotate PDF pages with page previews in your browser. No sign up, no watermark, file never uploaded.', 'Organize PDF pages online free: reorder, delete and rotate pages with previews.', 'Organize PDF Online Free'],
   ['/sign-pdf/', 'Sign PDF Online Free – Add Signature to PDF | ToolsCresta', 'Sign PDF online free: draw, type or upload your signature and place it on any page in your browser. No sign up, file never uploaded.', 'Sign a PDF online free by drawing, typing or uploading your signature.', 'Sign PDF Online Free'],
   ['/ocr-pdf/', 'OCR PDF Online Free – Scanned PDF to Text | ToolsCresta', 'OCR PDF online free: turn a scanned PDF into searchable text and a searchable PDF in your browser. English and Urdu, no sign up, file never uploaded.', 'OCR a scanned PDF online free into searchable text.', 'OCR PDF Online Free'],
+  ['/pdf-to-powerpoint/', 'PDF to PowerPoint Converter Online Free | ToolsCresta', 'PDF to PowerPoint converter online free: turn PDF pages into PowerPoint slides with editable page text in your browser. No sign up, file never uploaded.', 'Convert PDF to PowerPoint online free, one slide per page.', 'PDF to PowerPoint Converter Online Free'],
+  ['/powerpoint-to-pdf/', 'PowerPoint to PDF Converter Online Free | ToolsCresta', 'PowerPoint to PDF converter online free: convert PPTX slides to a PDF with text and pictures in your browser. No sign up, file never uploaded.', 'Convert PowerPoint to PDF online free, one page per slide.', 'PowerPoint to PDF Converter Online Free'],
+  ['/extract-images-from-pdf/', 'Extract Images from PDF Online Free | ToolsCresta', 'Extract images from PDF online free: pull embedded photos and pictures out of a PDF at stored resolution in your browser. No sign up, file never uploaded.', 'Extract images from a PDF online free at stored resolution.', 'Extract Images from PDF Online Free'],
   ['/protect-pdf/', 'Protect PDF Online Free – Add Password | ToolsCresta', 'Protect PDF online free: add a password with AES-256 encryption in your browser. No sign up, no watermark, file and password never uploaded.', 'Add a password to a PDF online free with AES-256 encryption.', 'Protect PDF Online Free'],
   ['/unlock-pdf/', 'Unlock PDF Online Free – Remove Password | ToolsCresta', 'Unlock PDF online free: remove the password you know from your PDF in your browser. No sign up, no watermark, file and password never uploaded.', 'Remove a known password from a PDF online free.', 'Unlock PDF Online Free'],
   ['/pdf-to-excel/', 'PDF to Excel Converter Online Free | ToolsCresta', 'PDF to Excel converter online free: convert PDF tables to Excel XLSX or CSV in your browser, one sheet per page. No sign up, file never uploaded.', 'Convert PDF tables to Excel online free into an editable XLSX or CSV.', 'PDF to Excel Converter Online Free'],
@@ -79,6 +82,9 @@ const routeGuidance = {
   '/unlock-pdf/': ['Select one password-protected PDF and type its correct password.', 'Download the unlocked copy; unknown passwords cannot be cracked or bypassed.'],
   '/pdf-to-excel/': ['Select one PDF with selectable text; its tables are grouped into rows and columns by position.', 'Download the Excel XLSX (one sheet per page) or CSV; scanned PDFs need OCR and password-protected PDFs must be unlocked first.'],
   '/ocr-pdf/': ['Select one scanned PDF and choose English, Urdu, or both.', 'Run OCR, then download the searchable PDF and the plain text file; accuracy depends on scan quality.'],
+  '/pdf-to-powerpoint/': ['Select one PDF; every page becomes a slide image that matches the original, with optional editable page text.', 'Download the .pptx; words inside the slide image are not directly editable, and password-protected PDFs must be unlocked first.'],
+  '/powerpoint-to-pdf/': ['Select one .pptx file; every slide becomes a PDF page with its text and JPG/PNG pictures.', 'Download the PDF; animations, charts and exact design are not reproduced, and old .ppt files must be saved as .pptx first.'],
+  '/extract-images-from-pdf/': ['Select one PDF; embedded images are pulled out at stored resolution as PNG files.', 'Download single images or all in a ZIP; vector drawings are not images, and password-protected PDFs must be unlocked first.'],
   '/sign-pdf/': ['Select one PDF and draw, type or upload your signature.', 'Drag the signature to the right spot on the page preview and download the signed PDF.'],
   '/excel-to-pdf/': ['Select one Excel .xlsx or .csv file; every sheet is fitted to an A4 page, wide tables in landscape.', 'Download the PDF table; formulas show their last calculated value and charts are not reproduced.'],
   '/pdf-to-jpg/': ['Select one PDF, check its page count, and choose JPG or PNG at 72, 150 or 300 DPI.', 'Download one page image or all pages in a ZIP; password-protected PDFs must be unlocked first.'],
@@ -109,6 +115,9 @@ const relatedTools = {
   '/excel-to-pdf/': ['/pdf-to-excel/', '/word-to-pdf/', '/merge-pdf/', '/compress-pdf/'],
   '/sign-pdf/': ['/edit-pdf/', '/protect-pdf/', '/merge-pdf/', '/compress-pdf/'],
   '/ocr-pdf/': ['/pdf-to-word/', '/pdf-to-excel/', '/edit-pdf/', '/compress-pdf/'],
+  '/pdf-to-powerpoint/': ['/powerpoint-to-pdf/', '/pdf-to-word/', '/edit-pdf/', '/compress-pdf/'],
+  '/powerpoint-to-pdf/': ['/pdf-to-powerpoint/', '/word-to-pdf/', '/merge-pdf/', '/compress-pdf/'],
+  '/extract-images-from-pdf/': ['/pdf-to-jpg/', '/image-to-pdf/', '/background-remover/', '/compress-pdf/'],
   '/pdf-to-jpg/': ['/image-to-pdf/', '/split-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/image-to-pdf/': ['/pdf-to-jpg/', '/merge-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/edit-pdf/': ['/merge-pdf/', '/pdf-to-word/', '/compress-pdf/', '/image-to-pdf/'],
@@ -147,8 +156,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 23 free tools', [
-      'ToolsCresta currently offers 23 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel Converter, Excel to PDF Converter, Sign PDF, OCR PDF, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
+    ['The 26 free tools', [
+      'ToolsCresta currently offers 26 free tools, all equal and all usable without an account: QR Code Generator, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel Converter, Excel to PDF Converter, Sign PDF, OCR PDF, PDF to PowerPoint Converter, PowerPoint to PDF Converter, Extract Images from PDF, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter, Word to PDF Converter and Compress Video.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]

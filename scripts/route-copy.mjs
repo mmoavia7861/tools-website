@@ -191,6 +191,63 @@ export const routeCopy = {
       'Honest limits: formulas show their last calculated value, and charts, images and exact Excel styling are not reproduced — the output is a clean table. Old .xls files must be saved as .xlsx in Excel first, and password-protected workbooks must have their password removed.'
     ]
   },
+  '/pdf-to-powerpoint/': {
+    intro: 'Use this tool to convert PDF to PowerPoint online free, right in your browser. Select one PDF and every page becomes a PowerPoint slide that looks exactly like the original page, with the page text added as an editable text box if you keep that option on. There is no sign up and no watermark, and your PDF is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 200 pages).',
+      'Choose page image plus editable text, or full-page image only.',
+      'Watch the real progress while each page becomes a slide.',
+      'Download the PowerPoint (.pptx) file and open it in PowerPoint.'
+    ],
+    uses: [
+      'Turn a PDF report or assignment into slides you can present.',
+      'Recover a presentation from a PDF export of old slides.',
+      'Share PDF content in a meeting as a slide deck.'
+    ],
+    detailsHeading: 'Convert PDF to PowerPoint without uploading the document',
+    details: [
+      'Most PDF to PowerPoint tools upload your document to their server before converting it. This converter runs entirely in your browser: the file you select stays on your own device. Each slide is a rendered page image, so fonts, tables and layout match the original exactly, and the selectable page text is placed beside it in an editable text box.',
+      'Honest limit: words inside the slide image cannot be edited directly — edit the text box instead, or use PDF to Word for a fully editable document. Scanned PDFs still convert as page images, but their text box will be empty without OCR. Password-protected PDFs must be unlocked first.'
+    ]
+  },
+  '/powerpoint-to-pdf/': {
+    intro: 'Use this tool to convert PowerPoint to PDF online free, right in your browser. Select one .pptx file and every slide becomes a PDF page with its title, body text and JPG/PNG pictures. There is no sign up and no watermark, and your presentation is never uploaded to a server. One file at a time, up to 25 MB and 200 slides.',
+    steps: [
+      'Select or drag in one PowerPoint .pptx file (up to 25 MB and 200 slides).',
+      'Watch the real progress while each slide is read.',
+      'Check the first-slide preview text.',
+      'Download the PDF and share it anywhere.'
+    ],
+    uses: [
+      'Send slides as a PDF whose layout cannot shift on another computer.',
+      'Print presentation handouts for class or a meeting.',
+      'Archive a presentation as a fixed PDF record.'
+    ],
+    detailsHeading: 'Convert PowerPoint to PDF without uploading the presentation',
+    details: [
+      'Most PowerPoint to PDF tools upload your presentation to their server before converting it. This converter runs entirely in your browser: the file you select stays on your own device, which matters for company decks. Slide order, text and JPG/PNG pictures are kept, with a page number on every page.',
+      'Honest limits: this is a clean reading copy, not a pixel-perfect render. Animations, transitions, charts, SmartArt, exact fonts and background design are not reproduced. Old .ppt files must be saved as .pptx in PowerPoint first.'
+    ]
+  },
+  '/extract-images-from-pdf/': {
+    intro: 'Use this tool to extract images from PDF online free, right in your browser. Select one PDF and every embedded photo or picture is pulled out as a PNG at the resolution it was stored — not a screenshot. Download images one by one or all together in a ZIP. There is no sign up and no watermark, and your PDF is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 200 pages).',
+      'Watch the real progress while each page is checked for images.',
+      'Check the list: page number and pixel size of every image found.',
+      'Download single PNG images or all of them in one ZIP.'
+    ],
+    uses: [
+      'Get original photos back out of a catalogue, report or assignment PDF.',
+      'Save charts and diagrams as PNG files for your own documents.',
+      'Recover a logo or product picture from a PDF brochure.'
+    ],
+    detailsHeading: 'Extract PDF images without uploading the document',
+    details: [
+      'Most image-extraction tools upload your PDF to their server first. This tool runs entirely in your browser: the file you select stays on your own device. Images come out at their stored resolution, so a photo stored at 2000 pixels wide downloads at 2000 pixels wide.',
+      'Honest limits: vector drawings are not images and do not come out, and tiny spacers or masks are skipped. If a page is one scanned picture, PDF to JPG saves the whole page instead. Password-protected PDFs must be unlocked first.'
+    ]
+  },
   '/sign-pdf/': {
     intro: 'Use this tool to sign PDF online free and add a signature to a PDF, right in your browser. Select one PDF, draw your signature with a mouse or finger, type your name in a handwriting style, or upload a signature image, then drag it to the right spot on the page preview and download the signed file. There is no sign up and no watermark, and neither your document nor your signature is uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [

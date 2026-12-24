@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 23 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 26 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 23 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 26 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -327,6 +327,90 @@ Use cases:
 - Read Urdu and mixed English-Urdu scans into editable text.
 
 Comparison note: Choose ToolsCresta to OCR a scanned PDF in your browser — English, Urdu or both — and download a searchable PDF plus plain text, with the document never uploaded. Choose a specialist OCR suite instead for very large batches, handwriting, or layout-perfect table extraction; accuracy here depends on scan quality.
+
+## PDF to PowerPoint Converter Online Free
+
+URL: https://toolscresta.com/pdf-to-powerpoint/
+
+Quick answer: To convert PDF to PowerPoint online for free, select your PDF in ToolsCresta and download the .pptx — every page becomes a slide that looks exactly like the original, with the page text in an editable text box if you keep that option on. No sign up, no watermark, and conversion runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Conversion runs in your browser on your device; the PDF is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Output: PowerPoint .pptx, one slide per page, optional editable text box
+- Limit: Slides are page images so layout is exact; words inside the image are not editable; password-protected PDFs must be unlocked first
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 200 pages).
+2. Choose page image plus editable text, or full-page image only.
+3. Watch the real progress while each page becomes a slide.
+4. Download the PowerPoint (.pptx) file and open it in PowerPoint.
+
+Use cases:
+- Turn a PDF report or assignment into slides you can present.
+- Recover a presentation from a PDF export of old slides.
+- Share PDF content in a meeting as a slide deck.
+
+Comparison note: Choose ToolsCresta to turn PDF pages into PowerPoint slides in your browser, layout exact as page images with editable page text beside them and no upload. Choose a desktop PDF suite instead when every word must be an editable text box in place.
+
+## PowerPoint to PDF Converter Online Free
+
+URL: https://toolscresta.com/powerpoint-to-pdf/
+
+Quick answer: To convert PowerPoint to PDF online for free, select your .pptx file in ToolsCresta and download the PDF — each slide becomes a page with its text and pictures. No sign up, no watermark, and conversion runs in your browser so your presentation is never uploaded. One file at a time, up to 25 MB and 200 slides.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Conversion runs in your browser on your device; the presentation is not uploaded
+- Input: One .pptx file up to 25 MB and 200 slides
+- Output: PDF, one 16:9 page per slide with text and JPG/PNG pictures
+- Limit: Clean reading copy: animations, charts, SmartArt and exact design/fonts are not reproduced; old .ppt must be saved as .pptx first
+
+How to use:
+1. Select or drag in one PowerPoint .pptx file (up to 25 MB and 200 slides).
+2. Watch the real progress while each slide is read.
+3. Check the first-slide preview text.
+4. Download the PDF and share it anywhere.
+
+Use cases:
+- Send slides as a PDF whose layout cannot shift on another computer.
+- Print presentation handouts for class or a meeting.
+- Archive a presentation as a fixed PDF record.
+
+Comparison note: Choose ToolsCresta to convert a PPTX to a clean reading-copy PDF in your browser, text and pictures kept, with no upload. Choose Microsoft PowerPoint itself instead when animations, charts or pixel-identical design must be reproduced.
+
+## Extract Images from PDF Online Free
+
+URL: https://toolscresta.com/extract-images-from-pdf/
+
+Quick answer: To extract images from a PDF online for free, select your PDF in ToolsCresta and download the embedded pictures as PNG files at their stored resolution, one by one or all in a ZIP. No sign up, no watermark, and extraction runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Extraction runs in your browser on your device; the PDF is not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Output: Embedded images as PNG at stored resolution, singly or in a ZIP
+- Limit: Vector drawings are not images and do not come out; tiny spacers/masks skipped; password-protected PDFs must be unlocked first
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 200 pages).
+2. Watch the real progress while each page is checked for images.
+3. Check the list: page number and pixel size of every image found.
+4. Download single PNG images or all of them in one ZIP.
+
+Use cases:
+- Get original photos back out of a catalogue, report or assignment PDF.
+- Save charts and diagrams as PNG files for your own documents.
+- Recover a logo or product picture from a PDF brochure.
+
+Comparison note: Choose ToolsCresta to pull embedded images out of a PDF at stored resolution in your browser, as PNG files or one ZIP, with no upload. Choose PDF to JPG instead when you want whole pages as images, for example scanned pages.
 
 ## PDF to JPG Converter Online Free
 
