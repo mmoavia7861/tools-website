@@ -15,6 +15,7 @@
     "test:api": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "@google/genai": "^2.4.0",
     "@imgly/background-removal": "^1.7.0",
     "@tailwindcss/vite": "^4.3.3",

@@ -22,6 +22,8 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'split-pdf', title: 'Split PDF', description: 'Extract pages or split a PDF into separate files in your browser.', path: '/split-pdf' },
   { id: 'rotate-pdf', title: 'Rotate PDF', description: 'Turn sideways or upside-down PDF pages the right way up in your browser.', path: '/rotate-pdf' },
   { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG or PNG images in your browser.', path: '/pdf-to-jpg' },
+  { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
+  { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
   { id: 'image-to-pdf', title: 'Image to PDF', description: 'Combine JPG, PNG and WebP images into a PDF.', path: '/image-to-pdf' },
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },

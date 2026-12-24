@@ -196,6 +196,21 @@ export const routeFaqs = {
       a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
     }
   ],
+  '/protect-pdf/': [
+    {q:'How do I add a password to a PDF?',a:'Select your PDF, type a new password twice, click protect, and download the protected file. It will ask for that password every time it is opened.'},
+    {q:'How strong is the encryption?',a:'The protected PDF uses AES-256 encryption (ISO 32000-2 revision 6), the current standard for PDF passwords. A long, unique password is still important.'},
+    {q:'Is the Protect PDF tool free?',a:'Yes. Protecting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 500 pages.'},
+    {q:'Is my PDF or password uploaded to a server?',a:'No. Encryption runs in your browser on your own device, so your file and password never leave it.'},
+    {q:'What if I forget the password?',a:'Then the protected file cannot be opened — not by you and not by ToolsCresta. Store the password somewhere safe before you rely on the protected copy.'},
+    {q:'Can I protect a PDF that already has a password?',a:'Not directly. Unlock it first with the Unlock PDF tool using its current password, then protect it again with the new password.'}
+  ],
+  '/unlock-pdf/': [
+    {q:'How do I remove a password from a PDF?',a:'Select the protected PDF, type its correct password, click unlock, and download the copy that opens without a password.'},
+    {q:'Can this unlock a PDF if I forgot the password?',a:'No. Unlocking only works with the correct password. This tool cannot crack, guess or bypass an unknown password, and a wrong password is refused.'},
+    {q:'Is the Unlock PDF tool free?',a:'Yes. Unlocking is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 500 pages.'},
+    {q:'Is my PDF or password uploaded to a server?',a:'No. Decryption runs in your browser on your own device, so your file and password never leave it.'},
+    {q:'Will the unlocked PDF keep its text and pages?',a:'Yes. Pages and selectable text are preserved and verified before download. Document outlines or form fields may not carry over.'}
+  ],
   '/pdf-to-jpg/': [
     {q:'How do I convert a PDF to JPG?',a:'Select your PDF, choose JPG or PNG and 72, 150 or 300 DPI, click convert, and download the page images — all pages in one ZIP, or any single page on its own.'},
     {q:'Should I choose JPG or PNG?',a:'JPG gives smaller files and suits sharing and uploads. PNG is lossless and keeps small text sharper, but files are larger.'},
@@ -532,6 +547,8 @@ const safetyFaqs = {
   '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/rotate-pdf/': 'Yes. Your PDF is rotated in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
+  '/protect-pdf/': 'Yes. Your PDF is encrypted in your browser on your own device; the file and password are not uploaded. One PDF up to 25 MB and 500 pages.',
+  '/unlock-pdf/': 'Yes. Your PDF is decrypted in your browser on your own device; the file and password are not uploaded. It only works with the correct password.',
   '/pdf-to-jpg/': 'Yes. Your PDF pages are rendered to images in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',

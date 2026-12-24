@@ -495,6 +495,50 @@ trailer<</Root 1 0 R>>
   assert.ok(jpgBytes.includes(Buffer.from([0xff, 0xd8])), 'ZIP must contain JPEG data');
   assert.equal(runtimeErrors.length, 0, 'PDF to JPG JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Protect + Unlock PDF: real password round-trip in the browser.
+  const { PDFDocument: CantooPdf } = await import('@cantoo/pdf-lib');
+  const protectResponse = await page.goto(rootUrl + 'protect-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(protectResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Protect PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'secret.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Secret', 2) }
+  ]);
+  await page.getByText(/secret\.pdf — 2 pages/).waitFor({ timeout: 25000 });
+  await page.getByLabel(/New password/).fill('smoke1234');
+  await page.getByLabel(/Type the password again/).fill('smoke1234');
+  await page.getByRole('button', { name: 'Protect PDF with Password' }).click();
+  await page.getByText(/Protected PDF ready — 2 pages/).waitFor({ timeout: 25000 });
+  const protectDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Protected PDF' }).click();
+  const protectedFile = await protectDownload;
+  assert.equal(protectedFile.suggestedFilename(), 'secret-protected.pdf');
+  const protectedBytes = readMerged(await protectedFile.path());
+  await assert.rejects(() => CantooPdf.load(protectedBytes, { password: 'wrong' }), /password/i,
+    'Protected PDF must refuse a wrong password');
+  const openedProtected = await CantooPdf.load(protectedBytes, { password: 'smoke1234' });
+  assert.equal(openedProtected.getPageCount(), 2);
+  assert.equal(runtimeErrors.length, 0, 'Protect PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
+  const unlockResponse = await page.goto(rootUrl + 'unlock-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(unlockResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Unlock PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'secret-protected.pdf', mimeType: 'application/pdf', buffer: Buffer.from(protectedBytes) }
+  ]);
+  await page.getByText(/secret-protected\.pdf — 2 pages, .*password-protected/).waitFor({ timeout: 25000 });
+  await page.getByLabel(/Current password/).fill('smoke1234');
+  await page.getByRole('main').getByRole('button', { name: 'Unlock PDF', exact: true }).click();
+  await page.getByText(/Unlocked PDF ready — 2 pages/).waitFor({ timeout: 25000 });
+  const unlockDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Unlocked PDF' }).click();
+  const unlockedFile = await unlockDownload;
+  const unlockedDoc = await CantooPdf.load(readMerged(await unlockedFile.path()));
+  assert.equal(unlockedDoc.isEncrypted, false, 'Unlocked PDF must open without a password');
+  assert.equal(unlockedDoc.getPageCount(), 2);
+  assert.equal(runtimeErrors.length, 0, 'Unlock PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
