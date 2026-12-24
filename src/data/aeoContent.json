@@ -19,7 +19,7 @@
       ],
       [
         "Tools",
-        "23 tools: PDF, QR code, image, video and card makers"
+        "26 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
@@ -809,5 +809,107 @@
       ]
     ],
     "quickAnswer": "To OCR a PDF online for free, select your scanned PDF in ToolsCresta, choose English, Urdu, or both, and press Run OCR — then download a searchable PDF and the plain text, with no sign up and no watermark. OCR runs in your browser, so your document is never uploaded; the first use downloads the OCR engine (about 6 MB), then it is cached. One PDF at a time, up to 25 MB and 20 pages. Accuracy depends on scan quality, and handwriting is not recognised."
+  },
+  "/pdf-to-powerpoint/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Conversion runs in your browser on your device; the PDF is not uploaded"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 200 pages"
+      ],
+      [
+        "Output",
+        "PowerPoint .pptx, one slide per page, optional editable text box"
+      ],
+      [
+        "Limit",
+        "Slides are page images so layout is exact; words inside the image are not editable; password-protected PDFs must be unlocked first"
+      ]
+    ],
+    "quickAnswer": "To convert PDF to PowerPoint online for free, select your PDF in ToolsCresta and download the .pptx — every page becomes a slide that looks exactly like the original, with the page text in an editable text box if you keep that option on. No sign up, no watermark, and conversion runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages."
+  },
+  "/powerpoint-to-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Conversion runs in your browser on your device; the presentation is not uploaded"
+      ],
+      [
+        "Input",
+        "One .pptx file up to 25 MB and 200 slides"
+      ],
+      [
+        "Output",
+        "PDF, one 16:9 page per slide with text and JPG/PNG pictures"
+      ],
+      [
+        "Limit",
+        "Clean reading copy: animations, charts, SmartArt and exact design/fonts are not reproduced; old .ppt must be saved as .pptx first"
+      ]
+    ],
+    "quickAnswer": "To convert PowerPoint to PDF online for free, select your .pptx file in ToolsCresta and download the PDF — each slide becomes a page with its text and pictures. No sign up, no watermark, and conversion runs in your browser so your presentation is never uploaded. One file at a time, up to 25 MB and 200 slides."
+  },
+  "/extract-images-from-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Extraction runs in your browser on your device; the PDF is not uploaded"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 200 pages"
+      ],
+      [
+        "Output",
+        "Embedded images as PNG at stored resolution, singly or in a ZIP"
+      ],
+      [
+        "Limit",
+        "Vector drawings are not images and do not come out; tiny spacers/masks skipped; password-protected PDFs must be unlocked first"
+      ]
+    ],
+    "quickAnswer": "To extract images from a PDF online for free, select your PDF in ToolsCresta and download the embedded pictures as PNG files at their stored resolution, one by one or all in a ZIP. No sign up, no watermark, and extraction runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages."
   }
 }

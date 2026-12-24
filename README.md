@@ -15,6 +15,9 @@
 - [Organize PDF online free](https://toolscresta.com/organize-pdf/) — reorder, delete and rotate PDF pages with previews
 - [PDF to Excel converter online free](https://toolscresta.com/pdf-to-excel/) — convert PDF tables to XLSX or CSV, one sheet per page
 - [OCR PDF online free](https://toolscresta.com/ocr-pdf/) — scanned PDF to searchable PDF and text, English and Urdu
+- [PDF to PowerPoint converter online free](https://toolscresta.com/pdf-to-powerpoint/) — PDF pages to PowerPoint slides with editable page text
+- [PowerPoint to PDF converter online free](https://toolscresta.com/powerpoint-to-pdf/) — PPTX slides to a PDF with text and pictures
+- [Extract images from PDF online free](https://toolscresta.com/extract-images-from-pdf/) — embedded images out at stored resolution
 - [Sign PDF online free](https://toolscresta.com/sign-pdf/) — draw, type or upload a signature and place it on a PDF page
 - [Excel to PDF converter online free](https://toolscresta.com/excel-to-pdf/) — convert XLSX or CSV spreadsheets to a clean PDF table
 - [PDF to JPG converter online free](https://toolscresta.com/pdf-to-jpg/) — turn PDF pages into JPG or PNG images

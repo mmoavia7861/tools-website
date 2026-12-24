@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -77,6 +77,15 @@ export function suggestTool(input: string): AssistantAdvice {
     return card('visiting', 'Professional visiting card ke liye name, job title, business, phone, email aur website likhein. Navy-blue/white minimalist style readable hoti hai. Prompt ready karke editable card maker khol sakte hain.', 'Visiting card banayein');
   }
   const pdf = includesAny(s, ['pdf', 'document', 'file', 'scan', 'signature', 'sign ', 'dastkhat', 'docx', 'word']);
+  if (includesAny(s, ['pdf to powerpoint', 'pdf to ppt', 'powerpoint banana', 'slides banana', 'ppt banana'])) {
+    return { reply: 'PDF to PowerPoint: PDF select karein, har page ek slide ban jayega jo asal page jaisa dikhega, aur page ka text editable text box mein bhi aayega. Sab browser mein hota hai, file upload nahi hoti. Ek PDF, 25 MB aur 200 pages tak.', toolPath: '/pdf-to-powerpoint', actionLabel: 'PDF to PowerPoint kholein' };
+  }
+  if (includesAny(s, ['powerpoint to pdf', 'ppt to pdf', 'pptx to pdf', 'slides to pdf'])) {
+    return { reply: 'PowerPoint to PDF: .pptx file select karein, har slide ek PDF page ban jayegi text aur pictures ke saath. Animations aur exact design nahi aata, ye saaf reading copy hai. Sab browser mein hota hai. Ek file, 25 MB aur 200 slides tak.', toolPath: '/powerpoint-to-pdf', actionLabel: 'PowerPoint to PDF kholein' };
+  }
+  if (includesAny(s, ['extract images', 'images nikaal', 'images nikal', 'pdf se tasveer', 'pdf se image', 'images from pdf'])) {
+    return { reply: 'Extract Images from PDF: PDF select karein, andar ki saari embedded images asal resolution mein PNG ban kar download hongi, ek ek ya ZIP mein. Sab browser mein hota hai. Ek PDF, 25 MB aur 200 pages tak.', toolPath: '/extract-images-from-pdf', actionLabel: 'Extract Images kholein' };
+  }
   if (includesAny(s, ['ocr', 'scanned pdf', 'scan pdf', 'scanned document', 'pdf to text', 'text nikaal', 'text nikal', 'searchable pdf', 'searchable banana'])) {
     return { reply: 'OCR PDF: scanned PDF select karein, language choose karein (English, Urdu ya dono) aur Run OCR dabayein. Searchable PDF aur text file dono download hongay. Sab browser mein hota hai, file upload nahi hoti. Saaf, seedha scan sab se achha parha jata hai; handwriting nahi parhi jati. Ek PDF, 25 MB aur 20 pages tak.', toolPath: '/ocr-pdf', actionLabel: 'OCR PDF kholein' };
   }

@@ -688,6 +688,65 @@ trailer<</Root 1 0 R>>
   assert.equal(unlockedDoc.getPageCount(), 2);
   assert.equal(runtimeErrors.length, 0, 'Unlock PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+
+  // PDF to PowerPoint: real PDF -> .pptx with slide images + editable text.
+  const pptResponse = await page.goto(rootUrl + 'pdf-to-powerpoint/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(pptResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'PDF to PowerPoint Converter Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'deck.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Deck', 2) }
+  ]);
+  await page.getByText(/PowerPoint ready — 2 slides/).waitFor({ timeout: 25000 });
+  const pptDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download PowerPoint/ }).click();
+  const pptFile = await pptDownload;
+  assert.equal(pptFile.suggestedFilename(), 'deck.pptx');
+  const pptBytes = readMerged(await pptFile.path());
+  assert.equal(pptBytes.subarray(0, 2).toString(), 'PK', 'PDF to PowerPoint download must be a real PPTX zip');
+  assert.ok(pptBytes.includes(Buffer.from('ppt/slides/slide1.xml')), 'PPTX must contain slide parts');
+  assert.ok(pptBytes.includes(Buffer.from('Deck')), 'PPTX must contain editable page text');
+  assert.equal(runtimeErrors.length, 0, 'PDF to PowerPoint JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
+  // PowerPoint to PDF: feed the generated .pptx back and verify the PDF.
+  const pptPdfResponse = await page.goto(rootUrl + 'powerpoint-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(pptPdfResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'PowerPoint to PDF Converter Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'deck.pptx', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', buffer: Buffer.from(pptBytes) }
+  ]);
+  await page.getByText(/PDF ready — 2 slides/).waitFor({ timeout: 25000 });
+  const pptPdfDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const pptPdfFile = await pptPdfDownload;
+  assert.equal(pptPdfFile.suggestedFilename(), 'deck.pdf');
+  const pptPdfDoc = await SmokePdf.load(readMerged(await pptPdfFile.path()));
+  assert.equal(pptPdfDoc.getPageCount(), 2, 'PowerPoint to PDF must produce one page per slide');
+  assert.equal(runtimeErrors.length, 0, 'PowerPoint to PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
+  // Extract Images from PDF: embedded PNG must come out as a PNG download.
+  const imgDoc = await SmokePdf.create();
+  const imgEmbedded = await imgDoc.embedPng(Buffer.from(ocrPngBase64, 'base64'));
+  const imgPage = imgDoc.addPage([595, 842]);
+  imgPage.drawImage(imgEmbedded, { x: 20, y: 600, width: 555, height: 201 });
+  const extractResponse = await page.goto(rootUrl + 'extract-images-from-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(extractResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Extract Images from PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'pics.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await imgDoc.save()) }
+  ]);
+  await page.getByText(/1 image extracted/).waitFor({ timeout: 25000 });
+  const imgDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
+  const imgFile = await imgDownload;
+  assert.match(imgFile.suggestedFilename(), /^pics-page-1-image-1\.png$/);
+  const imgBytes = readMerged(await imgFile.path());
+  assert.equal(imgBytes[0], 0x89, 'Extracted image must be a real PNG');
+  assert.equal(imgBytes[1], 0x50, 'Extracted image must be a real PNG');
+  assert.equal(runtimeErrors.length, 0, 'Extract Images JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
