@@ -86,10 +86,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
           </div>
 
           <div className="rounded-2xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">The 13 Free Tools</h2>
+            <h2 className="text-xl font-bold text-slate-900">The 14 Free Tools</h2>
             <p className="text-sm text-slate-700 leading-relaxed">
-              ToolsCresta offers 13 free tools, all usable without an account: QR Code Generator,
-              Merge PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker,
+              ToolsCresta offers 14 free tools, all usable without an account: QR Code Generator,
+              Merge PDF, Split PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker,
               AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter,
               Word to PDF Converter and Compress Video. Most run directly in your browser, and the
               core tools carry no watermark on downloads.

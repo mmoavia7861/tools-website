@@ -136,6 +136,36 @@ export const routeFaqs = {
       a: 'Run the merged file through the free Compress PDF tool, which recompresses embedded images in your browser and shows the real before-and-after sizes.'
     }
   ],
+  '/split-pdf/': [
+    {
+      q: 'How do I split a PDF into separate pages?',
+      a: 'Select your PDF, choose Every page separate, and click split. Each page becomes its own PDF, and all of them download together in one ZIP file.'
+    },
+    {
+      q: 'How do I extract specific pages from a PDF?',
+      a: 'Choose Extract pages and type the pages you want, for example 1-3, 5. Those pages download as one PDF in document order.'
+    },
+    {
+      q: 'Can I split a PDF by page ranges?',
+      a: 'Yes. Choose Split by ranges and type one range per file separated by semicolons, for example 1-3; 4-6; 7-10. Each range becomes its own PDF inside a ZIP.'
+    },
+    {
+      q: 'Is the Split PDF tool free?',
+      a: 'Yes. Splitting is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 500 pages.'
+    },
+    {
+      q: 'Is my PDF uploaded to a server?',
+      a: 'No. Splitting runs in your browser on your own device, so your file never leaves it. That makes it safe for contracts, statements and ID scans.'
+    },
+    {
+      q: 'What happens to text and quality when a PDF is split?',
+      a: 'Pages are copied exactly as they are, not re-rendered, so selectable text stays selectable and images keep their original quality.'
+    },
+    {
+      q: 'Can I split a password-protected PDF?',
+      a: 'Not directly. Remove the password first, then select the file. The tool never asks for your password, and a protected or damaged file is named with the reason instead of failing silently.'
+    }
+  ],
   '/image-to-pdf/': [
     {
       q: 'Is the Image to PDF Converter free?',
@@ -460,6 +490,7 @@ export const routeFaqs = {
 const safetyFaqs = {
   '/qr-code-generator/': 'Yes. The QR code is generated in your browser from the content you enter; it is not sent to a server, and the static code has no redirect tracker.',
   '/merge-pdf/': 'Yes. Your PDFs are merged in your browser on your own device and are not uploaded. Up to 20 files, 25 MB each and 100 MB in total.',
+  '/split-pdf/': 'Yes. Your PDF is split in your browser on your own device and is not uploaded. One PDF up to 25 MB and 500 pages.',
   '/compress-pdf/': 'Yes. Your PDF is compressed in your browser on your own device and is not uploaded. Files up to 25 MB are supported.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
