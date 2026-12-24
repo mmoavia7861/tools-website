@@ -55,13 +55,16 @@ function storageGet(key: string): string | null {
   }
 }
 
-function storageSet(key: string, value: string): void {
+function storageSet(key: string, value: string): boolean {
   try {
     window.sessionStorage.setItem(key, value);
+    return window.sessionStorage.getItem(key) === value;
   } catch {
-    /* storage unavailable: the reload window simply cannot persist */
+    return false;
   }
 }
+
+let userInteracted = false;
 
 /** Reload at most once per window. Returns true when a reload was started. */
 function reloadOnce(): boolean {
@@ -70,8 +73,17 @@ function reloadOnce(): boolean {
   if (!shouldReloadForStaleChunk(now, Number.isFinite(last) && last > 0 ? last : null)) {
     return false;
   }
-  storageSet(STALE_RELOAD_KEY, String(now));
-  window.location.reload();
+  if (storageSet(STALE_RELOAD_KEY, String(now))) {
+    window.location.reload();
+    return true;
+  }
+  // Storage blocked: a plain reload could loop forever, so mark the URL.
+  // A second stale failure inside the window then surfaces instead.
+  const url = new URL(window.location.href);
+  const marked = Number(url.searchParams.get('tc-reload'));
+  if (Number.isFinite(marked) && marked > 0 && now - marked < RELOAD_WINDOW_MS) return false;
+  url.searchParams.set('tc-reload', String(now));
+  window.location.replace(url.toString());
   return true;
 }
 
@@ -82,8 +94,11 @@ function reloadOnce(): boolean {
  * Runs at most once per browser session.
  */
 async function checkForNewerDeployment(): Promise<void> {
+  // Never yank the page away mid-work: if the visitor has already typed,
+  // clicked or chosen a file, keep running this version for the session.
+  if (userInteracted) return;
   if (storageGet(VERSION_CHECK_KEY)) return;
-  storageSet(VERSION_CHECK_KEY, '1');
+  if (!storageSet(VERSION_CHECK_KEY, '1')) return;
   const currentScript = document.querySelector<HTMLScriptElement>(
     'script[type="module"][src*="/assets/index-"]',
   );
@@ -105,6 +120,9 @@ async function checkForNewerDeployment(): Promise<void> {
 
 export function installStaleChunkGuard(): void {
   if (typeof window === 'undefined') return;
+  for (const type of ['pointerdown', 'keydown', 'input', 'change'] as const) {
+    window.addEventListener(type, () => { userInteracted = true; }, { once: true, capture: true });
+  }
 
   // Vite emits this when a lazy route / dynamic import chunk fails to load,
   // which is exactly what a stale HTML page pointing at deleted chunks does.

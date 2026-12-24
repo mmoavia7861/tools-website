@@ -23,7 +23,7 @@ export const CookieBanner: React.FC = () => {
 
   const applyAnalyticsChoice = (allowed: boolean) => {
     const consent = { essential: true, analytics: allowed, timestamp: new Date().toISOString() };
-    localStorage.setItem('toolscresta_privacy_consent', JSON.stringify(consent));
+    try { localStorage.setItem('toolscresta_privacy_consent', JSON.stringify(consent)); } catch { /* storage blocked: choice applies to this visit */ }
     // Consent Mode v2 is initialized as denied in index.source.html before
     // gtag.js. Only analytics_storage is granted by analytics consent.
     const tag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;

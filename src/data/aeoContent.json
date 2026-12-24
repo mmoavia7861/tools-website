@@ -26,7 +26,7 @@
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 23 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 33 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -801,14 +801,14 @@
       ],
       [
         "Output",
-        "Searchable PDF (original pages plus invisible text layer) and plain text (.txt)"
+        "Searchable PDF (Latin/English text layer) and plain text (.txt, includes Urdu)"
       ],
       [
         "Limit",
         "Accuracy depends on scan quality; handwriting is not recognised; password-protected PDFs must be unlocked first"
       ]
     ],
-    "quickAnswer": "To OCR a PDF online for free, select your scanned PDF in ToolsCresta, choose English, Urdu, or both, and press Run OCR — then download a searchable PDF and the plain text, with no sign up and no watermark. OCR runs in your browser, so your document is never uploaded; the first use downloads the OCR engine (about 6 MB), then it is cached. One PDF at a time, up to 25 MB and 20 pages. Accuracy depends on scan quality, and handwriting is not recognised."
+    "quickAnswer": "To OCR a PDF online for free, select your scanned PDF in ToolsCresta, choose English, Urdu, or both, and press Run OCR — then download a searchable PDF (English/Latin words in the text layer) and the plain text file (Urdu words included there), with no sign up and no watermark. OCR runs in your browser, so your document is never uploaded; the first use downloads the OCR engine (about 6 MB), then it is cached. One PDF at a time, up to 25 MB and 20 pages. Accuracy depends on scan quality, and handwriting is not recognised."
   },
   "/pdf-to-powerpoint/": {
     "applicationCategory": "UtilityApplication",
@@ -1004,7 +1004,7 @@
   },
   "/html-to-pdf/": {
     "applicationCategory": "UtilityApplication",
-    "quickAnswer": "To use HTML to PDF online for free, paste HTML code or plain text; headings, paragraphs and lists are kept. Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.",
+    "quickAnswer": "To convert HTML to PDF online for free, paste HTML code or plain text in ToolsCresta and download a clean A4 PDF with selectable text. Headings, paragraphs and lists are kept; CSS, images and scripts are not reproduced and URLs are not fetched. No sign up, no watermark, and nothing is uploaded — it runs in your browser. Urdu and Arabic text is kept as a rendered image line so the script shows correctly.",
     "facts": [
       [
         "Price",
@@ -1020,15 +1020,15 @@
       ],
       [
         "Privacy",
-        "Processing runs in your browser; the file is not uploaded"
+        "Runs in your browser; pasted text is not uploaded"
       ],
       [
         "Input",
-        "One PDF up to 25 MB and 200 pages"
+        "Pasted HTML or plain text (up to 500,000 characters)"
       ],
       [
         "Limit",
-        "Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched."
+        "CSS, images and scripts are not reproduced; URLs are not fetched"
       ]
     ]
   },
@@ -1064,7 +1064,7 @@
   },
   "/compare-pdf/": {
     "applicationCategory": "UtilityApplication",
-    "quickAnswer": "To use Compare PDF online for free, select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. One PDF at a time, up to 25 MB and 200 pages.",
+    "quickAnswer": "To use Compare PDF online for free, select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first. No sign up, no watermark, and processing runs in your browser so your file is never uploaded. Two PDFs, each up to 25 MB and 200 pages.",
     "facts": [
       [
         "Price",
@@ -1084,7 +1084,7 @@
       ],
       [
         "Input",
-        "One PDF up to 25 MB and 200 pages"
+        "Two PDFs, each up to 25 MB and 200 pages"
       ],
       [
         "Limit",

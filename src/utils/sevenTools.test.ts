@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { watermarkPdf, addPageNumbers, cropPdf, htmlToPdf, htmlToLines, repairPdf, diffWords } from './sevenTools';
+import { watermarkPdf, addPageNumbers, cropPdf, htmlToPdf, htmlToLines, repairPdf, diffWords, needsCanvasText, HTML_MAX_CHARS } from './sevenTools';
 
 async function samplePdf(pages = 2): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -39,4 +39,14 @@ test('repair rebuilds readable pages', async () => {
 test('diffWords finds added and removed', () => {
   const d = diffWords(['a', 'b', 'c'], ['a', 'x', 'c', 'c']);
   assert.deepEqual(d.added.sort(), ['c', 'x']); assert.deepEqual(d.removed, ['b']);
+});
+test('audit fixes: canvas text detection, html limit, repair guards', async () => {
+  assert.equal(needsCanvasText('Hello'), false);
+  assert.equal(needsCanvasText('اردو'), true);
+  await assert.rejects(() => htmlToPdf('x'.repeat(HTML_MAX_CHARS + 1)), /too long/);
+  await assert.rejects(() => repairPdf('a.pdf', new Uint8Array(26 * 1024 * 1024)), /25 MB/);
+  await assert.rejects(() => repairPdf('a.txt', new TextEncoder().encode('not a pdf')), /not a PDF/);
+  // Urdu watermark without a browser canvas fails with a friendly message,
+  // never a raw pdf-lib encoding error.
+  await assert.rejects(async () => watermarkPdf('a.pdf', await samplePdf(1), 'خفیہ', 0.3, 0), /could not be rendered|watermark image/);
 });
