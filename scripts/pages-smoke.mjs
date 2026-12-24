@@ -453,6 +453,28 @@ trailer<</Root 1 0 R>>
   assert.equal(zipBytes.subarray(0, 2).toString(), 'PK', 'Split download must be a real ZIP');
   assert.equal(runtimeErrors.length, 0, 'Split PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
 
+  // Rotate PDF: turn selected pages of a real PDF and verify rotation.
+  const rotateResponse = await page.goto(rootUrl + 'rotate-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(rotateResponse?.status(), 200);
+  await page.waitForSelector('#root header', { timeout: 25000 });
+  await page.getByRole('heading', { name: 'Rotate PDF Online Free' }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'scan.pdf', mimeType: 'application/pdf', buffer: await makeSmokePdf('Scan', 3) }
+  ]);
+  await page.getByText(/scan\.pdf — 3 pages/).waitFor({ timeout: 25000 });
+  await page.getByRole('radio', { name: /Selected pages only/ }).click();
+  await page.getByLabel('Pages to rotate').fill('2');
+  await page.getByRole('button', { name: /Rotate PDF 90/ }).click();
+  await page.getByText(/Rotated PDF ready — 1 of 3 pages turned 90/).waitFor({ timeout: 25000 });
+  const rotateDownload = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download Rotated PDF' }).click();
+  const rotatedFile = await rotateDownload;
+  assert.equal(rotatedFile.suggestedFilename(), 'scan-rotated.pdf');
+  const rotatedDoc = await SmokePdf.load(readMerged(await rotatedFile.path()));
+  assert.deepEqual(rotatedDoc.getPages().map(p => p.getRotation().angle), [0, 90, 0],
+    'Only the selected page must be rotated');
+  assert.equal(runtimeErrors.length, 0, 'Rotate PDF JavaScript errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();

@@ -115,6 +115,25 @@ export const routeCopy = {
       'Because pages are copied rather than re-rendered, selectable text, links, images and page sizes are preserved exactly. Extract mode makes one PDF from the pages you pick; every-page and ranges modes pack the separate PDFs into a single ZIP so nothing is lost. Password-protected PDFs must be unlocked first — the tool never asks for your password. To put pieces back together, use the free Merge PDF tool.'
     ]
   },
+  '/rotate-pdf/': {
+    intro: 'Use this tool to rotate PDF online free and turn PDF pages the right way up, right in your browser. Select one PDF, choose 90, 180 or 270 degrees, and rotate all pages or only the sideways ones like 1-3, 5. There is no sign up and no watermark, and your file is never uploaded to a server. Only each page rotation changes, so text stays selectable and images keep their quality. One PDF at a time, up to 25 MB and 500 pages.',
+    steps: [
+      'Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.',
+      'Choose 90 degrees clockwise, 180 degrees, or 90 degrees counter-clockwise.',
+      'Rotate all pages, or type selected pages like 1-3, 5.',
+      'Click rotate, watch the real progress, and download the fixed PDF.'
+    ],
+    uses: [
+      'Fix phone-scanned pages that landed sideways or upside down.',
+      'Turn a landscape page upright inside a portrait document.',
+      'Straighten only the rotated pages in a mixed document.'
+    ],
+    detailsHeading: 'Rotate PDF pages without uploading the document',
+    details: [
+      'Most rotate PDF tools upload your document to their server before turning it. This PDF rotator runs entirely in your browser: the file you select stays on your own device, which matters for contracts, bank statements and ID scans. The real page count is shown before you rotate, page selections outside the document are rejected with a clear message, and every page rotation is verified before download.',
+      'Existing page rotation is respected, so a page that is already sideways turned 90 degrees becomes upright instead of going further around. Because only the rotation changes, selectable text, links, images and page sizes are preserved exactly. Password-protected PDFs must be unlocked first — the tool never asks for your password. To rearrange or cut pages afterwards, use the free Split PDF or Merge PDF tools.'
+    ]
+  },
   '/image-to-pdf/': {
     intro: 'This JPG to PDF converter online free turns your photos and images into a downloadable PDF, right in your browser. Convert image to PDF from JPG, PNG, WebP or GIF files (GIF uses its first frame): add your images, choose a page layout and their order, then download one PDF. It also works as a photo to PDF tool for pictures taken on your phone — EXIF orientation is applied automatically so phone photos are not sideways. Combine multiple images into one PDF for a photo album or a set of receipts, up to 15 MB per image and 100 pages. Files that cannot be added are named with the reason instead of being silently skipped.',
     steps: [

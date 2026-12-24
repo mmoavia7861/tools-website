@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -88,6 +88,9 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (pdf && includesAny(s, ['split', 'extract page', 'pages nikaal', 'page nikaal', 'alag karo', 'separate page'])) {
     return { reply: 'Split PDF: ek PDF select karein, pages extract karein (masalan 1-3, 5), har page alag PDF banayein, ya ranges mein kaatein — zyada files ZIP mein milti hain. Sab browser mein hota hai, file upload nahi hoti. Password wali PDF pehle unlock karni hogi.', toolPath: '/split-pdf', actionLabel: 'Split PDF kholein' };
+  }
+  if (pdf && includesAny(s, ['rotate', 'sideways', 'upside down', 'ulta', 'terha', 'ghumao', 'seedha karo'])) {
+    return { reply: 'Rotate PDF: PDF select karein, 90, 180 ya 270 degree choose karein, saaray pages ya sirf selected pages ghumayein aur fixed PDF download karein. Sab browser mein hota hai, file upload nahi hoti. Password wali PDF pehle unlock karni hogi.', toolPath: '/rotate-pdf', actionLabel: 'Rotate PDF kholein' };
   }
   if (pdf && includesAny(s, ['compress', 'reduce', 'small', 'smaller', 'chota', 'chhota', 'size', 'mb', 'kb', 'kam karo', 'ghata'])) {
     return { reply: 'PDF Compressor upload ke baad actual before/after file size dikhata hai. Har PDF chhoti nahi hoti, khaas kar pehle se optimized files. Download se pehle readability aur file size check karein.', toolPath: '/compress-pdf', actionLabel: 'PDF Compressor kholein' };

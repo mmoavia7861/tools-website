@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 14 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 15 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,10 +11,10 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 14 free online tools — PDF editor, merge PDF, split PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 15 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
-- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF: up to 500 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
+- Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF and Rotate PDF: up to 500 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
 
 ## How to cite ToolsCresta
 
@@ -159,6 +159,34 @@ Use cases:
 - Cut a report into sections so each team gets only its part.
 
 Comparison note: Choose ToolsCresta to extract pages or split a PDF into separate files in your browser, with no upload and no watermark. Choose a desktop PDF suite instead for splitting very large files, visual page thumbnails, or password-protected PDFs you cannot unlock.
+
+## Rotate PDF Online Free – Turn PDF Pages
+
+URL: https://toolscresta.com/rotate-pdf/
+
+Quick answer: To rotate a PDF online for free, select the PDF in ToolsCresta, choose 90, 180 or 270 degrees, and turn all pages or only the sideways ones — no sign up and no watermark. Rotation runs in your browser, so your file is never uploaded, and only each page's rotation changes: text stays selectable and images keep their quality. One PDF at a time, up to 25 MB and 500 pages; password-protected PDFs must be unlocked first.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Rotated in your browser on your device; the file is not uploaded
+- Input: One PDF up to 25 MB and 500 pages
+- Output: PDF with all or selected pages turned 90, 180 or 270 degrees; text stays selectable
+- Limit: Password-protected PDFs must be unlocked first; damaged files are named with the reason
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 500 pages) and check its page count.
+2. Choose 90 degrees clockwise, 180 degrees, or 90 degrees counter-clockwise.
+3. Rotate all pages, or type selected pages like 1-3, 5.
+4. Click rotate, watch the real progress, and download the fixed PDF.
+
+Use cases:
+- Fix phone-scanned pages that landed sideways or upside down.
+- Turn a landscape page upright inside a portrait document.
+- Straighten only the rotated pages in a mixed document.
+
+Comparison note: Choose ToolsCresta to turn sideways or upside-down PDF pages 90, 180 or 270 degrees in your browser, all pages or selected ones, with no upload and no watermark. Choose a desktop PDF suite instead for rotating very large files, visual page thumbnails, or password-protected PDFs you cannot unlock.
 
 ## Compress PDF Online Free
 
