@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 20 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 22 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2026-12-24
 Short version: https://toolscresta.com/llms.txt
@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 21 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 22 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: scanned PDFs need OCR (PDF to Word does not offer it); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -271,6 +271,34 @@ Use cases:
 - Archive a spreadsheet as a fixed PDF record.
 
 Comparison note: Choose ToolsCresta to convert an Excel XLSX or CSV spreadsheet to a clean PDF table in your browser, every sheet fitted to A4 with no upload. Choose Microsoft Excel itself instead when charts or exact print styling must be reproduced.
+
+## Sign PDF Online Free – Add Signature to PDF
+
+URL: https://toolscresta.com/sign-pdf/
+
+Quick answer: To sign a PDF online for free, select your PDF in ToolsCresta, draw your signature, type it, or upload a signature image, drag it to the right spot on the page preview, and download the signed PDF — with no sign up and no watermark. Signing runs in your browser, so your document and signature are never uploaded. One PDF at a time, up to 25 MB and 200 pages. This adds a visible signature image, not a certified digital signature.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Signed in your browser on your device; the document and signature are not uploaded
+- Input: One PDF up to 25 MB and 200 pages
+- Output: Signed PDF with your drawn, typed or uploaded signature placed on the chosen page
+- Limit: Visible signature image only — not a certified digital signature; password-protected PDFs must be unlocked first
+
+How to use:
+1. Select or drag in one PDF file (up to 25 MB and 200 pages).
+2. Draw your signature, type your name, or upload a signature image.
+3. Choose the page and drag the signature to the right spot; adjust its size and add your name and date if you want.
+4. Click Sign PDF and download the signed file.
+
+Use cases:
+- Sign admission, job and bank forms without printing and scanning.
+- Add your signature, name and date to letters and everyday agreements.
+- Sign a document on your phone and send it back in a minute.
+
+Comparison note: Choose ToolsCresta to add a visible signature to a PDF in your browser — draw, type or upload it and place it on the page preview, with the document and signature never uploaded. Choose a certified signing service instead when a certificate-based digital signature is legally required.
 
 ## PDF to JPG Converter Online Free
 

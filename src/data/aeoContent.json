@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "21 tools: PDF, QR code, image, video and card makers"
+        "22 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 21 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 22 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -741,5 +741,39 @@
       ]
     ],
     "quickAnswer": "To convert Excel to PDF online for free, select your .xlsx or .csv file in ToolsCresta and download a clean PDF table — every sheet fitted to an A4 page, wide tables in landscape automatically — with no sign up and no watermark. Conversion runs in your browser, so your spreadsheet is never uploaded. One file at a time, up to 25 MB; formulas show their last calculated value, and charts or exact Excel styling are not reproduced."
+  },
+  "/sign-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Signed in your browser on your device; the document and signature are not uploaded"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 200 pages"
+      ],
+      [
+        "Output",
+        "Signed PDF with your drawn, typed or uploaded signature placed on the chosen page"
+      ],
+      [
+        "Limit",
+        "Visible signature image only — not a certified digital signature; password-protected PDFs must be unlocked first"
+      ]
+    ],
+    "quickAnswer": "To sign a PDF online for free, select your PDF in ToolsCresta, draw your signature, type it, or upload a signature image, drag it to the right spot on the page preview, and download the signed PDF — with no sign up and no watermark. Signing runs in your browser, so your document and signature are never uploaded. One PDF at a time, up to 25 MB and 200 pages. This adds a visible signature image, not a certified digital signature."
   }
 }

@@ -3,7 +3,7 @@ import type { CardKind } from './aiCard';
 export const ASSISTANT_PATHS = [
   '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker',
   '/visiting-card-generator', '/edit-pdf', '/compress-pdf', '/pdf-to-word',
-  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
+  '/word-to-pdf', '/image-to-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/background-remover', '/qr-code-generator'
 ] as const;
 export type AssistantPath = typeof ASSISTANT_PATHS[number];
 
@@ -88,6 +88,9 @@ export function suggestTool(input: string): AssistantAdvice {
   }
   if (pdf && includesAny(s, ['split', 'extract page', 'pages nikaal', 'page nikaal', 'alag karo', 'separate page'])) {
     return { reply: 'Split PDF: ek PDF select karein, pages extract karein (masalan 1-3, 5), har page alag PDF banayein, ya ranges mein kaatein — zyada files ZIP mein milti hain. Sab browser mein hota hai, file upload nahi hoti. Password wali PDF pehle unlock karni hogi.', toolPath: '/split-pdf', actionLabel: 'Split PDF kholein' };
+  }
+  if (pdf && !includesAny(s, ['edit']) && includesAny(s, ['sign', 'signature', 'dastakhat', 'sign karo', 'sign karna'])) {
+    return { reply: 'Sign PDF: PDF select karein, signature draw karein, type karein ya image upload karein, page preview par sahi jagah drag karke signed PDF download karein. Sab browser mein hota hai, document aur signature upload nahi hotay. Ye visible signature hai, certified digital signature nahi.', toolPath: '/sign-pdf', actionLabel: 'Sign PDF kholein' };
   }
   if (pdf && includesAny(s, ['unlock', 'remove password', 'password remove', 'password hatao', 'password khatam'])) {
     return { reply: 'Unlock PDF: apni PDF select karein aur sahi password likhein, password hat jayega. Ye sirf sahi password se kaam karta hai — unknown password crack ya bypass nahi hota. Sab browser mein hota hai.', toolPath: '/unlock-pdf', actionLabel: 'Unlock PDF kholein' };
