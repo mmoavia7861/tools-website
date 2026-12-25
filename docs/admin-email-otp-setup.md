@@ -89,6 +89,14 @@ save your message." To grant it: Google Cloud Console → select project
 account named in `FIREBASE_SERVICE_ACCOUNT_EMAIL` → Edit principal → Add
 another role → **Cloud Datastore User** → Save. (If the account is not
 listed, use Grant access, paste its email, and assign that one role.)
+**Grant it to the exact account in `FIREBASE_SERVICE_ACCOUNT_EMAIL`** —
+this is a dedicated OTP-signer account, NOT necessarily the default
+`firebase-adminsdk-...` account; granting the default account does not
+fix the contact form. IAM only lists principals that already hold a
+role, so a dedicated signer with no role will not appear there; check
+IAM & Admin → Service Accounts for the full list. If a submission still
+fails, Workers Logs now record `contact_firestore_write_failed` with the
+exact `serviceAccount` email and Google's error message.
 Wait a minute for IAM to propagate, then send one test message from
 `/contact/` and confirm it appears in the admin Contact Inbox. Only after
 that, publish the updated `firestore.rules` in the Firebase Console for
