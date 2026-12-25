@@ -126,7 +126,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
                   <tr>
                     <td className="px-4 py-3 font-semibold text-slate-900">PDF Compressor</td>
                     <td className="px-4 py-3 text-slate-600">Standard PDF (.pdf)</td>
-                    <td className="px-4 py-3 text-slate-600">25 MB</td>
+                    <td className="px-4 py-3 text-slate-600">Batch of 10 PDFs, 25 MB each</td>
                     <td className="px-4 py-3 text-emerald-600 font-medium">On-device first; isolated memory</td>
                   </tr>
                   <tr>
