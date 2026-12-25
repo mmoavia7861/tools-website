@@ -151,18 +151,18 @@
       ],
       [
         "Input",
-        "PDF up to 25 MB"
+        "Up to 10 PDFs, 25 MB each, 100 MB in total"
       ],
       [
         "Output",
-        "Compressed PDF, or your original unchanged if it cannot shrink"
+        "Compressed PDFs (one ZIP for a batch), or your original unchanged if it cannot shrink"
       ],
       [
         "Limit",
         "Already-optimized PDFs and PDFs without images may not get smaller"
       ]
     ],
-    "quickAnswer": "To compress a PDF online for free, select the PDF in ToolsCresta, choose Light, Balanced or Strong, and download the smaller file. Compression recompresses embedded images in your browser while text stays selectable, and the before-and-after sizes shown are real measured bytes. If the PDF is already optimized, your original file is returned unchanged instead of being damaged to force a smaller size."
+    "quickAnswer": "To compress a PDF online for free, select the PDF in ToolsCresta, choose Light, Balanced or Strong, and download the smaller file — or add up to 10 PDFs at once (25 MB each, 100 MB in total) and download the batch as one ZIP. Compression recompresses embedded images in your browser while text stays selectable, and the before-and-after sizes shown are real measured bytes. If a PDF is already optimized, your original file is returned unchanged instead of being damaged to force a smaller size."
   },
   "/compress-video/": {
     "applicationCategory": "MultimediaApplication",
@@ -525,7 +525,7 @@
       ],
       [
         "Input",
-        "One PDF up to 25 MB and 500 pages"
+        "Up to 20 PDFs, 25 MB each, 100 MB in total, 500 pages per file"
       ],
       [
         "Output",
@@ -536,7 +536,7 @@
         "Password-protected PDFs must be unlocked first; damaged files are named with the reason"
       ]
     ],
-    "quickAnswer": "To rotate a PDF online for free, select the PDF in ToolsCresta, choose 90, 180 or 270 degrees, and turn all pages or only the sideways ones — no sign up and no watermark. Rotation runs in your browser, so your file is never uploaded, and only each page's rotation changes: text stays selectable and images keep their quality. One PDF at a time, up to 25 MB and 500 pages; password-protected PDFs must be unlocked first."
+    "quickAnswer": "To rotate a PDF online for free, select the PDF in ToolsCresta, choose 90, 180 or 270 degrees, and turn all pages or only the sideways ones — or add up to 20 PDFs at once and turn every page of each by the same angle, then download the batch as one ZIP. No sign up and no watermark. Rotation runs in your browser, so your files are never uploaded, and only each page's rotation changes: text stays selectable and images keep their quality. Each PDF up to 25 MB and 500 pages, 100 MB per batch; password-protected PDFs must be unlocked first."
   },
   "/pdf-to-jpg/": {
     "applicationCategory": "UtilityApplication",

@@ -8,6 +8,21 @@ interface AeoEntry {
 
 const entries = aeoContent as Record<string, AeoEntry>;
 
+const RELATED_GUIDES: Record<string, { slug: string; title: string }[]> = {
+  '/compress-pdf/': [{ slug: 'how-to-reduce-pdf-file-size-without-ruining-readability', title: 'How to reduce PDF file size without ruining readability' }],
+  '/qr-code-generator/': [{ slug: 'how-qr-codes-work-and-when-to-use-them', title: 'How QR codes work and when to use them' }],
+  '/background-remover/': [
+    { slug: 'how-to-remove-background-from-image-free', title: 'How to remove a background from an image free' },
+    { slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }
+  ],
+  '/pdf-to-jpg/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }],
+  '/extract-images-from-pdf/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }],
+  '/wedding-card-maker/': [{ slug: 'how-to-make-wedding-card-online-free-whatsapp', title: 'How to make a wedding card online free for WhatsApp' }],
+  '/pdf-to-word/': [{ slug: 'how-to-convert-pdf-to-word-online-free', title: 'How to convert PDF to Word online free' }],
+  '/image-to-pdf/': [{ slug: 'how-to-convert-jpg-to-pdf-online-free', title: 'How to convert JPG to PDF online free' }]
+};
+
+
 /**
  * Answer-first AEO block: a direct Quick answer plus a facts table, rendered
  * visibly on the homepage and every tool page. The same data file feeds the
@@ -18,6 +33,7 @@ export const ToolAnswerSection: React.FC<{ path: string }> = ({ path }) => {
   const normalized = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
   const entry = entries[normalized];
   if (!entry) return null;
+  const guides = RELATED_GUIDES[normalized] ?? [];
   return (
     <section aria-label="Quick answer and key facts" className="bg-white border-t border-slate-200/80">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10">
@@ -35,6 +51,21 @@ export const ToolAnswerSection: React.FC<{ path: string }> = ({ path }) => {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="mt-6 text-sm">
+          {guides.map(guide => (
+            <p key={guide.slug} className="mt-1">
+              <span className="font-semibold text-slate-900">Guide: </span>
+              <a className="font-medium text-blue-700 hover:underline" href={`/blog/${guide.slug}/`}>
+                {guide.title}
+              </a>
+            </p>
+          ))}
+          <p className="mt-1">
+            <a className="font-medium text-blue-700 hover:underline" href="/blog/">
+              All ToolsCresta guides
+            </a>
+          </p>
         </div>
       </div>
     </section>

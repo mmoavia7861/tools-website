@@ -53,6 +53,8 @@ const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 import { NotFoundView } from './views/NotFoundView';
 import { ToolAnswerSection } from './components/ToolAnswerSection';
+import { InstallAppBanner } from './components/InstallAppBanner';
+import { recordRecentTool } from './utils/recentTools';
 
 // Vite BASE_URL is /tools-website/ on GitHub Pages and / on standalone hosting.
 const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -85,6 +87,14 @@ export default function App() {
       if (timeout !== undefined) window.clearTimeout(timeout);
     };
   }, []);
+
+  // Remember recently used tools in this browser only (paths, no files).
+  useEffect(() => {
+    const path = currentPath.replace(/\/+$/, '') || '/';
+    if (INSTALLED_TOOLS.some(tool => tool.path === canonicalToolPath(path))) {
+      recordRecentTool(canonicalToolPath(path));
+    }
+  }, [currentPath]);
 
   // Handle browser back/forward buttons
   useEffect(() => {
@@ -315,6 +325,7 @@ export default function App() {
             pages (same data as the static HTML/schema; renders nothing on
             blog, legal, admin or unknown routes). */}
         <ToolAnswerSection path={currentPath} />
+        <InstallAppBanner />
       </main>
       <Footer navigate={navigate} tools={liveTools} />
       <CookieBanner />

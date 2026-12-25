@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   QrCode,
   FileText,
@@ -20,6 +20,7 @@ import { FAQ_ITEMS } from '../data/homeContent';
 import { usePublicBlogPosts } from '../services/blogContent';
 import type { ToolEntry } from '../data/toolCatalog';
 import { usePublicHomeSettings } from '../services/siteContent';
+import { readRecentTools } from '../utils/recentTools';
 
 const TOOL_GROUPS = [
   { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
@@ -47,6 +48,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   const { posts: blogPosts, loading: blogLoading } = usePublicBlogPosts();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [toolQuery, setToolQuery] = useState('');
+  const [recentPaths, setRecentPaths] = useState<string[]>([]);
+  useEffect(() => { setRecentPaths(readRecentTools()); }, []);
+  const recentTools = recentPaths
+    .map(path => tools.find(tool => tool.path === path))
+    .filter((tool): tool is ToolEntry => Boolean(tool));
   const normalizedQuery = toolQuery.trim().toLowerCase();
   const visibleToolGroups = normalizedQuery
     ? toolGroups
@@ -189,6 +195,23 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
             <p className="mb-6 text-sm text-slate-600" role="status">
               No tool matches “{toolQuery.trim()}”. Try “PDF”, “QR”, “card” or clear the search to see all tools.
             </p>
+          )}
+          {recentTools.length > 0 && !normalizedQuery && (
+            <div className="mb-6">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Recently used</h3>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {recentTools.map(tool => (
+                  <button
+                    key={tool.path}
+                    type="button"
+                    onClick={() => navigate(tool.path)}
+                    className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-700 transition"
+                  >
+                    {tool.title}
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
           <div className="space-y-6">
             {visibleToolGroups.map(group => (

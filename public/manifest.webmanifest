@@ -2,12 +2,22 @@
   "name": "ToolsCresta",
   "short_name": "ToolsCresta",
   "description": "Free online tools for PDF, QR codes, images, video and cards that run in your browser.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "lang": "en",
+  "categories": ["utilities", "productivity"],
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Merge PDF", "url": "/merge-pdf/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Compress PDF", "url": "/compress-pdf/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "QR Code Generator", "url": "/qr-code-generator/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Background Remover", "url": "/background-remover/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
   ]
 }
