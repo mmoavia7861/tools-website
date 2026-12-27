@@ -239,9 +239,13 @@ trailer<</Root 1 0 R>>
     'Contact page support email must be a mailto link');
   for (const [slug, heading, linkName] of [
     ['how-to-remove-background-from-image-free', 'How to Remove Background From an Image for Free', 'background remover'],
-    ['how-to-make-wedding-card-online-free-whatsapp', 'How to Make a Wedding Card Online Free for WhatsApp', 'wedding card maker'],
+    ['how-to-make-wedding-card-online-free-whatsapp', 'Free Wedding Invitation Maker: Make a Wedding Card Online for WhatsApp', 'wedding card maker'],
     ['how-to-convert-pdf-to-word-online-free', 'How to Convert PDF to Word Online Free (Editable DOCX)', 'PDF to Word converter'],
-    ['how-to-convert-jpg-to-pdf-online-free', 'How to Convert JPG to PDF Online Free and Combine Photos Into One PDF', 'JPG to PDF converter']
+    ['how-to-convert-jpg-to-pdf-online-free', 'How to Convert JPG to PDF Online Free and Combine Photos Into One PDF', 'JPG to PDF converter'],
+    ['how-to-make-whatsapp-qr-code-free', 'WhatsApp QR Code Generator: Let Customers Chat in One Scan', 'QR code generator'],
+    ['how-to-ocr-urdu-pdf-online-free', 'OCR PDF Urdu: Turn a Scanned Urdu PDF Into Text Free', 'OCR PDF tool'],
+    ['merge-pdf-without-uploading', 'Merge PDF Without Uploading: Combine Files Privately Free', 'merge PDF tool'],
+    ['html-to-pdf-urdu-arabic-text', 'HTML to PDF With Urdu and Arabic Text, Free Online', 'HTML to PDF converter']
   ]) {
     const response = await page.goto(rootUrl + 'blog/' + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
     assert.equal(response?.status(), 200, 'Blog guide ' + slug + ' must be indexable');

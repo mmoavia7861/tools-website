@@ -202,9 +202,9 @@ No. The AI model runs in your browser on your device. The model file itself is d
   {
     id: 'post-5',
     slug: 'how-to-make-wedding-card-online-free-whatsapp',
-    title: "How to Make a Wedding Card Online Free for WhatsApp",
-    metaTitle: "How to Make a Wedding Card Online Free | ToolsCresta",
-    metaDescription: "Make a wedding card online free: pick from 18 invitation templates, add photo, names, date and venue, then download a WhatsApp card free.",
+    title: 'Free Wedding Invitation Maker: Make a Wedding Card Online for WhatsApp',
+    metaTitle: 'Free Wedding Invitation Maker Online | ToolsCresta',
+    metaDescription: 'Free wedding invitation maker online: pick from 18 templates, add photo, names, date and venue, then download a WhatsApp 1080x1920 card free, no watermark.',
     excerpt: "Most guests now receive wedding invitations on WhatsApp, not on paper. Here is how to design a free wedding card sized for WhatsApp, plus an animated invitation link option.",
     content: `## Start with the format your guests will actually open
 
@@ -362,6 +362,571 @@ Convert first, then use Compress PDF to reduce the file size while keeping pages
     readTime: '4 min read',
     createdAt: '2026-12-23T10:00:00Z',
     updatedAt: '2026-12-23T10:00:00Z'
+  },
+  {
+    id: 'post-8',
+    slug: 'how-to-make-whatsapp-qr-code-free',
+    title: "WhatsApp QR Code Generator: Let Customers Chat in One Scan",
+    metaTitle: "WhatsApp QR Code Generator Free | ToolsCresta",
+    metaDescription: "Make a WhatsApp QR code free: customers scan and your chat opens with a ready message. Static code, no sign up, no expiry, PNG/JPG/SVG download.",
+    excerpt: "A WhatsApp QR code opens a chat with your number in one scan. Here is how to make one free, add a ready-made first message, and test it before printing.",
+    content: `A WhatsApp QR code saves customers from typing your number. They point their phone camera at the code, tap the link, and a chat with your number opens — optionally with a first message already written, such as "Hi, I want to place an order." Shops put these codes on counters, packaging, receipts and Instagram posts because one scan replaces saving a contact first.
+
+## How to make a WhatsApp QR code
+
+1. Open the free [QR code generator](/qr-code-generator/) and choose the WhatsApp type.
+2. Enter your WhatsApp number with the country code, for example +92 for Pakistan or +971 for the UAE. Without the country code the link will not work for everyone.
+3. Add a short prefilled message if you want one. Keep it useful: an order question, a booking request, or "Please share your price list."
+4. Style the code if you like — colours, shapes, a frame, or your logo in the centre — then preview it.
+5. Download PNG or JPG for sharing online, or SVG for print, where it stays sharp at any size.
+6. Scan the downloaded code with your own phone before you print or post it, and confirm the chat opens on the right number with the right message.
+
+## Static code: never expires, cannot be edited
+
+The code is static, which means your number and message are written directly into the pattern. There is no redirect server in between, so the code never expires and nobody tracks who scanned it. The trade-off is honest and worth knowing before printing: if your number changes, the printed code cannot be edited — you generate a new one. That is the right deal for a stable business number, and the wrong one if you change numbers often.
+
+## Where a WhatsApp QR code earns its place
+
+- **Shop counter and packaging:** customers ask about stock or place the next order without saving your number.
+- **Receipts and invoices:** after-sales questions land in chat instead of a phone call.
+- **Social posts and stories:** one scan from a printed flyer or a second phone screen.
+- **Delivery and service work:** "Message us if anything is wrong with your order" with zero typing.
+
+## Tips for a code that always scans
+
+Keep strong contrast between the code and its background, leave a quiet white border around it, and do not shrink it below about 2 cm when printing. If you add a logo, test-scan the final size, because the logo covers part of the pattern and error correction has to make up for it.
+
+## Frequently asked questions
+
+### Is the WhatsApp QR code generator free?
+
+Yes. It is free with no sign up and no watermark, and the code is generated in your browser.
+
+### Does the code expire or have a scan limit?
+
+No. It is a static code with no expiry and no scan limit, but its content cannot be changed after printing.
+
+### Can I change the message later?
+
+No — the message is part of the code. Generate a new code if the message or number changes.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '3 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-9',
+    slug: 'birthday-card-with-name-and-photo',
+    title: "Birthday Card With Name and Photo: Make One Free Online",
+    metaTitle: "Birthday Card With Name and Photo Free | ToolsCresta",
+    metaDescription: "Make a birthday card with name and photo free online: 18 designs, age and party details, WhatsApp 1080x1920 or print download, no watermark.",
+    excerpt: "A birthday card feels personal when it carries the birthday person's name and photo. Here is how to make one free, sized for WhatsApp or print.",
+    content: `A generic birthday picture forwarded from the internet says very little. A birthday card with the person's name and photo on it says you made it for them. The free [birthday card maker](/birthday-card-maker/) starts with empty fields, so the name, age and details on the card are exactly the ones you type — nothing sample or placeholder ever prints.
+
+## How to make a birthday card with name and photo
+
+1. Open the [birthday card maker](/birthday-card-maker/) and choose one of the 18 designs.
+2. Type the birthday person's name and age, plus the date, time and venue if it is an invitation.
+3. Add a photo and check that faces are not covered by text or decoration.
+4. Preview the card at phone size, not only full screen on a computer.
+5. Download the WhatsApp 1080x1920 version for sharing in chats, or a print PNG, JPG or PDF for paper.
+
+## Photo tips that make the card look good
+
+Use the largest, sharpest photo you have rather than a screenshot or a forwarded, compressed copy. A photo where the face is well lit and not too close to the edge survives cropping best. If the background of the photo is messy, remove it first with the [background remover](/background-remover/) and use the clean cutout on the card.
+
+## The animated invitation link option
+
+For a party invitation, the card maker can also create a free animated invitation link: a cover guests tap to open, music, a scratch-to-reveal date and a countdown. The details travel inside the link itself, in the part after the # symbol, which browsers never send to a server. Nothing is stored anywhere, but anyone who has the link can open it, so send it only to your guests.
+
+## Checklist before you send
+
+- **Spelling:** read the name out loud once. It is the mistake everyone notices.
+- **Age and date:** confirm the age being celebrated and that the day matches the date.
+- **Phone preview:** send the card to your own WhatsApp first and view it on your phone.
+
+## Frequently asked questions
+
+### Is the birthday card maker free, and is there a watermark?
+
+Yes, it is free, needs no sign up, and downloads carry no watermark.
+
+### Can I print the card?
+
+Yes. Export a print size from the same design as PNG, JPG or PDF.
+
+### Who can see my animated invitation?
+
+Only people you send the link to. The details are inside the link and are not stored on a server.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-10',
+    slug: 'how-to-ocr-urdu-pdf-online-free',
+    title: "OCR PDF Urdu: Turn a Scanned Urdu PDF Into Text Free",
+    metaTitle: "OCR PDF Urdu Online Free | ToolsCresta",
+    metaDescription: "OCR a scanned Urdu PDF free in your browser: English, Urdu or both, searchable PDF plus a text file with the Urdu words. No sign up, no upload.",
+    excerpt: "Scanned Urdu books and notes are pictures, not text. Urdu OCR reads them back into searchable, copyable words — here is how, and where the honest limits are.",
+    content: `A scanned Urdu book, lecture note or old document is really a photograph of pages. You cannot search it, copy a line from it, or quote it without retyping. OCR — optical character recognition — reads the picture and turns it back into text. The free [OCR PDF tool](/ocr-pdf/) reads English, Urdu, or both together, and it runs in your browser, so the document is never uploaded.
+
+## How to OCR an Urdu PDF
+
+1. Open [OCR PDF](/ocr-pdf/) and select your scanned PDF (one file, up to 25 MB and 20 pages).
+2. Choose Urdu, or English + Urdu if the pages mix both scripts, which lecture notes and textbooks often do.
+3. Press Run OCR and watch the page-by-page progress. The first use downloads the OCR engine (about 6 MB) from this site; after that your browser caches it.
+4. Read the recognised text preview and check a few lines against the scan.
+5. Download the plain text file for the Urdu words, and the searchable PDF if you want to keep the original pages with a text layer.
+
+## One limit to know before you start
+
+The two downloads are not identical, and the tool says so plainly. The **text file (.txt)** contains the recognised words including Urdu. The **searchable PDF** keeps your original scanned pages and adds an invisible text layer — but that layer holds Latin/English words, because PDF text layers handle right-to-left script poorly. So: use the TXT when you need the Urdu text itself, and the searchable PDF when you mainly need to search and read the original pages.
+
+## Getting cleaner Urdu recognition
+
+- **Scan quality decides accuracy.** Straight, evenly lit pages at a decent resolution read far better than tilted phone photos with shadows.
+- **Printed text only.** Handwriting is not recognised, in Urdu or English.
+- **Mixed pages:** choose English + Urdu so headings, numbers and English terms are not forced into the wrong script.
+- **Password-protected PDFs** must be unlocked first; the [unlock PDF tool](/unlock-pdf/) removes a password you know.
+
+## Frequently asked questions
+
+### Is Urdu OCR really free?
+
+Yes, with no sign up and no watermark. OCR runs in your browser; the document is not uploaded.
+
+### Why is the Urdu text in the TXT file and not the PDF layer?
+
+The searchable PDF text layer carries Latin/English words; the plain text download is where the recognised Urdu words are kept. Both downloads are offered so you can pick the one your job needs.
+
+### How many pages can I OCR at once?
+
+One PDF at a time, up to 25 MB and 20 pages. Split a longer book into parts with the [split PDF tool](/split-pdf/) and OCR each part.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-11',
+    slug: 'how-to-redact-pdf-permanently-online-free',
+    title: "Redact PDF Online Free: Remove Sensitive Text Permanently",
+    metaTitle: "Redact PDF Online Free Permanently | ToolsCresta",
+    metaDescription: "Redact a PDF free so hidden text is truly removed, not just covered: draw black boxes, download a flattened file, no sign up, nothing uploaded.",
+    excerpt: "A black rectangle drawn over text does not remove it — anyone can copy the words underneath. Real redaction deletes the text. Here is how to do it free.",
+    content: `There is a dangerous half-measure in PDF editing: drawing a black box over a name, account number or salary figure. The words look hidden, but they are still inside the file — select the area, copy, paste, and the "hidden" text appears. Real redaction removes the text itself. The free [redact PDF tool](/redact-pdf/) flattens each redacted page, so the covered words are genuinely gone, not painted over.
+
+## How to redact a PDF permanently
+
+1. Open [Redact PDF](/redact-pdf/) and select your PDF (one file, up to 25 MB and 200 pages).
+2. Drag black boxes over every sensitive part on each page — names, numbers, signatures, addresses.
+3. Check every page, including headers, footers and tables, where details like to hide.
+4. Download the redacted PDF.
+5. Verify it yourself: try to select or search for a word you redacted. On redacted pages the text is no longer selectable, which is exactly the point.
+
+## What flattening means for the rest of the page
+
+Because redacted pages are flattened into an image-like page, **all** text on those pages stops being selectable, not only the covered words. That is the honest trade-off of permanent removal in a browser tool. If you need the rest of the document searchable, redact only the pages that need it, or keep an unredacted original for yourself and send the redacted copy out.
+
+## Redaction checklist
+
+- **Numbers in other forms:** the same account number may appear in a header, a footer and a table. Cover every copy.
+- **Metadata:** a file name like "Salary-Ahmed-June.pdf" can leak what the page no longer shows. Rename before sending.
+- **The original:** never send the unredacted file "for reference" alongside the redacted one.
+- **Extra protection:** if the redacted file is still sensitive, add a password with [protect PDF](/protect-pdf/) before sending.
+
+## Frequently asked questions
+
+### Is the redacted text really removed?
+
+Yes. Redacted pages are flattened, so the covered text is not selectable or searchable in the downloaded file. Test it by searching for a redacted word.
+
+### Is redaction free and private?
+
+Yes — free, no sign up, no watermark, and processing runs in your browser so the file is never uploaded.
+
+### Can I undo a redaction?
+
+Not in the downloaded file, which is the point. Keep your original PDF safe and redact a copy.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-12',
+    slug: 'compress-multiple-pdfs-at-once',
+    title: "Compress Multiple PDFs at Once: 10 Files Free in One Batch",
+    metaTitle: "Compress Multiple PDFs at Once Free | ToolsCresta",
+    metaDescription: "Compress up to 10 PDFs at once free and download one ZIP, with real measured before-and-after sizes for every file. No sign up, nothing uploaded.",
+    excerpt: "Compressing PDFs one by one is slow. Batch compression shrinks up to 10 files in one go — here is how, and why some files honestly will not shrink.",
+    content: `Emailing a set of reports, assignments or scanned forms usually means the same chore repeated: open a compressor, shrink one PDF, download, repeat. The free [compress PDF tool](/compress-pdf/) accepts up to 10 PDFs at once — 25 MB each, 100 MB in total — compresses them in your browser, shows the real measured size of every file, and gives you one ZIP to download.
+
+## How to compress multiple PDFs at once
+
+1. Open [Compress PDF](/compress-pdf/) and add up to 10 PDFs in one batch.
+2. Choose Light, Balanced or Strong. Balanced suits most documents; Strong is for when a size limit matters more than image sharpness.
+3. Compress and read the result list: every file shows its real before-and-after size in measured bytes, not an estimate.
+4. Download the single ZIP containing the compressed files, then open one or two to check readability before sending.
+
+## Why one file in the batch may not shrink
+
+Compression here works mainly by recompressing embedded images while keeping text selectable. A PDF that is already optimized, or one made of clean vector text with no images, may have nothing left to give. In that case your original file is returned unchanged rather than damaged to force a smaller number. That is deliberate: a truthful "already optimized" beats a blurry file.
+
+## Batch tips
+
+- **Group by purpose:** compress the files for one email or one upload together, so the ZIP is ready to send as-is.
+- **Check the total:** 10 files at 25 MB each would pass the per-file limit but break the 100 MB batch total, so split very large sets into two batches.
+- **Scans shrink most:** photographed or scanned pages carry the biggest images, so they usually show the largest savings.
+- **Still too big to email?** Merge the compressed files into one document with [merge PDF](/merge-pdf/) if the receiver prefers a single file.
+
+## Frequently asked questions
+
+### How many PDFs can I compress at once?
+
+Up to 10 PDFs in one batch, 25 MB each and 100 MB in total, downloaded as one ZIP.
+
+### Is batch compression free?
+
+Yes — free, no sign up, no watermark, and the files are compressed in your browser, not uploaded.
+
+### Does compression make text unselectable?
+
+No. Embedded images are recompressed and text stays selectable.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-13',
+    slug: 'merge-pdf-without-uploading',
+    title: "Merge PDF Without Uploading: Combine Files Privately Free",
+    metaTitle: "Merge PDF Without Uploading Free | ToolsCresta",
+    metaDescription: "Merge PDF files without uploading them: combine up to 20 PDFs in your browser, in your order, text stays selectable. Free, no sign up, no watermark.",
+    excerpt: "Most online PDF mergers upload your documents to a server. This one merges in your browser — your files never leave your device. Here is how it works.",
+    content: `Bank statements, contracts, ID scans and medical reports are exactly the documents people merge most — and exactly the ones that should not be uploaded to a stranger's server. The free [merge PDF tool](/merge-pdf/) combines up to 20 PDFs entirely in your browser. Your files are never uploaded, which you can prove to yourself with the Wi-Fi-off test below.
+
+## How to merge PDFs without uploading
+
+1. Open [Merge PDF](/merge-pdf/) and add two or more PDFs (up to 20 files, 25 MB each, 100 MB in total).
+2. Check each file's page count, then drag the files into the order you want. Files that cannot be used are named with the reason instead of silently dropped.
+3. Merge and download one combined PDF, with pages copied exactly as they are and text still selectable.
+4. Open the result and flip through it once to confirm the order before sending.
+
+## The Wi-Fi-off test
+
+Want proof nothing is uploaded? Load the merge page, then turn off your Wi-Fi or mobile data and merge your files anyway. It still works, because the merging happens on your device. An upload-based service cannot pass that test. Turn your connection back on to do anything else, of course — the page itself has to load first.
+
+## Honest limits
+
+- **Password-protected PDFs** must be unlocked first; [unlock PDF](/unlock-pdf/) removes a password you know.
+- **Very large sets** are capped at 20 files and 100 MB total, because your device does the work.
+- **Page-level rearranging across documents** is a different job: merge first, then reorder pages with [organize PDF](/organize-pdf/).
+
+## Frequently asked questions
+
+### Are my PDFs really not uploaded?
+
+Correct. Merging runs in your browser on your device. The Wi-Fi-off test above proves it.
+
+### How many PDFs can I combine at once?
+
+Up to 20 PDFs, 25 MB each and 100 MB in total.
+
+### Is merging free, and is there a watermark?
+
+Yes, free with no sign up and no watermark on the combined PDF.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-14',
+    slug: 'visiting-card-with-qr-code',
+    title: "Visiting Card With QR Code: One Scan Saves Your Number",
+    metaTitle: "Visiting Card With QR Code Free | ToolsCresta",
+    metaDescription: "Design a visiting card with a QR vCard free: front and back, 18 themes, 300 DPI print PNG/JPG or two-page PDF. No sign up, no watermark.",
+    excerpt: "A visiting card with a QR code lets people save your name and number in one scan instead of typing. Here is how to design and print one free.",
+    content: `Paper visiting cards get lost, and typing a number from one is slow enough that many people never do it. A visiting card with a QR code fixes both problems: one scan and your name, number and details are saved as a contact. The free [visiting card maker](/visiting-card-generator/) designs the front and back, adds a QR vCard, and exports print-ready files at 300 DPI.
+
+## How to make a visiting card with a QR code
+
+1. Open the [visiting card maker](/visiting-card-generator/) and choose one of the 18 themes.
+2. Type your name, role, phone, email and address. Fields start empty, so only details you enter appear on the card.
+3. Add the QR vCard so a scan offers to save your contact, and place it where it stays clearly visible — usually the back.
+4. Design the front and back, then proofread every digit of the phone number.
+5. Export a 300 DPI PNG or JPG, or the two-page print PDF, and scan the QR code yourself before printing a batch.
+
+## What the QR code should contain
+
+A vCard QR carries your contact details inside the code itself, so it works with no internet and never expires. That is better for a printed card than a link to a profile page, which breaks if the page moves. If you also want a chat-first card, a [WhatsApp QR code](/qr-code-generator/) opens a conversation instead of saving a contact — some businesses print one on each side.
+
+## Print checklist
+
+- **Scan test at final size:** print one card, scan it with a mid-range phone, and confirm the saved contact is correct.
+- **Contrast and border:** keep the code dark on light with a quiet margin; do not place it over a photo or pattern.
+- **Spelling:** names, titles and the email address, read out loud once.
+- **One number rule:** if your number changes, the printed QR cannot be edited — reprint rather than hand-correcting cards.
+
+## Frequently asked questions
+
+### Is the visiting card maker free?
+
+Yes — free, no sign up, no watermark, and your details stay in your browser.
+
+### What files do I get for printing?
+
+300 DPI PNG or JPG, or a two-page print PDF with front and back.
+
+### Does the QR code expire?
+
+No. The vCard is static and stored inside the code, so it works offline and never expires.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-15',
+    slug: 'how-to-add-page-numbers-to-pdf',
+    title: "Add Page Numbers to PDF: \"Page 1 of 10\" Format Free",
+    metaTitle: "Add Page Numbers to PDF Free | ToolsCresta",
+    metaDescription: "Add page numbers to a PDF free in \"Page 1 of 10\" format: choose position, format and starting number, in your browser. No sign up, no upload.",
+    excerpt: "Theses, contracts and reports read better with \"Page 1 of 10\" on every page. Here is how to add page numbers free, in the position and format you choose.",
+    content: `A long PDF without page numbers is hard to discuss: "the clause near the end" helps nobody. The format readers trust most is "Page 1 of 10", because it shows both where you are and how much is left. The free [add page numbers tool](/add-page-numbers/) prints numbers on every page in your chosen position and format, in your browser, with nothing uploaded.
+
+## How to add "Page 1 of 10" numbers to a PDF
+
+1. Open [Add Page Numbers](/add-page-numbers/) and select your PDF (one file, up to 25 MB and 200 pages).
+2. Choose the position — for example bottom centre for reports, or bottom right for documents that will be bound.
+3. Set the format using {n} for the current page and {total} for the page count, so "Page {n} of {total}" prints as "Page 1 of 10", "Page 2 of 10", and so on.
+4. Set the starting number if the PDF is one part of a larger document.
+5. Download the numbered PDF and check the first, a middle and the last page.
+
+## Choosing position and format
+
+- **Thesis and assignments:** bottom centre, plain numbers or "Page {n} of {total}" if your institution allows it.
+- **Contracts:** bottom right with the total included, so a missing page is obvious to both sides.
+- **Reports with a cover:** start numbering after the cover by splitting the cover off with [split PDF](/split-pdf/), numbering the rest, then joining again with [merge PDF](/merge-pdf/).
+
+## Honest limits
+
+Numbers are printed on every page of the file you give the tool, in one position and format. Password-protected PDFs must be unlocked first with [unlock PDF](/unlock-pdf/). If pages are in the wrong order, fix that first with [organize PDF](/organize-pdf/) so the numbers land on the right pages.
+
+## Frequently asked questions
+
+### Can I use the "Page 1 of 10" format?
+
+Yes. Use {n} for the current page and {total} for the total, for example "Page {n} of {total}".
+
+### Is adding page numbers free and private?
+
+Yes — free, no sign up, no watermark, and the PDF is processed in your browser, not uploaded.
+
+### Can numbering start from a number other than 1?
+
+Yes, set the starting number before downloading.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-16',
+    slug: 'repair-corrupted-pdf-online',
+    title: "Repair Corrupted PDF Online: Recover Pages That Still Read",
+    metaTitle: "Repair Corrupted PDF Online Free | ToolsCresta",
+    metaDescription: "Repair a corrupted PDF free in your browser: readable pages are rebuilt into a clean new file. No sign up, nothing uploaded, honest limits stated.",
+    excerpt: "A PDF that will not open is not always lost. Repair rebuilds the pages that can still be read into a clean file — here is how, and what it cannot do.",
+    content: `"This file is damaged and could not be repaired" is a miserable message when the PDF is a contract, a result card or the only copy of a scan. Often only part of the file is broken: the structure is damaged, but many pages are still readable. The free [repair PDF tool](/repair-pdf/) copies those readable pages into a clean new document, in your browser, so the damaged file is never uploaded.
+
+## How to repair a corrupted PDF
+
+1. Open [Repair PDF](/repair-pdf/) and select the damaged PDF (one file, up to 25 MB and 200 pages).
+2. Let the tool read the file and rebuild the pages it can recover into a clean new document.
+3. Download the repaired PDF.
+4. Open it and check every page against what you expect — count the pages, and look for missing or blank ones.
+
+## What repair can and cannot do
+
+Repair is recovery, not magic, and the limits are worth stating plainly. Pages whose data is truly gone cannot be invented back. Passwords are not removed by repair; a protected file needs its password, which [unlock PDF](/unlock-pdf/) can remove if you know it. And if the download itself was cut short, downloading the file again from the source usually beats any repair.
+
+## Before you repair, try these first
+
+- **Download it again:** an interrupted download is the most common cause of a "corrupt" PDF.
+- **Try another reader:** some readers are stricter than others; if one opens it, save a fresh copy from there.
+- **Check the file size:** a 0 KB or tiny file contains nothing to recover.
+
+## After repair
+
+Once the recovered pages open cleanly, protect the result: keep a backup copy, and if the file is large, [compress the PDF](/compress-pdf/) before emailing it. If pages came back in the wrong order, fix them with [organize PDF](/organize-pdf/).
+
+## Frequently asked questions
+
+### Is PDF repair free and private?
+
+Yes — free, no sign up, no watermark, and the damaged file is processed in your browser, not uploaded.
+
+### Will repair recover every page?
+
+Not always. Readable pages are rebuilt into a clean file; pages whose data is destroyed cannot be recovered.
+
+### Does repair remove a password?
+
+No. Passwords are not removed by repair. Use unlock PDF with the correct password instead.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-17',
+    slug: 'compare-two-pdf-files-online',
+    title: "Compare Two PDF Files Online: Find What Changed Free",
+    metaTitle: "Compare Two PDF Files Online Free | ToolsCresta",
+    metaDescription: "Compare two PDF files free in your browser: see changed pages plus added and removed words between versions. No sign up, files never uploaded.",
+    excerpt: "Two versions of a contract or report, and one question: what changed? PDF comparison shows changed pages and added or removed words — here is how.",
+    content: `Someone sends a revised contract, policy or report and says "small changes". Reading both versions side by side, hunting for the one altered clause or number, is slow and easy to get wrong. The free [compare PDF tool](/compare-pdf/) compares two PDFs in your browser and shows which pages changed, with the added and removed words — and neither file is uploaded.
+
+## How to compare two PDF files
+
+1. Open [Compare PDF](/compare-pdf/) and select the original PDF and the new version (two files, each up to 25 MB and 200 pages).
+2. Click Compare and wait for the page-by-page result.
+3. Read the changed pages first, then the added and removed words on each, so you see exactly what the revision touched.
+4. Check the changes that matter — numbers, dates, names and obligations — in the new document itself before you agree to it.
+
+## When comparison saves you
+
+- **Contracts and agreements:** confirm the "small changes" really are small before signing.
+- **Policies and price lists:** spot updated figures without re-reading the whole document.
+- **Assignments and reports:** verify a collaborator's edits, or check that your own final version kept every section.
+
+## Honest limits
+
+Comparison reads the selectable text of both PDFs. Scanned PDFs are pictures of pages, so they need [OCR](/ocr-pdf/) before their words can be compared. Layout-only changes — a moved logo, a different font, wider margins — are not word changes and will not appear as added or removed text, so still glance at changed pages visually. If a file is password-protected, unlock it first with [unlock PDF](/unlock-pdf/).
+
+## Frequently asked questions
+
+### Is PDF comparison free and private?
+
+Yes — free, no sign up, no watermark, and both files are compared in your browser, never uploaded.
+
+### Can it compare scanned PDFs?
+
+Not directly. Scanned pages have no selectable text, so run OCR first, then compare.
+
+### What exactly does the result show?
+
+Which pages changed, and the words added and removed on those pages.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-18',
+    slug: 'extract-images-from-pdf-online',
+    title: "Extract Images From PDF Online: Original Resolution, Free",
+    metaTitle: "Extract Images From PDF Online Free | ToolsCresta",
+    metaDescription: "Extract images from a PDF free at their stored resolution as PNG files, singly or in one ZIP, in your browser. No sign up, nothing uploaded.",
+    excerpt: "Screenshots shrink the photos inside a PDF. Extracting pulls the embedded images out at their stored resolution — here is how to do it free.",
+    content: `A PDF often contains better images than the page shows: product photos, diagrams and scanned pictures stored at full resolution, displayed smaller. Screenshotting the page throws that quality away. The free [extract images from PDF tool](/extract-images-from-pdf/) pulls the embedded pictures out as PNG files at their stored resolution, in your browser, so the PDF is never uploaded.
+
+## How to extract images from a PDF
+
+1. Open [Extract Images from PDF](/extract-images-from-pdf/) and select your PDF (one file, up to 25 MB and 200 pages).
+2. Let the tool list the embedded images it finds, with their sizes.
+3. Download the images you need one by one, or all of them together in a single ZIP.
+4. Open the PNG files and check dimensions before using them in a document, listing or presentation.
+
+## Extract images or convert pages?
+
+These are different jobs. Extraction gives you the pictures stored inside the PDF, at their original stored resolution, without the surrounding text. If what you want is a picture of each whole page — for example a scanned page to share as an image — use [PDF to JPG](/pdf-to-jpg/) instead, which renders pages at 72, 150 or 300 DPI.
+
+## Honest limits
+
+- **Vector drawings are not images.** Logos and diagrams drawn as vector shapes do not come out as pictures; render the page with PDF to JPG for those.
+- **Tiny spacers and masks are skipped,** so the list is real pictures, not layout debris.
+- **Stored resolution is the ceiling.** Extraction cannot invent detail the PDF never contained; a small embedded image stays small.
+- **Password-protected PDFs** must be unlocked first with [unlock PDF](/unlock-pdf/).
+
+## Frequently asked questions
+
+### Is image extraction free and private?
+
+Yes — free, no sign up, no watermark, and extraction runs in your browser so the PDF is not uploaded.
+
+### What format do the images come out in?
+
+PNG files at their stored resolution, downloaded singly or together in a ZIP.
+
+### Why did a logo not appear in the list?
+
+It is probably a vector drawing rather than an embedded image. Convert that page with PDF to JPG instead.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-19',
+    slug: 'html-to-pdf-urdu-arabic-text',
+    title: "HTML to PDF With Urdu and Arabic Text, Free Online",
+    metaTitle: "HTML to PDF Urdu/Arabic Text Free | ToolsCresta",
+    metaDescription: "Convert HTML or text with Urdu and Arabic script to a clean A4 PDF free, in your browser. Headings and lists kept, nothing uploaded, no sign up.",
+    excerpt: "Urdu and Arabic text often breaks or disappears when pasted into PDF converters. Here is how to turn HTML or text with RTL script into a clean PDF free.",
+    content: `Right-to-left script is where many converters quietly fail: Urdu or Arabic words come out reversed, disconnected, or missing entirely. The free [HTML to PDF converter](/html-to-pdf/) keeps Urdu and Arabic text as a rendered line so the script shows correctly in the finished A4 PDF, with selectable text for the rest of the document — and your pasted text is never uploaded.
+
+## How to convert HTML with Urdu or Arabic text to PDF
+
+1. Open [HTML to PDF](/html-to-pdf/) and paste your HTML code or plain text (up to 500,000 characters).
+2. Check the preview: headings, paragraphs and lists are kept, and Urdu/Arabic lines render in the correct direction and shape.
+3. Download the clean A4 PDF.
+4. Open the PDF and read one Urdu or Arabic line carefully before sending, especially names and numbers.
+
+## What is kept, and what is not
+
+Headings, paragraphs and lists survive the conversion, and ordinary text stays selectable in the PDF. Urdu and Arabic lines are rendered as an image line inside the page, which is why the script displays correctly instead of breaking — the trade-off is that those particular lines are not selectable text. CSS styling, images and scripts are not reproduced, and URLs are not fetched: this is a paste-and-convert tool for clean documents, not a website printer. For a Word document with Urdu text, [Word to PDF](/word-to-pdf/) also supports Urdu and Arabic.
+
+## Tips for clean RTL documents
+
+- **Keep each Urdu passage in its own paragraph** so direction switching stays tidy.
+- **Proofread numbers separately:** digits inside RTL text are the easiest thing to misread.
+- **One document, one job:** if the PDF needs a signature or stamp afterwards, add it with the [PDF editor](/edit-pdf/).
+
+## Frequently asked questions
+
+### Does Urdu text really show correctly in the PDF?
+
+Yes. Urdu and Arabic lines are rendered as an image line so the script keeps its correct shape and direction.
+
+### Is the converter free and private?
+
+Yes — free, no sign up, no watermark, and the pasted text is converted in your browser, not uploaded.
+
+### Can I convert a web page by URL?
+
+No. URLs are not fetched; paste the HTML or text itself. CSS, images and scripts are not reproduced.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-26T10:00:00Z',
+    updatedAt: '2026-12-26T10:00:00Z'
   }
 ];
 
