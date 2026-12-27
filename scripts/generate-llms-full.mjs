@@ -15,7 +15,7 @@ import { routeCopy } from './route-copy.mjs';
 
 const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
 const ORIGIN = 'https://toolscresta.com';
-export const LAST_UPDATED = '2026-12-25';
+export const LAST_UPDATED = '2026-12-26';
 
 // Honest comparison notes: when this tool fits, and when another kind of
 // tool is the better answer. No competitor claims, no invented numbers.
@@ -141,12 +141,24 @@ for (const [route, name] of toolOrder) {
 lines.push('## Guides');
 lines.push('');
 lines.push('- [How to Remove Background From an Image for Free](' + ORIGIN + '/blog/how-to-remove-background-from-image-free/): transparent PNG steps, edge tips, honest limits.');
-lines.push('- [How to Make a Wedding Card Online Free for WhatsApp](' + ORIGIN + '/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link.');
+lines.push('- [Free Wedding Invitation Maker: Make a Wedding Card Online for WhatsApp](' + ORIGIN + '/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link.');
 lines.push('- [How to Convert PDF to Word Online Free](' + ORIGIN + '/blog/how-to-convert-pdf-to-word-online-free/): text-based vs scanned PDFs, layout preserved in editable DOCX.');
 lines.push('- [How to Convert JPG to PDF Online Free](' + ORIGIN + '/blog/how-to-convert-jpg-to-pdf-online-free/): combine JPG/PNG photos into one PDF, honest limits.');
 lines.push('- [How QR Codes Work and When to Use Them](' + ORIGIN + '/blog/how-qr-codes-work-and-when-to-use-them/): static QR code basics.');
 lines.push('- [How to Reduce PDF File Size Without Ruining Readability](' + ORIGIN + '/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): PDF compression tradeoffs.');
 lines.push('- [Transparent PNG vs JPEG: Which Format Should You Use?](' + ORIGIN + '/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG.');
+lines.push('- [WhatsApp QR Code Generator: Let Customers Chat in One Scan](' + ORIGIN + '/blog/how-to-make-whatsapp-qr-code-free/): A WhatsApp QR code opens a chat with your number in one scan. Here is how to make one free, add a ready-made first message, and test it before printing.');
+lines.push('- [Birthday Card With Name and Photo: Make One Free Online](' + ORIGIN + '/blog/birthday-card-with-name-and-photo/): A birthday card feels personal when it carries the birthday person\'s name and photo. Here is how to make one free, sized for WhatsApp or print.');
+lines.push('- [OCR PDF Urdu: Turn a Scanned Urdu PDF Into Text Free](' + ORIGIN + '/blog/how-to-ocr-urdu-pdf-online-free/): Scanned Urdu books and notes are pictures, not text. Urdu OCR reads them back into searchable, copyable words — here is how, and where the honest limits are.');
+lines.push('- [Redact PDF Online Free: Remove Sensitive Text Permanently](' + ORIGIN + '/blog/how-to-redact-pdf-permanently-online-free/): A black rectangle drawn over text does not remove it — anyone can copy the words underneath. Real redaction deletes the text. Here is how to do it free.');
+lines.push('- [Compress Multiple PDFs at Once: 10 Files Free in One Batch](' + ORIGIN + '/blog/compress-multiple-pdfs-at-once/): Compressing PDFs one by one is slow. Batch compression shrinks up to 10 files in one go — here is how, and why some files honestly will not shrink.');
+lines.push('- [Merge PDF Without Uploading: Combine Files Privately Free](' + ORIGIN + '/blog/merge-pdf-without-uploading/): Most online PDF mergers upload your documents to a server. This one merges in your browser — your files never leave your device. Here is how it works.');
+lines.push('- [Visiting Card With QR Code: One Scan Saves Your Number](' + ORIGIN + '/blog/visiting-card-with-qr-code/): A visiting card with a QR code lets people save your name and number in one scan instead of typing. Here is how to design and print one free.');
+lines.push('- [Add Page Numbers to PDF: "Page 1 of 10" Format Free](' + ORIGIN + '/blog/how-to-add-page-numbers-to-pdf/): Theses, contracts and reports read better with "Page 1 of 10" on every page. Here is how to add page numbers free, in the position and format you choose.');
+lines.push('- [Repair Corrupted PDF Online: Recover Pages That Still Read](' + ORIGIN + '/blog/repair-corrupted-pdf-online/): A PDF that will not open is not always lost. Repair rebuilds the pages that can still be read into a clean file — here is how, and what it cannot do.');
+lines.push('- [Compare Two PDF Files Online: Find What Changed Free](' + ORIGIN + '/blog/compare-two-pdf-files-online/): Two versions of a contract or report, and one question: what changed? PDF comparison shows changed pages and added or removed words — here is how.');
+lines.push('- [Extract Images From PDF Online: Original Resolution, Free](' + ORIGIN + '/blog/extract-images-from-pdf-online/): Screenshots shrink the photos inside a PDF. Extracting pulls the embedded images out at their stored resolution — here is how to do it free.');
+lines.push('- [HTML to PDF With Urdu and Arabic Text, Free Online](' + ORIGIN + '/blog/html-to-pdf-urdu-arabic-text/): Urdu and Arabic text often breaks or disappears when pasted into PDF converters. Here is how to turn HTML or text with RTL script into a clean PDF free.');
 lines.push('');
 lines.push('## About and policies');
 lines.push('');

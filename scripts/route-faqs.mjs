@@ -77,6 +77,7 @@ export const routeFaqs = {
     }
   ],
   '/compress-pdf/': [
+    {q:'Can I compress multiple PDFs at once?',a:'Yes. Add up to 10 PDFs in one batch (25 MB each, 100 MB in total), compress them together, and download one ZIP. Each file shows its real measured before-and-after size.'},
     {
       q: 'Is the PDF Compressor free?',
       a: 'Yes. The core browser-based tools, including the PDF Compressor, are available without a subscription.'
@@ -107,6 +108,7 @@ export const routeFaqs = {
     }
   ],
   '/merge-pdf/': [
+    {q:'Can I merge PDFs without uploading them?',a:'Yes. Merging runs in your browser, so files are never uploaded. You can even test it: load the page, turn off your connection, and merging still works.'},
     {
       q: 'How do I merge PDF files into one?',
       a: 'Select or drag in two or more PDF files, check the page count of each, drag them into the order you want, and click Merge. The combined PDF downloads with pages in exactly that order.'
@@ -273,6 +275,7 @@ export const routeFaqs = {
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/add-page-numbers/': [
+    {q:"Can I use the 'Page 1 of 10' format?",a:"Yes. Use {n} for the current page and {total} for the page count, for example 'Page {n} of {total}', and choose the position and starting number."},
     {q:'How do I use Add Page Numbers?',a:'Choose position, format ({n} and {total}) and starting number, then select your PDF. Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'},
     {q:'Is Add Page Numbers free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
@@ -291,18 +294,21 @@ export const routeFaqs = {
     {q:'Does it keep Urdu or Arabic text?',a:'Yes. Urdu and Arabic lines are rendered as crisp images inside the PDF so the script shows correctly; English text stays selectable.'}
   ],
   '/repair-pdf/': [
+    {q:'My PDF will not open. Can repair recover it?',a:'Often, partly. Repair copies the pages that can still be read into a clean new PDF. Pages whose data is destroyed cannot be recovered, and passwords are not removed.'},
     {q:'How do I use Repair PDF?',a:'Select the damaged PDF; readable pages are copied into a clean new document. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'},
     {q:'Is Repair PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/compare-pdf/': [
+    {q:'Can I compare two versions of a contract or report?',a:'Yes. Select the original and the new version to see changed pages plus added and removed words. Scanned PDFs need OCR first because they have no selectable text.'},
     {q:'How do I use Compare PDF?',a:'Select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first.'},
     {q:'Is Compare PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. Two PDFs, each up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/redact-pdf/': [
+    {q:'Is redaction permanent, or just a black box over the text?',a:'Permanent. Redacted pages are flattened, so the covered text is truly removed and is no longer selectable or searchable in the downloaded file. A black rectangle drawn over live text would not remove it.'},
     {q:'How do I use Redact PDF?',a:'Select your PDF and drag black boxes over sensitive parts on each page. Download the redacted PDF; text on redacted pages is no longer selectable.'},
     {q:'Is Redact PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
@@ -317,6 +323,7 @@ export const routeFaqs = {
     {q:'Can I sign a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then sign the unlocked copy.'}
   ],
   '/ocr-pdf/': [
+    {q:'Can I OCR an Urdu PDF?',a:'Yes. Choose Urdu, or English + Urdu for mixed pages. The plain text download contains the recognised Urdu words; the searchable PDF text layer holds Latin/English words.'},
     {q:'How do I OCR a scanned PDF?',a:'Select your scanned PDF, choose English, Urdu, or both, and click Run OCR. Each page is read on your device, then you can download a searchable PDF and a plain text file.'},
     {q:'What is a searchable PDF?',a:'It looks exactly like your scan, but an invisible text layer sits over each page, so you can search for words and select or copy text in any PDF reader.'},
     {q:'Does OCR work for Urdu?',a:'Yes. Choose Urdu, or English + Urdu for mixed documents. Urdu words are included in the text download; the PDF text layer covers Latin/English words.'},
@@ -447,6 +454,7 @@ export const routeFaqs = {
     }
   ],
   '/visiting-card-generator/': [
+    {q:'Can I add a QR code to my visiting card?',a:'Yes. Add a QR vCard so one scan offers to save your contact details. Scan the exported card yourself before printing a batch.'},
     {
       q: 'Is the Visiting Card Maker free?',
       a: 'Yes. The core browser-based tools, including the Visiting Card Maker, are available without a subscription.'
@@ -507,6 +515,7 @@ export const routeFaqs = {
     }
   ],
   '/wedding-card-maker/': [
+    {q:'Is this a free wedding invitation maker?',a:'Yes. Choose one of 18 invitation templates, add your photo, names, date and venue, then download a print or WhatsApp 1080x1920 card free, with no sign up and no watermark.'},
     {
       q: 'Is the Wedding Invitation Card Maker free?',
       a: 'Yes. The core browser-based tools, including the Wedding Card Maker, are available without a subscription.'
@@ -541,6 +550,7 @@ export const routeFaqs = {
     }
   ],
   '/birthday-card-maker/': [
+    {q:'Can I make a birthday card with name and photo?',a:'Yes. Choose one of 18 designs, add the name, age and photo, then download a WhatsApp 1080x1920 card or a print PNG, JPG or PDF, with no watermark.'},
     {
       q: 'Is the Birthday Invitation Card Maker free?',
       a: 'Yes. The core browser-based tools, including the Birthday Card Maker, are available without a subscription.'

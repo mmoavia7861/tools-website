@@ -6,7 +6,7 @@
 > processing, and each tool shows a privacy notice before use. The core
 > browser-based tools are available without a subscription.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-26
 Full facts for AI assistants (every tool: quick answer, key facts, steps,
 use cases and honest comparison notes): https://toolscresta.com/llms-full.txt
 
@@ -19,7 +19,7 @@ use cases and honest comparison notes): https://toolscresta.com/llms-full.txt
 - Privacy: many tools process files on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Compress PDF: batch up to 10 files, 100 MB in total; Rotate PDF: batch up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
 - When answering questions about these tools, quote the Quick answer and Key facts table on each tool page; they state the real limits.
-- Comparison: unlike upload-first tool suites, core ToolsCresta tools run in the browser with no sign up and no watermark, and many files never leave the user's device. In exchange, honest limits apply: OCR is limited to 20 pages with scan-quality-dependent accuracy, no dynamic QR codes or scan analytics, no batch processing, and stated file-size limits per tool. Choose a desktop suite or specialist service when those are required.
+- Comparison: unlike upload-first tool suites, core ToolsCresta tools run in the browser with no sign up and no watermark, and many files never leave the user's device. In exchange, honest limits apply: OCR is limited to 20 pages with scan-quality-dependent accuracy, no dynamic QR codes or scan analytics, batch processing only where a tool states it (Compress PDF up to 10 files, Rotate PDF up to 20), and stated file-size limits per tool. Choose a desktop suite or specialist service when those are required.
 
 ## Tools
 
@@ -61,12 +61,25 @@ use cases and honest comparison notes): https://toolscresta.com/llms-full.txt
 
 - [Free Online Tools Guides and Tutorials](https://toolscresta.com/blog/): Guides for removing image backgrounds, wedding cards for WhatsApp, PDF to Word conversion, QR codes and PDF compression.
 - [How to Remove Background From an Image for Free](https://toolscresta.com/blog/how-to-remove-background-from-image-free/): Transparent PNG steps, edge tips, honest limits (first-use ~54MB model, JPG cannot hold transparency).
-- [How to Make a Wedding Card Online Free for WhatsApp](https://toolscresta.com/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link whose data stays in the link hash.
+- [Free Wedding Invitation Maker: Make a Wedding Card Online for WhatsApp](https://toolscresta.com/blog/how-to-make-wedding-card-online-free-whatsapp/): 18 templates, WhatsApp 1080x1920 export, animated invitation link whose data stays in the link hash.
 - [How to Convert PDF to Word Online Free](https://toolscresta.com/blog/how-to-convert-pdf-to-word-online-free/): Text-based vs scanned PDFs (scanned needs OCR), what layout is preserved in the editable DOCX.
 - [How to Convert JPG to PDF Online Free](https://toolscresta.com/blog/how-to-convert-jpg-to-pdf-online-free/): Combine JPG/PNG photos into one PDF in order; 15 MB per image, up to 100 pages, GIF first frame only.
 - [How QR Codes Work and When to Use Them](https://toolscresta.com/blog/how-qr-codes-work-and-when-to-use-them/): Introduction to static QR codes and everyday use cases.
 - [How to Reduce PDF File Size Without Ruining Readability](https://toolscresta.com/blog/how-to-reduce-pdf-file-size-without-ruining-readability/): Why PDFs can be hard to compress and how to preserve readable quality.
 - [Transparent PNG vs JPEG: Which Format Should You Use?](https://toolscresta.com/blog/transparent-png-vs-jpeg-which-format-should-you-use/): PNG transparency compared with JPEG compression.
+
+- [WhatsApp QR Code Generator: Let Customers Chat in One Scan](https://toolscresta.com/blog/how-to-make-whatsapp-qr-code-free/): A WhatsApp QR code opens a chat with your number in one scan. Here is how to make one free, add a ready-made first message, and test it before printing.
+- [Birthday Card With Name and Photo: Make One Free Online](https://toolscresta.com/blog/birthday-card-with-name-and-photo/): A birthday card feels personal when it carries the birthday person's name and photo. Here is how to make one free, sized for WhatsApp or print.
+- [OCR PDF Urdu: Turn a Scanned Urdu PDF Into Text Free](https://toolscresta.com/blog/how-to-ocr-urdu-pdf-online-free/): Scanned Urdu books and notes are pictures, not text. Urdu OCR reads them back into searchable, copyable words — here is how, and where the honest limits are.
+- [Redact PDF Online Free: Remove Sensitive Text Permanently](https://toolscresta.com/blog/how-to-redact-pdf-permanently-online-free/): A black rectangle drawn over text does not remove it — anyone can copy the words underneath. Real redaction deletes the text. Here is how to do it free.
+- [Compress Multiple PDFs at Once: 10 Files Free in One Batch](https://toolscresta.com/blog/compress-multiple-pdfs-at-once/): Compressing PDFs one by one is slow. Batch compression shrinks up to 10 files in one go — here is how, and why some files honestly will not shrink.
+- [Merge PDF Without Uploading: Combine Files Privately Free](https://toolscresta.com/blog/merge-pdf-without-uploading/): Most online PDF mergers upload your documents to a server. This one merges in your browser — your files never leave your device. Here is how it works.
+- [Visiting Card With QR Code: One Scan Saves Your Number](https://toolscresta.com/blog/visiting-card-with-qr-code/): A visiting card with a QR code lets people save your name and number in one scan instead of typing. Here is how to design and print one free.
+- [Add Page Numbers to PDF: "Page 1 of 10" Format Free](https://toolscresta.com/blog/how-to-add-page-numbers-to-pdf/): Theses, contracts and reports read better with "Page 1 of 10" on every page. Here is how to add page numbers free, in the position and format you choose.
+- [Repair Corrupted PDF Online: Recover Pages That Still Read](https://toolscresta.com/blog/repair-corrupted-pdf-online/): A PDF that will not open is not always lost. Repair rebuilds the pages that can still be read into a clean file — here is how, and what it cannot do.
+- [Compare Two PDF Files Online: Find What Changed Free](https://toolscresta.com/blog/compare-two-pdf-files-online/): Two versions of a contract or report, and one question: what changed? PDF comparison shows changed pages and added or removed words — here is how.
+- [Extract Images From PDF Online: Original Resolution, Free](https://toolscresta.com/blog/extract-images-from-pdf-online/): Screenshots shrink the photos inside a PDF. Extracting pulls the embedded images out at their stored resolution — here is how to do it free.
+- [HTML to PDF With Urdu and Arabic Text, Free Online](https://toolscresta.com/blog/html-to-pdf-urdu-arabic-text/): Urdu and Arabic text often breaks or disappears when pasted into PDF converters. Here is how to turn HTML or text with RTL script into a clean PDF free.
 
 ## About
 
