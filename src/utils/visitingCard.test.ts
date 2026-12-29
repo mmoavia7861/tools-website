@@ -18,7 +18,16 @@ import {
   applyStyleTemplate,
   normalizeContactUrl,
   getContactUrlQrPayload,
-  toggleContactUrlQr
+  toggleContactUrlQr,
+  VISITING_TEMPLATE_COUNT,
+  TEMPLATE_CATEGORIES,
+  CARD_FONTS,
+  contrastRatio,
+  monogramInitials,
+  qrPayloadForCard,
+  qrLabelForCard,
+  printGeometry,
+  BLANK_CARD_DATA
 } from './visitingCard.ts';
 import { validatePdfBytes } from './pdf.ts';
 import { PDFDocument } from 'pdf-lib';
@@ -127,34 +136,51 @@ test('exportCardAsJson and parseCardFromJson roundtrip reliably', () => {
   assert.strictEqual(invalid, null);
 });
 
-test('STYLE_TEMPLATES provides twelve styles including the original three', () => {
-  assert.equal(STYLE_TEMPLATES.length, 12);
-  const labels = STYLE_TEMPLATES.map(s => s.label);
-  assert.ok(labels.includes('Modern Minimalist'), 'Must include Modern Minimalist');
-  assert.ok(labels.includes('Professional Bold'), 'Must include Professional Bold');
-  assert.ok(labels.includes('Creative Gradient'), 'Must include Creative Gradient');
+test('STYLE_TEMPLATES provides 48+ premium templates in 8 categories', () => {
+  assert.ok(STYLE_TEMPLATES.length >= 40);
+  assert.equal(VISITING_TEMPLATE_COUNT, STYLE_TEMPLATES.length);
+  assert.equal(TEMPLATE_CATEGORIES.length, 8);
+  for (const c of TEMPLATE_CATEGORIES) {
+    assert.ok(STYLE_TEMPLATES.filter(t => t.category === c.id).length >= 4, c.id);
+  }
+  const initial = { ...BLANK_CARD_DATA, fullName: 'Test User', email: 'test@user.io' };
+  for (const t of STYLE_TEMPLATES) {
+    const applied = applyStyleTemplate(initial, t.id);
+    assert.equal(applied.fullName, 'Test User');
+    assert.equal(applied.email, 'test@user.io');
+    assert.equal(applied.selectedTemplate, t.id);
+    assert.equal(applied.backMode, t.backLayout);
+    assert.ok(resolveCardTheme(applied).bgFront.startsWith('#'));
+  }
+});
 
-  // Test applyStyleTemplate switches correctly while preserving custom text
-  const initial = { ...DEFAULT_CARD_DATA, fullName: 'Test User', email: 'test@user.io' };
+test('fonts, contrast, monogram and QR payloads', () => {
+  assert.ok(CARD_FONTS.length >= 8 && CARD_FONTS.length <= 10);
+  assert.ok(contrastRatio('#000000', '#FFFFFF') > 20);
+  assert.ok(contrastRatio('#EEEEEE', '#FFFFFF') < 1.5);
+  assert.equal(monogramInitials('Ayesha Khan', ''), 'AK');
+  assert.equal(monogramInitials('', ''), '');
+  const base = { ...BLANK_CARD_DATA, fullName: 'Test User', phone: '+92 300 1234567', website: 'example.com', embedContactUrlQr: false };
+  assert.equal(qrPayloadForCard({ ...base, qrType: 'website' }), 'https://example.com');
+  assert.equal(qrPayloadForCard({ ...base, qrType: 'whatsapp' }), 'https://wa.me/923001234567');
+  assert.ok(qrPayloadForCard({ ...base, qrType: 'vcard' }).includes('FN:Test User'));
+  assert.equal(qrPayloadForCard({ ...base, qrType: 'custom', qrCustomLink: 'instagram.com/test' }), 'https://instagram.com/test');
+  assert.equal(qrPayloadForCard({ ...base, qrType: 'none' }), '');
+  assert.equal(qrLabelForCard({ ...base, qrType: 'whatsapp' }), 'Scan for WhatsApp');
+  assert.equal(BLANK_CARD_DATA.fullName, '');
+});
 
-  const modern = applyStyleTemplate(initial, 'modern-minimalist');
-  assert.equal(modern.selectedTemplate, 'modern-minimalist');
-  assert.equal(modern.theme, 'minimal-clean');
-  assert.equal(modern.layout, 'minimal-zen');
-  assert.equal(modern.fullName, 'Test User');
-  assert.equal(modern.email, 'test@user.io');
-
-  const bold = applyStyleTemplate(initial, 'professional-bold');
-  assert.equal(bold.selectedTemplate, 'professional-bold');
-  assert.equal(bold.theme, 'corporate-navy');
-  assert.equal(bold.layout, 'executive-banner');
-  assert.equal(bold.fullName, 'Test User');
-
-  const creative = applyStyleTemplate(initial, 'creative-gradient');
-  assert.equal(creative.selectedTemplate, 'creative-gradient');
-  assert.equal(creative.theme, 'creative-gradient');
-  assert.equal(creative.layout, 'glass-card');
-  assert.equal(creative.fullName, 'Test User');
+test('print geometry includes 3mm bleed at 300 DPI', async () => {
+  const trim = printGeometry('us', 'landscape', false);
+  assert.equal(trim.widthPx, 1050); assert.equal(trim.heightPx, 600);
+  const bleed = printGeometry('us', 'landscape', true);
+  assert.ok(Math.abs(bleed.widthMm - 94.9) < 0.2);
+  assert.ok(Math.abs(bleed.heightMm - 56.8) < 0.2);
+  assert.ok(bleed.widthPx > 1120 && bleed.heightPx > 670);
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const pdf = await PDFDocument.load(await createVisitingCardPdf(png, png, 'us', 'landscape', true));
+  assert.equal(pdf.getPageCount(), 2);
+  assert.ok(Math.abs(pdf.getPage(0).getSize().width - bleed.widthPt) < 0.02);
 });
 
 test('normalizeContactUrl cleans URLs and guarantees valid web protocol', () => {
@@ -180,19 +206,4 @@ test('toggleContactUrlQr seamlessly enables and disables contact URL QR code emb
   const disabled = toggleContactUrlQr(enabled, false);
   assert.equal(disabled.embedContactUrlQr, false);
   assert.equal(disabled.qrType, 'none');
-});
-
-
-
-test('visiting card has twelve style templates that keep user details', () => {
-  assert.equal(STYLE_TEMPLATES.length, 12);
-  const ids = new Set(STYLE_TEMPLATES.map(t => t.id));
-  assert.equal(ids.size, 12);
-  const mine = { ...DEFAULT_CARD_DATA, fullName: 'My Own Name', phone: '+92 300 0000000' };
-  for (const t of STYLE_TEMPLATES) {
-    const applied = applyStyleTemplate(mine, t.id);
-    assert.equal(applied.fullName, 'My Own Name');
-    assert.equal(applied.phone, '+92 300 0000000');
-    assert.equal(applied.selectedTemplate, t.id);
-  }
 });

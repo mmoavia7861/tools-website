@@ -461,7 +461,7 @@ export const routeFaqs = {
     },
     {
       q: 'What can I put on my visiting card?',
-      a: 'Enter your business contact details, design the front and back with 18 themes and layouts, and add a QR code so people can save your contact in one scan.'
+      a: 'Enter your business contact details, design the front and back with 48 templates and layouts, and add a QR code so people can save your contact in one scan.'
     },
     {
       q: 'What format can I export my card in?',
@@ -481,7 +481,7 @@ export const routeFaqs = {
     },
     {
       q: 'Can I design a business card online for free?',
-      a: 'Yes. Design front and back with 18 themes, add a QR vCard, and export 300 DPI PNG, JPG or a two-page print PDF — free, with no watermark.'
+      a: 'Yes. Design front and back with 48 templates, add a QR vCard, and export 300 DPI PNG, JPG or a two-page print PDF — free, with no watermark.'
     }
   ],
   '/ai-card-generator/': [

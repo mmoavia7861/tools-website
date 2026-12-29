@@ -2,15 +2,23 @@
  * Visiting Card / Business Card Engine
  * Generates print-ready standard 3.5" x 2" cards with front & back designs,
  * high-resolution 300 DPI PNG/JPG canvas rendering, and multi-page print-ready PDF export.
- * Includes AI Design Generation, 18+ curated aesthetic styles, vector emblem generators,
- * interactive 3D preview, and instant QR vCard generator.
+ * Includes premium categorized templates, front/back designs, vector emblem
+ * generators, and instant QR codes. No 3D: cards are made to print and share.
  */
 
 import { PDFDocument } from 'pdf-lib';
 import { buildVCardPayload } from './qr.ts';
 
 export type CardSizeId = 'us' | 'eu';
-export type CardFontId = 'sans' | 'serif' | 'mono';
+export type CardFontId = 'sans' | 'poppins' | 'jakarta' | 'rounded' | 'condensed' | 'serif' | 'playfair' | 'great-vibes' | 'slab' | 'mono';
+
+export const CARD_FONTS: { id: CardFontId; label: string }[] = [
+  { id: 'sans', label: 'Modern Sans' }, { id: 'poppins', label: 'Poppins' },
+  { id: 'jakarta', label: 'Plus Jakarta Sans' }, { id: 'rounded', label: 'Rounded Sans' },
+  { id: 'condensed', label: 'Condensed Sans' }, { id: 'serif', label: 'Editorial Serif' },
+  { id: 'playfair', label: 'Playfair Display' }, { id: 'great-vibes', label: 'Great Vibes Script' },
+  { id: 'slab', label: 'Slab Serif' }, { id: 'mono', label: 'Mono' }
+];
 export type CardOrientation = 'landscape' | 'portrait';
 export type CardCornerRadius = 'none' | 'rounded' | 'extra';
 export type CardFinishStyle = 'matte' | 'glass' | 'metallic';
@@ -31,17 +39,20 @@ export const CARD_SIZES = {
 } as const;
 
 export const CARD_FONT_CSS: Record<CardFontId, string> = {
-  sans: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
+  sans: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+  poppins: '"Poppins", system-ui, sans-serif',
+  jakarta: '"Plus Jakarta Sans", system-ui, sans-serif',
+  rounded: 'ui-rounded, "SF Pro Rounded", "Segoe UI", Arial, sans-serif',
+  condensed: '"Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif',
   serif: 'Georgia, Cambria, "Times New Roman", serif',
+  playfair: '"Playfair Display", Georgia, serif',
+  'great-vibes': '"Great Vibes", "Playfair Display", cursive',
+  slab: 'Rockwell, "Courier New", Georgia, serif',
   mono: '"JetBrains Mono", "Courier New", monospace'
 };
 
 export function getCanvasFont(font: CardFontId): string {
-  return ({
-    sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
-    serif: 'Georgia, Cambria, serif',
-    mono: '"JetBrains Mono", Courier, monospace'
-  } as const)[font];
+  return CARD_FONT_CSS[font] || CARD_FONT_CSS.sans;
 }
 
 export type CardThemeId =
@@ -84,138 +95,109 @@ export type GraphicPatternId =
   | 'minimal-dots'
   | 'diagonal-stripe';
 
-export type VisitingCardStyleTemplate =
-  | 'modern-minimalist'
-  | 'professional-bold'
-  | 'creative-gradient'
-  | 'luxe-gold'
-  | 'emerald-nature'
-  | 'art-deco'
-  | 'scandinavian-zen'
-  | 'neo-brutalist'
-  | 'sunset-aurora'
-  | 'clinical-teal'
-  | 'obsidian-gold'
-  | 'rose-champagne';
+
+export type VisitingCardStyleTemplate = string;
+export type TemplateCategory = 'corporate' | 'creative' | 'minimal' | 'luxury' | 'salon' | 'restaurant' | 'real-estate' | 'freelancer';
+export const TEMPLATE_CATEGORIES: { id: TemplateCategory; label: string }[] = [
+  { id: 'corporate', label: 'Corporate' }, { id: 'creative', label: 'Creative' },
+  { id: 'minimal', label: 'Minimal' }, { id: 'luxury', label: 'Luxury' },
+  { id: 'salon', label: 'Salon / Beauty' }, { id: 'restaurant', label: 'Restaurant / Cafe' },
+  { id: 'real-estate', label: 'Real Estate' }, { id: 'freelancer', label: 'General / Freelancer' }
+];
+export type BackLayoutId = 'logo' | 'qr' | 'services' | 'tagline' | 'social' | 'minimal';
 
 export interface StyleTemplateOption {
   id: VisitingCardStyleTemplate;
   label: string;
   tagline: string;
   description: string;
+  category: TemplateCategory;
   theme: CardThemeId;
   layout: CardLayoutId;
+  backLayout: BackLayoutId;
   pattern: GraphicPatternId;
   font: CardFontId;
+  bodyFont: CardFontId;
   finishStyle: CardFinishStyle;
   cornerRadius: CardCornerRadius;
   previewColors: string[];
+  palette?: Partial<CardThemeDef>;
 }
 
-export const STYLE_TEMPLATES: StyleTemplateOption[] = [
-  {
-    id: 'modern-minimalist',
-    label: 'Modern Minimalist',
-    tagline: 'Clean, spacious, Swiss editorial',
-    description: 'Light subtle background, crisp typography, and refined modern margins',
-    theme: 'minimal-clean',
-    layout: 'minimal-zen',
-    pattern: 'minimal-dots',
-    font: 'sans',
-    finishStyle: 'matte',
-    cornerRadius: 'rounded',
-    previewColors: ['#FFFFFF', '#2563EB', '#0F172A']
-  },
-  {
-    id: 'professional-bold',
-    label: 'Professional Bold',
-    tagline: 'Authoritative, executive contrast',
-    description: 'Deep corporate navy & gold tones, structured executive banner, and confident presence',
-    theme: 'corporate-navy',
-    layout: 'executive-banner',
-    pattern: 'diagonal-stripe',
-    font: 'serif',
-    finishStyle: 'metallic',
-    cornerRadius: 'none',
-    previewColors: ['#1E3A8A', '#F59E0B', '#FFFFFF']
-  },
-  {
-    id: 'creative-gradient',
-    label: 'Creative Gradient',
-    tagline: 'Vibrant, dynamic glassmorphic aurora',
-    description: 'Rich purple-coral gradient mesh, floating glass panel, and creative energy',
-    theme: 'creative-gradient',
-    layout: 'glass-card',
-    pattern: 'radial-glow',
-    font: 'sans',
-    finishStyle: 'glass',
-    cornerRadius: 'extra',
-    previewColors: ['#4C1D95', '#F43F5E', '#FFFFFF']
-  },
-  {
-    id: 'luxe-gold', label: 'Luxe Gold', tagline: 'Black tie, gold foil accents',
-    description: 'Deep charcoal with metallic gold trim for premium brands',
-    theme: 'luxe-gold', layout: 'accent-border', pattern: 'gold-border',
-    font: 'serif', finishStyle: 'metallic', cornerRadius: 'none',
-    previewColors: ['#111111', '#C9A227', '#FFFFFF']
-  },
-  {
-    id: 'emerald-nature', label: 'Emerald Nature', tagline: 'Botanical calm, organic feel',
-    description: 'Forest green palette for wellness, food and eco brands',
-    theme: 'emerald-nature', layout: 'split', pattern: 'minimal-dots',
-    font: 'sans', finishStyle: 'matte', cornerRadius: 'rounded',
-    previewColors: ['#064E3B', '#34D399', '#ECFDF5']
-  },
-  {
-    id: 'art-deco', label: 'Art Deco', tagline: 'Geometric lines, vintage glamour',
-    description: 'Deco geometry and serif type for hotels, salons and events',
-    theme: 'art-deco-luxury', layout: 'classic', pattern: 'geometric-lines',
-    font: 'serif', finishStyle: 'metallic', cornerRadius: 'none',
-    previewColors: ['#1C1917', '#D4AF37', '#FAF5EB']
-  },
-  {
-    id: 'scandinavian-zen', label: 'Scandinavian Zen', tagline: 'Soft neutrals, quiet space',
-    description: 'Pale calm tones and generous margins for studios and clinics',
-    theme: 'scandinavian-zen', layout: 'minimal-zen', pattern: 'none',
-    font: 'sans', finishStyle: 'matte', cornerRadius: 'extra',
-    previewColors: ['#F5F0E8', '#A8A29E', '#292524']
-  },
-  {
-    id: 'neo-brutalist', label: 'Neo Brutalist', tagline: 'Loud blocks, mono type',
-    description: 'High-contrast blocks for creators who want to be remembered',
-    theme: 'neo-brutalist', layout: 'neo-brutalist', pattern: 'diagonal-stripe',
-    font: 'mono', finishStyle: 'matte', cornerRadius: 'none',
-    previewColors: ['#FACC15', '#000000', '#FFFFFF']
-  },
-  {
-    id: 'sunset-aurora', label: 'Sunset Aurora', tagline: 'Warm dusk gradient',
-    description: 'Sunset tones with a soft glow for hospitality and media',
-    theme: 'sunset-aurora', layout: 'glass-card', pattern: 'radial-glow',
-    font: 'sans', finishStyle: 'glass', cornerRadius: 'extra',
-    previewColors: ['#7C2D12', '#FB923C', '#FFF7ED']
-  },
-  {
-    id: 'clinical-teal', label: 'Clinical Teal', tagline: 'Clean trust for healthcare',
-    description: 'Teal and white clarity for doctors, dentists and pharmacies',
-    theme: 'clinical-teal', layout: 'modern', pattern: 'minimal-dots',
-    font: 'sans', finishStyle: 'matte', cornerRadius: 'rounded',
-    previewColors: ['#0F766E', '#5EEAD4', '#F0FDFA']
-  },
-  {
-    id: 'obsidian-gold', label: 'Obsidian Gold', tagline: 'Matte black, 24K trim',
-    description: 'Obsidian black with a gold border for luxury services',
-    theme: 'obsidian-gold', layout: 'accent-border', pattern: 'gold-border',
-    font: 'serif', finishStyle: 'metallic', cornerRadius: 'rounded',
-    previewColors: ['#09090B', '#EAB308', '#FAFAF9']
-  },
-  {
-    id: 'rose-champagne', label: 'Rose Champagne', tagline: 'Blush elegance, soft serif',
-    description: 'Champagne rose tones for beauty, bridal and boutique brands',
-    theme: 'rose-champagne', layout: 'classic', pattern: 'minimal-dots',
-    font: 'serif', finishStyle: 'glass', cornerRadius: 'extra',
-    previewColors: ['#FFF1F2', '#E11D63', '#4C0519']
-  }
+// Compact curated rows: [id,label,category,theme,layout,back,pattern,headFont,bodyFont,finish,corner,bg,ink,accent]
+// Every row is a real distinct design (palette + layout + typography + back), not just a renamed colour.
+type Row = [string,string,TemplateCategory,CardThemeId,CardLayoutId,BackLayoutId,GraphicPatternId,CardFontId,CardFontId,CardFinishStyle,CardCornerRadius,string,string,string];
+const ROWS: Row[] = [
+ ['corp-classic-blue','Classic Blue','corporate','minimal-clean','split','logo','none','jakarta','sans','matte','rounded','#FFFFFF','#16324F','#1D6FD1'],
+ ['corp-minimal-grey','Minimal Grey','corporate','scandinavian-zen','minimal-zen','minimal','none','sans','sans','matte','none','#F7F7F5','#22252A','#6B7280'],
+ ['corp-executive-dark','Executive Dark','corporate','modern-dark','executive-banner','logo','diagonal-stripe','jakarta','sans','matte','none','#101827','#F8FAFC','#38BDF8'],
+ ['corp-clean-lines','Clean Lines','corporate','minimal-clean','modern','social','geometric-lines','poppins','sans','matte','rounded','#FFFFFF','#0F172A','#0EA5E9'],
+ ['corp-navy-authority','Navy Authority','corporate','corporate-navy','classic','logo','none','playfair','sans','matte','none','#172554','#FFFFFF','#F59E0B'],
+ ['corp-teal-trust','Teal Trust','corporate','clinical-teal','modern','qr','minimal-dots','jakarta','sans','matte','rounded','#0F2F38','#F0FDFA','#14B8A6'],
+ ['creative-gradient-pop','Gradient Pop','creative','creative-gradient','glass-card','qr','radial-glow','poppins','sans','glass','extra','#3B0764','#FFFFFF','#F43F5E'],
+ ['creative-geometric','Geometric','creative','cyberpunk-neon','modern','logo','geometric-lines','jakarta','sans','matte','none','#0B1220','#F8FAFC','#06B6D4'],
+ ['creative-bold-type','Bold Type','creative','neo-brutalist','neo-brutalist','minimal','diagonal-stripe','condensed','sans','matte','none','#FFF7CC','#111111','#E11D48'],
+ ['creative-splash','Coral Splash','creative','sunset-aurora','accent-border','social','radial-glow','poppins','sans','glass','extra','#FFF1F2','#4C0519','#F43F5E'],
+ ['creative-lavender','Lavender Studio','creative','creative-gradient','split','tagline','minimal-dots','jakarta','poppins','matte','extra','#F5F3FF','#2E1065','#7C3AED'],
+ ['creative-citrus','Citrus Punch','creative','kraft-artisan','modern','qr','minimal-dots','poppins','sans','matte','rounded','#FFFBEB','#451A03','#F59E0B'],
+ ['minimal-white-space','White Space','minimal','minimal-clean','minimal-zen','minimal','none','sans','sans','matte','none','#FFFFFF','#111827','#111827'],
+ ['minimal-thin-line','Thin Line','minimal','scandinavian-zen','classic','logo','none','serif','sans','matte','none','#FDFCF9','#292524','#A8A29E'],
+ ['minimal-mono','Mono','minimal','swiss-minimal','modern','qr','none','mono','mono','matte','none','#FAFAFA','#09090B','#09090B'],
+ ['minimal-swiss','Swiss','minimal','swiss-minimal','split','minimal','minimal-dots','jakarta','sans','matte','none','#FFFFFF','#09090B','#DC2626'],
+ ['minimal-oat','Oat & Clay','minimal','scandinavian-zen','minimal-zen','tagline','none','serif','sans','matte','extra','#F5F2EB','#2A2723','#8C5E3C'],
+ ['minimal-ink','Ink Minimal','minimal','modern-dark','minimal-zen','logo','none','sans','sans','matte','rounded','#111827','#F9FAFB','#E5E7EB'],
+ ['luxury-black-gold','Black Gold','luxury','luxe-gold','accent-border','logo','gold-border','playfair','sans','metallic','none','#111111','#F2EAD8','#C99700'],
+ ['luxury-navy-gold','Royal Navy Gold','luxury','corporate-navy','classic','logo','gold-border','playfair','serif','metallic','none','#0A1F44','#FFF7E0','#D4AF37'],
+ ['luxury-marble-gold','Marble Gold','luxury','art-deco-luxury','classic','tagline','geometric-lines','playfair','sans','metallic','rounded','#FAF7F0','#1C1917','#B8860B'],
+ ['luxury-emerald','Emerald Luxe','luxury','emerald-nature','accent-border','logo','gold-border','playfair','sans','metallic','none','#06231C','#EAF6F0','#D4AF37'],
+ ['luxury-obsidian','Obsidian','luxury','obsidian-gold','minimal-zen','minimal','gold-border','serif','sans','metallic','rounded','#09090B','#FAFAF9','#EAB308'],
+ ['luxury-burgundy','Burgundy Royal','luxury','rose-champagne','classic','logo','gold-border','playfair','serif','metallic','none','#2B0A14','#FFF1F2','#D4AF37'],
+ ['salon-blush','Blush Salon','salon','rose-champagne','classic','services','minimal-dots','great-vibes','poppins','glass','extra','#FFF5F7','#5B3742','#E58AA5'],
+ ['salon-rose-gold','Rose Gold','salon','rose-champagne','accent-border','logo','radial-glow','playfair','sans','metallic','extra','#FFF1F2','#4C0519','#E11D63'],
+ ['salon-floral','Floral Beauty','salon','scandinavian-zen','split','services','minimal-dots','great-vibes','sans','matte','extra','#FFFDF7','#3D4A35','#7D9B63'],
+ ['salon-spa-green','Spa Green','salon','emerald-nature','minimal-zen','tagline','none','serif','sans','matte','extra','#ECFDF5','#064E3B','#059669'],
+ ['salon-ivory','Ivory Boutique','salon','kraft-artisan','classic','logo','none','playfair','poppins','matte','rounded','#FFFBF2','#44403C','#C08A3E'],
+ ['salon-lilac','Lilac Glow','salon','creative-gradient','glass-card','social','radial-glow','great-vibes','poppins','glass','extra','#FAF5FF','#581C87','#A855F7'],
+ ['rest-warm-bistro','Warm Bistro','restaurant','kraft-artisan','classic','services','minimal-dots','playfair','sans','matte','rounded','#FDF3EC','#4A1414','#B45309'],
+ ['rest-coffee-brown','Coffee Brown','restaurant','kraft-artisan','split','logo','none','slab','sans','matte','rounded','#2B1A12','#FFF7ED','#D97706'],
+ ['rest-fresh-green','Fresh Green','restaurant','emerald-nature','modern','qr','minimal-dots','poppins','sans','matte','extra','#F0FDF4','#14532D','#16A34A'],
+ ['rest-bbq-dark','BBQ Dark','restaurant','modern-dark','executive-banner','services','diagonal-stripe','condensed','sans','matte','none','#1C0A00','#FFF7ED','#EA580C'],
+ ['rest-cream-cafe','Cream Cafe','restaurant','scandinavian-zen','minimal-zen','tagline','none','serif','poppins','matte','extra','#FFF8EC','#57351F','#C2703D'],
+ ['rest-saffron','Saffron Kitchen','restaurant','sunset-aurora','modern','qr','radial-glow','poppins','sans','matte','rounded','#FFF7ED','#7C2D12','#F97316'],
+ ['estate-skyline','Skyline','real-estate','modern-dark','split','logo','geometric-lines','jakarta','sans','matte','none','#0F172A','#F8FAFC','#38BDF8'],
+ ['estate-arch-gold','Arch Gold','real-estate','art-deco-luxury','classic','logo','gold-border','playfair','sans','metallic','none','#141416','#FDFBF7','#D4AF37'],
+ ['estate-modern-property','Modern Property','real-estate','minimal-clean','modern','qr','geometric-lines','poppins','sans','matte','rounded','#FFFFFF','#0F2A43','#0284C7'],
+ ['estate-classic-homes','Classic Homes','real-estate','corporate-navy','classic','tagline','none','serif','sans','matte','none','#1E3A5F','#FFFFFF','#C9A227'],
+ ['estate-emerald','Emerald Estates','real-estate','emerald-nature','accent-border','logo','geometric-lines','playfair','sans','metallic','none','#052E22','#ECFDF5','#D4AF37'],
+ ['estate-slate','Slate & Stone','real-estate','scandinavian-zen','split','social','none','jakarta','sans','matte','rounded','#F1F5F9','#1E293B','#64748B'],
+ ['free-bold','Freelancer Bold','freelancer','neo-brutalist','neo-brutalist','qr','diagonal-stripe','jakarta','sans','matte','none','#FFFFFF','#111111','#2563EB'],
+ ['free-photo','Photo Card','freelancer','glass-frost','glass-card','logo','radial-glow','poppins','sans','glass','extra','#0F172A','#F8FAFC','#38BDF8'],
+ ['free-qr-focus','QR Focus','freelancer','minimal-clean','modern','qr','minimal-dots','jakarta','sans','matte','rounded','#FFFFFF','#0F172A','#059669'],
+ ['free-social-first','Social First','freelancer','creative-gradient','split','social','radial-glow','poppins','sans','glass','extra','#1E1B4B','#FFFFFF','#EC4899'],
+ ['free-craft','Craft & Co','freelancer','kraft-artisan','classic','services','minimal-dots','slab','sans','matte','rounded','#EFE7DA','#261C14','#78350F'],
+ ['free-neon','Neon Creator','freelancer','matrix-neon','modern','qr','cyber-grid','mono','mono','matte','none','#050D0A','#ECFDF5','#10B981'],
 ];
+
+const isDarkHex = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 140;
+};
+
+export const STYLE_TEMPLATES: StyleTemplateOption[] = ROWS.map(([id,label,category,theme,layout,backLayout,pattern,font,bodyFont,finishStyle,cornerRadius,bg,ink,accent]) => ({
+  id, label, category, theme, layout, backLayout, pattern, font, bodyFont, finishStyle, cornerRadius,
+  tagline: `${TEMPLATE_CATEGORIES.find(c => c.id === category)?.label} template`,
+  description: `${label} — front and back design with matching colours and typography.`,
+  previewColors: [bg, accent, ink],
+  palette: {
+    name: label, bgFront: bg, bgBack: bg, primaryText: ink,
+    secondaryText: isDarkHex(bg) ? '#CBD5E1' : '#64748B', accent,
+    badgeBg: isDarkHex(bg) ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.06)',
+    badgeText: accent, previewColor: bg, pattern
+  }
+}));
+
+/** The one true template count — every UI/SEO surface must use this, never a typed number. */
+export const VISITING_TEMPLATE_COUNT = STYLE_TEMPLATES.length;
 
 export function applyStyleTemplate(
   current: VisitingCardData,
@@ -226,18 +208,48 @@ export function applyStyleTemplate(
   return {
     ...current,
     selectedTemplate: t.id,
-    theme: t.theme,
+    theme: 'custom-ai',
     layout: t.layout,
+    backMode: t.backLayout,
     pattern: t.pattern,
     font: t.font,
+    bodyFont: t.bodyFont,
     finishStyle: t.finishStyle,
     cornerRadius: t.cornerRadius,
     customAccent: undefined,
     customBgFront: undefined,
     customBgBack: undefined,
     customText: undefined,
-    customPalette: null
+    customPalette: { id: 'custom-ai', ...t.palette }
   };
+}
+
+export const COLOR_PALETTES: { id: string; label: string; colors: string[]; palette: Partial<CardThemeDef> }[] = [
+  ['navy-gold','Navy & Gold','#172554','#FFFFFF','#F59E0B'],['black-gold','Black & Gold','#111111','#F2EAD8','#C99700'],
+  ['emerald-cream','Emerald & Cream','#06231C','#EAF6F0','#D4AF37'],['blush-rose','Blush & Rose','#FFF5F7','#5B3742','#E58AA5'],
+  ['clean-blue','Clean Blue','#FFFFFF','#16324F','#1D6FD1'],['warm-kraft','Warm Kraft','#EFE7DA','#261C14','#78350F'],
+  ['slate-sky','Slate & Sky','#0F172A','#F8FAFC','#38BDF8'],['maroon-cream','Maroon & Cream','#FDF3EC','#4A1414','#7B1E1E']
+].map(([id,label,bg,ink,accent]) => ({
+  id, label, colors: [bg, accent, ink],
+  palette: { name: label, bgFront: bg, bgBack: bg, primaryText: ink, secondaryText: isDarkHex(bg) ? '#CBD5E1' : '#64748B', accent, badgeBg: 'rgba(127,127,127,0.15)', badgeText: accent, previewColor: bg }
+}));
+
+/** WCAG contrast ratio between two #RRGGBB colours (1–21). */
+export function contrastRatio(a: string, b: string): number {
+  const lum = (hex: string) => {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return 0;
+    const n = parseInt(hex.slice(1), 16);
+    const f = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255);
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+export function monogramInitials(name: string, company: string): string {
+  const src = (company || name || '').trim();
+  if (!src) return '';
+  return src.split(/\s+/).slice(0, 2).map(w => w[0]!.toUpperCase()).join('');
 }
 
 export interface CardThemeDef {
@@ -260,6 +272,8 @@ export interface VisitingCardData {
   companyName: string;
   tagline: string;
   phone: string;
+  phone2?: string;
+  services?: string;
   email: string;
   website: string;
   address: string;
@@ -267,7 +281,13 @@ export interface VisitingCardData {
   emblemIcon?: CardEmblemIcon;
   theme: CardThemeId;
   layout: CardLayoutId;
-  qrType: 'none' | 'website' | 'vcard' | 'whatsapp' | 'phone' | 'email';
+  qrType: 'none' | 'website' | 'vcard' | 'whatsapp' | 'phone' | 'email' | 'custom';
+  qrCustomLink?: string;
+  qrLabel?: string;
+  backMode?: BackLayoutId;
+  logoShape?: 'none' | 'circle' | 'rounded';
+  bodyFont?: CardFontId;
+  textAlign?: 'left' | 'center' | 'right';
   pattern?: GraphicPatternId;
   customPalette?: Partial<CardThemeDef> | null;
   aiRationale?: string | null;
@@ -592,7 +612,7 @@ export const DEFAULT_CARD_DATA: VisitingCardData = {
   nameY: 27,
   linkedIn: 'linkedin.com/in/alex-vance',
   twitter: '@alexvance_tech',
-  selectedTemplate: 'modern-minimalist',
+  selectedTemplate: 'corp-classic-blue',
   embedContactUrlQr: true
 };
 
@@ -606,7 +626,9 @@ export const BLANK_CARD_DATA: VisitingCardData = {
   ...DEFAULT_CARD_DATA,
   fullName: '', jobTitle: '', companyName: '', tagline: '',
   phone: '', email: '', website: '', address: '',
-  linkedIn: '', twitter: '', instagram: '', github: '', whatsapp: ''
+  linkedIn: '', twitter: '', instagram: '', github: '', whatsapp: '',
+  phone2: '', services: '', qrCustomLink: '', qrLabel: '',
+  backMode: 'logo', logoShape: 'rounded', bodyFont: 'sans', textAlign: 'left'
 };
 
 /**
@@ -919,6 +941,41 @@ export function toggleContactUrlQr(card: VisitingCardData, enabled: boolean): Vi
   };
 }
 
+
+export function qrPayloadForCard(card: VisitingCardData): string {
+  if (card.qrType === 'none' && !card.embedContactUrlQr) return '';
+  if (card.embedContactUrlQr || card.qrType === 'website') return card.website?.trim() ? normalizeContactUrl(card.website) : '';
+  if (card.qrType === 'vcard') return (card.fullName.trim() || card.phone.trim()) ? generateCardVCardPayload(card) : '';
+  if (card.qrType === 'whatsapp') { const raw = (card.whatsapp || card.phone || '').replace(/\D/g, ''); return raw ? `https://wa.me/${raw}` : ''; }
+  if (card.qrType === 'phone') return card.phone.trim() ? `tel:${card.phone.trim()}` : '';
+  if (card.qrType === 'email') return card.email.trim() ? `mailto:${card.email.trim()}` : '';
+  if (card.qrType === 'custom') return card.qrCustomLink?.trim() ? normalizeContactUrl(card.qrCustomLink) : '';
+  return '';
+}
+
+export function qrLabelForCard(card: VisitingCardData): string {
+  if (card.qrLabel?.trim()) return card.qrLabel.trim().slice(0, 40);
+  if (card.qrType === 'whatsapp') return 'Scan for WhatsApp';
+  if (card.qrType === 'vcard') return 'Scan to save contact';
+  if (card.qrType === 'phone') return 'Scan to call';
+  if (card.qrType === 'email') return 'Scan to email';
+  return 'Scan to visit';
+}
+
+/** Print geometry: trim size + optional 3mm bleed on every side, at 300 DPI. */
+export function printGeometry(size: CardSizeId = 'us', orientation: CardOrientation = 'landscape', bleed = false) {
+  const d = CARD_SIZES[size];
+  const bleedMm = bleed ? 3 : 0;
+  const bleedPt = bleedMm * 72 / 25.4;
+  const widthPt = (orientation === 'portrait' ? d.heightPt : d.widthPt) + bleedPt * 2;
+  const heightPt = (orientation === 'portrait' ? d.widthPt : d.heightPt) + bleedPt * 2;
+  return {
+    bleedMm, widthPt, heightPt,
+    widthPx: Math.round(widthPt * 300 / 72), heightPx: Math.round(heightPt * 300 / 72),
+    widthMm: widthPt * 25.4 / 72, heightMm: heightPt * 25.4 / 72
+  };
+}
+
 /**
  * Draw vector geometric emblems directly on canvas (crisp at 300 DPI)
  */
@@ -1073,12 +1130,11 @@ export async function createVisitingCardPdf(
   frontPngDataUrl: string,
   backPngDataUrl: string,
   size: CardSizeId = 'us',
-  orientation: CardOrientation = 'landscape'
+  orientation: CardOrientation = 'landscape',
+  bleed = false
 ): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
-  const dimensions = CARD_SIZES[size];
-  const widthPt = orientation === 'portrait' ? dimensions.heightPt : dimensions.widthPt;
-  const heightPt = orientation === 'portrait' ? dimensions.widthPt : dimensions.heightPt;
+  const { widthPt, heightPt } = printGeometry(size, orientation, bleed);
 
   const extractBase64 = (dataUrl: string) => {
     return dataUrl.replace(/^data:image\/[a-z]+;base64,/, '');
@@ -1143,9 +1199,9 @@ export function parseCardFromJson(jsonString: string): VisitingCardData | null {
     const parsed = JSON.parse(jsonString);
     if (!parsed || typeof parsed !== 'object') return null;
     return {
-      ...DEFAULT_CARD_DATA,
+      ...BLANK_CARD_DATA,
       ...parsed,
-      theme: CARD_THEMES[parsed.theme as CardThemeId] ? parsed.theme : DEFAULT_CARD_DATA.theme
+      theme: CARD_THEMES[parsed.theme as CardThemeId] ? parsed.theme : BLANK_CARD_DATA.theme
     };
   } catch {
     return null;
