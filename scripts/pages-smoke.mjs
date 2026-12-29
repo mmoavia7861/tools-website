@@ -257,6 +257,9 @@ trailer<</Root 1 0 R>>
   }
 
   // Real Visiting Card Maker interactions and an actual client-side download.
+  const aliasResponse = await page.goto(rootUrl + 'visiting-card-maker/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  assert.equal(aliasResponse?.status(), 200, 'Visiting-card-maker alias must not 404');
+  await page.getByRole('heading', { name: 'Visiting Card Maker Online Free', exact: true }).waitFor();
   const cardResponse = await page.goto(rootUrl + 'visiting-card-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
   assert.equal(cardResponse?.status(), 200, 'Visiting card deep link must be indexable');
   // Current Visiting Card Maker uses tabbed controls instead of legacy input IDs.
@@ -275,6 +278,11 @@ trailer<</Root 1 0 R>>
   await selectAfterLabel('QR Foreground Color').selectOption('#1E3A8A');
   assert.equal(await selectAfterLabel('QR Foreground Color').inputValue(), '#1E3A8A',
     'QR foreground color selection did not apply');
+  await selectAfterLabel('QR Action Type').selectOption('whatsapp');
+  assert.equal(await page.getByRole('switch', { name: 'Toggle QR code on card in QR setup' }).getAttribute('aria-checked'), 'true',
+    'WhatsApp QR must show the master QR switch as on');
+  assert.ok((await page.locator('#root').innerText()).includes('WhatsApp QR active on card'),
+    'WhatsApp QR status must be explicit, not Disabled');
   const imageDownload = page.waitForEvent('download', { timeout: 15000 });
   await page.getByRole('button', { name: /Front JPG/i }).click();
   const jpg = await imageDownload;

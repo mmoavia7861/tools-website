@@ -241,7 +241,7 @@ export default function App() {
 
     // One unified Card Maker; each route preselects its tab and keeps its
     // own SEO title/canonical. No card URL is closed or redirected.
-    if (path === '/visiting-card-generator' || path === '/visiting-card') {
+    if (path === '/visiting-card-generator' || path === '/visiting-card' || path === '/visiting-card-maker') {
       return <CardMakerView key="visiting" initialTab="visiting" navigate={navigate} />;
     }
     if (path === '/wedding-card-maker') return <CardMakerView key="wedding" initialTab="wedding" navigate={navigate} />;

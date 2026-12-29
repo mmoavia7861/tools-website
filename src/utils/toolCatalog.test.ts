@@ -17,6 +17,7 @@ test('admin hidden tools disappear from directory and direct alias routes', () =
   assert.equal(canVisitTool(tools, '/compress-video'), false);
   assert.equal(canVisitTool(tools, '/video-compressor'), false);
   assert.equal(canonicalToolPath('/visiting-card'), '/visiting-card-generator');
+  assert.equal(canonicalToolPath('/visiting-card-maker'), '/visiting-card-generator');
   assert.equal(visibleTools(tools).some(tool => tool.id === 'compress-video'), false);
   assert.equal(canVisitTool(tools, '/edit-pdf'), true);
 });

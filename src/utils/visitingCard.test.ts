@@ -19,6 +19,10 @@ import {
   normalizeContactUrl,
   getContactUrlQrPayload,
   toggleContactUrlQr,
+  effectiveQrType,
+  isQrEnabledOnCard,
+  qrTypeLabel,
+  toggleQrOnCard,
   VISITING_TEMPLATE_COUNT,
   TEMPLATE_CATEGORIES,
   CARD_FONTS,
@@ -206,4 +210,20 @@ test('toggleContactUrlQr seamlessly enables and disables contact URL QR code emb
   const disabled = toggleContactUrlQr(enabled, false);
   assert.equal(disabled.embedContactUrlQr, false);
   assert.equal(disabled.qrType, 'none');
+});
+
+test('QR master switch agrees with WhatsApp and other selected actions', () => {
+  const whatsapp = { ...BLANK_CARD_DATA, phone: '+92 300 1234567', website: 'example.com', qrType: 'whatsapp' as const, embedContactUrlQr: false };
+  assert.equal(effectiveQrType(whatsapp), 'whatsapp');
+  assert.equal(isQrEnabledOnCard(whatsapp), true);
+  assert.equal(qrTypeLabel(whatsapp), 'WhatsApp QR');
+  assert.equal(qrPayloadForCard(whatsapp), 'https://wa.me/923001234567');
+  assert.equal(qrLabelForCard(whatsapp), 'Scan for WhatsApp');
+  const off = toggleQrOnCard(whatsapp, false);
+  assert.equal(isQrEnabledOnCard(off), false);
+  assert.equal(qrPayloadForCard(off), '');
+  const on = toggleQrOnCard(off, true);
+  assert.equal(effectiveQrType(on), 'website');
+  // Legacy saved state with both flags: selected action wins, no confusion.
+  assert.equal(effectiveQrType({ ...whatsapp, embedContactUrlQr: true }), 'whatsapp');
 });

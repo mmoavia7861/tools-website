@@ -942,23 +942,61 @@ export function toggleContactUrlQr(card: VisitingCardData, enabled: boolean): Vi
 }
 
 
+export type EffectiveQrType = 'none' | 'website' | 'vcard' | 'whatsapp' | 'phone' | 'email' | 'custom';
+
+/** The QR actually shown on the card. A selected action (for example
+ * WhatsApp) wins over the legacy website-embed flag, so controls never say
+ * "Disabled" while a WhatsApp/vCard QR is visibly active. */
+export function effectiveQrType(card: VisitingCardData): EffectiveQrType {
+  if (card.qrType && card.qrType !== 'none') return card.qrType;
+  return card.embedContactUrlQr ? 'website' : 'none';
+}
+
+export function isQrEnabledOnCard(card: VisitingCardData): boolean {
+  return effectiveQrType(card) !== 'none';
+}
+
+export function qrTypeLabel(card: VisitingCardData): string {
+  switch (effectiveQrType(card)) {
+    case 'website': return 'Website QR';
+    case 'whatsapp': return 'WhatsApp QR';
+    case 'vcard': return 'Contact (vCard) QR';
+    case 'phone': return 'Phone QR';
+    case 'email': return 'Email QR';
+    case 'custom': return 'Custom link QR';
+    default: return 'No QR code';
+  }
+}
+
+/** Master on/off for the card QR, whatever action type is selected. Turning
+ * it back on from "none" defaults to the website QR; turning it off clears
+ * every QR type so the switch and the card always agree. */
+export function toggleQrOnCard(card: VisitingCardData, enabled: boolean): VisitingCardData {
+  if (!enabled) return { ...card, embedContactUrlQr: false, qrType: 'none' };
+  const current = effectiveQrType(card);
+  if (current === 'none') return { ...card, embedContactUrlQr: true, qrType: 'website' };
+  return { ...card, embedContactUrlQr: current === 'website', qrType: current };
+}
+
 export function qrPayloadForCard(card: VisitingCardData): string {
-  if (card.qrType === 'none' && !card.embedContactUrlQr) return '';
-  if (card.embedContactUrlQr || card.qrType === 'website') return card.website?.trim() ? normalizeContactUrl(card.website) : '';
-  if (card.qrType === 'vcard') return (card.fullName.trim() || card.phone.trim()) ? generateCardVCardPayload(card) : '';
-  if (card.qrType === 'whatsapp') { const raw = (card.whatsapp || card.phone || '').replace(/\D/g, ''); return raw ? `https://wa.me/${raw}` : ''; }
-  if (card.qrType === 'phone') return card.phone.trim() ? `tel:${card.phone.trim()}` : '';
-  if (card.qrType === 'email') return card.email.trim() ? `mailto:${card.email.trim()}` : '';
-  if (card.qrType === 'custom') return card.qrCustomLink?.trim() ? normalizeContactUrl(card.qrCustomLink) : '';
+  const type = effectiveQrType(card);
+  if (type === 'none') return '';
+  if (type === 'website') return card.website?.trim() ? normalizeContactUrl(card.website) : '';
+  if (type === 'vcard') return (card.fullName.trim() || card.phone.trim()) ? generateCardVCardPayload(card) : '';
+  if (type === 'whatsapp') { const raw = (card.whatsapp || card.phone || '').replace(/\D/g, ''); return raw ? `https://wa.me/${raw}` : ''; }
+  if (type === 'phone') return card.phone.trim() ? `tel:${card.phone.trim()}` : '';
+  if (type === 'email') return card.email.trim() ? `mailto:${card.email.trim()}` : '';
+  if (type === 'custom') return card.qrCustomLink?.trim() ? normalizeContactUrl(card.qrCustomLink) : '';
   return '';
 }
 
 export function qrLabelForCard(card: VisitingCardData): string {
   if (card.qrLabel?.trim()) return card.qrLabel.trim().slice(0, 40);
-  if (card.qrType === 'whatsapp') return 'Scan for WhatsApp';
-  if (card.qrType === 'vcard') return 'Scan to save contact';
-  if (card.qrType === 'phone') return 'Scan to call';
-  if (card.qrType === 'email') return 'Scan to email';
+  const type = effectiveQrType(card);
+  if (type === 'whatsapp') return 'Scan for WhatsApp';
+  if (type === 'vcard') return 'Scan to save contact';
+  if (type === 'phone') return 'Scan to call';
+  if (type === 'email') return 'Scan to email';
   return 'Scan to visit';
 }
 
