@@ -1,6 +1,7 @@
 import { AdminOtpState, handleAdminOtp } from "./admin-otp.mjs";
 import { handleContact } from "./contact.mjs";
 export { AdminOtpState };
+export { CardRateLimitState };
 
 /**
  * ToolsCresta API gateway: same-origin Cloudflare Worker.
@@ -292,6 +293,120 @@ async function handleCloudflareCardBackground(request, env) {
     image: "data:image/jpeg;base64," + result.image,
     mimeType: "image/jpeg",
     source: "cloudflare-workers-ai",
+  });
+}
+
+// ---- AI Card Maker (free-first): Cloudflare Workers AI FLUX only. ----
+// Gemini image generation is PAID and stays OFF here: IMAGE_PROVIDER must be
+// "flux"; any other value disables this endpoint instead of billing anyone.
+const CARD_STYLE_LINES = {
+  watercolor: "soft watercolor painting style, gentle brush strokes, pastel palette",
+  "3d": "cute 3D render style, soft studio lighting, clay-like smooth shapes",
+  flat: "modern flat vector illustration, clean shapes, minimal shading",
+  photo: "photorealistic, natural light, shallow depth of field",
+  minimal: "minimalist design, lots of negative space, one accent color",
+};
+const CARD_TEMPLATES = {
+  birthday: "Festive birthday greeting card illustration about: {USER}. Balloons, confetti and a birthday cake, joyful warm lighting, rich celebratory colors, premium greeting-card design, clean empty space at the top for a headline.",
+  wedding: "Elegant wedding invitation card design about: {USER}. Delicate floral frame, gold foil accents, soft romantic light, luxury stationery look, generous clean negative space in the center.",
+  anniversary: "Romantic anniversary greeting card about: {USER}. Roses, warm golden bokeh lights, deep red and gold palette, heartfelt elegant mood, clean space at the top for a headline.",
+  eid: "Beautiful Eid greeting card about: {USER}. Islamic geometric patterns, crescent moon, glowing lanterns, mosque silhouette at dusk, deep teal and gold palette, respectful festive mood, clean space at the top for a headline.",
+  general: "Beautiful greeting card illustration about: {USER}. Balanced composition, soft gradient background, professional graphic design quality, clean space at the top.",
+};
+const CARD_NEGATIVE = " No text, no letters, no words, no watermark, no logo, no distorted faces, no extra fingers, high quality, detailed.";
+const CARD_BLOCKED = ["nude", "naked", "porn", "sex", "kill", "weapon", "bomb", "hate", "racist"];
+
+// Per-IP daily counter in a SQLite Durable Object (free plan). Only a hashed
+// IP names the object; prompts are never stored. KV was the guide's option,
+// but a Durable Object needs no dashboard-created namespace to deploy.
+class CardRateLimitState {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    const url = new URL(request.url);
+    const body = await request.json().catch(() => ({}));
+    const day = typeof body.day === "string" ? body.day : "";
+    const limit = Math.max(0, Math.min(20, parseInt(body.limit, 10) || 3));
+    const key = "count:" + day;
+    const used = (await this.state.storage.get(key)) || 0;
+    if (url.pathname === "/reserve") {
+      if (used >= limit) return Response.json({ ok: false, remaining: 0 });
+      await this.state.storage.put(key, used + 1);
+      return Response.json({ ok: true, remaining: Math.max(0, limit - used - 1) });
+    }
+    if (url.pathname === "/refund") {
+      const next = Math.max(0, used - 1);
+      await this.state.storage.put(key, next);
+      return Response.json({ ok: true, remaining: Math.max(0, limit - next) });
+    }
+    return Response.json({ ok: false }, { status: 404 });
+  }
+}
+
+async function cardRateLimit(env, request, action, limit) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const day = new Date().toISOString().slice(0, 10);
+  if (env.CARD_RATE_LIMIT && typeof env.CARD_RATE_LIMIT.idFromName === "function") {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+    const name = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+    const stub = env.CARD_RATE_LIMIT.get(env.CARD_RATE_LIMIT.idFromName(name));
+    const res = await stub.fetch("https://card-rate-limit/" + action, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day, limit }),
+    });
+    return res.json();
+  }
+  // Fallback before the binding exists: per-isolate safeguard only.
+  if (action === "refund") return { ok: true, remaining: null };
+  return limitRequests(request, Math.max(1, limit), 24 * 60 * 60 * 1000)
+    ? { ok: true, remaining: null } : { ok: false, remaining: 0 };
+}
+
+async function handleAiCardMaker(request, env) {
+  const provider = String(env.IMAGE_PROVIDER || "flux").toLowerCase();
+  if (provider !== "flux") return error("AI Card Maker image provider is disabled. Only the free FLUX provider is enabled.", 503);
+  if (!env.AI || typeof env.AI.run !== "function") return error("Card maker is busy right now. Please try again in a little while.", 503);
+  if (!env.TURNSTILE_SECRET) return error("Card maker verification is not configured yet.", 503);
+  const body = await jsonInput(request);
+  if (!body) return error("Invalid request.", 400);
+  const userPrompt = clean(body.prompt, 300);
+  const category = String(body.category || "general").toLowerCase();
+  const style = String(body.style || "watercolor").toLowerCase();
+  if (userPrompt.length < 3) return error("Please describe your card first.", 400);
+  if (!CARD_TEMPLATES[category]) return error("Choose a valid occasion.", 400);
+  if (!CARD_STYLE_LINES[style]) return error("Choose a valid style.", 400);
+  const lower = userPrompt.toLowerCase();
+  if (CARD_BLOCKED.some(w => new RegExp("\\b" + w + "\\b", "i").test(lower))) {
+    return error("This prompt is not allowed. Please try a different idea.", 400);
+  }
+  const verified = await verifyTurnstile(request, env, body.token);
+  if (!verified.ok) return error(verified.message, verified.status);
+  const limit = Math.max(0, Math.min(20, parseInt(env.DAILY_LIMIT || "3", 10) || 3));
+  const reserved = await cardRateLimit(env, request, "reserve", limit);
+  if (!reserved.ok) return reply({ success: false, error: "You have used today's free cards. Please come back tomorrow!", remaining: 0 }, 429);
+  const finalPrompt = CARD_TEMPLATES[category].replace("{USER}", userPrompt) +
+    " " + CARD_STYLE_LINES[style] + "." + CARD_NEGATIVE;
+  let result;
+  try {
+    result = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: finalPrompt, steps: 4 });
+  } catch (e) {
+    await cardRateLimit(env, request, "refund", limit).catch(() => {});
+    const details = String(e?.message || "");
+    if (/quota|neuron|limit|exceeded|429/i.test(details)) {
+      return error("Card maker is busy right now. Please try again in a little while.", 429);
+    }
+    return error("Card maker is busy right now. Please try again in a little while.", 503);
+  }
+  if (!result || typeof result.image !== "string" || result.image.length < 100 ||
+      result.image.length > 6 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(result.image)) {
+    await cardRateLimit(env, request, "refund", limit).catch(() => {});
+    return error("Card maker is busy right now. Please try again in a little while.", 503);
+  }
+  return reply({
+    success: true,
+    image: "data:image/jpeg;base64," + result.image,
+    mimeType: "image/jpeg",
+    source: "cloudflare-workers-ai-flux",
+    remaining: reserved.remaining,
   });
 }
 
@@ -590,6 +705,7 @@ export default {
     const origin = request.headers.get("Origin");
     if (origin && origin !== url.origin) return error("This API accepts same-origin requests only.", 403);
     if (path === "/api/contact") return handleContact(request, env, { verifyTurnstile, limitRequests });
+    if (path === "/api/card") return handleAiCardMaker(request, env);
     if (path === "/api/cards/generate-background") return handleCloudflareCardBackground(request, env);
     if (path === "/api/cards/generate-image") return handleImageCard(request, env);
     if (path === "/api/assistant/chat" || path === "/api/cards/generate") return handleAi(request, env, path);
