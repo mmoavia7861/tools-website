@@ -47,6 +47,10 @@ class_name = "AdminOtpState"
 name = "CARD_RATE_LIMIT"
 class_name = "CardRateLimitState"
 
+[[durable_objects.bindings]]
+name = "CARD_SHARE"
+class_name = "CardShareState"
+
 [[migrations]]
 tag = "toolscresta-admin-otp-v1"
 new_sqlite_classes = ["AdminOtpState"]
@@ -54,6 +58,10 @@ new_sqlite_classes = ["AdminOtpState"]
 [[migrations]]
 tag = "toolscresta-card-rate-limit-v1"
 new_sqlite_classes = ["CardRateLimitState"]
+
+[[migrations]]
+tag = "toolscresta-card-share-v1"
+new_sqlite_classes = ["CardShareState"]
 
 # These values are RUNTIME SECRETS and must never enter git or [vars]:
 #   RESEND_API_KEY, OTP_HASH_SECRET,
@@ -80,3 +88,7 @@ class_name = "AdminOtpState"
 [[previews.durable_objects.bindings]]
 name = "CARD_RATE_LIMIT"
 class_name = "CardRateLimitState"
+
+[[previews.durable_objects.bindings]]
+name = "CARD_SHARE"
+class_name = "CardShareState"

@@ -158,7 +158,10 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                     Cloudflare Worker, which uses Cloudflare Workers AI to generate the card artwork. Your
                     headline and message are added in your browser and are not sent for image generation.
                     Card prompts are not deliberately stored; a hashed connection identifier is counted only
-                    to enforce the free daily limit. Please do not enter private or sensitive details in a prompt.
+                    to enforce the free daily limit. If you create a share link, the card image, headline,
+                    message and display choices you share are stored for 30 days so the link can open, then
+                    they expire. Anyone with the link can view that card. Please do not enter private or
+                    sensitive details in a prompt, headline or message.
                   </p>
                 </section>
                 <section>
