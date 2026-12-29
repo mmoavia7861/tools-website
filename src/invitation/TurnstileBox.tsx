@@ -1,5 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+// Same public Turnstile site key source as AI Card / Contact: the build-time
+// VITE_TURNSTILE_SITE_KEY. The Worker status endpoint may override it at
+// runtime (key rotation), but production does not set TURNSTILE_SITE_KEY on
+// the Worker (status returns turnstileSiteKey: ""), so the build-time key is
+// the one that must work — without this fallback the widget never renders
+// and publishing is blocked with "Verification is unavailable".
+// This is the PUBLIC site key, never the secret.
+const FALLBACK_TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
+
 /** Turnstile widget for the invitation builder (same pattern as contact). */
 export function TurnstileBox({ onToken }: { onToken: (token: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,6 +39,7 @@ export function TurnstileBox({ onToken }: { onToken: (token: string) => void }) 
         script.dataset.ranknovaTurnstile = '1';
         document.head.appendChild(script);
       }
+      script.addEventListener('load', () => render(siteKey));
       let checks = 0;
       interval = window.setInterval(() => {
         render(siteKey);
@@ -38,8 +48,11 @@ export function TurnstileBox({ onToken }: { onToken: (token: string) => void }) 
     };
     fetch('/api/integrations/status')
       .then(r => r.json())
-      .then(data => start(typeof data?.turnstileSiteKey === 'string' ? data.turnstileSiteKey.trim() : ''))
-      .catch(() => start(''));
+      .then(data => {
+        const runtimeKey = typeof data?.turnstileSiteKey === 'string' ? data.turnstileSiteKey.trim() : '';
+        start(runtimeKey || FALLBACK_TURNSTILE_SITE_KEY);
+      })
+      .catch(() => start(FALLBACK_TURNSTILE_SITE_KEY));
     return () => {
       cancelled = true;
       window.clearInterval(interval);

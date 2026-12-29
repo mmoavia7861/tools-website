@@ -208,7 +208,7 @@ export function InvitationRender({ data, inviteId, preview = false, onRsvp }: {
   };
 
   return (
-    <div className="invite-root" style={vars} ref={rootRef}>
+    <div className={'invite-root' + (preview ? ' invite-root-preview' : '')} style={vars} ref={rootRef}>
       {opened && data.musicId !== 'none' && (
         <button
           type="button"

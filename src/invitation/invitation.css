@@ -88,6 +88,14 @@
   animation: invite-spin 6s linear infinite;
 }
 .invite-music-btn-off { animation: none; opacity: .55; text-decoration: line-through; }
+
+/* Builder live preview: keep the music button (and petals) INSIDE the
+   preview box. Fixed positioning escaped the preview and landed on top of
+   the site header, where it looked covered and could not be clicked.
+   The guest page keeps the fixed top-right button in every section. */
+.invite-root-preview { position: relative; min-height: 0; }
+.invite-root-preview .invite-music-btn { position: absolute; z-index: 60; }
+.invite-root-preview .invite-petals { position: absolute; }
 @keyframes invite-spin { to { transform: rotate(360deg); } }
 
 /* Body sections */

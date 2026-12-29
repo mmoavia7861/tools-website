@@ -19,6 +19,9 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
 } = {}) {
   const [data, setData] = useState<InvitationData>(initialData || defaultInvitation);
   const [token, setToken] = useState('');
+  // Turnstile tokens are single-use: remount the widget after every publish
+  // attempt so a retry/edit gets a fresh verification instead of a spent one.
+  const [verifyKey, setVerifyKey] = useState(0);
   const [publishing, setPublishing] = useState(false);
   const [error, setError] = useState('');
   const [published, setPublished] = useState<{ url: string; hostUrl: string } | null>(null);
@@ -111,6 +114,8 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
       setError(e instanceof Error ? e.message : 'Publishing failed. Please try again.');
     } finally {
       setPublishing(false);
+      setToken('');
+      setVerifyKey(k => k + 1);
     }
   };
 
@@ -367,7 +372,7 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
             </label>
           </div>
 
-          <TurnstileBox onToken={setToken} />
+          <TurnstileBox key={verifyKey} onToken={setToken} />
           {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
           <button type="button" onClick={publish} disabled={publishing}
             className="rounded-full bg-amber-600 px-8 py-4 text-lg font-extrabold text-white shadow-lg disabled:opacity-60">
