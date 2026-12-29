@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff,
+  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -77,10 +77,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Wedding Card Maker', path: '/wedding-card-maker', icon: Heart },
     { label: 'Birthday Card Maker', path: '/birthday-card-maker', icon: Cake },
     { label: 'AI Card Generator', path: '/ai-card-generator', icon: Wand2 },
+    { label: 'Animated Invitation Maker', path: '/invitation-maker', icon: PartyPopper },
+  ]);
+  const imageItems = visible([
+    { label: 'Background Remover', path: '/background-remover', icon: Sparkles },
+    { label: 'Image Compressor', path: '/image-compressor', icon: ImageDown },
+    { label: 'Image Resizer', path: '/image-resizer', icon: Scaling },
+    { label: 'JPG PNG WebP Converter', path: '/image-converter', icon: RefreshCcw },
   ]);
   const linkItems = visible([
     { label: 'QR Generator', path: '/qr-code-generator', icon: QrCode },
-    { label: 'BG Remover', path: '/background-remover', icon: Sparkles },
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
     { label: 'Blog', path: '/blog' },
     { label: 'About', path: '/about' },
@@ -274,7 +280,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         {/* Desktop Navigation: grouped dropdowns, one clean row */}
         <nav ref={navRef} className="hidden xl:flex items-center gap-1" aria-label="Main Navigation">
           {megaMenu()}
-          {linkItems.slice(0, 3).map(item => (
+          {dropdown('images', 'Image Tools', imageItems)}
+          {linkItems.slice(0, 2).map(item => (
             <button
               key={item.path}
               type="button"
@@ -285,7 +292,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
             </button>
           ))}
           {dropdown('cards', 'Card Maker', cardItems)}
-          {linkItems.slice(3).map(item => (
+          {linkItems.slice(2).map(item => (
             <button
               key={item.path}
               type="button"
@@ -327,9 +334,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
       {mobileMenuOpen && (
         <div className="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-2 pb-6 shadow-lg">
           {pdfGroups.map(group => mobileSection(`PDF Tools — ${group.heading}`, group.items))}
-          {mobileSection('More Tools', linkItems.slice(0, 3))}
+          {mobileSection('Image Tools', imageItems)}
+          {mobileSection('More Tools', linkItems.slice(0, 2))}
           {mobileSection('Card Maker', cardItems)}
-          {mobileSection('Explore', linkItems.slice(3))}
+          {mobileSection('Explore', linkItems.slice(2))}
         </div>
       )}
     </header>

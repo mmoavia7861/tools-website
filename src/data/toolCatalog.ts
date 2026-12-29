@@ -42,16 +42,23 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'image-to-pdf', title: 'Image to PDF', description: 'Combine JPG, PNG and WebP images into a PDF.', path: '/image-to-pdf' },
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },
+  { id: 'image-compressor', title: 'Image Compressor', description: 'Compress JPG, PNG and WebP images by quality or to a target size in your browser.', path: '/image-compressor' },
+  { id: 'image-resizer', title: 'Image Resizer', description: 'Resize images to exact pixels, a percentage or a preset size in your browser.', path: '/image-resizer' },
+  { id: 'image-converter', title: 'JPG PNG WebP Converter', description: 'Convert images between JPG, PNG and WebP in your browser.', path: '/image-converter' },
   { id: 'visiting-card-generator', title: 'Visiting Card Maker', description: 'One Card Maker: business cards with front/back, QR and 300 DPI print export.', path: '/visiting-card-generator' },
   { id: 'ai-card-generator', title: 'AI Card Generator', description: 'Design cards from a prompt with 18 ready designs per type and optional AI.', path: '/ai-card-generator' },
   { id: 'wedding-card-maker', title: 'Wedding Card Maker', description: '12 wedding designs, photo, WhatsApp and print invitation export.', path: '/wedding-card-maker' },
   { id: 'birthday-card-maker', title: 'Birthday Card Maker', description: '12 birthday designs with age and photo, WhatsApp and print export.', path: '/birthday-card-maker' },
+  { id: 'invitation-maker', title: 'Animated Invitation Maker', description: 'Animated invitation link with music, scratch reveal, countdown, map and private RSVP.', path: '/invitation-maker' },
   { id: 'compress-video', title: 'Video Compressor', description: 'Compress supported videos locally in the browser.', path: '/compress-video' },
   { id: 'pdf-to-word', title: 'PDF to Word', description: 'Convert supported PDFs to editable Word documents.', path: '/pdf-to-word' },
   { id: 'word-to-pdf', title: 'Word to PDF', description: 'Create PDF documents from supported Word files.', path: '/word-to-pdf' }
 ];
 
 const pathById = new Map(INSTALLED_TOOLS.map(item => [item.id, item.path]));
+
+/** Honest public tool count, derived from the catalog — never hard-code it. */
+export const TOOL_COUNT = INSTALLED_TOOLS.length;
 
 export const DEFAULT_TOOLS: ToolEntry[] = INSTALLED_TOOLS.map((tool, index) => ({
   ...tool, enabled: true, featured: index < 8, sortOrder: index, status: 'installed'
@@ -88,6 +95,21 @@ export function validateToolCatalog(raw: unknown): ToolEntry[] | null {
       enabled: t.enabled, featured: t.featured, sortOrder: t.sortOrder });
   }
   return result.sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+}
+
+/**
+ * A catalog saved before a tool shipped must not hide that tool: stored
+ * entries keep their admin choices (including disabled), and installed
+ * tools missing from storage are appended enabled at the end.
+ */
+export function mergeCatalogWithDefaults(stored: ToolEntry[]): ToolEntry[] {
+  const known = new Set(stored.map(item => item.id));
+  const maxOrder = stored.reduce((max, item) => Math.max(max, item.sortOrder), -1);
+  const missing = DEFAULT_TOOLS
+    .filter(tool => !known.has(tool.id))
+    .map((tool, index) => ({ ...tool, sortOrder: maxOrder + 1 + index }));
+  return [...stored, ...missing]
+    .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
 }
 
 export function visibleTools(items: ToolEntry[]): ToolEntry[] {

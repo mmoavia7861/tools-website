@@ -517,10 +517,6 @@ export const routeFaqs = {
   '/wedding-card-maker/': [
     {q:'Is this a free wedding invitation maker?',a:'Yes. Choose one of 18 invitation templates, add your photo, names, date and venue, then download a print or WhatsApp 1080x1920 card free, with no sign up and no watermark.'},
     {
-      q: 'Is the Wedding Invitation Card Maker free?',
-      a: 'Yes. The core browser-based tools, including the Wedding Card Maker, are available without a subscription.'
-    },
-    {
       q: 'What can I customize on a wedding invitation?',
       a: 'Choose one of 18 wedding designs, add your photo, names, date, time and venue, then preview the result.'
     },
@@ -543,18 +539,10 @@ export const routeFaqs = {
     {
       q: 'Can I make an animated wedding invitation link?',
       a: 'Yes, free. The Animated Invitation Link builder creates a shareable page with a tap-to-open cover, music, a scratch-to-reveal date, countdown and venue map. The invitation details travel inside the link itself, so there is no account and nothing is stored on a server. Anyone with the link can open it, so send it only to your guests.'
-    },
-    {
-      q: 'Are the wedding invitation templates really free?',
-      a: 'Yes. All 18 wedding designs, the WhatsApp size export and the animated invitation link are free, with no watermark and no sign up.'
     }
   ],
   '/birthday-card-maker/': [
     {q:'Can I make a birthday card with name and photo?',a:'Yes. Choose one of 18 designs, add the name, age and photo, then download a WhatsApp 1080x1920 card or a print PNG, JPG or PDF, with no watermark.'},
-    {
-      q: 'Is the Birthday Invitation Card Maker free?',
-      a: 'Yes. The core browser-based tools, including the Birthday Card Maker, are available without a subscription.'
-    },
     {
       q: 'What can I customize on a birthday invitation?',
       a: 'Select one of 18 birthday designs and customize the name, age, photo, date, venue and message.'
@@ -673,12 +661,39 @@ export const routeFaqs = {
       q: 'How do I reduce video file size without an app?',
       a: 'Open this video compressor in your browser, select the video, choose a preset such as Balanced 720p, and download the smaller MP4 or WebM. Encoding runs in real time on your device.'
     }
+  ],
+  '/image-compressor/': [
+    { q: 'How do I compress an image to under 100 KB?', a: 'Select the image, choose Target size mode, enter 100 KB, and press Compress. The tool lowers quality first and only reduces dimensions if it has to, then shows the real resulting size.' },
+    { q: 'Why is the output JPG or WebP instead of PNG?', a: 'PNG cannot shrink by quality, so a PNG photo re-encoded as JPG or WebP is usually far smaller. WebP keeps transparency; JPG flattens it onto white.' },
+    { q: 'What quality should I choose for photos?', a: 'Around 80 percent is a good balance for photos. Below about 60 percent, softness and blocky edges start to show.' },
+    { q: 'Can I compress several images at once?', a: 'Yes, up to 20 images in one batch, 25 MB each. Download them one by one or together in one ZIP.' },
+    { q: 'What if the compressed image is not smaller?', a: 'The result list says so plainly with the real sizes, so you can keep the original instead. Already-optimized images sometimes cannot shrink further.' }
+  ],
+  '/image-resizer/': [
+    { q: 'How do I resize an image to 1080x1080 for Instagram?', a: 'Select the image, choose Preset size, pick Instagram post, and press Resize. The image is fitted inside 1080x1080 without cropping or stretching, so a wide photo comes out 1080 pixels wide with its height scaled to match.' },
+    { q: 'How do I resize without stretching the picture?', a: 'Keep the aspect ratio lock on and type only a width or only a height. The other side follows automatically.' },
+    { q: 'Can I set exact width and height for a form?', a: 'Yes. Turn the aspect lock off and type both sides. The tool warns you that the image will stretch to exactly that size.' },
+    { q: 'Does resizing keep PNG transparency?', a: 'Yes, when output format is Same as original or PNG. Converting to JPG flattens transparency onto white.' },
+    { q: 'Can I enlarge a small image?', a: 'Percentage mode goes up to 200 percent, but enlarged pixels are interpolated and can look soft. The tool cannot invent detail that was not in the original.' }
+  ],
+  '/image-converter/': [
+    { q: 'How do I convert PNG to JPG?', a: 'Select the PNG, choose Convert to JPG, set the quality and background color, and download. Dimensions stay the same.' },
+    { q: 'What happens to transparency when I convert to JPG?', a: 'JPG cannot store transparency, so transparent areas are flattened onto the background color you pick. The tool warns you before converting; choose PNG or WebP output to keep transparency.' },
+    { q: 'Should I convert JPG to WebP or PNG?', a: 'WebP is usually smaller and suits websites. PNG is lossless but makes photos large; it suits logos and screenshots.' },
+    { q: 'Can I convert several images at once?', a: 'Yes, up to 20 images in one batch, 25 MB each, downloaded singly or in one ZIP.' },
+    { q: 'Does converting change the image size in pixels?', a: 'No. Width and height stay exactly the same; use the Image Resizer if you also need different dimensions.' }
+  ],
+  '/invitation-maker/': [
+    { q: 'Who can open my invitation link?', a: 'Anyone with the link can open it, so send it only to your guests. Invitation pages are not indexed by search engines.' },
+    { q: 'How long does the invitation link live?', a: 'Links live for 180 days from publishing.' },
+    { q: 'Are RSVP replies public?', a: 'No. RSVP replies are private to the host and are not shown to other guests.' },
+    { q: 'Can I add music and a venue map?', a: 'Yes. Choose a music track, and guests get a countdown, a scratch-to-reveal date and a venue map link in the same invitation.' }
   ]
 };
 
-// AEO: the two questions people ask answer engines about every tool —
-// "is it safe/private?" and "without sign up / watermark?" — answered per
-// tool with its real processing model, never a blanket claim.
+// One privacy question per tool, worded for that tool and answered with
+// its real processing model — never a blanket claim, and never the same
+// copy-pasted question on every page.
 const safetyFaqs = {
   '/qr-code-generator/': 'Yes. The QR code is generated in your browser from the content you enter; it is not sent to a server, and the static code has no redirect tracker.',
   '/merge-pdf/': 'Yes. Your PDFs are merged in your browser on your own device and are not uploaded. Up to 20 files, 25 MB each and 100 MB in total.',
@@ -702,17 +717,60 @@ const safetyFaqs = {
   '/birthday-card-maker/': 'Yes. Your card is designed in your browser. The animated invitation link carries the details inside the link itself with no server storage, so send it only to your guests.',
   '/pdf-to-word/': 'The free browser conversion runs on your device and does not upload your PDF. The optional Adobe cloud conversion does upload the file to Adobe and is clearly labelled before you choose it.',
   '/word-to-pdf/': 'The free browser conversion runs on your device and does not upload your Word file. The optional Adobe cloud conversion does upload the file to Adobe and is clearly labelled before you choose it.',
-  '/compress-video/': 'Yes. Your video is compressed in your browser on your own device and is not uploaded. Files up to 500 MB are accepted.'
+  '/compress-video/': 'Yes. Your video is compressed in your browser on your own device and is not uploaded. Files up to 500 MB are accepted.',
+  '/image-compressor/': 'Yes. Your images are compressed in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
+  '/image-resizer/': 'Yes. Your images are resized in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
+  '/image-converter/': 'Yes. Your images are converted in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
+  '/invitation-maker/': 'Your invitation details are stored only so the link you publish can open, and guest pages are not indexed. Anyone with the link can view it, so share it only with your guests.'
 };
+const toolNames = {
+  '/qr-code-generator/': 'QR Code Generator', '/merge-pdf/': 'Merge PDF',
+  '/split-pdf/': 'Split PDF', '/rotate-pdf/': 'Rotate PDF',
+  '/pdf-to-excel/': 'PDF to Excel', '/excel-to-pdf/': 'Excel to PDF',
+  '/ocr-pdf/': 'OCR PDF', '/sign-pdf/': 'Sign PDF',
+  '/organize-pdf/': 'Organize PDF', '/compress-pdf/': 'Compress PDF',
+  '/protect-pdf/': 'Protect PDF', '/unlock-pdf/': 'Unlock PDF',
+  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF',
+  '/edit-pdf/': 'PDF Editor', '/background-remover/': 'Background Remover',
+  '/visiting-card-generator/': 'Visiting Card Maker',
+  '/ai-card-generator/': 'AI Card Generator',
+  '/wedding-card-maker/': 'Wedding Card Maker',
+  '/birthday-card-maker/': 'Birthday Card Maker',
+  '/pdf-to-word/': 'PDF to Word', '/word-to-pdf/': 'Word to PDF',
+  '/compress-video/': 'Video Compressor',
+  '/image-compressor/': 'Image Compressor', '/image-resizer/': 'Image Resizer',
+  '/image-converter/': 'JPG PNG WebP Converter',
+  '/invitation-maker/': 'Animated Invitation Maker',
+  '/pdf-to-powerpoint/': 'PDF to PowerPoint',
+  '/powerpoint-to-pdf/': 'PowerPoint to PDF',
+  '/extract-images-from-pdf/': 'Extract Images from PDF',
+  '/watermark-pdf/': 'Watermark PDF', '/add-page-numbers/': 'Add Page Numbers',
+  '/crop-pdf/': 'Crop PDF', '/html-to-pdf/': 'HTML to PDF',
+  '/repair-pdf/': 'Repair PDF', '/compare-pdf/': 'Compare PDF',
+  '/redact-pdf/': 'Redact PDF'
+};
+// De-duplicate questions that used to repeat verbatim across tool pages:
+// the appended privacy answer replaces the generic upload question, and
+// password questions are worded for the tool they sit on.
+for (const [route, faqs] of Object.entries(routeFaqs)) {
+  routeFaqs[route] = faqs
+    .filter(faq => !(safetyFaqs[route] &&
+      (faq.q === 'Is my PDF uploaded to a server?' ||
+       faq.q === 'Is my PDF or password uploaded to a server?')))
+    .map(faq => {
+      if (faq.q === 'Is my PDF uploaded to a server?' && toolNames[route]) {
+        return { ...faq, q: 'Is my file uploaded when I use the ' + toolNames[route] + '?' };
+      }
+      if ((faq.q === 'Can I use it on a password-protected PDF?' ||
+           faq.q === 'Can I convert a password-protected PDF?') && toolNames[route]) {
+        return { ...faq, q: 'Does the ' + toolNames[route] + ' work on a password-protected PDF?' };
+      }
+      return faq;
+    });
+}
 for (const [route, answer] of Object.entries(safetyFaqs)) {
-  routeFaqs[route].push(
-    { q: 'Is it safe and private to use this tool online?', a: answer },
-    {
-      q: 'Can I use it without sign up and without a watermark?',
-      a: 'Yes. This tool is free with no sign up and no watermark on the download. ' +
-        (route === '/ai-card-generator/'
-          ? 'Free templates need no verification; only the optional AI features are verified and rate-limited.'
-          : 'Open the tool, follow the steps and download the result.')
-    }
-  );
+  routeFaqs[route].push({
+    q: 'Is my file uploaded when I use the ' + toolNames[route] + '?',
+    a: answer
+  });
 }

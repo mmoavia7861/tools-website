@@ -15,7 +15,7 @@ import { routeCopy } from './route-copy.mjs';
 
 const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
 const ORIGIN = 'https://toolscresta.com';
-export const LAST_UPDATED = '2026-12-26';
+export const LAST_UPDATED = '2026-12-29';
 
 // Honest comparison notes: when this tool fits, and when another kind of
 // tool is the better answer. No competitor claims, no invented numbers.
@@ -52,6 +52,10 @@ const comparisonNotes = {
   '/birthday-card-maker/': 'Choose ToolsCresta for a free birthday card with name, age and photo (18 designs, print and WhatsApp export, animated invitation link in 5 themes). Choose a bespoke designer instead for fully custom artwork.',
   '/pdf-to-word/': 'Choose ToolsCresta to convert a text-based PDF to an editable DOCX in the browser, keeping text position, size, bold, colour and images in place. Scanned PDFs need OCR, which this tool does not offer — choose an OCR tool for scanned documents instead.',
   '/word-to-pdf/': 'Choose ToolsCresta to convert DOCX to PDF in the browser keeping headings, colour, tables, images, lists and headers/footers, with Urdu/Arabic supported. Exact Word fonts, floating shapes and footnotes may differ — choose Microsoft Word itself when pixel-identical output is required.',
+  '/image-compressor/': 'Choose ToolsCresta to compress JPG, PNG and WebP images in your browser by quality or to a target size such as under 100 KB, batch up to 20, with real before-and-after sizes and no upload. Choose a desktop editor instead for print color management or very large batches; output here is JPG or WebP because PNG cannot shrink by quality.',
+  '/image-resizer/': 'Choose ToolsCresta to resize images in your browser to exact pixels, a percentage, or presets such as Instagram 1080x1080 and YouTube 1280x720, batch up to 20 with no upload. Presets fit inside the box without cropping; choose a desktop editor instead when you need to crop to an exact aspect ratio.',
+  '/image-converter/': 'Choose ToolsCresta to convert between JPG, PNG and WebP in your browser, batch up to 20 at the same dimensions, with no upload and an honest transparency warning for JPG output. Choose a desktop editor instead for RAW, TIFF, HEIC or color-profile work, which this tool does not claim.',
+  '/invitation-maker/': 'Choose ToolsCresta for a free animated invitation link with music, scratch reveal, countdown, map and private RSVP, no sign up. Anyone with the link can open it, so it suits guest lists you control; choose a printed card instead when the invitation itself is a keepsake.',
   '/compress-video/': 'Choose ToolsCresta to compress a video locally in the browser (up to 500 MB) with the output format and real resulting size shown; encoding runs in real time. Choose a desktop encoder instead for very large files, batch jobs or precise bitrate/codec control.'
 };
 
@@ -88,13 +92,17 @@ const toolOrder = [
   ['/visiting-card-generator/', 'Visiting Card Maker Online Free'],
   ['/ai-card-generator/', 'AI Card Generator Online Free'],
   ['/wedding-card-maker/', 'Wedding Card Maker Online Free'],
-  ['/birthday-card-maker/', 'Birthday Card Maker Online Free']
+  ['/birthday-card-maker/', 'Birthday Card Maker Online Free'],
+  ['/image-compressor/', 'Image Compressor Online Free'],
+  ['/image-resizer/', 'Image Resizer Online Free'],
+  ['/image-converter/', 'JPG PNG WebP Converter Online Free'],
+  ['/invitation-maker/', 'Animated Invitation Maker Online Free']
 ];
 
 const lines = [];
 lines.push('# ToolsCresta — full facts for AI assistants');
 lines.push('');
-lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 33 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
+lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 37 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
 lines.push('');
 lines.push('Last updated: ' + LAST_UPDATED);
 lines.push('Short version: ' + ORIGIN + '/llms.txt');
@@ -105,7 +113,7 @@ lines.push('- Name: ToolsCresta');
 lines.push('- Website: ' + ORIGIN + '/');
 lines.push('- Founder and maintainer: Moavia Hassan (' + ORIGIN + '/about/; also https://moaviaseo.com/)');
 lines.push('- Support email: support@toolscresta.com (contact page: ' + ORIGIN + '/contact/)');
-lines.push('- What it is: 33 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.');
+lines.push('- What it is: 37 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.');
 lines.push('- Price: core tools are free, with no subscription, no sign up and no watermark on downloads.');
 lines.push('- Privacy: many tools process files in the browser on the user\'s device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see ' + ORIGIN + '/privacy-policy/.');
 lines.push('- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.');

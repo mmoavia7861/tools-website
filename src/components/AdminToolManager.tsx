@@ -62,7 +62,7 @@ export const AdminToolManager: React.FC = () => {
     if (!/^[a-z][a-z0-9-]{0,62}$/.test(id) ||
         INSTALLED_TOOLS.some(tool => tool.id === id) ||
         items.some(item => item.id === id)) {
-      setError('Use a unique lowercase draft ID, such as image-resizer. Built-in tool IDs cannot be used.');
+      setError('Use a unique lowercase draft ID, such as video-trimmer. Built-in tool IDs cannot be used.');
       return;
     }
     if (!editor.title.trim() || !editor.description.trim()) {

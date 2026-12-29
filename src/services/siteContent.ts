@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PUBLIC_CMS_ENABLED } from './publicCms';
 import {
-  DEFAULT_TOOLS, DEFAULT_HOME_SETTINGS, validateToolCatalog, readHomeSettings,
+  DEFAULT_TOOLS, DEFAULT_HOME_SETTINGS, mergeCatalogWithDefaults, validateToolCatalog, readHomeSettings,
   type ToolEntry, type HomeSettings
 } from '../data/toolCatalog';
 
@@ -25,7 +25,7 @@ export function usePublicToolCatalog(): { tools: ToolEntry[]; loading: boolean; 
         if (disposed) return;
         if (snapshot.exists()) {
           const parsed = validateToolCatalog(snapshot.data());
-          if (parsed !== null) { setTools(parsed); setError(false); }
+          if (parsed !== null) { setTools(mergeCatalogWithDefaults(parsed)); setError(false); }
           else setError(true);
         } else { setTools(DEFAULT_TOOLS); setError(false); }
         setLoading(false);

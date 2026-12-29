@@ -35,11 +35,17 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     ],
   },
   {
-    heading: 'More Tools',
+    heading: 'Image & More',
     paths: [
-      '/qr-code-generator', '/background-remover', '/compress-video',
+      '/qr-code-generator', '/background-remover', '/image-compressor',
+      '/image-resizer', '/image-converter', '/compress-video',
+    ],
+  },
+  {
+    heading: 'Card Maker',
+    paths: [
       '/visiting-card-generator', '/wedding-card-maker',
-      '/birthday-card-maker', '/ai-card-generator',
+      '/birthday-card-maker', '/ai-card-generator', '/invitation-maker',
     ],
   },
 ];

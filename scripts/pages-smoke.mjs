@@ -834,10 +834,104 @@ trailer<</Root 1 0 R>>
   assert.equal(redactDoc.getPageCount(), 1);
   assert.equal(runtimeErrors.length, 0, 'Seven tools errors: ' + JSON.stringify(runtimeErrors));
 
+
+  // Image tools: real files in, downloaded outputs reopened and measured
+  // (dimensions, byte size and format magic), not just button clicks.
+  const makeNoiseImage = async (type, width, height) => {
+    const dataUrl = await page.evaluate(([t, w, h]) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      let seed = 42;
+      for (let i = 0; i < img.data.length; i += 4) {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        img.data[i] = seed % 256;
+        img.data[i + 1] = (seed >> 8) % 256;
+        img.data[i + 2] = (seed >> 16) % 256;
+        img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      return canvas.toDataURL(t, 0.95);
+    }, [type, width, height]);
+    return Buffer.from(dataUrl.split(',')[1], 'base64');
+  };
+  const pngSize = buf => ({ width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) });
+
+  // Compressor: target-size mode must land at or under the target.
+  await page.goto(rootUrl + 'image-compressor/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Image Compressor Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.getByRole('heading', { name: 'Was this tool helpful?' }).waitFor({ timeout: 25000 });
+  const noiseJpg = await makeNoiseImage('image/jpeg', 800, 600);
+  assert.ok(noiseJpg.length > 60 * 1024, 'Noise JPEG fixture too small: ' + noiseJpg.length);
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'photo.jpg', mimeType: 'image/jpeg', buffer: noiseJpg },
+  ]);
+  await page.getByText('800×600').first().waitFor({ timeout: 25000 });
+  await page.getByRole('radio', { name: /Target size/ }).click();
+  await page.getByLabel(/Compress each image to under/).fill('30');
+  await page.getByRole('button', { name: 'Compress image' }).click();
+  await page.getByText('1 image ready').waitFor({ timeout: 25000 });
+  const compressDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
+  const compressed = await compressDl;
+  assert.equal(compressed.suggestedFilename(), 'photo-compressed.jpg');
+  const compressedBytes = readFileSync(await compressed.path());
+  assert.equal(compressedBytes[0], 0xff, 'Compressed output is not a JPEG');
+  assert.equal(compressedBytes[1], 0xd8, 'Compressed output is not a JPEG');
+  assert.ok(compressedBytes.length <= 30 * 1024,
+    'Target-size compression missed 30 KB: ' + compressedBytes.length);
+  assert.ok(compressedBytes.length < noiseJpg.length, 'Compressed output did not shrink');
+
+  // Resizer: locked aspect from width only, output dimensions verified.
+  await page.goto(rootUrl + 'image-resizer/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Image Resizer Online Free', exact: true }).waitFor({ timeout: 25000 });
+  const noisePng = await makeNoiseImage('image/png', 800, 600);
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'pic.png', mimeType: 'image/png', buffer: noisePng },
+  ]);
+  await page.getByText('800×600').first().waitFor({ timeout: 25000 });
+  await page.getByLabel('Width (px)').fill('400');
+  await page.getByRole('button', { name: 'Resize image' }).click();
+  await page.getByText('1 image ready').waitFor({ timeout: 25000 });
+  assert.ok((await page.locator('#root').innerText()).includes('800×600 → 400×300'),
+    'Resizer must report real before/after dimensions');
+  const resizeDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
+  const resized = await resizeDl;
+  assert.equal(resized.suggestedFilename(), 'pic-resized.png');
+  const resizedBytes = readFileSync(await resized.path());
+  assert.deepEqual(pngSize(resizedBytes), { width: 400, height: 300 },
+    'Resized PNG dimensions are wrong');
+
+  // Converter: PNG -> WebP magic verified; JPG choice warns on transparency.
+  await page.goto(rootUrl + 'image-converter/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'JPG PNG WebP Converter Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'pic.png', mimeType: 'image/png', buffer: noisePng },
+  ]);
+  await page.getByText('800×600').first().waitFor({ timeout: 25000 });
+  await page.getByRole('radio', { name: /Convert to JPG/ }).click();
+  await page.getByText(/Transparency warning/).waitFor({ timeout: 25000 });
+  await page.getByRole('radio', { name: /Convert to WebP/ }).click();
+  await page.getByRole('button', { name: 'Convert to WEBP' }).click();
+  await page.getByText('1 image ready').waitFor({ timeout: 25000 });
+  const convertDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
+  const converted = await convertDl;
+  assert.equal(converted.suggestedFilename(), 'pic.webp');
+  const convertedBytes = readFileSync(await converted.path());
+  assert.equal(convertedBytes.subarray(0, 4).toString(), 'RIFF', 'Converted output is not WebP');
+  assert.equal(convertedBytes.subarray(8, 12).toString(), 'WEBP', 'Converted output is not WebP');
+  assert.equal(runtimeErrors.length, 0, 'Image tools errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker']) {
+    assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
+  }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');
   assert.equal(runtimeErrors.length, 0, 'Browser errors after navigation: ' + JSON.stringify(runtimeErrors));
 

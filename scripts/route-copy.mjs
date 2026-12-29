@@ -20,7 +20,7 @@
  */
 export const routeCopy = {
   '/': {
-    intro: 'ToolsCresta brings together free online tools for everyday QR, PDF and image jobs in one place, ready to use in your browser. With these free online QR PDF image tools you can create a QR code, compress a PDF, convert images to PDF, edit a document, remove a photo background or design a visiting, wedding or birthday card. The core tools are free browser tools with no sign up and no download, and many tools process your files on your own device instead of sending them to a server.',
+    intro: 'ToolsCresta brings together free online tools for everyday QR, PDF and image jobs in one place, ready to use in your browser. You can create a QR code, compress a PDF or an image, resize a photo for Instagram, convert between JPG, PNG and WebP, edit a document, remove a photo background, or design a visiting, wedding or birthday card. The core tools are free browser tools with no sign up and no download, and many tools process your files on your own device instead of sending them to a server.',
     steps: [
       'Pick a tool from the list below — QR, PDF, image or card tools.',
       'Follow the on-screen steps for that tool; most jobs take under a minute.',
@@ -33,7 +33,7 @@ export const routeCopy = {
     ],
     detailsHeading: 'Why use free online tools in your browser?',
     details: [
-      'ToolsCresta groups the jobs people search for most — free PDF tools online, a free QR code generator, online image tools and card makers — into one place, so you do not need separate apps for each task. Core tools run in your browser with no sign up, and many process files on your own device instead of uploading them to a server.',
+      'ToolsCresta groups the jobs people search for most — PDF tools, a QR code generator, image tools and card makers — into one place, so you do not need separate apps for each task. Core tools run in your browser with no sign up, and many process files on your own device instead of uploading them to a server.',
       'Every tool states its real limits before you start: scanned PDFs need OCR, the background remover downloads its AI model on first use, and optional AI card features are verified and rate-limited. That honesty is deliberate — the free browser tools stay free, and anything optional is labelled.'
     ]
   },
@@ -73,7 +73,7 @@ export const routeCopy = {
     ],
     detailsHeading: 'Reduce PDF file size without ruining readability',
     details: [
-      'Most large PDFs are large because of images. This PDF compressor online free recompresses embedded images at three levels — Light, Balanced and Strong — while keeping text selectable and vector content untouched, so the document stays sharp where it matters. You see the real before-and-after sizes, measured in bytes, not an estimate.',
+      'Most large PDFs are large because of images. It recompresses embedded images at three levels — Light, Balanced and Strong — while keeping text selectable and vector content untouched, so the document stays sharp where it matters. You see the real before-and-after sizes, measured in bytes, not an estimate.',
       'If a PDF is already optimized, or contains no images to recompress, the tool returns your original file unchanged and says so instead of damaging quality to force a smaller number. That makes it safe for contracts, reports and scanned documents you need to email or upload under a size limit.'
     ]
   },
@@ -453,7 +453,7 @@ export const routeCopy = {
     ]
   },
   '/edit-pdf/': {
-    intro: 'Edit PDF online free with this browser PDF editor — no download and no sign up needed. The PDF editor online free lets you upload a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
+    intro: 'Edit PDF online free with this browser PDF editor — no download and no sign up needed. It lets you open a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
     steps: [
       'Upload the PDF you want to change (up to 25 MB, not password-protected).',
       'Arrange pages, add blank pages, and add text, signature, highlight or stamp annotations.',
@@ -621,6 +621,82 @@ export const routeCopy = {
     details: [
       'Choose a preset for Discord and email, WhatsApp and messenger, balanced 720p or maximum archival 480p, or set a custom bitrate and resolution. The output format — MP4 where your browser supports recording it, otherwise WebM — is shown before you start and on the download button, with an estimated size first and the real measured size after.',
       'Encoding runs in real time in your browser, so a six-minute video takes about six minutes, and files up to 500 MB are accepted with a warning above 100 MB. Cancel really cancels, with no partial file. Results vary with the source video, browser codecs and device memory, so play the compressed video back before you delete the original.'
+    ]
+  }  ,
+  '/image-compressor/': {
+    intro: 'Compress JPG, PNG and WebP images in your browser — pick a quality level, or set a target size such as under 100 KB for a form upload and let the tool find the settings. You see the real before-and-after size of every image, measured in bytes, and if a result is not smaller the tool says so instead of pretending. Batch up to 20 images, 25 MB each, with no sign up and no watermark, and your images are never uploaded.',
+    steps: [
+      'Select up to 20 JPG, PNG or WebP images.',
+      'Choose a quality level, or set a target size in KB.',
+      'Pick JPG or WebP output and press Compress.',
+      'Download each image, or all of them together in one ZIP.'
+    ],
+    uses: [
+      'Shrink a photo under 100 KB for a job or admission form.',
+      'Make product photos lighter so a shop page loads faster.',
+      'Fit images into an email or a WhatsApp message limit.'
+    ],
+    detailsHeading: 'Quality first, dimensions only if needed',
+    details: [
+      'In target-size mode the tool lowers quality first and only reduces dimensions when quality alone cannot reach your target, so a 100 KB form photo stays as sharp as the limit allows. If even the smallest honest result is above the target, it tells you plainly.',
+      'Output is JPG or WebP because PNG cannot shrink by quality — a PNG photo re-encoded as JPG is usually far smaller. WebP keeps transparency and is usually smaller than JPG; JPG works everywhere but flattens transparency onto white.'
+    ]
+  },
+  '/image-resizer/': {
+    intro: 'Resize JPG, PNG and WebP images in your browser to exact pixels, by percentage, or to a ready preset — Instagram 1080x1080, story 1080x1920, YouTube thumbnail 1280x720 or passport size. With the aspect lock on, one side drives the other so nothing stretches; presets fit the image inside the box without cropping. Batch up to 20 images, 25 MB each, no sign up, no watermark, nothing uploaded.',
+    steps: [
+      'Select up to 20 JPG, PNG or WebP images.',
+      'Choose pixels, percentage or a preset size.',
+      'Keep the aspect lock on unless a form demands exact width and height.',
+      'Download each resized image, or all of them in one ZIP.'
+    ],
+    uses: [
+      'Resize a photo to 1080x1080 for an Instagram post.',
+      'Make a 1280x720 YouTube thumbnail from a larger image.',
+      'Shrink phone photos to the pixel size a form asks for.'
+    ],
+    detailsHeading: 'Fitted, not cropped or stretched',
+    details: [
+      'A preset is a box, not a crop: a wide photo fitted into 1080x1080 comes out 1080 pixels wide with its full height scaled to match, so nothing is cut off and faces are not stretched. The result list shows the exact output dimensions of every image.',
+      'Output can keep each image in its original format, so a transparent PNG stays transparent. Enlarging beyond the original size is allowed up to 200 percent, but the extra pixels are interpolated and can look soft — the tool cannot invent detail that was not in the photo.'
+    ]
+  },
+  '/image-converter/': {
+    intro: 'Convert images between JPG, PNG and WebP in any direction, right in your browser. Batch up to 20 images, keep the exact same dimensions, and control quality for JPG and WebP output. There is no sign up and no watermark, and your images are never uploaded to a server.',
+    steps: [
+      'Select up to 20 JPG, PNG or WebP images.',
+      'Choose JPG, PNG or WebP as the output format.',
+      'Set quality for JPG or WebP, and a background color if converting transparency to JPG.',
+      'Download each converted image, or all of them in one ZIP.'
+    ],
+    uses: [
+      'Convert PNG screenshots to JPG so they upload faster.',
+      'Turn JPG photos into WebP for a lighter website.',
+      'Convert a WebP download to PNG for software that cannot open WebP.'
+    ],
+    detailsHeading: 'Which format should you choose?',
+    details: [
+      'WebP is usually the smallest and keeps transparency, which suits websites. PNG is lossless and keeps transparency, which suits logos and screenshots, but photos become large files. JPG works everywhere and keeps photos small.',
+      'JPG cannot store a transparent background. When you convert a transparent PNG or WebP to JPG, this tool flattens it onto the background color you pick and warns you first, so edges never turn black by surprise. Choose PNG or WebP output to keep transparency.'
+    ]
+  },
+  '/invitation-maker/': {
+    intro: 'Make an animated invitation link for a wedding, mehndi, walima, birthday or other event: pick a theme, add names, date and venue, choose music, and share one link on WhatsApp. Guests open it to a scratch-to-reveal date, a countdown, a venue map and a private RSVP. No sign up is needed, and the link lives for 180 days.',
+    steps: [
+      'Choose the event type and a theme.',
+      'Add names, date, venue, message and optional photos.',
+      'Preview the animation, music and scratch reveal.',
+      'Publish the link and send it only to your guests.'
+    ],
+    uses: [
+      'Send a wedding invitation link instead of a plain card image.',
+      'Collect private RSVP replies without a group chat.',
+      'Share the venue map and countdown in the same link.'
+    ],
+    detailsHeading: 'Share it like a private invitation',
+    details: [
+      'Anyone with the link can open the invitation, so send it only to the people you are inviting. Invitation pages are not indexed by search engines, and RSVP replies are private to the host.',
+      'Links live for 180 days. The names, date and venue shown to guests are exactly what you typed — fields start empty, so nothing sample or invented ever appears on your invitation.'
     ]
   }
 };
