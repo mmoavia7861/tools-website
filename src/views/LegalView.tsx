@@ -153,6 +153,13 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                     Please avoid entering confidential documents, passwords or sensitive personal details in chat.
                     Provider and security logs may still be processed under their respective policies.
                   </p>
+                  <p>
+                    The AI Card Maker sends your card description, chosen occasion and style to a secured
+                    Cloudflare Worker, which uses Cloudflare Workers AI to generate the card artwork. Your
+                    headline and message are added in your browser and are not sent for image generation.
+                    Card prompts are not deliberately stored; a hashed connection identifier is counted only
+                    to enforce the free daily limit. Please do not enter private or sensitive details in a prompt.
+                  </p>
                 </section>
                 <section>
                   <h2 className="text-lg font-bold text-slate-900">3. Contact Messages and Account Information</h2>

@@ -22,3 +22,19 @@ binding = "AI"
 # Branch Previews do not inherit production AI bindings.
 [previews.ai]
 binding = "AI"
+
+[vars]
+IMAGE_PROVIDER = "flux"
+DAILY_LIMIT = "3"
+
+[[durable_objects.bindings]]
+name = "CARD_RATE_LIMIT"
+class_name = "CardRateLimitState"
+
+[[migrations]]
+tag = "toolscresta-card-rate-limit-v1"
+new_sqlite_classes = ["CardRateLimitState"]
+
+[[previews.durable_objects.bindings]]
+name = "CARD_RATE_LIMIT"
+class_name = "CardRateLimitState"

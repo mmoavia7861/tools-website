@@ -20,6 +20,9 @@ head_sampling_rate = 1
 ADOBE_OAUTH_SCOPES = "openid,AdobeID,DCAPI,additional_info.projectedProductContext"
 # Verified Resend sending address; non-secret, stable across GitHub deploys.
 OTP_FROM_EMAIL = "security@toolscresta.com"
+# AI Card Maker: free FLUX only. Gemini image is paid and stays OFF.
+IMAGE_PROVIDER = "flux"
+DAILY_LIMIT = "3"
 
 [assets]
 directory = "./dist"
@@ -40,9 +43,17 @@ binding = "AI"
 name = "ADMIN_OTP"
 class_name = "AdminOtpState"
 
+[[durable_objects.bindings]]
+name = "CARD_RATE_LIMIT"
+class_name = "CardRateLimitState"
+
 [[migrations]]
 tag = "toolscresta-admin-otp-v1"
 new_sqlite_classes = ["AdminOtpState"]
+
+[[migrations]]
+tag = "toolscresta-card-rate-limit-v1"
+new_sqlite_classes = ["CardRateLimitState"]
 
 # These values are RUNTIME SECRETS and must never enter git or [vars]:
 #   RESEND_API_KEY, OTP_HASH_SECRET,
@@ -55,6 +66,8 @@ new_sqlite_classes = ["AdminOtpState"]
 ADOBE_OAUTH_SCOPES = "openid,AdobeID,DCAPI,additional_info.projectedProductContext"
 # Non-deliverable sender: production OTP email must not be sent from a preview.
 OTP_FROM_EMAIL = "preview@example.invalid"
+IMAGE_PROVIDER = "flux"
+DAILY_LIMIT = "3"
 
 [previews.ai]
 binding = "AI"
@@ -63,3 +76,7 @@ binding = "AI"
 [[previews.durable_objects.bindings]]
 name = "ADMIN_OTP"
 class_name = "AdminOtpState"
+
+[[previews.durable_objects.bindings]]
+name = "CARD_RATE_LIMIT"
+class_name = "CardRateLimitState"

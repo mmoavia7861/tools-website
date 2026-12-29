@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Download, Sparkles, WandSparkles, RefreshCcw, Image as ImageIcon, Palette, ShieldCheck, AlertCircle, CheckCircle2, CreditCard, Heart, Cake, Lock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { InviteLinkPanel } from '../components/InviteLinkPanel';
+import { AiCardMakerPanel } from '../components/AiCardMakerPanel';
 import { blankCard, cardSize, drawCardCanvas, draftFromPrompt, PROMPT_PLACEHOLDERS, PROMPT_CHIPS, CARD_MOODS, applyCardMood, styleDirection, mergeCardDraft, exportCardFile, PALETTES, CARD_DESIGNS, applyCardDesign, sanitizeCardDraft, type CardDraft, type CardKind, type CardStyle, type CardFont, type CardExportSize } from '../utils/aiCard';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
@@ -191,6 +192,19 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
     };
   }, [AI_READY, BACKGROUND_READY]);
 
+  const consumeTurnstileToken = () => {
+    if (!turnstileToken || tokenRequestInFlight.current) return '';
+    tokenRequestInFlight.current = true;
+    const fresh = turnstileToken;
+    setTurnstileToken('');
+    return fresh;
+  };
+  const releaseTurnstileToken = () => {
+    tokenRequestInFlight.current = false;
+    setTurnstileToken('');
+    if (widgetId.current) (window as any).turnstile?.reset(widgetId.current);
+  };
+
   const createTemplate = () => {
     if (prompt.trim().length < 8) {
       // No sample data is ever filled in: an empty prompt only means the
@@ -373,6 +387,8 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
           <span><strong className="block text-sm text-slate-900">{label}</strong><span className="text-xs text-slate-500">{desc}</span></span>
         </button>)}
       </div>}
+
+      {aiMode && <AiCardMakerPanel ready={BACKGROUND_READY} hasToken={Boolean(turnstileToken)} consumeToken={consumeTurnstileToken} releaseToken={releaseTurnstileToken} />}
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-6 items-start">
         <div className="space-y-5">
