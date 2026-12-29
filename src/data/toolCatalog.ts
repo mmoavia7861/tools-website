@@ -95,7 +95,7 @@ export function visibleTools(items: ToolEntry[]): ToolEntry[] {
 }
 
 export function canonicalToolPath(path: string): string {
-  if (path === '/visiting-card' ) return '/visiting-card-generator';
+  if (path === '/visiting-card' || path === '/visiting-card-maker') return '/visiting-card-generator';
   if (path === '/video-compressor') return '/compress-video';
   return path;
 }

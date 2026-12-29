@@ -456,6 +456,7 @@ writeFileSync(join(root, 'invite', 'index.html'), inviteHtml);
 // They canonicalize to the primary route and stay out of the sitemap.
 for (const [alias, primary, title] of [
   ['visiting-card', '/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta'],
+  ['visiting-card-maker', '/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta'],
   ['video-compressor', '/compress-video/', 'Compress Video Online Free | ToolsCresta'],
 ]) {
   const aliasHtml = homeHtml

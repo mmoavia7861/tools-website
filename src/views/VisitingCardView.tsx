@@ -82,9 +82,10 @@ import {
   CARD_FONT_CSS,
   getCanvasFont,
   suggestCardStyle,
-  normalizeContactUrl,
-  getContactUrlQrPayload,
-  toggleContactUrlQr
+  toggleQrOnCard,
+  effectiveQrType,
+  isQrEnabledOnCard,
+  qrTypeLabel
 } from '../utils/visitingCard';
 import { validateImageSignature, checkImageDimensionSafety } from '../utils/image';
 
@@ -243,19 +244,26 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
   const fontFamily = CARD_FONT_CSS[cardData.font || 'sans'];
   const fontScale = cardData.fontScale || 1;
   const cardSize = CARD_SIZES[cardData.size || 'us'];
+  const qrEnabled = isQrEnabledOnCard(cardData);
+  const qrType = effectiveQrType(cardData);
+  const qrDestination = (() => {
+    const payload = qrPayloadForCard(cardData);
+    if (!qrEnabled) return 'No QR code is shown on the card.';
+    if (qrType === 'vcard') return 'Scanning saves your contact details from the Info tab.';
+    if (payload) return payload;
+    if (qrType === 'whatsapp') return 'Add a WhatsApp or phone number in the Info tab.';
+    if (qrType === 'website') return 'Add your website in the Info tab.';
+    if (qrType === 'custom') return 'Add the custom QR link below.';
+    return 'Complete the matching contact field in the Info tab.';
+  })();
 
-  // Toggle Contact URL QR code auto-generation and embedding
-  const handleToggleContactUrlQr = useCallback((enabled: boolean) => {
-    setCardData(prev => toggleContactUrlQr(prev, enabled));
-    if (enabled) {
-      setCopiedAlert(cardData.website
-        ? `Auto-generated and embedded QR code linking to: ${cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}`
-        : 'QR code will appear once you enter your website.');
-    } else {
-      setCopiedAlert('QR code disabled on visiting card.');
-    }
+  // One master QR switch for every action type. When WhatsApp/vCard/etc.
+  // is selected it must read as active — never "Disabled" beside a live QR.
+  const handleToggleQr = useCallback((enabled: boolean) => {
+    setCardData(prev => toggleQrOnCard(prev, enabled));
+    setCopiedAlert(enabled ? 'QR code shown on the visiting card.' : 'QR code removed from the visiting card.');
     setTimeout(() => setCopiedAlert(null), 3000);
-  }, [cardData.website]);
+  }, []);
 
   // Generate QR code whenever relevant fields change
   useEffect(() => {
@@ -666,7 +674,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
           ctx.fillText(value, 110, y, W - 150);
         });
 
-        if (qrDataUrl && (cardData.embedContactUrlQr || cardData.qrType !== 'none')) {
+        if (qrDataUrl && qrEnabled) {
           const qrImg = new Image();
           qrImg.src = qrDataUrl;
           await new Promise(resolve => {
@@ -787,31 +795,33 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
         680
       );
 
-      // Job Title Badge (only when the user entered a title)
+      // Job-title pill sits under the person's name (never over the company
+      // line at the top), and follows the name if the user drags it.
+      const nameBaselineY = (H * (cardData.nameY ?? 27)) / 100;
+      const pillTop = Math.max(132, nameBaselineY + 20);
       if (cardData.jobTitle) {
         const titleText = cardData.jobTitle;
         ctx.font = `600 ${Math.round(22 * textScale)}px ${face}`;
         const titleWidth = ctx.measureText(titleText).width;
-
+        const pillX = Math.max(startX, (W * (cardData.nameX ?? 7)) / 100);
         ctx.fillStyle = theme.badgeBg;
         ctx.beginPath();
-        ctx.roundRect(startX, 180, Math.min(titleWidth + 28, W - startX - 70), 40, 8);
+        ctx.roundRect(pillX, pillTop, Math.min(titleWidth + 28, W - pillX - 70), 40, 8);
         ctx.fill();
-
         ctx.fillStyle = theme.badgeText;
-        ctx.fillText(titleText, startX + 14, 208, W - startX - 90);
+        ctx.fillText(titleText, pillX + 14, pillTop + 28, W - pillX - 90);
       }
 
-      // Subtle divider line
+      // Divider + contacts stay clear of the pill and of the safe margin:
+      // the last contact baseline never goes below H-92.
+      const dividerY = cardData.jobTitle ? pillTop + 62 : Math.max(252, nameBaselineY + 54);
       ctx.strokeStyle = theme.secondaryText + '35';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(startX, 252);
-      ctx.lineTo(W - 70, 252);
+      ctx.moveTo(startX, dividerY);
+      ctx.lineTo(W - 70, dividerY);
       ctx.stroke();
-
-      // Contact Info Grid
-      const contactStartY = 305;
+      const contactStartY = dividerY + 50;
       const col1X = startX;
       ctx.font = `500 ${Math.round(20 * textScale)}px ${bodyFace}`;
 
@@ -823,8 +833,12 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
         ['WEB', cardData.website],
         ['LOC', cardData.address]
       ];
-      contactRows.filter(([, value]) => value).forEach(([label, value], i) => {
-        const y = contactStartY + i * 48;
+      const visibleContactRows = contactRows.filter(([, value]) => value);
+      const contactGap = visibleContactRows.length > 1
+        ? Math.min(48, Math.max(34, (H - 92 - contactStartY) / (visibleContactRows.length - 1)))
+        : 48;
+      visibleContactRows.forEach(([label, value], i) => {
+        const y = contactStartY + i * contactGap;
         ctx.fillStyle = theme.accent;
         ctx.fillText(label, col1X, y);
         ctx.fillStyle = theme.secondaryText;
@@ -832,7 +846,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
       });
 
       // QR Code on right side
-      if (qrDataUrl && (cardData.embedContactUrlQr || cardData.qrType !== 'none')) {
+      if (qrDataUrl && qrEnabled) {
         const qrImg = new Image();
         qrImg.src = qrDataUrl;
         await new Promise(r => {
@@ -841,7 +855,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
         });
         const qrSize = cardData.qrSize || 150;
         const qrX = Math.max(0, Math.min(W - qrSize, (W * (cardData.qrX ?? 85)) / 100 - qrSize / 2));
-        const qrY = Math.max(0, Math.min(H - qrSize - 26, (H * (cardData.qrY ?? 68)) / 100 - qrSize / 2));
+        const qrY = Math.max(0, Math.min(H - qrSize - 52, (H * (cardData.qrY ?? 68)) / 100 - qrSize / 2));
 
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
@@ -935,7 +949,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
       ctx.fillStyle = theme.accent;
       ctx.font = `600 ${Math.round(19 * textScale)}px ${face}`;
-      if (cardData.website) ctx.fillText(cardData.website, centerX, H - 70, W - 140);
+      if (cardData.website) ctx.fillText(cardData.website, centerX, H - 98, W - 140);
 
       if ((cardData.backMode === 'services' || cardData.services) && cardData.services) {
         ctx.fillStyle = theme.secondaryText;
@@ -949,7 +963,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
       if (socials) {
         ctx.fillStyle = theme.secondaryText;
         ctx.font = `500 16px ${face}`;
-        ctx.fillText(socials, centerX, H - 38, W - 150);
+        ctx.fillText(socials, centerX, H - 62, W - 150);
       }
 
       ctx.textAlign = 'left';
@@ -1043,7 +1057,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     const isFront = side === 'front';
     return (
       <div
-        className="relative w-full h-full p-6 sm:p-7 transition-all duration-300 select-none overflow-hidden"
+        className="relative w-full h-full px-8 pt-9 pb-10 sm:px-9 sm:pt-10 sm:pb-11 transition-all duration-300 select-none overflow-hidden"
         style={{
           backgroundColor: isFront ? activeTheme.bgFront : activeTheme.bgBack,
           fontFamily,
@@ -1066,10 +1080,10 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
         {/* Bleed & Safe Guide Overlay */}
         {cardData.showBleedGuides && (
           <div className="absolute inset-0 pointer-events-none z-30">
-            <div className="absolute inset-1.5 border border-dashed border-red-500/60 rounded" />
-            <div className="absolute inset-4 border border-dashed border-emerald-500/60 rounded" />
-            <span className="absolute top-1 left-2 text-[9px] font-mono text-red-500">Bleed (1/8")</span>
-            <span className="absolute top-4 left-5 text-[9px] font-mono text-emerald-500">Safe Margin</span>
+            <div className="absolute border border-dashed border-red-500/60 rounded" style={{ inset: '3.5% 2.5%' }} />
+            <div className="absolute border border-dashed border-emerald-500/60 rounded" style={{ inset: '9% 6%' }} />
+            <span className="absolute top-1 left-2 text-[9px] font-mono text-red-500">Bleed (3mm)</span>
+            <span className="absolute left-[43%] top-[10%] text-[9px] font-mono text-emerald-500">Safe Margin</span>
           </div>
         )}
 
@@ -1090,15 +1104,15 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
             {/* Accent border */}
             {cardData.layout === 'accent-border' && (
               <div
-                className="absolute inset-2 border-2 pointer-events-none rounded-lg"
-                style={{ borderColor: activeTheme.accent }}
+                className="absolute border-2 pointer-events-none rounded-lg"
+                style={{ borderColor: activeTheme.accent, inset: '-26px -30px' }}
               />
             )}
             {/* Neo-brutalist border */}
             {cardData.layout === 'neo-brutalist' && (
               <div
-                className="absolute inset-2 border-2 pointer-events-none rounded-sm"
-                style={{ borderColor: activeTheme.accent }}
+                className="absolute border-2 pointer-events-none rounded-sm"
+                style={{ borderColor: activeTheme.accent, inset: '-26px -30px' }}
               />
             )}
             {/* Executive banner */}
@@ -1111,24 +1125,13 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
             {/* Header row: Company name & Logo/Emblem */}
             <div className="flex items-start justify-between">
-              <div>
+              <div className="min-w-0 max-w-[72%]">
                 <p
-                  className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase"
+                  className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase leading-snug break-words"
                   style={{ color: activeTheme.accent, fontFamily }}
                 >
                   {cardData.companyName}
                 </p>
-                {cardData.jobTitle && <span
-                  className="inline-block mt-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold rounded-md shadow-xs"
-                  style={{
-                    backgroundColor: activeTheme.badgeBg,
-                    color: activeTheme.badgeText,
-                    fontFamily,
-                    fontSize: `${11 * fontScale}px`
-                  }}
-                >
-                  {cardData.jobTitle}
-                </span>}
               </div>
 
               {/* Logo or Emblem Display */}
@@ -1193,9 +1196,18 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
               )}
             </div>
 
-            {/* Draggable Person Name */}
+            {/* Draggable name, with the job-title pill underneath it so the
+                pill can never overlap the company line above. */}
+            <div
+              className="absolute z-20 max-w-[68%]"
+              style={{
+                left: `${cardData.nameX ?? 7}%`,
+                top: `${cardData.nameY ?? 27}%`,
+                transform: 'translateY(-50%)'
+              }}
+            >
             <h3
-              className="absolute z-20 font-extrabold tracking-tight cursor-grab active:cursor-grabbing touch-none select-none"
+              className="font-extrabold tracking-tight leading-tight cursor-grab active:cursor-grabbing touch-none select-none"
               title="Drag name to reposition"
               onPointerDown={e => {
                 nameDragActive.current = true;
@@ -1214,17 +1226,28 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
               style={{
                 color: activeTheme.primaryText,
                 fontFamily,
-                fontSize: `${(isPortrait ? 20 : 22) * fontScale}px`,
-                left: `${cardData.nameX ?? 7}%`,
-                top: `${cardData.nameY ?? 27}%`,
-                transform: 'translateY(-50%)'
+                fontSize: `${(isPortrait ? 20 : 22) * fontScale}px`
               }}
             >
               {cardData.fullName}
             </h3>
+            {cardData.jobTitle && (
+              <span
+                className="inline-block mt-2 px-2.5 py-1 font-semibold rounded-md shadow-xs leading-none"
+                style={{
+                  backgroundColor: activeTheme.badgeBg,
+                  color: activeTheme.badgeText,
+                  fontFamily,
+                  fontSize: `${11 * fontScale}px`
+                }}
+              >
+                {cardData.jobTitle}
+              </span>
+            )}
+            </div>
 
             {/* Draggable QR Code */}
-            {qrDataUrl && (cardData.embedContactUrlQr || cardData.qrType !== 'none') && (
+            {qrDataUrl && qrEnabled && (
               <div
                 className="absolute z-20 text-center"
                 style={{
@@ -1264,7 +1287,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
             )}
 
             {/* Bottom Contact Details */}
-            <div className="pt-2 border-t border-white/10 space-y-1 text-[10px] sm:text-[11px] leading-tight max-w-[65%]">
+            <div className="mb-1 pt-2.5 border-t border-white/10 space-y-1.5 text-[10px] sm:text-[11px] leading-snug max-w-[65%]">
               {cardData.phone && (
                 <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
                   <Phone className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
@@ -1689,23 +1712,22 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           <div>
                             <div className="flex items-center gap-2">
                               <span className="text-xs font-bold text-slate-900">
-                                Auto-Generate & Embed Contact URL QR Code
+                                QR Code on Card
                               </span>
                               <span
                                 className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                                  (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
+                                  qrEnabled
                                     ? 'bg-emerald-100 text-emerald-800 border border-emerald-300/60'
                                     : 'bg-slate-200 text-slate-600'
                                 }`}
                               >
-                                {(cardData.embedContactUrlQr ?? cardData.qrType === 'website') ? 'Active on Card' : 'Disabled'}
+                                {qrEnabled ? `${qrTypeLabel(cardData)} active on card` : 'No QR on card'}
                               </span>
                             </div>
                             <p className="text-[11px] text-slate-600 mt-0.5">
-                              Automatically embeds a scannable QR code on your visiting card that links directly to{' '}
-                              <span className="font-mono text-blue-700 font-semibold break-all">
-                                {cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}
-                              </span>
+                              {qrEnabled
+                                ? <>The card QR is set to <strong>{qrTypeLabel(cardData)}</strong> — <span className="font-mono text-blue-700 font-semibold break-all">{qrDestination}</span>. Change the action in the QR Code tab.</>
+                                : 'Turn this on to show a scannable QR code on the card. It starts as a website QR; choose WhatsApp, vCard or another action in the QR Code tab.'}
                             </p>
                           </div>
                         </div>
@@ -1713,11 +1735,11 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         <button
                           type="button"
                           role="switch"
-                          aria-checked={Boolean(cardData.embedContactUrlQr ?? cardData.qrType === 'website')}
-                          aria-label="Toggle auto-embed contact URL QR code"
-                          onClick={() => handleToggleContactUrlQr(!Boolean(cardData.embedContactUrlQr ?? cardData.qrType === 'website'))}
+                          aria-checked={qrEnabled}
+                          aria-label="Toggle QR code on card"
+                          onClick={() => handleToggleQr(!qrEnabled)}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 self-start sm:self-center ${
-                            (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
+                            qrEnabled
                               ? 'bg-blue-600'
                               : 'bg-slate-300'
                           }`}
@@ -1725,7 +1747,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           <span
                             aria-hidden="true"
                             className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                              (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
+                              qrEnabled
                                 ? 'translate-x-5'
                                 : 'translate-x-0'
                             }`}
@@ -2071,7 +2093,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                     </h2>
                   </div>
 
-                  {/* Primary Toggle: Auto-Generate & Embed Contact URL QR Code */}
+                  {/* Primary Toggle: QR Code on Card */}
                   <div className="p-4 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/90 to-indigo-50/70 shadow-2xs">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-start gap-3">
@@ -2081,20 +2103,20 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         <div>
                           <div className="flex items-center gap-2">
                             <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                              Auto-Generate & Embed QR Code (Contact URL)
+                              QR Code on Card
                             </h3>
                             <span
                               className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                                (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
+                                qrEnabled
                                   ? 'bg-emerald-100 text-emerald-800 border border-emerald-300/60'
                                   : 'bg-slate-200 text-slate-600'
                               }`}
                             >
-                              {(cardData.embedContactUrlQr ?? cardData.qrType === 'website') ? 'Active on Card' : 'Disabled'}
+                              {qrEnabled ? `${qrTypeLabel(cardData)} active on card` : 'No QR on card'}
                             </span>
                           </div>
                           <p className="text-xs text-slate-600 mt-1">
-                            Automatically encodes and embeds a scannable QR code on the visiting card linking directly to your contact URL.
+                            {qrEnabled ? `A ${qrTypeLabel(cardData)} is shown on the card. Pick a different action below, or turn this off to remove the QR.` : 'Turn this on to show a QR code on the card, then choose what scanning it does below.'}
                           </p>
                         </div>
                       </div>
@@ -2102,11 +2124,11 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                       <button
                         type="button"
                         role="switch"
-                        aria-checked={Boolean(cardData.embedContactUrlQr ?? cardData.qrType === 'website')}
-                        aria-label="Toggle auto-embed contact URL QR code in QR setup"
-                        onClick={() => handleToggleContactUrlQr(!Boolean(cardData.embedContactUrlQr ?? cardData.qrType === 'website'))}
+                        aria-checked={qrEnabled}
+                        aria-label="Toggle QR code on card in QR setup"
+                        onClick={() => handleToggleQr(!qrEnabled)}
                         className={`relative inline-flex h-6.5 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${
-                          (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
+                          qrEnabled
                             ? 'bg-blue-600'
                             : 'bg-slate-300'
                         }`}
@@ -2114,7 +2136,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         <span
                           aria-hidden="true"
                           className={`pointer-events-none inline-block h-5.5 w-5.5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                            (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
+                            qrEnabled
                               ? 'translate-x-5.5'
                               : 'translate-x-0'
                           }`}
@@ -2126,19 +2148,17 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                     <div className="mt-3 pt-3 border-t border-blue-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 truncate text-slate-700">
                         <span className="font-semibold text-slate-500">Destination:</span>
-                        <span className="font-mono text-blue-700 font-semibold truncate">
-                          {cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}
-                        </span>
+                        <span className="font-mono text-blue-700 font-semibold truncate">{qrDestination}</span>
                       </div>
-                      <a
-                        href={cardData.website ? normalizeContactUrl(cardData.website) : 'your website (enter it in the Info tab)'}
+                      {/^https?:\/\//.test(qrDestination) && <a
+                        href={qrDestination}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 shrink-0 self-start sm:self-auto"
                       >
                         <span>Test destination link</span>
                         <ExternalLink className="h-3 w-3" />
-                      </a>
+                      </a>}
                     </div>
                   </div>
 
@@ -2148,11 +2168,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         QR Action Type
                       </label>
                       <select
-                        value={
-                          (cardData.embedContactUrlQr ?? cardData.qrType === 'website')
-                            ? 'website'
-                            : cardData.qrType
-                        }
+                        value={qrType}
                         onChange={e => {
                           const val = e.target.value as any;
                           if (val === 'website') {
