@@ -300,20 +300,47 @@ async function handleCloudflareCardBackground(request, env) {
 // Gemini image generation is PAID and stays OFF here: IMAGE_PROVIDER must be
 // "flux"; any other value disables this endpoint instead of billing anyone.
 const CARD_STYLE_LINES = {
-  watercolor: "soft watercolor painting style, gentle brush strokes, pastel palette",
-  "3d": "cute 3D render style, soft studio lighting, clay-like smooth shapes",
+  "luxury-gold": "luxury black and gold design, gold foil accents, elegant, cinematic rim lighting",
+  "pastel-dreamy": "soft pastel color palette, dreamy bokeh background, gentle morning light, airy and sweet",
+  "3d-render": "cute 3D render, smooth clay-like shapes, soft studio lighting, warm and friendly",
+  "neon-party": "neon glow on dark background, vibrant pink and blue, energetic party mood",
+  "floral-watercolor": "delicate hand-painted watercolor flowers, soft edges, lots of white space",
+  "photo-real": "photorealistic, shot on 85mm lens, shallow depth of field, natural window light",
+  minimal: "minimalist composition, one focal element, flat colors, generous negative space",
+  "royal-wedding": "ivory and champagne tones, roses and pearls, soft palace bokeh, timeless elegance",
+  // V1 style names kept so older cached pages keep working.
+  watercolor: "delicate hand-painted watercolor flowers, soft edges, lots of white space",
+  "3d": "cute 3D render, smooth clay-like shapes, soft studio lighting, warm and friendly",
   flat: "modern flat vector illustration, clean shapes, minimal shading",
-  photo: "photorealistic, natural light, shallow depth of field",
-  minimal: "minimalist design, lots of negative space, one accent color",
+  photo: "photorealistic, shot on 85mm lens, shallow depth of field, natural window light",
 };
-const CARD_TEMPLATES = {
-  birthday: "Festive birthday greeting card illustration about: {USER}. Balloons, confetti and a birthday cake, joyful warm lighting, rich celebratory colors, premium greeting-card design, clean empty space at the top for a headline.",
-  wedding: "Elegant wedding invitation card design about: {USER}. Delicate floral frame, gold foil accents, soft romantic light, luxury stationery look, generous clean negative space in the center.",
-  anniversary: "Romantic anniversary greeting card about: {USER}. Roses, warm golden bokeh lights, deep red and gold palette, heartfelt elegant mood, clean space at the top for a headline.",
-  eid: "Beautiful Eid greeting card about: {USER}. Islamic geometric patterns, crescent moon, glowing lanterns, mosque silhouette at dusk, deep teal and gold palette, respectful festive mood, clean space at the top for a headline.",
-  general: "Beautiful greeting card illustration about: {USER}. Balanced composition, soft gradient background, professional graphic design quality, clean space at the top.",
+const CARD_OCCASIONS = {
+  birthday: "joyful birthday celebration scene, cake, balloons and confetti",
+  wedding: "romantic wedding scene, flowers, rings and soft golden light",
+  anniversary: "romantic anniversary scene, roses, candles, warm intimate light",
+  eid: "Eid celebration scene, crescent moon, lanterns, mosque silhouette at dusk, teal and gold",
+  general: "beautiful greeting card artwork, uplifting and warm",
 };
-const CARD_NEGATIVE = " No text, no letters, no words, no watermark, no logo, no distorted faces, no extra fingers, high quality, detailed.";
+const CARD_RATIOS = {
+  portrait: "vertical portrait 4:5 composition",
+  square: "square 1:1 composition",
+  story: "vertical 9:16 story composition",
+};
+// FLUX.1 schnell on Workers AI accepts prompt+steps only and returns a
+// square image (width/height are rejected), so the ratio guides the
+// composition here and the browser crops the frame/export to the ratio.
+function buildCardPrompt(userPrompt, category, style, ratio) {
+  return [
+    "Premium greeting card artwork, " + CARD_RATIOS[ratio] + ".",
+    CARD_OCCASIONS[category] + ".",
+    "Scene details: " + userPrompt + ".",
+    CARD_STYLE_LINES[style] + ".",
+    "Professional composition with clear empty space in the lower third for text,",
+    "rich detail, harmonious color palette, soft depth, high quality illustration.",
+    "No text, no letters, no words, no watermark, no logo, no blurry areas,",
+    "no distorted hands or faces, no extra fingers, no clutter.",
+  ].join(" ");
+}
 const CARD_BLOCKED = ["nude", "naked", "porn", "sex", "kill", "weapon", "bomb", "hate", "racist"];
 
 // Per-IP daily counter in a SQLite Durable Object (free plan). Only a hashed
@@ -370,9 +397,11 @@ async function handleAiCardMaker(request, env) {
   if (!body) return error("Invalid request.", 400);
   const userPrompt = clean(body.prompt, 300);
   const category = String(body.category || "general").toLowerCase();
-  const style = String(body.style || "watercolor").toLowerCase();
+  const style = String(body.style || "pastel-dreamy").toLowerCase();
+  const ratio = String(body.ratio || "portrait").toLowerCase();
   if (userPrompt.length < 3) return error("Please describe your card first.", 400);
-  if (!CARD_TEMPLATES[category]) return error("Choose a valid occasion.", 400);
+  if (!CARD_OCCASIONS[category]) return error("Choose a valid occasion.", 400);
+  if (!CARD_RATIOS[ratio]) return error("Choose a valid card size.", 400);
   if (!CARD_STYLE_LINES[style]) return error("Choose a valid style.", 400);
   const lower = userPrompt.toLowerCase();
   if (CARD_BLOCKED.some(w => new RegExp("\\b" + w + "\\b", "i").test(lower))) {
@@ -383,8 +412,7 @@ async function handleAiCardMaker(request, env) {
   const limit = Math.max(0, Math.min(20, parseInt(env.DAILY_LIMIT || "3", 10) || 3));
   const reserved = await cardRateLimit(env, request, "reserve", limit);
   if (!reserved.ok) return reply({ success: false, error: "You have used today's free cards. Please come back tomorrow!", remaining: 0 }, 429);
-  const finalPrompt = CARD_TEMPLATES[category].replace("{USER}", userPrompt) +
-    " " + CARD_STYLE_LINES[style] + "." + CARD_NEGATIVE;
+  const finalPrompt = buildCardPrompt(userPrompt, category, style, ratio);
   let result;
   try {
     result = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: finalPrompt, steps: 4 });
@@ -408,6 +436,88 @@ async function handleAiCardMaker(request, env) {
     source: "cloudflare-workers-ai-flux",
     remaining: reserved.remaining,
   });
+}
+
+
+// ---- Shareable card links (free Durable Object storage, 30-day expiry). ----
+// Stores only what the user chooses to share: card image + their headline /
+// message + display choices. Random id, lazy expiry delete on read.
+const CARD_SHARE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+class CardShareState {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/put") {
+      const body = await request.json().catch(() => null);
+      if (!body || typeof body.image !== "string") return Response.json({ ok: false }, { status: 400 });
+      const chunks = [];
+      for (let i = 0; i < body.image.length; i += 100000) chunks.push(body.image.slice(i, i + 100000));
+      const meta = { ...body, image: undefined, chunks: chunks.length, expires: Date.now() + CARD_SHARE_TTL_MS };
+      await this.state.storage.put("meta", meta);
+      for (let i = 0; i < chunks.length; i++) await this.state.storage.put("chunk:" + i, chunks[i]);
+      return Response.json({ ok: true, expires: meta.expires });
+    }
+    if (url.pathname === "/get") {
+      const meta = await this.state.storage.get("meta");
+      if (!meta) return Response.json({ ok: false }, { status: 404 });
+      if (Date.now() > meta.expires) {
+        await this.state.storage.deleteAll();
+        return Response.json({ ok: false, expired: true }, { status: 410 });
+      }
+      let image = "";
+      for (let i = 0; i < meta.chunks; i++) image += (await this.state.storage.get("chunk:" + i)) || "";
+      return Response.json({ ok: true, card: { ...meta, image } });
+    }
+    return Response.json({ ok: false }, { status: 404 });
+  }
+}
+export { CardShareState };
+
+async function handleCardShareCreate(request, env) {
+  if (!env.CARD_SHARE || typeof env.CARD_SHARE.idFromName !== "function") {
+    return error("Share links are not available right now. Download the card instead.", 503);
+  }
+  if (!limitRequests(request, 20, 60 * 60 * 1000)) return error("Too many share links. Try again later.", 429);
+  const body = await jsonInput(request);
+  if (!body) return error("Invalid request.", 400);
+  const image = typeof body.image === "string" ? body.image : "";
+  if (!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(image) || image.length > 2 * 1024 * 1024) {
+    return error("Card image is missing or too large to share.", 400);
+  }
+  const pick = (v, allowed, fallback) => allowed.includes(v) ? v : fallback;
+  const card = {
+    image,
+    headline: clean(body.headline, 40),
+    message: clean(body.message, 80),
+    category: pick(String(body.category || ""), Object.keys(CARD_OCCASIONS), "general"),
+    ratio: pick(String(body.ratio || ""), Object.keys(CARD_RATIOS), "portrait"),
+    font: pick(String(body.font || ""), ["script", "elegant", "modern", "cute"], "script"),
+    color: /^#[0-9a-fA-F]{6}$/.test(body.color || "") ? body.color : "#ffffff",
+    position: pick(String(body.position || ""), ["top", "middle", "bottom"], "bottom"),
+    effect: pick(String(body.effect || ""), ["none", "gradient", "shadow", "outline"], "shadow"),
+    size: Math.max(24, Math.min(64, parseInt(body.size, 10) || 44)),
+  };
+  const id = [...crypto.getRandomValues(new Uint8Array(9))]
+    .map(b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+  const stub = env.CARD_SHARE.get(env.CARD_SHARE.idFromName(id));
+  const res = await stub.fetch("https://card-share/put", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(card),
+  });
+  const data = await res.json().catch(() => null);
+  if (!data?.ok) return error("Share link could not be created. Download the card instead.", 503);
+  return reply({ success: true, id, expires: data.expires });
+}
+
+async function handleCardShareGet(env, id) {
+  if (!/^[a-z0-9]{9}$/.test(id)) return error("Share link not found.", 404);
+  if (!env.CARD_SHARE || typeof env.CARD_SHARE.idFromName !== "function") {
+    return error("Share links are not available right now.", 503);
+  }
+  const stub = env.CARD_SHARE.get(env.CARD_SHARE.idFromName(id));
+  const res = await stub.fetch("https://card-share/get");
+  const data = await res.json().catch(() => null);
+  if (!data?.ok) return error(data?.expired ? "This card link has expired." : "Share link not found.", res.status === 410 ? 410 : 404);
+  return reply({ success: true, card: data.card });
 }
 
 async function handleImageCard(request, env) {
@@ -701,11 +811,15 @@ export default {
       const providers = available(env);
       return reply({ success: true, aiProvider: { name: providers.gemini ? "Gemini" : providers.workersAi ? "Cloudflare Workers AI" : "Not configured", isConfigured: providers.gemini || providers.workersAi }, providers, pdfServerCompression: false });
     }
+    if (request.method === "GET" && path.startsWith("/api/card/share/")) {
+      return handleCardShareGet(env, path.slice("/api/card/share/".length));
+    }
     if (request.method !== "POST") return error("Unsupported method.", 405);
     const origin = request.headers.get("Origin");
     if (origin && origin !== url.origin) return error("This API accepts same-origin requests only.", 403);
     if (path === "/api/contact") return handleContact(request, env, { verifyTurnstile, limitRequests });
     if (path === "/api/card") return handleAiCardMaker(request, env);
+    if (path === "/api/card/share") return handleCardShareCreate(request, env);
     if (path === "/api/cards/generate-background") return handleCloudflareCardBackground(request, env);
     if (path === "/api/cards/generate-image") return handleImageCard(request, env);
     if (path === "/api/assistant/chat" || path === "/api/cards/generate") return handleAi(request, env, path);

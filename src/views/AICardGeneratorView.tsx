@@ -59,6 +59,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileStatus, setTurnstileStatus] = useState('');
   const [activePanel, setActivePanel] = useState<'content'|'design'>('content');
+  const [showTemplates, setShowTemplates] = useState(false);
   const [designTouched, setDesignTouched] = useState(false);
   const [aiSeconds, setAiSeconds] = useState(0);
   const [activeMood, setActiveMood] = useState('');
@@ -388,9 +389,20 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
         </button>)}
       </div>}
 
-      {aiMode && <AiCardMakerPanel ready={BACKGROUND_READY} hasToken={Boolean(turnstileToken)} consumeToken={consumeTurnstileToken} releaseToken={releaseTurnstileToken} />}
+      {(aiMode || kind !== 'visiting') && <>
+        <AiCardMakerPanel ready={BACKGROUND_READY} hasToken={Boolean(turnstileToken)} consumeToken={consumeTurnstileToken} releaseToken={releaseTurnstileToken} initialCategory={aiMode ? 'birthday' : kind} />
+        {(AI_READY||BACKGROUND_READY) && <div className="mt-4 space-y-2"><div ref={widgetRef}/><p className="text-xs text-slate-500">{turnstileStatus||'Complete anti-bot verification before using an AI option.'}</p></div>}
+      </>}
 
-      <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-6 items-start">
+      {aiMode && <div className="mt-8 flex gap-2" role="tablist" aria-label="AI card or templates">
+        <button type="button" role="tab" aria-selected={!showTemplates} onClick={() => setShowTemplates(false)}
+          className={`rounded-full px-5 py-2.5 text-sm font-bold ${!showTemplates ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>AI Card</button>
+        <button type="button" role="tab" aria-selected={showTemplates} onClick={() => setShowTemplates(true)}
+          className={`rounded-full px-5 py-2.5 text-sm font-bold ${showTemplates ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>Templates</button>
+      </div>}
+      {!aiMode && kind !== 'visiting' && <h2 className="mt-10 text-xl font-extrabold text-slate-900">Or choose a ready template</h2>}
+
+      {(!aiMode || showTemplates) && <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-6 items-start">
         <div className="space-y-5">
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2"><WandSparkles className="w-5 h-5 text-blue-600"/><h2 className="text-lg font-bold text-slate-900">Describe your card</h2></div>
@@ -440,10 +452,10 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
               {aiBusy ? 'Gemini is designing your card' : 'Cloudflare AI is creating your background'}… {aiSeconds}s elapsed. This usually takes under a minute; your card and details stay as they are meanwhile.
               <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-blue-100"><span className="block h-full rounded-full bg-blue-600 transition-all" style={{ width: Math.min(92, 8 + aiSeconds * 2) + '%' }} /></span>
             </div>}
-            {(AI_READY||BACKGROUND_READY)?<div className="space-y-2"><div ref={widgetRef}/><p className="text-xs text-slate-500">{turnstileStatus||'Complete anti-bot verification before using an AI option.'}</p></div>
-            :<p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 border border-amber-200">
+            {(AI_READY||BACKGROUND_READY)?<p className="text-xs text-slate-500">Anti-bot verification is above the AI Card Maker. Complete it there before using an AI option.</p>
+            : kind === 'visiting' ? <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 border border-amber-200">
               <Lock className="inline w-3.5 h-3.5 mr-1"/> AI services are not connected yet. You can still create, edit and download cards using local templates.
-            </p>}
+            </p> : null}
             {notice&&<p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800 flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5"/>{notice}</p>}
             {previewError&&<div role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800 flex gap-2"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5"/><span>{previewError} <button type="button" onClick={createTemplate} className="font-bold underline underline-offset-2">Use the free template instead</button></span></div>}
           </section>
@@ -575,7 +587,7 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
             Templates and complete card downloads are rendered in your browser. Gemini receives your prompt and verification token for editable design. Cloudflare AI receives only filtered non-personal style keywords for backgrounds. Uploaded logos and full card images are not sent to either provider.
           </div>
         </section>
-      </div>
+      </div>}
 
       {kind !== 'visiting' && (
         <div className="mt-6">

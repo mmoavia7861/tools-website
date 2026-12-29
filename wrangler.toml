@@ -31,10 +31,22 @@ DAILY_LIMIT = "3"
 name = "CARD_RATE_LIMIT"
 class_name = "CardRateLimitState"
 
+[[durable_objects.bindings]]
+name = "CARD_SHARE"
+class_name = "CardShareState"
+
 [[migrations]]
 tag = "toolscresta-card-rate-limit-v1"
 new_sqlite_classes = ["CardRateLimitState"]
 
+[[migrations]]
+tag = "toolscresta-card-share-v1"
+new_sqlite_classes = ["CardShareState"]
+
 [[previews.durable_objects.bindings]]
 name = "CARD_RATE_LIMIT"
 class_name = "CardRateLimitState"
+
+[[previews.durable_objects.bindings]]
+name = "CARD_SHARE"
+class_name = "CardShareState"
