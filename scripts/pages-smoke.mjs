@@ -340,6 +340,15 @@ trailer<</Root 1 0 R>>
   await page.getByRole('heading', { name: 'AI Card Generator Online Free', exact: true }).waitFor();
   assert.equal(await page.getByRole('tab', { name: /AI Design/ }).getAttribute('aria-selected'), 'true',
     'AI route should open the AI design tab');
+  // V2: AI Card Maker panel is the default view; its fields start empty.
+  assert.equal(await page.getByLabel(/Describe your card/).inputValue(), '',
+    'AI Card Maker prompt must start empty, with no sample names');
+  assert.equal(await page.getByLabel(/Headline \(name \/ greeting\)/).inputValue(), '',
+    'AI Card Maker headline must start empty');
+  assert.equal(await page.getByRole('tab', { name: 'AI Card', exact: true }).getAttribute('aria-selected'), 'true',
+    'AI route should open the AI Card view before Templates');
+  // Template editor lives behind the Templates tab in V2.
+  await page.getByRole('tab', { name: 'Templates', exact: true }).click();
   // AI Design improvements: style chips add design words only, no sample data.
   assert.equal(await page.getByLabel('Prompt').inputValue(), '',
     'AI prompt must start empty, with no sample names');
