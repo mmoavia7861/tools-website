@@ -79,6 +79,18 @@ function randomId(length = 10) {
     .map(b => alphabet[b % alphabet.length]).join('');
 }
 
+// Invitation id for an idempotent publish, derived from the client's secret
+// idempotency key (full base36 width, same shape as a random id).
+async function derivedId(idempotencyKey) {
+  const hex = await sha256(idempotencyKey);
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let id = '';
+  for (let i = 0; i < 10; i++) {
+    id += alphabet[parseInt(hex.slice(i * 2, i * 2 + 2), 16) % alphabet.length];
+  }
+  return id;
+}
+
 /**
  * One object per invitation id; also reused for per-IP daily counters
  * (named rate:<hash>) so no extra binding is needed.
@@ -93,11 +105,38 @@ export class InviteState {
 
     if (url.pathname === '/create') {
       if (!body?.invitation || !body?.hostHash) return Response.json({ ok: false }, { status: 400 });
+      // Idempotent create: a publish retry (same derived id + same host)
+      // returns the existing invitation instead of overwriting/duplicating
+      // it. A different host can never take over an existing id.
+      const existing = await storage.get('invitation');
+      const existingExpires = await storage.get('expires');
+      if (existing && existingExpires && Date.now() > existingExpires) {
+        await storage.deleteAll();
+      } else if (existing) {
+        const existingHash = await storage.get('hostHash');
+        if (existingHash !== body.hostHash) {
+          return Response.json({ ok: false, conflict: true }, { status: 409 });
+        }
+        return Response.json({ ok: true, deduped: true, expires: await storage.get('expires') });
+      }
       const expires = Date.now() + INVITE_TTL_MS;
       await storage.put('invitation', body.invitation);
       await storage.put('hostHash', body.hostHash);
       await storage.put('expires', expires);
       return Response.json({ ok: true, expires });
+    }
+
+    if (url.pathname === '/peek') {
+      // Internal only: lets the publish handler recognise a retry of an
+      // already-created invitation before spending a Turnstile token or a
+      // daily rate-limit slot on it.
+      const invitation = await storage.get('invitation');
+      if (!invitation) return Response.json({ ok: false }, { status: 404 });
+      return Response.json({
+        ok: true,
+        hostHash: await storage.get('hostHash'),
+        expires: await storage.get('expires'),
+      });
     }
 
     if (url.pathname === '/rate') {
@@ -231,6 +270,43 @@ export async function handleInvite(request, env, path, helpers) {
     if (!body) return error('Invalid request.', 400);
     const invitation = sanitizeInvitation(body.invitation);
     if (!invitation) return error('Please add names and a valid event date.', 400);
+    // Idempotent publish: the builder sends a random idempotency key plus
+    // its own random host token for each publish intent, so a retry after
+    // a dropped connection ("Failed to fetch") lands on the SAME invitation
+    // instead of creating a duplicate or burning another daily slot. The
+    // id is derived from the secret key, so it stays unguessable; only the
+    // host token's hash is stored, exactly as before.
+    const idemKey = typeof body.idempotencyKey === 'string' ? body.idempotencyKey : '';
+    const clientHost = typeof body.clientHostToken === 'string' ? body.clientHostToken : '';
+    if (idemKey || clientHost) {
+      if (!/^[A-Za-z0-9_-]{24,64}$/.test(idemKey) || !/^[a-z0-9]{32}$/.test(clientHost)) {
+        return error('Invalid request.', 400);
+      }
+      const derived = await derivedId(idemKey);
+      const hostHash = await sha256(clientHost);
+      const peekRes = await stubFor(env, derived).fetch('https://invite/peek');
+      const peek = await peekRes.json().catch(() => null);
+      if (peek?.ok && peek.expires && Date.now() <= peek.expires) {
+        if (peek.hostHash !== hostHash) return error('Invalid request.', 409);
+        // Already published by the first attempt — return it without
+        // re-verifying Turnstile (its token is single-use and spent) and
+        // without counting the daily limit again.
+        return reply({ success: true, id: derived, hostToken: clientHost, expires: peek.expires, deduped: true });
+      }
+      const verified = await verifyTurnstile(request, env, body.token);
+      if (!verified.ok) return error(verified.message, verified.status);
+      if (!(await rateCheck(env, request, 'publish', 5))) {
+        return error('You have made today\'s free invitations. Please come back tomorrow!', 429);
+      }
+      const res = await stubFor(env, derived).fetch('https://invite/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ invitation, hostHash }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!data?.ok) return error('Invitation could not be published. Please try again.', 503);
+      return reply({ success: true, id: derived, hostToken: clientHost, expires: data.expires, deduped: data.deduped === true });
+    }
     const verified = await verifyTurnstile(request, env, body.token);
     if (!verified.ok) return error(verified.message, verified.status);
     if (!(await rateCheck(env, request, 'publish', 5))) {

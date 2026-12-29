@@ -97,9 +97,12 @@ export const CardMakerView: React.FC<{
         </div>
 
         {(initialTab === 'wedding' || initialTab === 'birthday' || initialTab === 'ai') && (
-          <a href="/invitation-maker/" className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 font-bold text-amber-900 hover:bg-amber-100">
-            <span>✨ New: Animated invitation link banao, free — music, scratch reveal, RSVP</span>
-            <span aria-hidden="true">→</span>
+          <a href="/invitation-maker/" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 shadow-sm hover:bg-amber-100">
+            <span>
+              <strong className="block text-base text-amber-900">✨ Animated Invitation Maker</strong>
+              <span className="text-sm text-amber-800">Prefer a shareable invitation link with music, scratch-to-reveal date &amp; venue, countdown and RSVP?</span>
+            </span>
+            <span className="rounded-full bg-amber-600 px-5 py-2.5 text-sm font-bold text-white">Open Invitation Maker →</span>
           </a>
         )}
 
