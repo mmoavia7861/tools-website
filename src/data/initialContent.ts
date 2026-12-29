@@ -655,13 +655,13 @@ Yes, free with no sign up and no watermark on the combined PDF.`,
     slug: 'visiting-card-with-qr-code',
     title: "Visiting Card With QR Code: One Scan Saves Your Number",
     metaTitle: "Visiting Card With QR Code Free | ToolsCresta",
-    metaDescription: "Design a visiting card with a QR vCard free: front and back, 18 themes, 300 DPI print PNG/JPG or two-page PDF. No sign up, no watermark.",
+    metaDescription: "Design a visiting card with a QR vCard free: front and back, 48 templates, 300 DPI print PNG/JPG or two-page PDF. No sign up, no watermark.",
     excerpt: "A visiting card with a QR code lets people save your name and number in one scan instead of typing. Here is how to design and print one free.",
     content: `Paper visiting cards get lost, and typing a number from one is slow enough that many people never do it. A visiting card with a QR code fixes both problems: one scan and your name, number and details are saved as a contact. The free [visiting card maker](/visiting-card-generator/) designs the front and back, adds a QR vCard, and exports print-ready files at 300 DPI.
 
 ## How to make a visiting card with a QR code
 
-1. Open the [visiting card maker](/visiting-card-generator/) and choose one of the 18 themes.
+1. Open the [visiting card maker](/visiting-card-generator/) and choose one of the 48 templates.
 2. Type your name, role, phone, email and address. Fields start empty, so only details you enter appear on the card.
 3. Add the QR vCard so a scan offers to save your contact, and place it where it stays clearly visible — usually the back.
 4. Design the front and back, then proofread every digit of the phone number.

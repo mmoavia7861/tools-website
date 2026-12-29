@@ -22,7 +22,7 @@ const PAGE: Record<CardMakerTab, { h1: string; title: string; description: strin
   visiting: {
     h1: 'Visiting Card Maker Online Free',
     title: 'Visiting Card Maker Online Free | ToolsCresta',
-    description: 'Design professional visiting cards with 18 themes, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads.',
+    description: 'Design professional visiting cards with 48 templates, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads.',
     intro: 'Create professional business cards with front and back designs, QR vCard integration, custom branding and print-perfect 300 DPI exports. Switch tabs above for wedding, birthday or AI-designed cards — it is one Card Maker.',
     canonicalPath: '/visiting-card-generator'
   },

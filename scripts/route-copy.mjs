@@ -491,7 +491,7 @@ export const routeCopy = {
     ]
   },
   '/visiting-card-generator/': {
-    intro: 'This visiting card maker online free is the business-card tab of the ToolsCresta Card Maker. Design front and back in your browser with 18 themes, layouts and typography, add a QR code so people can save your number in one scan, and export print-ready 300 DPI PNG, JPG or PDF. The same Card Maker also makes wedding, birthday and AI-designed cards from the tabs at the top. Check the QR code, spelling and print dimensions before exporting, then send the finished file to your print shop or print it yourself.',
+    intro: 'This visiting card maker online free is the business-card tab of the ToolsCresta Card Maker. Design front and back in your browser with 48 templates, layouts and typography, add a QR code so people can save your number in one scan, and export print-ready 300 DPI PNG, JPG or PDF. The same Card Maker also makes wedding, birthday and AI-designed cards from the tabs at the top. Check the QR code, spelling and print dimensions before exporting, then send the finished file to your print shop or print it yourself.',
     steps: [
       'Enter your name, phone, email and business details.',
       'Choose a layout, typography and card size, and add a QR code if you like.',
@@ -505,7 +505,7 @@ export const routeCopy = {
     ],
     detailsHeading: 'Business card maker with print-ready export',
     details: [
-      'As a business card maker online free, the visiting card tab gives you front and back designs, 18 themes, layouts and typography, and a QR vCard so people can save your number with one scan. Fields start empty, so only the details you type ever appear on the card.',
+      'As a business card maker online free, the visiting card tab gives you front and back designs, 48 templates, layouts and typography, and a QR vCard so people can save your number with one scan. Fields start empty, so only the details you type ever appear on the card.',
       'Export at 300 DPI as PNG or JPG, or as a two-page print PDF with front and back, ready for a print shop. Check spelling, phone numbers and the QR code by scanning the preview with your own phone before you print a full batch.'
     ]
   },

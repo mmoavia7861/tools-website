@@ -1,5 +1,11 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import QRCode from 'qrcode';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/great-vibes/400.css';
 import {
   CreditCard,
   Download,
@@ -53,6 +59,16 @@ import {
   CARD_THEMES,
   CARD_PRESETS,
   STYLE_TEMPLATES,
+  TEMPLATE_CATEGORIES,
+  VISITING_TEMPLATE_COUNT,
+  COLOR_PALETTES,
+  CARD_FONTS,
+  contrastRatio,
+  monogramInitials,
+  qrPayloadForCard,
+  qrLabelForCard,
+  printGeometry,
+  type TemplateCategory,
   applyStyleTemplate,
   BLANK_CARD_DATA,
   resolveCardTheme,
@@ -82,9 +98,17 @@ const QUICK_AI_PROMPTS = [
 ];
 
 export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
-  const [cardData, setCardData] = useState<VisitingCardData>(() => ({
-    ...BLANK_CARD_DATA
-  }));
+  const [cardData, setCardData] = useState<VisitingCardData>(() => {
+    try {
+      const saved = window.localStorage.getItem('toolscresta-visiting-card-v1');
+      const parsed = saved ? parseCardFromJson(saved) : null;
+      if (parsed) return parsed;
+    } catch { /* storage unavailable: start blank */ }
+    return { ...BLANK_CARD_DATA };
+  });
+  const [templateCategory, setTemplateCategory] = useState<'all' | TemplateCategory>('all');
+  const [templateSearch, setTemplateSearch] = useState('');
+  const [savedNote, setSavedNote] = useState('');
 
   const [activeSide, setActiveSide] = useState<'front' | 'back'>('front');
   const [previewMode, setPreviewMode] = useState<'flip' | 'side-by-side'>('flip');
@@ -132,6 +156,17 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
   useEffect(() => {
     setLogoPreview(cardData.logoDataUrl || null);
   }, [cardData.logoDataUrl]);
+
+  // Auto-save in this browser only (logo downscaled by upload cap; never sent to a server).
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try {
+        window.localStorage.setItem('toolscresta-visiting-card-v1', exportCardAsJson(cardData));
+        setSavedNote('Saved in this browser');
+      } catch { setSavedNote('Browser storage full — design not auto-saved'); }
+    }, 600);
+    return () => clearTimeout(t);
+  }, [cardData]);
 
   const undo = () => {
     if (history.past.length === 0) return;
@@ -227,37 +262,12 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     let isCancelled = false;
 
     async function generateCardQr() {
-      const isEmbedUrlQr = cardData.embedContactUrlQr ?? (cardData.qrType === 'website');
-
-      if (cardData.qrType === 'none' && !cardData.embedContactUrlQr) {
-        setQrDataUrl(null);
-        return;
-      }
-
-      let payload = normalizeContactUrl(cardData.website);
-      if (isEmbedUrlQr || cardData.qrType === 'website') {
-        payload = getContactUrlQrPayload(cardData);
-      } else if (cardData.qrType === 'vcard') {
-        payload = generateCardVCardPayload(cardData);
-      } else if (cardData.qrType === 'whatsapp') {
-        const raw = (cardData.whatsapp || cardData.phone || '').replace(/[^0-9]/g, '');
-        payload = raw ? `https://wa.me/${raw}` : '';
-      } else if (cardData.qrType === 'phone') {
-        payload = cardData.phone ? `tel:${cardData.phone}` : '';
-      } else if (cardData.qrType === 'email') {
-        payload = cardData.email ? `mailto:${cardData.email}` : '';
-      }
-
-      // Never invent a QR target: with no website/contact entered there is
-      // nothing honest to encode, so no QR is shown or exported.
-      if (!payload || ((isEmbedUrlQr || cardData.qrType === 'website') && !cardData.website?.trim())) {
-        setQrDataUrl(null);
-        return;
-      }
+      const payload = qrPayloadForCard(cardData);
+      if (!payload) { setQrDataUrl(null); return; }
 
       try {
         const url = await QRCode.toDataURL(payload, {
-          width: 360,
+          width: 720,
           margin: 4,
           color: {
             dark: /^#[0-9a-fA-F]{6}$/.test(cardData.qrColor || '') ? cardData.qrColor! : '#0F172A',
@@ -289,6 +299,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     cardData.jobTitle,
     cardData.address,
     cardData.whatsapp,
+    cardData.qrCustomLink,
     cardData.qrColor
   ]);
 
@@ -313,16 +324,20 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
       } finally {
         URL.revokeObjectURL(objectUrl);
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = reader.result;
-        if (typeof result === 'string') {
-          setLogoPreview(result);
-          setCardData(prev => ({ ...prev, logoDataUrl: result }));
-        }
-      };
-      reader.onerror = () => setEditorError('Logo upload failed. Please try a different image.');
-      reader.readAsDataURL(file);
+      // Downscale to max 512px in-browser so localStorage save stays small. Never uploaded.
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error('Could not decode logo image.')); img.src = url; });
+        const scale = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        c.getContext('2d')?.drawImage(img, 0, 0, c.width, c.height);
+        const result = c.toDataURL('image/png');
+        setLogoPreview(result);
+        setCardData(prev => ({ ...prev, logoDataUrl: result }));
+      } finally { URL.revokeObjectURL(url); }
     } catch (error) {
       setEditorError(error instanceof Error ? error.message : 'Unable to upload logo.');
     }
@@ -555,25 +570,30 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
   // Render high-res 300 DPI canvas for export
   const renderCardToCanvas = async (
     side: 'front' | 'back',
-    format: 'png' | 'jpeg' = 'png'
+    format: 'png' | 'jpeg' = 'png',
+    bleed = false
   ): Promise<string> => {
     const canvas = document.createElement('canvas');
     const W = isPortrait ? 600 : 1050;
     const H = isPortrait ? 1050 : 600;
-
-    canvas.width = isPortrait ? cardSize.heightPx : cardSize.widthPx;
-    canvas.height = isPortrait ? cardSize.widthPx : cardSize.heightPx;
+    // Render at 2x the 300 DPI pixel size so text/QR stay sharp in print files.
+    const geo = printGeometry(cardData.size || 'us', cardData.orientation || 'landscape', bleed);
+    canvas.width = geo.widthPx * 2;
+    canvas.height = geo.heightPx * 2;
+    const bleedPx = bleed ? (3 * 300 / 25.4) * (W / (isPortrait ? cardSize.heightPx : cardSize.widthPx)) : 0;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Could not get canvas context');
 
-    ctx.scale(canvas.width / W, canvas.height / H);
+    ctx.scale(canvas.width / (W + bleedPx * 2), canvas.height / (H + bleedPx * 2));
+    ctx.translate(bleedPx, bleedPx);
     const face = getCanvasFont(cardData.font || 'sans');
+    const bodyFace = getCanvasFont(cardData.bodyFont || 'sans');
     const textScale = cardData.fontScale || 1;
     const theme = activeTheme;
 
     // Corner radius clipping if selected
-    if (cardData.cornerRadius && cardData.cornerRadius !== 'none') {
+    if (!bleed && cardData.cornerRadius && cardData.cornerRadius !== 'none') {
       const radius = cardData.cornerRadius === 'extra' ? 44 : 26;
       ctx.beginPath();
       ctx.roundRect(0, 0, W, H, radius);
@@ -582,7 +602,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
     // Base background fill
     ctx.fillStyle = side === 'front' ? theme.bgFront : theme.bgBack;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(-bleedPx, -bleedPx, W + bleedPx * 2, H + bleedPx * 2);
 
     // Decorative graphics & patterns
     drawPattern(ctx, cardData.pattern || theme.pattern, theme, W, H);
@@ -629,6 +649,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
         const detailLines = [
           ['TEL', cardData.phone],
+          ['TEL', cardData.phone2 || ''],
           ['EML', cardData.email],
           ['WEB', cardData.website],
           ['LOC', cardData.address]
@@ -641,7 +662,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
           ctx.font = `700 17px ${face}`;
           ctx.fillText(label, 50, y, 55);
           ctx.fillStyle = theme.secondaryText;
-          ctx.font = `500 ${Math.round(18 * textScale)}px ${face}`;
+          ctx.font = `500 ${Math.round(18 * textScale)}px ${bodyFace}`;
           ctx.fillText(value, 110, y, W - 150);
         });
 
@@ -663,12 +684,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
             ctx.font = `600 13px ${face}`;
             ctx.textAlign = 'center';
             ctx.fillStyle = theme.secondaryText;
-            ctx.fillText(
-              (cardData.embedContactUrlQr || cardData.qrType === 'website')
-                ? 'SCAN TO VISIT'
-                : cardData.qrType === 'vcard'
-                ? 'SCAN TO SAVE VCARD'
-                : 'SCAN TO CONNECT',
+            ctx.fillText(qrLabelForCard(cardData).toUpperCase(),
               x + qrSize / 2,
               y + qrSize + 22
             );
@@ -797,11 +813,12 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
       // Contact Info Grid
       const contactStartY = 305;
       const col1X = startX;
-      ctx.font = `500 ${Math.round(20 * textScale)}px ${face}`;
+      ctx.font = `500 ${Math.round(20 * textScale)}px ${bodyFace}`;
 
       // Only rows the user actually filled are drawn — no sample contacts.
       const contactRows: [string, string][] = [
         ['TEL', cardData.phone],
+          ['TEL', cardData.phone2 || ''],
         ['EML', cardData.email],
         ['WEB', cardData.website],
         ['LOC', cardData.address]
@@ -836,12 +853,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
         ctx.fillStyle = theme.secondaryText;
         ctx.font = `600 13px ${face}`;
         ctx.textAlign = 'center';
-        ctx.fillText(
-          (cardData.embedContactUrlQr || cardData.qrType === 'website')
-            ? 'SCAN TO VISIT'
-            : cardData.qrType === 'vcard'
-            ? 'SAVE CONTACT'
-            : 'SCAN TO CONNECT',
+        ctx.fillText(qrLabelForCard(cardData).toUpperCase(),
           qrX + qrSize / 2,
           qrY + qrSize + 24
         );
@@ -925,6 +937,12 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
       ctx.font = `600 ${Math.round(19 * textScale)}px ${face}`;
       if (cardData.website) ctx.fillText(cardData.website, centerX, H - 70, W - 140);
 
+      if ((cardData.backMode === 'services' || cardData.services) && cardData.services) {
+        ctx.fillStyle = theme.secondaryText;
+        ctx.font = `500 ${Math.round(19 * textScale)}px ${bodyFace}`;
+        cardData.services.split(/\n|,/).map(x => x.trim()).filter(Boolean).slice(0, 4)
+          .forEach((line, i) => ctx.fillText(line, centerX, centerY + 118 + i * 30, W - 160));
+      }
       const socials = [cardData.linkedIn, cardData.twitter, cardData.github, cardData.instagram]
         .filter(Boolean)
         .join('  •  ');
@@ -964,14 +982,15 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     setIsExporting(true);
     setEditorError(null);
     try {
-      const frontDataUrl = await renderCardToCanvas('front');
-      const backDataUrl = await renderCardToCanvas('back');
+      const frontDataUrl = await renderCardToCanvas('front', 'png', true);
+      const backDataUrl = await renderCardToCanvas('back', 'png', true);
 
       const pdfBytes = await createVisitingCardPdf(
         frontDataUrl,
         backDataUrl,
         cardData.size || 'us',
-        cardData.orientation || 'landscape'
+        cardData.orientation || 'landscape',
+        true
       );
       const blob = new Blob([pdfBytes as unknown as BlobPart], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
@@ -989,6 +1008,34 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     } finally {
       setIsExporting(false);
     }
+  };
+
+  const handleShareWhatsApp = async () => {
+    try {
+      const dataUrl = await renderCardToCanvas('front', 'png');
+      const blob = await (await fetch(dataUrl)).blob();
+      const file = new File([blob], 'visiting-card.png', { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'My visiting card' });
+      } else {
+        const a = document.createElement('a');
+        a.href = dataUrl; a.download = 'visiting-card-front.png'; a.click();
+        window.open('https://wa.me/?text=' + encodeURIComponent('Here is my visiting card (image downloaded — please attach it).'), '_blank');
+        setCopiedAlert('Card image downloaded — attach it in WhatsApp.');
+        setTimeout(() => setCopiedAlert(null), 4000);
+      }
+    } catch { setEditorError('Sharing failed — download the PNG and send it manually.'); }
+  };
+
+  const resetLayout = () => setCardData(prev => ({
+    ...prev, logoX: 88, logoY: 16, logoScale: 1, qrX: 85, qrY: 68, qrSize: 150, nameX: 7, nameY: 28, fontScale: 1
+  }));
+
+  const newCard = () => {
+    try { window.localStorage.removeItem('toolscresta-visiting-card-v1'); } catch { /* ignore */ }
+    setCardData({ ...BLANK_CARD_DATA });
+    setCopiedAlert('New blank card started.');
+    setTimeout(() => setCopiedAlert(null), 3000);
   };
 
   // Render individual card side DOM for interactive preview
@@ -1071,7 +1118,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                 >
                   {cardData.companyName}
                 </p>
-                <span
+                {cardData.jobTitle && <span
                   className="inline-block mt-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold rounded-md shadow-xs"
                   style={{
                     backgroundColor: activeTheme.badgeBg,
@@ -1081,7 +1128,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                   }}
                 >
                   {cardData.jobTitle}
-                </span>
+                </span>}
               </div>
 
               {/* Logo or Emblem Display */}
@@ -1104,7 +1151,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                   onPointerCancel={() => {
                     logoDragActive.current = false;
                   }}
-                  className="absolute z-20 object-contain rounded cursor-grab active:cursor-grabbing touch-none select-none"
+                  className={`absolute z-20 object-contain cursor-grab active:cursor-grabbing touch-none select-none ${cardData.logoShape === 'circle' ? 'rounded-full' : cardData.logoShape === 'rounded' ? 'rounded-xl' : 'rounded-none'}`}
                   style={{
                     width: `${Math.round((cardData.logoScale || 1) * 70)}px`,
                     height: `${Math.round((cardData.logoScale || 1) * 40)}px`,
@@ -1140,7 +1187,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                     className="h-9 w-9 rounded-xl flex items-center justify-center font-bold text-sm shadow-md"
                     style={{ backgroundColor: activeTheme.accent, color: activeTheme.bgFront }}
                   >
-                    {cardData.companyName ? cardData.companyName.charAt(0).toUpperCase() : 'N'}
+                    {monogramInitials(cardData.fullName, cardData.companyName) || '•'}
                   </div>
                 </div>
               )}
@@ -1211,11 +1258,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                   className="block text-[8px] sm:text-[9px] font-semibold mt-1 uppercase tracking-wider"
                   style={{ color: activeTheme.secondaryText }}
                 >
-                  {(cardData.embedContactUrlQr || cardData.qrType === 'website')
-                    ? 'Visit Website'
-                    : cardData.qrType === 'vcard'
-                    ? 'Save vCard'
-                    : 'Connect'}
+{qrLabelForCard(cardData)}
                 </span>
               </div>
             )}
@@ -1226,6 +1269,12 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                 <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
                   <Phone className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
                   <span className="truncate">{cardData.phone}</span>
+                </div>
+              )}
+              {cardData.phone2 && (
+                <div className="flex items-center gap-1.5" style={{ color: activeTheme.secondaryText }}>
+                  <Phone className="h-3 w-3 shrink-0" style={{ color: activeTheme.accent }} />
+                  <span className="truncate">{cardData.phone2}</span>
                 </div>
               )}
               {cardData.email && (
@@ -1255,7 +1304,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
               <img
                 src={logoPreview}
                 alt="Logo"
-                className="max-w-[120px] object-contain mb-1"
+                className={`max-w-[120px] object-contain mb-1 ${cardData.logoShape === 'circle' ? 'rounded-full' : cardData.logoShape === 'rounded' ? 'rounded-xl' : ''}`}
                 style={{ height: `${48 * (cardData.logoScale || 1)}px` }}
               />
             ) : (
@@ -1266,7 +1315,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                   color: activeTheme.bgBack
                 }}
               >
-                {cardData.companyName ? cardData.companyName.charAt(0).toUpperCase() : 'N'}
+                {monogramInitials(cardData.fullName, cardData.companyName) || '•'}
               </div>
             )}
 
@@ -1295,6 +1344,17 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
               {cardData.website}
             </p>
 
+            {cardData.services && (
+              <div className="text-[10px] sm:text-[11px] leading-relaxed" style={{ color: activeTheme.secondaryText }}>
+                {cardData.services.split(/\n|,/).map(x => x.trim()).filter(Boolean).slice(0, 4).map((line, i) => <div key={i}>{line}</div>)}
+              </div>
+            )}
+            {cardData.backMode === 'qr' && qrDataUrl && (
+              <div className="text-center">
+                <img src={qrDataUrl} alt="QR code" className="h-20 w-20 bg-white p-1 rounded-lg shadow-md mx-auto" />
+                <span className="block text-[8px] font-semibold mt-1 uppercase tracking-wider" style={{ color: activeTheme.secondaryText }}>{qrLabelForCard(cardData)}</span>
+              </div>
+            )}
             {(cardData.linkedIn || cardData.twitter || cardData.github || cardData.instagram) && (
               <p
                 className="text-[9px] max-w-[95%] truncate font-mono pt-1"
@@ -1315,7 +1375,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
     <>
       {!embedded && <SEOHead
         title="Visiting Card Maker | ToolsCresta"
-        description="Design professional visiting cards with 18 themes, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads."
+        description={`Design professional visiting cards with ${VISITING_TEMPLATE_COUNT} templates, live scannable QR codes, instant vCard export, and 300 DPI print-ready PNG, JPG and PDF downloads.`}
         canonicalPath="/visiting-card-generator"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -1343,7 +1403,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
             {!embedded && <>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 border border-blue-200/80 mb-3 shadow-xs">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>18 Modern Themes • QR Codes • 300 DPI Print Ready</span>
+              <span>{VISITING_TEMPLATE_COUNT} Premium Templates • Front & Back • QR Codes • 300 DPI Print Ready</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
               Visiting Card Maker
@@ -1389,90 +1449,65 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Form & Design Controls (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              {/* Style Template Selector (Modern Minimalist, Professional Bold, Creative Gradient) */}
+              {/* Premium template gallery: count always from code */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-3 border-b border-slate-100 gap-2">
                   <div>
                     <div className="flex items-center gap-2">
                       <Layout className="h-4 w-4 text-blue-600" />
-                      <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900">
-                        Template Style Selector
-                      </h2>
+                      <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900">Premium Templates</h2>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Choose between 12 signature card styles to instantly align typography, layout, and colors — your own details stay untouched
+                      {VISITING_TEMPLATE_COUNT} templates in {TEMPLATE_CATEGORIES.length} categories — front and back designs. Your own details stay untouched.
                     </p>
                   </div>
                   <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/60 shrink-0 self-start sm:self-auto">
-                    12 Styles Available
+                    {VISITING_TEMPLATE_COUNT} Templates
                   </span>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {STYLE_TEMPLATES.map(tmpl => {
-                    const isSelected = (cardData.selectedTemplate || 'modern-minimalist') === tmpl.id;
-                    return (
-                      <button
-                        key={tmpl.id}
-                        type="button"
-                        onClick={() => {
-                          setCardData(prev => applyStyleTemplate(prev, tmpl.id));
-                          setCopiedAlert(`Switched to "${tmpl.label}" style template!`);
-                          setTimeout(() => setCopiedAlert(null), 3000);
-                        }}
-                        className={`relative p-3.5 rounded-xl border text-left transition-all duration-200 flex flex-col justify-between group cursor-pointer ${
-                          isSelected
-                            ? 'border-blue-600 ring-2 ring-blue-500/20 bg-blue-50/50 shadow-xs'
-                            : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/80 bg-white'
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-1.5">
-                            <span
-                              className={`text-xs font-bold transition ${
-                                isSelected ? 'text-blue-700' : 'text-slate-900 group-hover:text-blue-600'
-                              }`}
-                            >
-                              {tmpl.label}
-                            </span>
-                            {isSelected ? (
-                              <span className="h-4 w-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">
-                                <Check className="h-2.5 w-2.5 stroke-[3]" />
-                              </span>
-                            ) : (
-                              <span className="h-4 w-4 rounded-full border border-slate-300 bg-slate-50" />
-                            )}
-                          </div>
-                          <p className="text-[11px] font-medium text-slate-600 line-clamp-1 mb-1">
-                            {tmpl.tagline}
-                          </p>
-                          <p className="text-[10px] text-slate-400 line-clamp-2">
-                            {tmpl.description}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100">
-                          <div className="flex items-center gap-1">
-                            {tmpl.previewColors.map((c, i) => (
-                              <span
-                                key={i}
-                                className="h-3.5 w-3.5 rounded-full border border-slate-300/80 shadow-2xs"
-                                style={{ backgroundColor: c }}
-                              />
-                            ))}
-                          </div>
-                          <span
-                            className={`text-[10px] font-semibold ${
-                              isSelected ? 'text-blue-600' : 'text-slate-400'
-                            }`}
-                          >
-                            {isSelected ? 'Active Style' : 'Choose Style'}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {[{ id: 'all' as const, label: 'All' }, ...TEMPLATE_CATEGORIES].map(c => (
+                    <button key={c.id} type="button" onClick={() => setTemplateCategory(c.id as any)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${templateCategory === c.id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-400'}`}>
+                      {c.label}
+                    </button>
+                  ))}
+                  <input value={templateSearch} onChange={e => setTemplateSearch(e.target.value)}
+                    placeholder="Search templates…" aria-label="Search templates"
+                    className="ml-auto min-w-[140px] rounded-full border border-slate-200 px-3 py-1 text-[11px] focus:border-blue-500 focus:outline-none" />
                 </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
+                  {STYLE_TEMPLATES
+                    .filter(t => (templateCategory === 'all' || t.category === templateCategory) &&
+                      (t.label + ' ' + t.category).toLowerCase().includes(templateSearch.trim().toLowerCase()))
+                    .map(tmpl => {
+                      const isSelected = cardData.selectedTemplate === tmpl.id;
+                      const bg = tmpl.previewColors[0], accent = tmpl.previewColors[1], ink = tmpl.previewColors[2];
+                      return (
+                        <button key={tmpl.id} type="button"
+                          onClick={() => { setCardData(prev => applyStyleTemplate(prev, tmpl.id)); setCopiedAlert(`Template applied: ${tmpl.label} — your details were kept.`); setTimeout(() => setCopiedAlert(null), 3000); }}
+                          className={`relative rounded-xl border text-left transition overflow-hidden ${isSelected ? 'border-blue-600 ring-2 ring-blue-500/30' : 'border-slate-200 hover:border-blue-400'}`}>
+                          <div className="aspect-[7/4] p-2.5 flex flex-col justify-between" style={{ backgroundColor: bg, color: ink, fontFamily: CARD_FONT_CSS[tmpl.font] }}>
+                            <div className="flex items-start justify-between gap-1">
+                              <span className="text-[8px] font-bold tracking-widest uppercase truncate" style={{ color: accent }}>{cardData.companyName || tmpl.label}</span>
+                              <span className="h-4 w-4 rounded-md shrink-0 flex items-center justify-center text-[8px] font-bold" style={{ backgroundColor: accent, color: bg }}>{monogramInitials(cardData.fullName, cardData.companyName) || '•'}</span>
+                            </div>
+                            <div>
+                              <p className="text-[11px] font-extrabold leading-tight truncate">{cardData.fullName || 'Your Name'}</p>
+                              <p className="text-[8px] truncate" style={{ color: accent }}>{cardData.jobTitle || tmpl.tagline}</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between px-2.5 py-1.5 bg-white">
+                            <span className="text-[11px] font-bold text-slate-800 truncate">{tmpl.label}</span>
+                            {isSelected && <Check className="h-3.5 w-3.5 text-blue-600 shrink-0" />}
+                          </div>
+                        </button>
+                      );
+                    })}
+                </div>
+                {STYLE_TEMPLATES.filter(t => (templateCategory === 'all' || t.category === templateCategory) && (t.label + ' ' + t.category).toLowerCase().includes(templateSearch.trim().toLowerCase())).length === 0 && (
+                  <p className="text-xs text-slate-500 py-4 text-center">No template matches — try another search or category.</p>
+                )}
               </div>
 
               {/* Navigation Tabs for Customization */}
@@ -1557,7 +1592,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="text"
                         value={cardData.fullName}
                         onChange={e => setCardData({ ...cardData, fullName: e.target.value })}
-                        placeholder="e.g. Alexander Vance"
+                        placeholder="Write your full name"
                         aria-label="Full Name"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
@@ -1568,7 +1603,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="text"
                         value={cardData.jobTitle}
                         onChange={e => setCardData({ ...cardData, jobTitle: e.target.value })}
-                        placeholder="e.g. Founder & Principal Architect"
+                        placeholder="Your job title"
                         aria-label="Job Title"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
@@ -1579,7 +1614,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="text"
                         value={cardData.companyName}
                         onChange={e => setCardData({ ...cardData, companyName: e.target.value })}
-                        placeholder="e.g. Nova Dynamics"
+                        placeholder="Your business name"
                         aria-label="Company Name"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
@@ -1590,7 +1625,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="text"
                         value={cardData.tagline}
                         onChange={e => setCardData({ ...cardData, tagline: e.target.value })}
-                        placeholder="e.g. Engineering Tomorrow, Today."
+                        placeholder="Your tagline (optional)"
                         aria-label="Tagline"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
@@ -1601,10 +1636,16 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="text"
                         value={cardData.phone}
                         onChange={e => setCardData({ ...cardData, phone: e.target.value })}
-                        placeholder="e.g. +1 (415) 890-2341"
+                        placeholder="Your phone number"
                         aria-label="Phone Number"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Second Phone (optional)</label>
+                      <input type="text" value={cardData.phone2 || ''} onChange={e => setCardData({ ...cardData, phone2: e.target.value })}
+                        placeholder="Second phone number" aria-label="Second Phone"
+                        className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-slate-700 block mb-1">Email Address *</label>
@@ -1612,12 +1653,18 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="email"
                         value={cardData.email}
                         onChange={e => setCardData({ ...cardData, email: e.target.value })}
-                        placeholder="e.g. alexander@novadynamics.io"
+                        placeholder="Your email address"
                         aria-label="Email Address"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
                     </div>
-                    <div className="sm:col-span-2">
+                                        <div className="sm:col-span-2">
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Services for back side (optional, one per line)</label>
+                      <textarea value={cardData.services || ''} onChange={e => setCardData({ ...cardData, services: e.target.value })}
+                        placeholder={'e.g.\nLogo design\nSocial media'} aria-label="Services" rows={3}
+                        className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none" />
+                    </div>
+<div className="sm:col-span-2">
                       <label className="text-xs font-semibold text-slate-700 block mb-1">
                         Website URL / Contact Link
                       </label>
@@ -1627,7 +1674,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           type="text"
                           value={cardData.website}
                           onChange={e => setCardData({ ...cardData, website: e.target.value })}
-                          placeholder="e.g. https://novadynamics.io"
+                          placeholder="Your website"
                         aria-label="Website"
                           className="w-full rounded-xl border border-slate-200 pl-9 pr-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                         />
@@ -1692,7 +1739,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         type="text"
                         value={cardData.address}
                         onChange={e => setCardData({ ...cardData, address: e.target.value })}
-                        placeholder="e.g. 100 Montgomery St, San Francisco, CA"
+                        placeholder="Your address or city"
                         aria-label="Address"
                         className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                       />
@@ -1733,7 +1780,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                           type="text"
                           value={cardData.whatsapp || ''}
                           onChange={e => setCardData({ ...cardData, whatsapp: e.target.value })}
-                          placeholder="+15551234567"
+                          placeholder="WhatsApp number with country code"
                         aria-label="WhatsApp Number"
                           className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs"
                         />
@@ -1826,6 +1873,25 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                     </div>
                   </div>
 
+                  <div className="pt-4 border-t border-slate-100">
+                    <label className="text-xs font-semibold text-slate-700 block mb-2">Ready Colour Palettes</label>
+                    <div className="flex flex-wrap gap-2">
+                      {COLOR_PALETTES.map(pal => (
+                        <button key={pal.id} type="button" title={pal.label}
+                          onClick={() => setCardData({ ...cardData, theme: 'custom-ai', customPalette: { id: 'custom-ai', ...pal.palette }, customAccent: undefined, customBgFront: undefined, customBgBack: undefined, customText: undefined })}
+                          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-slate-200 hover:border-blue-500 text-[11px] font-semibold text-slate-700">
+                          {pal.colors.map((c, i) => <span key={i} className="h-3.5 w-3.5 rounded-full border border-slate-300" style={{ backgroundColor: c }} />)}
+                          {pal.label}
+                        </button>
+                      ))}
+                    </div>
+                    {contrastRatio(activeTheme.primaryText, activeTheme.bgFront) < 4.5 && (
+                      <p className="mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                        Contrast warning: text on the front background is hard to read (ratio {contrastRatio(activeTheme.primaryText, activeTheme.bgFront).toFixed(1)}:1, aim for 4.5:1 or more) — printed cards will be harder to read.
+                      </p>
+                    )}
+                  </div>
+
                   {/* Card Finish Style */}
                   <div className="pt-4 border-t border-slate-100">
                     <label className="text-xs font-semibold text-slate-700 block mb-2">Card Finish Sheen</label>
@@ -1901,6 +1967,18 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         </button>
                       )}
                     </div>
+                  </div>
+
+                  <p className="text-[11px] text-slate-500">Transparent PNG looks best. Your logo stays in this browser — it is never uploaded to a server.</p>
+                  <div>
+                    <label className="text-xs font-semibold text-slate-700 block mb-2">Logo Frame</label>
+                    <div className="flex gap-2">
+                      {([['none','No frame'],['circle','Circle'],['rounded','Rounded square']] as const).map(([id,label]) => (
+                        <button key={id} type="button" onClick={() => setCardData({ ...cardData, logoShape: id })}
+                          className={`px-3 py-1.5 rounded-xl border text-xs font-semibold ${(cardData.logoShape || 'rounded') === id ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 text-slate-600'}`}>{label}</button>
+                      ))}
+                    </div>
+                    {!logoPreview && <p className="text-[11px] text-slate-500 mt-2">No logo? A monogram from your initials is used automatically{monogramInitials(cardData.fullName, cardData.companyName) ? ` (${monogramInitials(cardData.fullName, cardData.companyName)})` : ''}.</p>}
                   </div>
 
                   {/* Vector Emblems Picker */}
@@ -2092,6 +2170,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         <option value="whatsapp">WhatsApp Direct Chat</option>
                         <option value="phone">Direct Phone Call</option>
                         <option value="email">Direct Email Message</option>
+                        <option value="custom">Custom Link (Instagram / location / any URL)</option>
                         <option value="none">No QR Code</option>
                       </select>
                     </div>
@@ -2141,6 +2220,24 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                       />
                     </div>
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Custom QR Link</label>
+                      <input type="text" value={cardData.qrCustomLink || ''} onChange={e => setCardData({ ...cardData, qrCustomLink: e.target.value, qrType: 'custom', embedContactUrlQr: false })}
+                        placeholder="instagram.com/yourname or any link" aria-label="Custom QR Link"
+                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">QR Label (under the code)</label>
+                      <input type="text" value={cardData.qrLabel || ''} onChange={e => setCardData({ ...cardData, qrLabel: e.target.value })}
+                        placeholder={qrLabelForCard({ ...cardData, qrLabel: '' })} aria-label="QR Label" maxLength={40}
+                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none" />
+                    </div>
+                  </div>
+                  {contrastRatio(cardData.qrColor || '#0F172A', '#FFFFFF') < 4.5 && (
+                    <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">QR contrast warning: this colour is too light on white and may not scan when printed. Choose a darker QR colour.</p>
+                  )}
 
                   {/* Direct vCard Download */}
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
@@ -2248,15 +2345,13 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                   {/* Typography Font */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
                     <div>
-                      <label className="text-xs font-semibold text-slate-700 block mb-1">Typography Family</label>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Heading Font</label>
                       <select
                         value={cardData.font || 'sans'}
                         onChange={e => setCardData({ ...cardData, font: e.target.value as any })}
                         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium"
                       >
-                        <option value="sans">Modern Sans (Clean & Tech)</option>
-                        <option value="serif">Editorial Serif (Luxury & Law)</option>
-                        <option value="mono">JetBrains Mono (Developer & Web3)</option>
+{CARD_FONTS.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}
                       </select>
                     </div>
 
@@ -2273,6 +2368,33 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                         onChange={e => setCardData({ ...cardData, fontScale: Number(e.target.value) })}
                         className="w-full accent-blue-600 mt-2"
                       />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+                    <div>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Body Font</label>
+                      <select value={cardData.bodyFont || 'sans'} onChange={e => setCardData({ ...cardData, bodyFont: e.target.value as any })}
+                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium">
+                        {CARD_FONTS.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Back Side Design</label>
+                      <select value={cardData.backMode || 'logo'} onChange={e => setCardData({ ...cardData, backMode: e.target.value as any })}
+                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium">
+                        <option value="logo">Big logo / monogram</option>
+                        <option value="qr">QR code centre</option>
+                        <option value="services">Services list</option>
+                        <option value="tagline">Tagline</option>
+                        <option value="social">Social handles</option>
+                        <option value="minimal">Minimal</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">Dragged Layout</label>
+                      <button type="button" onClick={resetLayout} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Reset layout</button>
+                      <p className="text-[10px] text-slate-500 mt-1">Drag name, logo or QR on the preview to move them.</p>
                     </div>
                   </div>
 
@@ -2402,7 +2524,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
             </div>
 
             {/* Right Column: Live Interactive Card Canvas Preview & Exports (5 cols) */}
-            <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+            <div className="lg:col-span-5 space-y-6 order-first lg:order-none lg:sticky lg:top-24">
               <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
                 {/* Mode Selector & Controls */}
                 <div className="flex items-center justify-between">
@@ -2538,7 +2660,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                     className="w-full flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 disabled:opacity-50 transition"
                   >
                     <Download className="h-4 w-4" />
-                    <span>Download 2-Page Print PDF (Front & Back)</span>
+                    <span>Print PDF — 300 DPI with 3mm bleed (Front & Back)</span>
                   </button>
 
                   {/* PNG Exports */}
@@ -2550,7 +2672,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                       className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition shadow-xs"
                     >
                       <Download className="h-3.5 w-3.5 text-blue-600" />
-                      <span>Front PNG (300 DPI)</span>
+                      <span>Front PNG — share / WhatsApp</span>
                     </button>
                     <button
                       type="button"
@@ -2559,7 +2681,7 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                       className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition shadow-xs"
                     >
                       <Download className="h-3.5 w-3.5 text-blue-600" />
-                      <span>Back PNG (300 DPI)</span>
+                      <span>Back PNG — share / WhatsApp</span>
                     </button>
                   </div>
 
@@ -2583,6 +2705,18 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
                       <Download className="h-3.5 w-3.5 text-blue-600" />
                       <span>Back JPG</span>
                     </button>
+                  </div>
+
+                  <button type="button" disabled={isExporting} onClick={handleShareWhatsApp}
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 transition">
+                    <Share2 className="h-4 w-4" /><span>Share on WhatsApp</span>
+                  </button>
+                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                    Print PDF is {printGeometry(cardData.size || 'us', cardData.orientation || 'landscape', true).widthMm.toFixed(0)} × {printGeometry(cardData.size || 'us', cardData.orientation || 'landscape', true).heightMm.toFixed(0)} mm including 3mm bleed; keep text inside the safe guide. Colours are RGB — print shops convert to CMYK, so very bright colours may print slightly different.
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>{savedNote || 'Design auto-saves in this browser'}</span>
+                    <button type="button" onClick={newCard} className="font-semibold text-blue-600 hover:underline">New card</button>
                   </div>
 
                   {/* Utility Action Buttons: Save/Load JSON & Print */}
@@ -2619,6 +2753,13 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
               </div>
             </div>
           </div>
+
+          {/* Mobile sticky download */}
+          <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 p-3 flex gap-2">
+            <button type="button" disabled={isExporting} onClick={handleDownloadPdf} className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">Print PDF</button>
+            <button type="button" disabled={isExporting} onClick={() => handleDownloadImage('front', 'png')} className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-800 disabled:opacity-50">Front PNG</button>
+          </div>
+          <div className="h-16 lg:hidden" />
 
           {/* Reserved AdSlot */}
           <div className="mt-12">
