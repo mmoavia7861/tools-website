@@ -4,6 +4,10 @@
     <!-- ToolsCresta GA4 tag: exactly one direct Analytics destination. -->
     <!-- Consent Mode v2 defaults are applied before the Google tag loads. -->
     <script src="%BASE_URL%analytics-consent.js"></script>
+    <!-- Boot guard: recovers visitors stuck on stale cached HTML whose
+         hashed chunks no longer exist (unstyled SEO fallback). Stable
+         unhashed URL, served no-store. See public/boot-guard.js. -->
+    <script src="%BASE_URL%boot-guard.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MG3M619V4F"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
