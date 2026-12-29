@@ -15,6 +15,7 @@ export function InviteGuestView({ id }: { id: string }) {
   const [rsvps, setRsvps] = useState<RsvpEntry[] | null>(null);
   const [hostError, setHostError] = useState('');
   const [editToken, setEditToken] = useState('');
+  const [verifyKey, setVerifyKey] = useState(0); // fresh widget after each single-use token
   const [notice, setNotice] = useState('');
   const [editing, setEditing] = useState(false);
 
@@ -84,6 +85,8 @@ export function InviteGuestView({ id }: { id: string }) {
       body: JSON.stringify({ host: hostToken, token: editToken }),
     });
     const body = await res.json().catch(() => null);
+    setEditToken('');
+    setVerifyKey(k => k + 1);
     if (!res.ok || !body?.success) {
       setHostError(body?.error || 'Action failed. Please try again.');
       return;
@@ -163,7 +166,7 @@ export function InviteGuestView({ id }: { id: string }) {
           )}
           <div className="mt-8 grid gap-3 rounded-2xl border border-slate-200 p-5">
             <h3 className="font-extrabold">Manage invitation</h3>
-            <TurnstileBox onToken={setEditToken} />
+            <TurnstileBox key={verifyKey} onToken={setEditToken} />
             <div className="flex flex-wrap gap-3">
               <button type="button" className="rounded-full bg-slate-900 px-5 py-2.5 font-bold text-white"
                 onClick={() => setEditing(v => !v)}>
