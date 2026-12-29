@@ -17,7 +17,8 @@ import {
   Plus,
   Trash2,
   RefreshCw,
-  Edit3
+  Edit3,
+  Star
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import {
@@ -50,6 +51,7 @@ import { AdminOtpChallenge } from '../components/AdminOtpChallenge';
 import { AdminToolManager } from '../components/AdminToolManager';
 import { AdminHomeManager } from '../components/AdminHomeManager';
 import { AdminBlogManager } from '../components/AdminBlogManager';
+import { AdminReviewsManager } from '../components/AdminReviewsManager';
 
 export const AdminView: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -65,7 +67,7 @@ export const AdminView: React.FC = () => {
   const [emailVerified, setEmailVerified] = useState(false);
   const [authProvider, setAuthProvider] = useState<string | null>(null);
   const [otpVerified, setOtpVerified] = useState(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'tools' | 'homepage' | 'blog' | 'ads' | 'ai' | 'messages'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'tools' | 'homepage' | 'blog' | 'ads' | 'ai' | 'messages' | 'reviews'>('overview');
 
   // Server health data
   const [healthData, setHealthData] = useState<any>(null);
@@ -570,6 +572,16 @@ export const AdminView: React.FC = () => {
               <Mail className="h-4 w-4" />
               <span>Contact Inbox</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('reviews')}
+              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                activeTab === 'reviews' ? 'bg-blue-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              <Star className="h-4 w-4" />
+              <span>Review Moderation</span>
+            </button>
           </div>
 
           {/* Only the verified owner can read private Firestore inquiries. */}
@@ -727,6 +739,7 @@ export const AdminView: React.FC = () => {
           {activeTab === 'tools' && <AdminToolManager />}
           {activeTab === 'homepage' && <AdminHomeManager />}
           {activeTab === 'blog' && <AdminBlogManager />}
+          {activeTab === 'reviews' && <AdminReviewsManager />}
 
           {/* TAB 3: ADSENSE SETTINGS */}
           {activeTab === 'ads' && (

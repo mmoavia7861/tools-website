@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, FileCheck, AlertTriangle, Scale } from 'lucide-react';
+import { ShieldCheck, FileCheck, Scale } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 
 export type LegalDocType = 'privacy-policy' | 'terms' | 'acceptable-use' | 'copyright-dmca';
@@ -95,16 +95,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                 {current.title}
               </h1>
               <p className="mt-2 text-xs text-slate-500">
-                Effective Date: November 14, 2026 • Version 1.3
-              </p>
-            </div>
-
-            {/* Disclaimer box */}
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
-              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-              <p>
-                <strong>Legal Notice:</strong> These terms describe how the current ToolsCresta website operates.
-                If anything here is unclear, please ask us through the contact page before relying on it.
+                Effective Date: December 29, 2026 • Version 1.4
               </p>
             </div>
 
@@ -183,7 +174,19 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                   </p>
                 </section>
                 <section>
-                  <h2 className="text-lg font-bold text-slate-900">4. Cookies, Local Storage and Ads</h2>
+                  <h2 className="text-lg font-bold text-slate-900">4. Tool Feedback and Reviews</h2>
+                  <p>
+                    Tool pages offer an optional feedback button ("Was this tool helpful?") and an
+                    optional short review with a display name you choose. Feedback and reviews are
+                    stored in Cloudflare Durable Objects. A review is never shown publicly until the
+                    site owner has approved it, and approved reviews show only the display name,
+                    rating, text and tool name — never an email address or IP address. A hashed
+                    connection identifier is counted only to limit spam. Do not include private
+                    details in a review; you may ask us through the contact page to remove one.
+                  </p>
+                </section>
+                <section>
+                  <h2 className="text-lg font-bold text-slate-900">5. Cookies, Local Storage and Ads</h2>
                   <p>
                     We store your cookie preference selection in browser local storage. Your browser and service
                     providers may also use storage needed for authentication, security and site operation. We use the Google tag
@@ -204,7 +207,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                   </p>
                 </section>
                 <section>
-                  <h2 className="text-lg font-bold text-slate-900">5. External Services and Data Security</h2>
+                  <h2 className="text-lg font-bold text-slate-900">6. External Services and Data Security</h2>
                   <p>
                     We use GitHub Pages to host the public website and Google Firebase for application features.
                     Optional neural image processing may download model assets from external content delivery networks;
@@ -214,7 +217,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                   </p>
                 </section>
                 <section>
-                  <h2 className="text-lg font-bold text-slate-900">6. Your Choices and Requests</h2>
+                  <h2 className="text-lg font-bold text-slate-900">7. Your Choices and Requests</h2>
                   <p>
                     Depending on your location, you may have rights to request access, correction or deletion
                     of personal information. Contact us with enough detail to identify your request without
@@ -223,7 +226,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ docType, navigate }) => {
                   </p>
                 </section>
                 <section>
-                  <h2 className="text-lg font-bold text-slate-900">7. Policy Updates</h2>
+                  <h2 className="text-lg font-bold text-slate-900">8. Policy Updates</h2>
                   <p>
                     We may update this policy when tools, service providers or legal obligations change.
                     The effective date shown above identifies the most recent published version.

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Cpu, Lock, CheckCircle2, Server, EyeOff } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
+import { INSTALLED_TOOLS, TOOL_COUNT } from '../data/toolCatalog';
 
 interface AboutViewProps {
   navigate: (path: string) => void;
@@ -86,13 +87,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ navigate }) => {
           </div>
 
           <div className="rounded-2xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">The 33 Free Tools</h2>
+            <h2 className="text-xl font-bold text-slate-900">The {TOOL_COUNT} Free Tools</h2>
             <p className="text-sm text-slate-700 leading-relaxed">
-              ToolsCresta offers 33 free tools, all usable without an account: QR Code Generator,
-              Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel Converter, Excel to PDF Converter, Sign PDF, OCR PDF, PDF to PowerPoint Converter, PowerPoint to PDF Converter, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF Converter, Repair PDF, Compare PDF, Redact PDF, PDF to JPG Converter, Protect PDF, Unlock PDF, Compress PDF, JPG to PDF Converter, Edit PDF, Background Remover, Visiting Card Maker,
-              AI Card Generator, Wedding Card Maker, Birthday Card Maker, PDF to Word Converter,
-              Word to PDF Converter and Compress Video. Most run directly in your browser, and the
-              core tools carry no watermark on downloads.
+              ToolsCresta offers {TOOL_COUNT} free tools, all usable without an account:{' '}
+              {INSTALLED_TOOLS.map(tool => tool.title).join(', ')}. Most run directly in your
+              browser, and the core tools carry no watermark on downloads.
             </p>
             <p className="text-sm text-slate-700 leading-relaxed">
               Questions or bug reports are welcome at{' '}

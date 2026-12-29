@@ -55,6 +55,10 @@ class_name = "CardShareState"
 name = "INVITES"
 class_name = "InviteState"
 
+[[durable_objects.bindings]]
+name = "REVIEWS"
+class_name = "ReviewState"
+
 [[migrations]]
 tag = "toolscresta-admin-otp-v1"
 new_sqlite_classes = ["AdminOtpState"]
@@ -101,6 +105,14 @@ class_name = "CardShareState"
 name = "INVITES"
 class_name = "InviteState"
 
+[[previews.durable_objects.bindings]]
+name = "REVIEWS"
+class_name = "ReviewState"
+
 [[migrations]]
 tag = "toolscresta-invites-v1"
 new_sqlite_classes = ["InviteState"]
+
+[[migrations]]
+tag = "toolscresta-reviews-v1"
+new_sqlite_classes = ["ReviewState"]

@@ -1,8 +1,8 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 33 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 37 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 Short version: https://toolscresta.com/llms.txt
 
 ## Entity
@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 33 free online tools — PDF editor, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, sign PDF, OCR PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, PDF to JPG, protect PDF, unlock PDF, PDF to Word, Word to PDF, compress PDF, JPG to PDF, QR code generator, background remover, video compressor, visiting card maker, AI card generator, wedding card maker, birthday card maker.
+- What it is: 37 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -931,6 +931,118 @@ Use cases:
 - Print the invitation or send the file to guests by message.
 
 Comparison note: Choose ToolsCresta for a free birthday card with name, age and photo (18 designs, print and WhatsApp export, animated invitation link in 5 themes). Choose a bespoke designer instead for fully custom artwork.
+
+## Image Compressor Online Free
+
+URL: https://toolscresta.com/image-compressor/
+
+Quick answer: To compress an image for free, select JPG, PNG or WebP images in ToolsCresta and choose a quality level or a target size such as under 100 KB. Compression runs in your browser, so images are not uploaded, and you see the real before-and-after size of every file. Batch up to 20 images, 25 MB each, with no sign up and no watermark.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Images processed on your device; they are not uploaded
+- Input: JPG, PNG or WebP images, up to 20 at once, 25 MB each
+- Output: JPG or WebP at your chosen quality or target size
+- Limit: PNG cannot shrink by quality, so output is JPG or WebP; a target size that cannot be reached is reported honestly
+
+How to use:
+1. Select up to 20 JPG, PNG or WebP images.
+2. Choose a quality level, or set a target size in KB.
+3. Pick JPG or WebP output and press Compress.
+4. Download each image, or all of them together in one ZIP.
+
+Use cases:
+- Shrink a photo under 100 KB for a job or admission form.
+- Make product photos lighter so a shop page loads faster.
+- Fit images into an email or a WhatsApp message limit.
+
+Comparison note: Choose ToolsCresta to compress JPG, PNG and WebP images in your browser by quality or to a target size such as under 100 KB, batch up to 20, with real before-and-after sizes and no upload. Choose a desktop editor instead for print color management or very large batches; output here is JPG or WebP because PNG cannot shrink by quality.
+
+## Image Resizer Online Free
+
+URL: https://toolscresta.com/image-resizer/
+
+Quick answer: To resize an image for free, select JPG, PNG or WebP images in ToolsCresta and set exact pixels, a percentage, or a preset such as Instagram 1080x1080 or a YouTube thumbnail at 1280x720. Resizing runs in your browser, so images are not uploaded. Batch up to 20 images with the aspect ratio kept unless you unlock it.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Images processed on your device; they are not uploaded
+- Input: JPG, PNG or WebP images, up to 20 at once, 25 MB each
+- Output: Resized JPG, PNG or WebP, or the same format as the original
+- Limit: Presets fit the image inside the box without cropping; enlarging past the original size can look soft
+
+How to use:
+1. Select up to 20 JPG, PNG or WebP images.
+2. Choose pixels, percentage or a preset size.
+3. Keep the aspect lock on unless a form demands exact width and height.
+4. Download each resized image, or all of them in one ZIP.
+
+Use cases:
+- Resize a photo to 1080x1080 for an Instagram post.
+- Make a 1280x720 YouTube thumbnail from a larger image.
+- Shrink phone photos to the pixel size a form asks for.
+
+Comparison note: Choose ToolsCresta to resize images in your browser to exact pixels, a percentage, or presets such as Instagram 1080x1080 and YouTube 1280x720, batch up to 20 with no upload. Presets fit inside the box without cropping; choose a desktop editor instead when you need to crop to an exact aspect ratio.
+
+## JPG PNG WebP Converter Online Free
+
+URL: https://toolscresta.com/image-converter/
+
+Quick answer: To convert an image between JPG, PNG and WebP for free, select your images in ToolsCresta, choose the format you need, and download. Conversion runs in your browser, so images are not uploaded, and dimensions stay exactly the same. Converting a transparent PNG or WebP to JPG flattens it onto a background color you choose, because JPG cannot store transparency.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Images processed on your device; they are not uploaded
+- Input: JPG, PNG or WebP images, up to 20 at once, 25 MB each
+- Output: JPG, PNG or WebP at the same dimensions
+- Limit: JPG has no transparency; PNG photos become large files
+
+How to use:
+1. Select up to 20 JPG, PNG or WebP images.
+2. Choose JPG, PNG or WebP as the output format.
+3. Set quality for JPG or WebP, and a background color if converting transparency to JPG.
+4. Download each converted image, or all of them in one ZIP.
+
+Use cases:
+- Convert PNG screenshots to JPG so they upload faster.
+- Turn JPG photos into WebP for a lighter website.
+- Convert a WebP download to PNG for software that cannot open WebP.
+
+Comparison note: Choose ToolsCresta to convert between JPG, PNG and WebP in your browser, batch up to 20 at the same dimensions, with no upload and an honest transparency warning for JPG output. Choose a desktop editor instead for RAW, TIFF, HEIC or color-profile work, which this tool does not claim.
+
+## Animated Invitation Maker Online Free
+
+URL: https://toolscresta.com/invitation-maker/
+
+Quick answer: To make an animated invitation for free, add your event details in ToolsCresta, pick a theme and music, and publish a shareable link with a scratch-to-reveal date, countdown, venue map and private RSVP. No sign up is needed. Anyone with the link can open it, so send it only to your guests; links live for 180 days and are not indexed.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Invitation details are stored only for the link you publish; guest pages are not indexed
+- Input: Event details you type, optional photos
+- Output: Animated invitation link with music, countdown, map and private RSVP
+- Limit: Links live 180 days; anyone with the link can open it, so share it only with your guests
+
+How to use:
+1. Choose the event type and a theme.
+2. Add names, date, venue, message and optional photos.
+3. Preview the animation, music and scratch reveal.
+4. Publish the link and send it only to your guests.
+
+Use cases:
+- Send a wedding invitation link instead of a plain card image.
+- Collect private RSVP replies without a group chat.
+- Share the venue map and countdown in the same link.
+
+Comparison note: Choose ToolsCresta for a free animated invitation link with music, scratch reveal, countdown, map and private RSVP, no sign up. Anyone with the link can open it, so it suits guest lists you control; choose a printed card instead when the invitation itself is a keepsake.
 
 ## Guides
 

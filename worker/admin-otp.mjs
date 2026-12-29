@@ -77,9 +77,10 @@ export async function verifyFirebasePasswordIdToken(idToken, options = {}) {
     if (payload.aud !== PROJECT_ID || payload.iss !== "https://securetoken.google.com/" + PROJECT_ID ||
       typeof payload.sub !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(payload.sub) ||
       payload.email !== OWNER || payload.email_verified !== true ||
-      payload.firebase?.sign_in_provider !== "password" ||
+      payload.firebase?.sign_in_provider !== (options.provider || "password") ||
+      (options.requireOtpClaim && payload.toolscresta_otp !== true) ||
       !Number.isInteger(payload.auth_time) || payload.auth_time > now + 30 ||
-      payload.auth_time < now - FRESH_LOGIN_SECONDS ||
+      (options.requireFresh !== false && payload.auth_time < now - FRESH_LOGIN_SECONDS) ||
       !Number.isInteger(payload.exp) || payload.exp <= now ||
       !Number.isInteger(payload.iat) || payload.iat > now + 30 ||
       payload.iat > payload.exp) return null;
@@ -370,4 +371,16 @@ export async function handleAdminOtp(request, env, path) {
   const verified = await stateCall(env, principal.uid, "consume", { hash, authTime: principal.authTime });
   if (!verified.body.success) return failed(verified.body.error, verified.status, verified.body.errorCode);
   return output(200, { success: true, customToken });
+}
+
+/**
+ * Verify the owner's OTP-verified session (custom provider + claim) for
+ * admin API actions such as review moderation. Unlike the OTP issue step
+ * this does not require a fresh password login: the OTP claim itself is
+ * the second factor, and the token still expires normally.
+ */
+export async function verifyOwnerOtpIdToken(idToken, options = {}) {
+  return verifyFirebasePasswordIdToken(idToken, {
+    ...options, provider: "custom", requireOtpClaim: true, requireFresh: false,
+  });
 }

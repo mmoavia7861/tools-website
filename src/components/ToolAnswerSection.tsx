@@ -19,7 +19,9 @@ const RELATED_GUIDES: Record<string, { slug: string; title: string }[]> = {
   '/extract-images-from-pdf/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }],
   '/wedding-card-maker/': [{ slug: 'how-to-make-wedding-card-online-free-whatsapp', title: 'How to make a wedding card online free for WhatsApp' }],
   '/pdf-to-word/': [{ slug: 'how-to-convert-pdf-to-word-online-free', title: 'How to convert PDF to Word online free' }],
-  '/image-to-pdf/': [{ slug: 'how-to-convert-jpg-to-pdf-online-free', title: 'How to convert JPG to PDF online free' }]
+  '/image-to-pdf/': [{ slug: 'how-to-convert-jpg-to-pdf-online-free', title: 'How to convert JPG to PDF online free' }],
+  '/image-converter/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }],
+  '/image-compressor/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }]
 };
 
 

@@ -1,10 +1,7 @@
 /**
  * ToolsCresta Application Root
  * Free Online Tools — Fast, Secure, Private
- * Exactly Three Public Launch Tools:
- * 1. QR Code Generator
- * 2. PDF Compressor
- * 3. AI Background Remover
+ * Tool routes come from the catalog in src/data/toolCatalog.ts.
  */
 
 import React, { useState, useEffect } from 'react';
@@ -13,6 +10,7 @@ import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
 const PointerEffects = React.lazy(() => import('./components/PointerEffects').then(module => ({ default: module.PointerEffects })));
 const ToolAssistant = React.lazy(() => import('./components/ToolAssistant').then(module => ({ default: module.ToolAssistant })));
+const ToolFeedback = React.lazy(() => import('./components/ToolFeedback').then(module => ({ default: module.ToolFeedback })));
 import { HomeView } from './views/HomeView';
 import { canVisitTool, canonicalToolPath, INSTALLED_TOOLS, visibleTools } from './data/toolCatalog';
 import { usePublicToolCatalog } from './services/siteContent';
@@ -40,6 +38,9 @@ const RedactPdfView = React.lazy(() => import('./views/SevenToolsViews').then(mo
 const PdfToJpgView = React.lazy(() => import('./views/PdfToJpgView').then(module => ({ default: module.PdfToJpgView })));
 const ProtectUnlockPdfView = React.lazy(() => import('./views/ProtectUnlockPdfView').then(module => ({ default: module.ProtectUnlockPdfView })));
 const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemoverView').then(module => ({ default: module.BackgroundRemoverView })));
+const ImageCompressorView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageCompressorView })));
+const ImageResizerView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageResizerView })));
+const ImageConverterView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageConverterView })));
 const BlogView = React.lazy(() => import('./views/BlogView').then(module => ({ default: module.BlogView })));
 const BlogPostView = React.lazy(() => import('./views/BlogPostView').then(module => ({ default: module.BlogPostView })));
 const AboutView = React.lazy(() => import('./views/AboutView').then(module => ({ default: module.AboutView })));
@@ -239,6 +240,18 @@ export default function App() {
       return <BackgroundRemoverView />;
     }
 
+    if (path === '/image-compressor') {
+      return <ImageCompressorView />;
+    }
+
+    if (path === '/image-resizer') {
+      return <ImageResizerView />;
+    }
+
+    if (path === '/image-converter') {
+      return <ImageConverterView />;
+    }
+
     // One unified Card Maker; each route preselects its tab and keeps its
     // own SEO title/canonical. No card URL is closed or redirected.
     if (path === '/visiting-card-generator' || path === '/visiting-card' || path === '/visiting-card-maker') {
@@ -337,6 +350,16 @@ export default function App() {
             pages (same data as the static HTML/schema; renders nothing on
             blog, legal, admin or unknown routes). */}
         <ToolAnswerSection path={currentPath} />
+        {/* Real feedback + moderated reviews on every tool page. */}
+        {(() => {
+          const tool = INSTALLED_TOOLS.find(
+            item => item.path === canonicalToolPath(currentPath.replace(/\/+$/, '') || '/'));
+          return tool ? (
+            <React.Suspense fallback={null}>
+              <ToolFeedback toolId={tool.id} toolTitle={tool.title} />
+            </React.Suspense>
+          ) : null;
+        })()}
         <InstallAppBanner />
       </main>
       <Footer navigate={navigate} tools={liveTools} />

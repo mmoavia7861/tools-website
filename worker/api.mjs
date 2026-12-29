@@ -1,9 +1,11 @@
 import { AdminOtpState, handleAdminOtp } from "./admin-otp.mjs";
 import { handleContact } from "./contact.mjs";
 import { InviteState, handleInvite } from "./invite.mjs";
+import { ReviewState, handleReviews } from "./reviews.mjs";
 export { AdminOtpState };
 export { CardRateLimitState };
 export { InviteState };
+export { ReviewState };
 
 /**
  * ToolsCresta API gateway: same-origin Cloudflare Worker.
@@ -828,6 +830,13 @@ export default {
     }
     if (!path.startsWith("/api/")) {
       return env.ASSETS.fetch(request);
+    }
+    if (path === "/api/reviews" || path === "/api/feedback" || path.startsWith("/api/admin/reviews")) {
+      if (request.method === "POST") {
+        const origin = request.headers.get("Origin");
+        if (origin && origin !== url.origin) return error("This API accepts same-origin requests only.", 403);
+      }
+      return handleReviews(request, env, path, { reply, error, verifyTurnstile, jsonInput });
     }
     if (path === "/api/invite" || path.startsWith("/api/invite/")) {
       if (request.method === "POST") {

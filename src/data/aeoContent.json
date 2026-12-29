@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "33 tools: PDF, QR code, image, video and card makers"
+        "37 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 33 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 37 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -1121,5 +1121,141 @@
         "Download the redacted PDF; text on redacted pages is no longer selectable."
       ]
     ]
+  },
+  "/image-compressor/": {
+    "applicationCategory": "MultimediaApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Images processed on your device; they are not uploaded"
+      ],
+      [
+        "Input",
+        "JPG, PNG or WebP images, up to 20 at once, 25 MB each"
+      ],
+      [
+        "Output",
+        "JPG or WebP at your chosen quality or target size"
+      ],
+      [
+        "Limit",
+        "PNG cannot shrink by quality, so output is JPG or WebP; a target size that cannot be reached is reported honestly"
+      ]
+    ],
+    "quickAnswer": "To compress an image for free, select JPG, PNG or WebP images in ToolsCresta and choose a quality level or a target size such as under 100 KB. Compression runs in your browser, so images are not uploaded, and you see the real before-and-after size of every file. Batch up to 20 images, 25 MB each, with no sign up and no watermark."
+  },
+  "/image-resizer/": {
+    "applicationCategory": "MultimediaApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Images processed on your device; they are not uploaded"
+      ],
+      [
+        "Input",
+        "JPG, PNG or WebP images, up to 20 at once, 25 MB each"
+      ],
+      [
+        "Output",
+        "Resized JPG, PNG or WebP, or the same format as the original"
+      ],
+      [
+        "Limit",
+        "Presets fit the image inside the box without cropping; enlarging past the original size can look soft"
+      ]
+    ],
+    "quickAnswer": "To resize an image for free, select JPG, PNG or WebP images in ToolsCresta and set exact pixels, a percentage, or a preset such as Instagram 1080x1080 or a YouTube thumbnail at 1280x720. Resizing runs in your browser, so images are not uploaded. Batch up to 20 images with the aspect ratio kept unless you unlock it."
+  },
+  "/image-converter/": {
+    "applicationCategory": "MultimediaApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Images processed on your device; they are not uploaded"
+      ],
+      [
+        "Input",
+        "JPG, PNG or WebP images, up to 20 at once, 25 MB each"
+      ],
+      [
+        "Output",
+        "JPG, PNG or WebP at the same dimensions"
+      ],
+      [
+        "Limit",
+        "JPG has no transparency; PNG photos become large files"
+      ]
+    ],
+    "quickAnswer": "To convert an image between JPG, PNG and WebP for free, select your images in ToolsCresta, choose the format you need, and download. Conversion runs in your browser, so images are not uploaded, and dimensions stay exactly the same. Converting a transparent PNG or WebP to JPG flattens it onto a background color you choose, because JPG cannot store transparency."
+  },
+  "/invitation-maker/": {
+    "applicationCategory": "MultimediaApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Invitation details are stored only for the link you publish; guest pages are not indexed"
+      ],
+      [
+        "Input",
+        "Event details you type, optional photos"
+      ],
+      [
+        "Output",
+        "Animated invitation link with music, countdown, map and private RSVP"
+      ],
+      [
+        "Limit",
+        "Links live 180 days; anyone with the link can open it, so share it only with your guests"
+      ]
+    ],
+    "quickAnswer": "To make an animated invitation for free, add your event details in ToolsCresta, pick a theme and music, and publish a shareable link with a scratch-to-reveal date, countdown, venue map and private RSVP. No sign up is needed. Anyone with the link can open it, so send it only to your guests; links live for 180 days and are not indexed."
   }
 }
