@@ -27,7 +27,7 @@ DAILY_LIMIT = "3"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/api/*", "/invite/*"]
 # Every real route is prerendered; unknown paths must be a real 404.
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
@@ -50,6 +50,10 @@ class_name = "CardRateLimitState"
 [[durable_objects.bindings]]
 name = "CARD_SHARE"
 class_name = "CardShareState"
+
+[[durable_objects.bindings]]
+name = "INVITES"
+class_name = "InviteState"
 
 [[migrations]]
 tag = "toolscresta-admin-otp-v1"
@@ -92,3 +96,11 @@ class_name = "CardRateLimitState"
 [[previews.durable_objects.bindings]]
 name = "CARD_SHARE"
 class_name = "CardShareState"
+
+[[previews.durable_objects.bindings]]
+name = "INVITES"
+class_name = "InviteState"
+
+[[migrations]]
+tag = "toolscresta-invites-v1"
+new_sqlite_classes = ["InviteState"]

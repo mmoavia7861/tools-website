@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "note": "Launch library: code-generated originals only. Add royalty-free MP3 tracks as new entries with source/license records; no code change needed. Target 100-300 tracks.",
+  "tracks": [
+    {
+      "id": "orig-mehndi-1",
+      "title": "Mehndi Dholki Groove",
+      "category": "mehndi-dholki",
+      "mood": "festive dhol",
+      "kind": "synth",
+      "duration": 24,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-mehndi-2",
+      "title": "Mayun Morning",
+      "category": "mehndi-dholki",
+      "mood": "bright festive",
+      "kind": "synth",
+      "duration": 24,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-mehndi-3",
+      "title": "Genda Phool Beat",
+      "category": "mehndi-dholki",
+      "mood": "playful",
+      "kind": "synth",
+      "duration": 24,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-wedding-1",
+      "title": "Soft Wedding Piano",
+      "category": "wedding-piano",
+      "mood": "romantic piano",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-wedding-2",
+      "title": "Nikah Serenity",
+      "category": "wedding-piano",
+      "mood": "calm piano",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-wedding-3",
+      "title": "Baraat Welcome",
+      "category": "wedding-piano",
+      "mood": "warm piano",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-walima-1",
+      "title": "Walima Strings",
+      "category": "walima-elegant",
+      "mood": "elegant strings",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-walima-2",
+      "title": "Evening Reception",
+      "category": "walima-elegant",
+      "mood": "classy slow",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-walima-3",
+      "title": "Golden Hall",
+      "category": "walima-elegant",
+      "mood": "premium ambient",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-birthday-1",
+      "title": "Happy Birthday Tune",
+      "category": "birthday",
+      "mood": "celebratory",
+      "kind": "synth",
+      "duration": 20,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-birthday-2",
+      "title": "Party Plucks",
+      "category": "birthday",
+      "mood": "cheerful",
+      "kind": "synth",
+      "duration": 20,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-birthday-3",
+      "title": "Confetti Day",
+      "category": "birthday",
+      "mood": "bright pop",
+      "kind": "synth",
+      "duration": 20,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-eid-1",
+      "title": "Eid Instrumental",
+      "category": "eid",
+      "mood": "nasheed-style, no vocals",
+      "kind": "synth",
+      "duration": 28,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-eid-2",
+      "title": "Crescent Night",
+      "category": "eid",
+      "mood": "peaceful oud-style",
+      "kind": "synth",
+      "duration": 28,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-eid-3",
+      "title": "Ramadan Calm",
+      "category": "eid",
+      "mood": "soft reflective",
+      "kind": "synth",
+      "duration": 28,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-romantic-1",
+      "title": "Romantic Violin Line",
+      "category": "romantic",
+      "mood": "romantic",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-romantic-2",
+      "title": "Engagement Waltz",
+      "category": "romantic",
+      "mood": "waltz",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-romantic-3",
+      "title": "Anniversary Glow",
+      "category": "romantic",
+      "mood": "warm",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-baby-1",
+      "title": "Little One Lullaby",
+      "category": "baby-shower",
+      "mood": "gentle",
+      "kind": "synth",
+      "duration": 28,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-baby-2",
+      "title": "Pastel Cradle",
+      "category": "baby-shower",
+      "mood": "cute soft",
+      "kind": "synth",
+      "duration": 28,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-general-1",
+      "title": "Cheerful Ukulele Plucks",
+      "category": "general",
+      "mood": "cheerful",
+      "kind": "synth",
+      "duration": 24,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-general-2",
+      "title": "Soft Ambient Welcome",
+      "category": "general",
+      "mood": "ambient",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-general-3",
+      "title": "Sunny Gathering",
+      "category": "general",
+      "mood": "light happy",
+      "kind": "synth",
+      "duration": 24,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "orig-general-4",
+      "title": "Evening Breeze",
+      "category": "general",
+      "mood": "relaxed",
+      "kind": "synth",
+      "duration": 32,
+      "source": "ToolsCresta Originals (code-generated)",
+      "license": "Original \u2014 no third-party rights",
+      "addedAt": "2026-12-29"
+    }
+  ]
+}

@@ -96,6 +96,13 @@ export const CardMakerView: React.FC<{
           ))}
         </div>
 
+        {(initialTab === 'wedding' || initialTab === 'birthday' || initialTab === 'ai') && (
+          <a href="/invitation-maker/" className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 font-bold text-amber-900 hover:bg-amber-100">
+            <span>✨ New: Animated invitation link banao, free — music, scratch reveal, RSVP</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+
         <div className="mt-6">
           {initialTab === 'visiting' && <VisitingCardView embedded />}
           {initialTab === 'wedding' && <AICardGeneratorView key="wedding" initialKind="wedding" embedded />}
