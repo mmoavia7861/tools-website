@@ -48,6 +48,8 @@ const LegalView = React.lazy(() => import('./views/LegalView').then(module => ({
 const PDFEditorView = React.lazy(() => import('./views/PDFEditorView').then(module => ({ default: module.PDFEditorView })));
 const CardMakerView = React.lazy(() => import('./views/CardMakerView').then(module => ({ default: module.CardMakerView })));
 const InviteView = React.lazy(() => import('./views/InviteView').then(module => ({ default: module.InviteView })));
+const InvitationMakerView = React.lazy(() => import('./views/InvitationMakerView').then(module => ({ default: module.InvitationMakerView })));
+const InviteGuestView = React.lazy(() => import('./views/InviteGuestView').then(module => ({ default: module.InviteGuestView })));
 const DocumentConverterView = React.lazy(() => import('./views/DocumentConverterView').then(module => ({ default: module.DocumentConverterView })));
 const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView').then(module => ({ default: module.VideoCompressorView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
@@ -245,6 +247,8 @@ export default function App() {
     if (path === '/wedding-card-maker') return <CardMakerView key="wedding" initialTab="wedding" navigate={navigate} />;
     if (path === '/birthday-card-maker') return <CardMakerView key="birthday" initialTab="birthday" navigate={navigate} />;
     if (path === '/ai-card-generator') return <CardMakerView key="ai" initialTab="ai" navigate={navigate} />;
+    // NEW standalone Animated Invitation tool (separate from card maker).
+    if (path === '/invitation-maker') return <InvitationMakerView />;
 
     if (path === '/pdf-to-word') return <DocumentConverterView mode="pdf-to-word" />;
     if (path === '/word-to-pdf') return <DocumentConverterView mode="word-to-pdf" />;
@@ -295,6 +299,14 @@ export default function App() {
 
   // Animated invitations are standalone pages guests open from a shared
   // link — no navbar, footer, cookie banner or assistant over the ceremony.
+  const inviteGuest = currentPath.replace(/\/+$/, '').match(/^\/invite\/([a-z0-9]{10})$/);
+  if (inviteGuest) {
+    return (
+      <React.Suspense fallback={<div role="status" aria-label="Loading invitation" className="flex min-h-screen items-center justify-center bg-[#FBF6EC] text-[#4A3421]">Opening your invitation…</div>}>
+        <InviteGuestView id={inviteGuest[1]} />
+      </React.Suspense>
+    );
+  }
   if (currentPath.replace(/\/+$/, '') === '/invite') {
     return (
       <React.Suspense fallback={<div role="status" aria-label="Loading invitation" className="flex min-h-screen items-center justify-center bg-[#FBF6EC] text-[#4A3421]">Opening your invitation…</div>}>

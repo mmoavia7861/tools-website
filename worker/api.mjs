@@ -1,7 +1,9 @@
 import { AdminOtpState, handleAdminOtp } from "./admin-otp.mjs";
 import { handleContact } from "./contact.mjs";
+import { InviteState, handleInvite } from "./invite.mjs";
 export { AdminOtpState };
 export { CardRateLimitState };
+export { InviteState };
 
 /**
  * ToolsCresta API gateway: same-origin Cloudflare Worker.
@@ -103,12 +105,12 @@ async function verifyTurnstile(request, env, token) {
     return { ok: false, status: 502, message: "Could not reach Turnstile verification. Please retry." };
   }
 }
-async function jsonInput(request) {
+async function jsonInput(request, maxBytes = MAX_JSON_BYTES) {
   if (!(request.headers.get("Content-Type") || "").includes("application/json")) return null;
   const size = Number(request.headers.get("Content-Length") || "0");
-  if (size > MAX_JSON_BYTES) return null;
+  if (size > maxBytes) return null;
   const text = await request.text();
-  if (text.length > MAX_JSON_BYTES) return null;
+  if (text.length > maxBytes) return null;
   try { const data = JSON.parse(text); return data && typeof data === "object" && !Array.isArray(data) ? data : null; }
   catch { return null; }
 }
@@ -790,8 +792,49 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    // Animated invitation guest links: serve the SPA shell with per-invite
+    // Open Graph tags (WhatsApp preview) and noindex. The invitation data
+    // itself is fetched by the page from /api/invite/:id.
+    const invitePage = path.match(/^\/invite\/([a-z0-9]{10})\/?$/);
+    if (invitePage && request.method === "GET") {
+      const shell = await env.ASSETS.fetch(new Request(url.origin + "/invite/", request));
+      let html = await shell.text();
+      let title = "Invitation | ToolsCresta";
+      let description = "You are invited — open your animated invitation.";
+      try {
+        const dataRes = await handleInvite(
+          new Request(url.origin + "/api/invite/" + invitePage[1]), env,
+          "/api/invite/" + invitePage[1], { reply, error, verifyTurnstile, jsonInput });
+        const data = await dataRes.json().catch(() => null);
+        if (data?.success && data.invitation) {
+          title = clean(data.invitation.eventTitle, 80) + " — " + clean(data.invitation.names, 90);
+          description = "Open your animated invitation: music, scratch reveal, countdown and RSVP.";
+        }
+      } catch { /* generic OG is fine */ }
+      const esc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(title) + "</title>")
+        .replace("</head>",
+          '<meta name="robots" content="noindex, nofollow" />'
+          + '<meta property="og:title" content="' + esc(title) + '" />'
+          + '<meta property="og:description" content="' + esc(description) + '" />'
+          + '<meta property="og:type" content="website" />'
+          + '<meta property="og:url" content="' + esc(url.origin + "/invite/" + invitePage[1] + "/") + '" />'
+          + "</head>");
+      return new Response(html, {
+        status: shell.status,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
     if (!path.startsWith("/api/")) {
       return env.ASSETS.fetch(request);
+    }
+    if (path === "/api/invite" || path.startsWith("/api/invite/")) {
+      if (request.method === "POST") {
+        const origin = request.headers.get("Origin");
+        if (origin && origin !== url.origin) return error("This API accepts same-origin requests only.", 403);
+      }
+      return handleInvite(request, env, path, { reply, error, verifyTurnstile, jsonInput });
     }
     if (request.method === "GET" && path === "/api/integrations/status") {
       const configured = available(env);
