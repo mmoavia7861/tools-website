@@ -23,6 +23,13 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
   // attempt so a retry/edit gets a fresh verification instead of a spent one.
   const [verifyKey, setVerifyKey] = useState(0);
   const [publishing, setPublishing] = useState(false);
+  const [publishFailed, setPublishFailed] = useState(false);
+  const publishingRef = useRef(false);
+  // One publish intent = one idempotency key + client host token, reused
+  // across automatic and manual retries of the SAME form contents so a
+  // dropped connection can never create a duplicate invitation. Editing
+  // the form starts a new intent.
+  const intentRef = useRef<{ snapshot: string; key: string; host: string } | null>(null);
   const [error, setError] = useState('');
   const [published, setPublished] = useState<{ url: string; hostUrl: string } | null>(null);
   const [musicCategory, setMusicCategory] = useState('all');
@@ -94,25 +101,75 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
   };
 
   const publish = async () => {
+    if (publishingRef.current) return;
     setError('');
     if (!data.names.trim()) { setError('Please add the names first.'); return; }
     if (!data.dateISO) { setError('Please choose the event date and time.'); return; }
     if (!token) { setError('Please complete the verification below first.'); return; }
+    publishingRef.current = true;
     setPublishing(true);
+
+    const randomToken = (length: number) => {
+      const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      return [...crypto.getRandomValues(new Uint8Array(length))]
+        .map(b => alphabet[b % alphabet.length]).join('');
+    };
+    const snapshot = JSON.stringify(data);
+    if (!editId && intentRef.current?.snapshot !== snapshot) {
+      intentRef.current = { snapshot, key: randomToken(32), host: randomToken(32) };
+    }
+    const intent = intentRef.current;
+    const payload = JSON.stringify({
+      invitation: data,
+      token,
+      host: hostToken || '',
+      ...(editId || !intent ? {} : { idempotencyKey: intent.key, clientHostToken: intent.host }),
+    });
+    const endpoint = editId ? '/api/invite/' + encodeURIComponent(editId) + '/update' : '/api/invite';
+
+    // A flaky connection used to surface a raw "Failed to fetch" and lose
+    // the attempt. Retry network/timeout/5xx failures automatically with
+    // the same idempotency key (the server dedupes), and never show the
+    // raw browser error — the form stays filled either way.
+    let lastError = '';
     try {
-      const res = await fetch(editId ? '/api/invite/' + encodeURIComponent(editId) + '/update' : '/api/invite', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ invitation: data, token, host: hostToken || '' }),
-      });
-      const body = await res.json().catch(() => null);
-      if (!res.ok || !body?.success) throw new Error(body?.error || 'Publishing failed. Please try again.');
-      const url = window.location.origin + '/invite/' + (body.id || editId) + '/';
-      setPublished({ url, hostUrl: url + '?host=' + (body.hostToken || hostToken || '') });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Publishing failed. Please try again.');
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt > 0) await new Promise(r => setTimeout(r, 1200 * attempt));
+        try {
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 25000);
+          let res: Response;
+          try {
+            res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              signal: controller.signal,
+            });
+          } finally {
+            window.clearTimeout(timer);
+          }
+          const body = await res.json().catch(() => null);
+          if (res.ok && body?.success) {
+            const url = window.location.origin + '/invite/' + (body.id || editId) + '/';
+            setPublished({ url, hostUrl: url + '?host=' + (body.hostToken || hostToken || '') });
+            setPublishFailed(false);
+            intentRef.current = null;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          lastError = body?.error || 'Publishing failed. Please try again.';
+          // Client errors (validation, verification, daily limit) will not
+          // fix themselves by retrying — stop and show the real message.
+          if (res.status < 500) break;
+        } catch {
+          lastError = 'Connection problem while publishing. Your details are still here — please verify again and tap “Try publishing again”.';
+        }
+      }
+      setPublishFailed(true);
+      setError(lastError || 'Publishing failed. Please try again.');
     } finally {
+      publishingRef.current = false;
       setPublishing(false);
       setToken('');
       setVerifyKey(k => k + 1);
@@ -132,6 +189,13 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
           countdown, map and RSVP — for mehndi, nikah, baraat, walima, birthday and more.
           No sign-up. The link stays live for 180 days and is not listed on search engines.
         </p>
+        <a href="/ai-card-generator/" className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-300 bg-blue-50 px-5 py-4 text-left shadow-sm hover:bg-blue-100">
+          <span>
+            <strong className="block text-base text-blue-900">✨ AI Card Maker</strong>
+            <span className="text-sm text-blue-800">Prefer a downloadable AI card image or animated card file instead of an invitation link?</span>
+          </span>
+          <span className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white">Open AI Card Maker →</span>
+        </a>
       </header>
 
       {published && (
@@ -376,7 +440,7 @@ export function InvitationMakerView({ initialData, editId, hostToken }: {
           {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
           <button type="button" onClick={publish} disabled={publishing}
             className="rounded-full bg-amber-600 px-8 py-4 text-lg font-extrabold text-white shadow-lg disabled:opacity-60">
-            {publishing ? 'Saving…' : editId ? 'Save Changes' : 'Publish Invitation — Free'}
+            {publishing ? 'Saving…' : publishFailed ? 'Try publishing again' : editId ? 'Save Changes' : 'Publish Invitation — Free'}
           </button>
           <p className="text-xs leading-relaxed text-slate-500">
             Free limit: 5 invitations per day. Your invitation is stored for 180 days, then it

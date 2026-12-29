@@ -130,6 +130,57 @@ test('publish rate limit: 5 per day per IP, 6th refused', async () => {
   }
 });
 
+test('idempotent publish retry returns same invitation, no duplicate or extra rate slot', async () => {
+  stubTurnstile();
+  try {
+    const env = {
+      ASSETS: { fetch: async () => new Response('x') },
+      INVITES: fakeInvites(),
+      TURNSTILE_SECRET: 'secret',
+    };
+    const intent = {
+      invitation,
+      token: 't'.repeat(30),
+      idempotencyKey: 'k'.repeat(32),
+      clientHostToken: 'h'.repeat(32),
+    };
+    const first = await worker.fetch(post('/api/invite', intent), env);
+    assert.equal(first.status, 200);
+    const firstBody = await first.json();
+    assert.match(firstBody.id, /^[a-z0-9]{10}$/);
+    assert.equal(firstBody.hostToken, 'h'.repeat(32));
+
+    // Retry after a dropped response: same intent, spent Turnstile token.
+    // Must return the same invitation instead of creating a second one.
+    const retry = await worker.fetch(post('/api/invite', intent), env);
+    assert.equal(retry.status, 200);
+    const retryBody = await retry.json();
+    assert.equal(retryBody.id, firstBody.id);
+    assert.equal(retryBody.deduped, true);
+
+    // Same key with a different host token can never take the invitation.
+    const hijack = await worker.fetch(post('/api/invite',
+      { ...intent, clientHostToken: 'x'.repeat(32) }), env);
+    assert.equal(hijack.status, 409);
+
+    // Malformed idempotency fields are rejected, not silently trusted.
+    const weak = await worker.fetch(post('/api/invite',
+      { ...intent, idempotencyKey: 'short', clientHostToken: 'y'.repeat(32) }), env);
+    assert.equal(weak.status, 400);
+
+    // The deduped retry did not burn a daily slot: 4 more publishes fit,
+    // the 6th distinct publish of the day is refused.
+    for (let i = 0; i < 4; i++) {
+      const res = await worker.fetch(post('/api/invite', { invitation, token: 't'.repeat(30) }), env);
+      assert.equal(res.status, 200, 'extra publish ' + i);
+    }
+    const sixth = await worker.fetch(post('/api/invite', { invitation, token: 't'.repeat(30) }), env);
+    assert.equal(sixth.status, 429);
+  } finally {
+    unstub();
+  }
+});
+
 test('new tool is separate: old card pages only gained a banner link', async () => {
   const builder = await readFile(new URL('../src/views/InvitationMakerView.tsx', import.meta.url), 'utf8');
   const render = await readFile(new URL('../src/invitation/InvitationRender.tsx', import.meta.url), 'utf8');
@@ -142,4 +193,10 @@ test('new tool is separate: old card pages only gained a banner link', async () 
   }
   const panel = await readFile(new URL('../src/components/AiCardMakerPanel.tsx', import.meta.url), 'utf8');
   assert.ok(!panel.includes('invitation/'), 'AI Card Maker panel untouched by invitation code');
+  // Cross-options: each maker clearly links to the other.
+  assert.ok(builder.includes('href="/ai-card-generator/"'), 'Invitation Maker links to AI Card Maker');
+  assert.ok(builder.includes('Open AI Card Maker'), 'AI Card Maker option is labelled');
+  const cardMaker = await readFile(new URL('../src/views/CardMakerView.tsx', import.meta.url), 'utf8');
+  assert.ok(cardMaker.includes('href="/invitation-maker/"'), 'AI Card Maker links to Invitation Maker');
+  assert.ok(cardMaker.includes('Open Invitation Maker'), 'Invitation Maker option is labelled');
 });
