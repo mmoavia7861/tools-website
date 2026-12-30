@@ -2,49 +2,61 @@
 User-agent: *
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: GPTBot
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: OAI-SearchBot
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: ChatGPT-User
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: ClaudeBot
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: Claude-User
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: anthropic-ai
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: PerplexityBot
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: Perplexity-User
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: Google-Extended
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: Applebot-Extended
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 User-agent: CCBot
 Allow: /tools-website/
 Disallow: /tools-website/api/
+Disallow: /tools-website/invite/
 
 Sitemap: https://toolscresta.com/sitemap.xml
