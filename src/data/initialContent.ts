@@ -927,6 +927,69 @@ No. URLs are not fetched; paste the HTML or text itself. CSS, images and scripts
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
     updatedAt: '2026-12-26T10:00:00Z'
+  },
+  {
+    id: 'post-20',
+    slug: 'compress-image-to-100-kb-online-free',
+    title: "How to Compress an Image to 100 KB Online Free",
+    metaTitle: "Compress Image to 100 KB Online Free | ToolsCresta",
+    metaDescription: "Compress an image to under 100 KB online free: set a target size and the tool lowers quality first, dimensions only if needed. Batch of 20, no sign up, no upload.",
+    excerpt: "A form wants your photo under 100 KB. Target-size compression gets it there without guesswork — here are the steps and the honest limits.",
+    content: `An online form asks for a photo under 100 KB, and your phone photo is several megabytes. Guessing with a quality slider means compressing, checking, and trying again. Target-size mode removes the guesswork: you state the limit and the tool works down to it. Here is how to compress an image to 100 KB online free with the ToolsCresta [free image compressor](/image-compressor/).
+
+## How to compress an image to 100 KB
+
+1. Open the [image compressor](/image-compressor/) and select your JPG, PNG or WebP image — up to 20 at once, 25 MB each. Everything runs in your browser; nothing is uploaded and no sign-up is needed.
+2. Choose **Target size (KB)** instead of the quality slider.
+3. Type your limit, for example 100. The target applies to each image separately.
+4. Pick the output format. JPG works everywhere; WebP is usually smaller and keeps transparency.
+5. Press Compress and check the real before-and-after size shown for each image, then download singly or as one ZIP.
+6. Open the downloaded file and zoom in. If it looks too soft, retry with a higher target if the form allows.
+
+## How target-size compression works
+
+The tool lowers quality first and reduces pixel dimensions only if quality alone cannot reach the target — keeping dimensions is what preserves how a photo looks on screen. Output is JPG or WebP because PNG cannot shrink by quality; a PNG photo re-encoded as JPG is usually far smaller. To keep a transparent background choose WebP, since JPG turns transparency white. See [Transparent PNG vs JPEG](/blog/transparent-png-vs-jpeg-which-format-should-you-use/) for the trade-offs.
+
+With no fixed limit, use the quality slider instead: dimensions stay the same and 80% is a good balance for photos. Below about 60%, photos start to look soft.
+
+## Honest limits to know
+
+- **A very small target may not be reachable.** The tool says so plainly and gives the smallest honest result. Then reduce dimensions first with the [image resizer](/image-resizer/) and compress again.
+- **Compression cannot add detail back.** Keep your original photo; the compressed copy is for the upload, not a replacement archive.
+- **An already-small image may not shrink.** If a result comes out larger than the original, the tool reports that too, and you should keep the original file.
+- **The minimum target is 5 KB**, and very low targets look rough; a document photo with small text needs more room than a portrait.
+- Need a different format without compression? The [JPG, PNG and WebP converter](/image-converter/) changes format at the same dimensions.
+
+## Tips for a clean result
+
+Start from the sharpest original you have; compressing an already-compressed copy makes softness worse. If the form also states pixel dimensions, resize first and compress second. Finally, check the downloaded file's exact size before submitting.
+
+## Frequently asked questions
+
+### Can I compress an image to exactly 100 KB?
+
+The tool aims for under your target, so the result is at or below 100 KB rather than exactly 100 KB. That is what upload forms actually check.
+
+### Is the image compressor free, and are my photos uploaded?
+
+Yes, it is free with no sign-up and no watermark, and your images are processed in your browser on your own device, not uploaded to a server.
+
+### Will compressing to 100 KB ruin my photo?
+
+It depends on the starting size. Dropping from 300 KB to 100 KB usually stays clear; forcing a multi-megabyte photo under 100 KB loses some detail.
+
+### Can I compress several images to 100 KB each at once?
+
+Yes. Add up to 20 images in one batch, set the target once, and each image is compressed to under that limit, with a ZIP download for the whole batch.
+
+### What if my image still will not go under 100 KB?
+
+The tool tells you when the target could not be reached and gives you the smallest honest result. Resize the image to smaller dimensions first, then run target-size compression again.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '3 min read',
+    createdAt: '2026-12-30T10:00:00Z',
+    updatedAt: '2026-12-30T10:00:00Z'
   }
 ];
 

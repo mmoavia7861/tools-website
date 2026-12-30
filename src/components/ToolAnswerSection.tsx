@@ -21,7 +21,10 @@ const RELATED_GUIDES: Record<string, { slug: string; title: string }[]> = {
   '/pdf-to-word/': [{ slug: 'how-to-convert-pdf-to-word-online-free', title: 'How to convert PDF to Word online free' }],
   '/image-to-pdf/': [{ slug: 'how-to-convert-jpg-to-pdf-online-free', title: 'How to convert JPG to PDF online free' }],
   '/image-converter/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }],
-  '/image-compressor/': [{ slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }]
+  '/image-compressor/': [
+    { slug: 'compress-image-to-100-kb-online-free', title: 'How to compress an image to 100 KB online free' },
+    { slug: 'transparent-png-vs-jpeg-which-format-should-you-use', title: 'Transparent PNG vs JPEG: which format should you use?' }
+  ]
 };
 
 
