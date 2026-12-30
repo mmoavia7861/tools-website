@@ -80,6 +80,7 @@ const routes = [
   ['/blog/compare-two-pdf-files-online/', "Compare Two PDF Files Online Free | ToolsCresta", "Compare two PDF files free in your browser: see changed pages plus added and removed words between versions. No sign up, files never uploaded.", "Two versions of a contract or report, and one question: what changed? PDF comparison shows changed pages and added or removed words — here is how."],
   ['/blog/extract-images-from-pdf-online/', "Extract Images From PDF Online Free | ToolsCresta", "Extract images from a PDF free at their stored resolution as PNG files, singly or in one ZIP, in your browser. No sign up, nothing uploaded.", "Screenshots shrink the photos inside a PDF. Extracting pulls the embedded images out at their stored resolution — here is how to do it free."],
   ['/blog/html-to-pdf-urdu-arabic-text/', "HTML to PDF Urdu/Arabic Text Free | ToolsCresta", "Convert HTML or text with Urdu and Arabic script to a clean A4 PDF free, in your browser. Headings and lists kept, nothing uploaded, no sign up.", "Urdu and Arabic text often breaks or disappears when pasted into PDF converters. Here is how to turn HTML or text with RTL script into a clean PDF free."],
+  ['/blog/compress-image-to-100-kb-online-free/', "Compress Image to 100 KB Online Free | ToolsCresta", "Compress an image to under 100 KB online free: set a target size and the tool lowers quality first, dimensions only if needed. Batch of 20, no sign up, no upload.", "A form wants your photo under 100 KB. Target-size compression gets it there without guesswork — here are the steps and the honest limits."],
   ['/about/', 'About ToolsCresta | Free Online Tools', 'About ToolsCresta: free online tools for PDF, QR codes, images, video and cards that run in your browser, built by Moavia Hassan with honest limits.', 'ToolsCresta is a collection of free online tools that run in your browser, built and maintained by Moavia Hassan.'],
   ['/contact/', 'Contact ToolsCresta | Support and Privacy Requests', 'Contact ToolsCresta at support@toolscresta.com about tool errors, feature requests, copyright questions or privacy requests. We reply by email.', 'Contact ToolsCresta about a tool error, a feature request, a copyright question or a privacy request. Email support@toolscresta.com or use the form on this page.'],
   ['/privacy-policy/', 'Privacy Policy | ToolsCresta', 'Read how ToolsCresta processes tool files, contact messages, cookies, Firebase data and optional AI services.', 'Our policy describes local versus cloud processing, contact data, optional advertising and your choices.'],
@@ -191,6 +192,7 @@ const relatedTools = {
   '/blog/compare-two-pdf-files-online/': ['/compare-pdf/', '/blog/'],
   '/blog/extract-images-from-pdf-online/': ['/extract-images-from-pdf/', '/blog/'],
   '/blog/html-to-pdf-urdu-arabic-text/': ['/html-to-pdf/', '/blog/'],
+  '/blog/compress-image-to-100-kb-online-free/': ['/image-compressor/', '/image-resizer/', '/image-converter/', '/blog/'],
   '/about/': ['/edit-pdf/', '/pdf-to-word/', '/qr-code-generator/', '/background-remover/'],
   '/contact/': ['/edit-pdf/', '/pdf-to-word/', '/background-remover/', '/qr-code-generator/']
 };
@@ -276,7 +278,8 @@ const relatedGuides = {
   '/repair-pdf/': ['/blog/repair-corrupted-pdf-online/'],
   '/compare-pdf/': ['/blog/compare-two-pdf-files-online/'],
   '/extract-images-from-pdf/': ['/blog/extract-images-from-pdf-online/'],
-  '/html-to-pdf/': ['/blog/html-to-pdf-urdu-arabic-text/']
+  '/html-to-pdf/': ['/blog/html-to-pdf-urdu-arabic-text/'],
+  '/image-compressor/': ['/blog/compress-image-to-100-kb-online-free/']
 };
 const guidesNav = route => {
   const guides = (relatedGuides[route] || []).map(path =>
@@ -520,10 +523,11 @@ const changedRoutes = new Set(['/', '/qr-code-generator/', '/merge-pdf/', '/spli
   '/blog/how-to-convert-jpg-to-pdf-online-free/', '/about/', '/contact/']);
 const changedRoutes20261226 = new Set(['/blog/how-to-make-whatsapp-qr-code-free/', '/blog/birthday-card-with-name-and-photo/', '/blog/how-to-ocr-urdu-pdf-online-free/', '/blog/how-to-redact-pdf-permanently-online-free/', '/blog/compress-multiple-pdfs-at-once/', '/blog/merge-pdf-without-uploading/', '/blog/visiting-card-with-qr-code/', '/blog/how-to-add-page-numbers-to-pdf/', '/blog/repair-corrupted-pdf-online/', '/blog/compare-two-pdf-files-online/', '/blog/extract-images-from-pdf-online/', '/blog/html-to-pdf-urdu-arabic-text/', '/qr-code-generator/', '/birthday-card-maker/', '/ocr-pdf/', '/redact-pdf/', '/compress-pdf/', '/merge-pdf/', '/visiting-card-generator/', '/add-page-numbers/', '/repair-pdf/', '/compare-pdf/', '/extract-images-from-pdf/', '/html-to-pdf/', '/wedding-card-maker/', '/blog/', '/blog/how-to-make-wedding-card-online-free-whatsapp/', '/blog/transparent-png-vs-jpeg-which-format-should-you-use/']);
 const changedRoutes20261229 = new Set(['/','/about/','/privacy-policy/','/terms/','/acceptable-use/','/copyright-dmca/','/image-compressor/','/image-resizer/','/image-converter/','/invitation-maker/','/background-remover/','/image-to-pdf/','/wedding-card-maker/','/birthday-card-maker/']);
+const changedRoutes20261230 = new Set(['/blog/compress-image-to-100-kb-online-free/', '/blog/', '/image-compressor/']);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
-    (changedRoutes20261229.has(route) ? '2026-12-29' : changedRoutes20261226.has(route) ? '2026-12-26' : changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
+    (changedRoutes20261230.has(route) ? '2026-12-30' : changedRoutes20261229.has(route) ? '2026-12-29' : changedRoutes20261226.has(route) ? '2026-12-26' : changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 // GEO: search and AI answer-engine crawlers are welcomed by name so

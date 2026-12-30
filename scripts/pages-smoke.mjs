@@ -245,7 +245,8 @@ trailer<</Root 1 0 R>>
     ['how-to-make-whatsapp-qr-code-free', 'WhatsApp QR Code Generator: Let Customers Chat in One Scan', 'QR code generator'],
     ['how-to-ocr-urdu-pdf-online-free', 'OCR PDF Urdu: Turn a Scanned Urdu PDF Into Text Free', 'OCR PDF tool'],
     ['merge-pdf-without-uploading', 'Merge PDF Without Uploading: Combine Files Privately Free', 'merge PDF tool'],
-    ['html-to-pdf-urdu-arabic-text', 'HTML to PDF With Urdu and Arabic Text, Free Online', 'HTML to PDF converter']
+    ['html-to-pdf-urdu-arabic-text', 'HTML to PDF With Urdu and Arabic Text, Free Online', 'HTML to PDF converter'],
+    ['compress-image-to-100-kb-online-free', 'How to Compress an Image to 100 KB Online Free', 'free image compressor']
   ]) {
     const response = await page.goto(rootUrl + 'blog/' + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
     assert.equal(response?.status(), 200, 'Blog guide ' + slug + ' must be indexable');
