@@ -90,7 +90,8 @@ binding = "AI"
 
 # No Durable Object bindings in Previews: Cloudflare provisions 5 new
 # namespaces per branch Preview, and the account hit the Workers Free limit
-# of 100 namespaces (build error 10067, 2026-12-30), which failed every new
+# of 100 namespaces (build error 10067, 2026-12-30; stale Previews were
+# deleted to free namespaces), which failed every new
 # branch Preview deploy. Production bindings above are unaffected. Stateful
 # APIs (admin OTP, card share/rate limit, invites, reviews) already check for
 # a missing binding and return unavailable in Previews instead of crashing.
