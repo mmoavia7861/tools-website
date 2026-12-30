@@ -88,26 +88,18 @@ DAILY_LIMIT = "3"
 [previews.ai]
 binding = "AI"
 
-# Same-Worker class: Cloudflare provisions separate storage for each Preview.
-[[previews.durable_objects.bindings]]
-name = "ADMIN_OTP"
-class_name = "AdminOtpState"
-
-[[previews.durable_objects.bindings]]
-name = "CARD_RATE_LIMIT"
-class_name = "CardRateLimitState"
-
-[[previews.durable_objects.bindings]]
-name = "CARD_SHARE"
-class_name = "CardShareState"
-
-[[previews.durable_objects.bindings]]
-name = "INVITES"
-class_name = "InviteState"
-
-[[previews.durable_objects.bindings]]
-name = "REVIEWS"
-class_name = "ReviewState"
+# No Durable Object bindings in Previews: Cloudflare provisions 5 new
+# namespaces per branch Preview, and the account hit the Workers Free limit
+# of 100 namespaces (build error 10067, 2026-12-30; stale Previews were
+# deleted to free namespaces), which failed every new
+# branch Preview deploy. Production bindings above are unaffected. Stateful
+# APIs (admin OTP, card share/rate limit, invites, reviews) already check for
+# a missing binding and return unavailable in Previews instead of crashing.
+# Re-add these bindings only after old Preview namespaces are cleaned up or
+# the account moves to Workers Paid. The explicit empty list stops Wrangler
+# inheriting the production bindings into Previews.
+[previews.durable_objects]
+bindings = []
 
 [[migrations]]
 tag = "toolscresta-invites-v1"

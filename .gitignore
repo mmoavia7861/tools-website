@@ -14,3 +14,5 @@ public/assets/og-image.jpg
 public/favicon.ico
 public/icon-192.png
 public/icon-512.png
+# Generated at build time by scripts/generate-og-images.mjs
+public/assets/og/

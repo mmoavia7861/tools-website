@@ -270,20 +270,23 @@ export const routeFaqs = {
   ],
   '/watermark-pdf/': [
     {q:'How do I use Watermark PDF?',a:'Type watermark text or choose a logo image, set transparency and angle, then select your PDF. Stamped on every page and downloaded; password-protected PDFs must be unlocked first.'},
-    {q:'Is Watermark PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is Watermark PDF free?',a:'Yes. Stamping text or a logo on every page is free with no sign up, and we add no watermark of our own. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Text watermark or logo watermark — which should I use?',a:'Text suits words like DRAFT, CONFIDENTIAL or your company name. A logo image suits branding. Either way, set transparency so the page stays readable.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/add-page-numbers/': [
     {q:"Can I use the 'Page 1 of 10' format?",a:"Yes. Use {n} for the current page and {total} for the page count, for example 'Page {n} of {total}', and choose the position and starting number."},
     {q:'How do I use Add Page Numbers?',a:'Choose position, format ({n} and {total}) and starting number, then select your PDF. Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'},
-    {q:'Is Add Page Numbers free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is Add Page Numbers free?',a:'Yes. Numbering is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages, and the total in Page 1 of 10 is counted from your file.'},
+    {q:'Can numbering start from a number other than 1?',a:'Yes. Set the starting number when the PDF is a later chapter or part, and every page continues from there.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/crop-pdf/': [
     {q:'How do I use Crop PDF?',a:'Set margin percentages for each side, then select your PDF. Every page cropped the same way; cropping hides area, use Redact to truly remove content.'},
-    {q:'Is Crop PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is Crop PDF free?',a:'Yes. Cropping margins is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages, with the same percentage crop on every page.'},
+    {q:'Does cropping delete the trimmed content?',a:'No. Cropping hides the trimmed area from view; it is not secure deletion. Use Redact PDF when sensitive content must be truly removed.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
@@ -296,21 +299,21 @@ export const routeFaqs = {
   '/repair-pdf/': [
     {q:'My PDF will not open. Can repair recover it?',a:'Often, partly. Repair copies the pages that can still be read into a clean new PDF. Pages whose data is destroyed cannot be recovered, and passwords are not removed.'},
     {q:'How do I use Repair PDF?',a:'Select the damaged PDF; readable pages are copied into a clean new document. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'},
-    {q:'Is Repair PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is Repair PDF free?',a:'Yes. Rebuilding readable pages is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/compare-pdf/': [
     {q:'Can I compare two versions of a contract or report?',a:'Yes. Select the original and the new version to see changed pages plus added and removed words. Scanned PDFs need OCR first because they have no selectable text.'},
     {q:'How do I use Compare PDF?',a:'Select the original PDF and the new version, then click Compare. See changed pages and added/removed words; scanned PDFs need OCR first.'},
-    {q:'Is Compare PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. Two PDFs, each up to 25 MB and 200 pages.'},
+    {q:'Is Compare PDF free?',a:'Yes. Comparing versions is free with no sign up and no watermark. Two PDFs, each up to 25 MB and 200 pages, and neither file is uploaded.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
   '/redact-pdf/': [
     {q:'Is redaction permanent, or just a black box over the text?',a:'Permanent. Redacted pages are flattened, so the covered text is truly removed and is no longer selectable or searchable in the downloaded file. A black rectangle drawn over live text would not remove it.'},
     {q:'How do I use Redact PDF?',a:'Select your PDF and drag black boxes over sensitive parts on each page. Download the redacted PDF; text on redacted pages is no longer selectable.'},
-    {q:'Is Redact PDF free?',a:'Yes. It is free with no sign up and no watermark on downloads. One PDF at a time, up to 25 MB and 200 pages.'},
+    {q:'Is Redact PDF free?',a:'Yes. Permanent redaction is free with no sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages, and the original never leaves your device.'},
     {q:'Is my PDF uploaded to a server?',a:'No. Processing runs in your browser on your own device, so your file never leaves it.'},
     {q:'Can I use it on a password-protected PDF?',a:'Not directly. Remove the password first with the Unlock PDF tool, then try again.'}
   ],
@@ -721,6 +724,13 @@ const safetyFaqs = {
   '/image-compressor/': 'Yes. Your images are compressed in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
   '/image-resizer/': 'Yes. Your images are resized in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
   '/image-converter/': 'Yes. Your images are converted in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
+  '/watermark-pdf/': 'Yes. Your PDF and watermark text or logo are stamped in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
+  '/add-page-numbers/': 'Yes. Page numbers are printed in your browser on your own device and the file is not uploaded. One PDF up to 25 MB and 200 pages.',
+  '/crop-pdf/': 'Yes. Your PDF is cropped in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
+  '/html-to-pdf/': 'Yes. Your pasted HTML or text is converted in your browser on your own device and is not uploaded. Paste up to 500,000 characters.',
+  '/repair-pdf/': 'Yes. Your damaged PDF is rebuilt in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages; unreadable pages cannot be recovered.',
+  '/compare-pdf/': 'Yes. Both PDF versions are compared in your browser on your own device and neither is uploaded. Two PDFs, each up to 25 MB and 200 pages.',
+  '/redact-pdf/': 'Yes. Redaction runs in your browser on your own device, so the unredacted original is never uploaded. One PDF up to 25 MB and 200 pages.',
   '/invitation-maker/': 'Your invitation details are stored only so the link you publish can open, and guest pages are not indexed. Anyone with the link can view it, so share it only with your guests.'
 };
 const toolNames = {
