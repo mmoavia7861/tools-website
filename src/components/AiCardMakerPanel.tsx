@@ -11,7 +11,17 @@ import '@fontsource/poppins/300.css';
 import '@fontsource/poppins/400.css';
 
 const API_URL = (import.meta.env.VITE_AI_CARD_API_URL || '').trim().replace(/\/+$/, '');
+export const NEW_YEAR_DEFAULT_PROMPT = 'Elegant Happy New Year 2027 greeting card, golden fireworks over a midnight city skyline, sparkling confetti, luxurious dark navy and gold design, festive celebration mood, space for a personal message';
+export const NEW_YEAR_STYLES = [
+  { label: 'Golden Fireworks', prompt: 'Luxurious Happy New Year 2027 card, golden fireworks bursting over a city skyline at midnight, dark navy background, gold sparkles, elegant serif greeting text space' },
+  { label: 'Minimal White & Gold', prompt: 'Minimalist Happy New Year 2027 greeting card, white background, thin gold line art of fireworks and stars, clean modern typography space, lots of empty space' },
+  { label: 'Family Warmth', prompt: 'Warm cozy Happy New Year 2027 card, family silhouettes watching fireworks from a rooftop, soft orange and purple sunset sky, heartfelt festive mood' },
+  { label: 'Corporate Professional', prompt: 'Professional corporate Happy New Year 2027 greeting card, deep blue and silver geometric design, subtle light trails, clean business style, space for company name' },
+  { label: 'Islamic Geometric', prompt: 'Elegant Happy New Year 2027 card with Islamic geometric patterns in emerald green and gold, crescent moon and stars, ornate border, respectful festive design' },
+  { label: 'Fun Confetti', prompt: 'Fun colorful Happy New Year 2027 party card, bright confetti explosion, balloons and streamers, playful bold design, joyful celebration energy' },
+] as const;
 const CATEGORIES = [
+  { value: 'new-year', label: 'Happy New Year 2027' },
   { value: 'birthday', label: 'Birthday' },
   { value: 'wedding', label: 'Wedding' },
   { value: 'anniversary', label: 'Anniversary' },
@@ -47,6 +57,7 @@ const SURPRISE = [
   'Luxury black and gold birthday balloons with sparkling confetti',
 ];
 const FX_COLORS: Record<string, string[]> = {
+  'new-year': ['#ffd166', '#ffffff', '#f4c542'],
   birthday: ['#ff7ac6', '#ffd166', '#8be9fd'],
   wedding: ['#ffd9e8', '#fff3f8', '#f7c8d8'],
   anniversary: ['#ffb3c6', '#ffe5ec', '#ffd166'],
@@ -56,6 +67,7 @@ const FX_COLORS: Record<string, string[]> = {
 // Code-generated tunes only (Web Audio synth): no files, no copyright.
 // Happy Birthday melody is public domain; the rest are simple original arpeggios.
 const TUNES: Record<string, { tempo: number; notes: [number, number][] }> = {
+  'new-year': { tempo: 100, notes: [[72,.5],[76,.5],[79,.5],[84,1],[79,.5],[84,1],[81,.5],[79,.5],[76,1],[72,2]] },
   birthday: { tempo: 112, notes: [[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2]] },
   wedding: { tempo: 72, notes: [[60,1],[64,1],[67,1],[72,2],[71,1],[67,1],[69,1],[65,1],[64,2],[62,1],[64,1],[60,3]] },
   anniversary: { tempo: 66, notes: [[65,1],[69,1],[72,1],[77,2],[76,1],[72,1],[74,1],[70,1],[69,2],[67,1],[69,1],[65,3]] },
@@ -101,7 +113,7 @@ export const AiCardMakerPanel: React.FC<Props> = ({ ready, hasToken, consumeToke
     CATEGORIES.some(c => c.value === initialCategory) ? String(initialCategory) : 'birthday');
   const [style, setStyle] = useState<string>('pastel-dreamy');
   const [ratio, setRatio] = useState<string>('portrait');
-  const [prompt, setPrompt] = useState('');
+  const [prompt, setPrompt] = useState(() => category === 'new-year' ? NEW_YEAR_DEFAULT_PROMPT : '');
   const [headline, setHeadline] = useState('');
   const [message, setMessage] = useState('');
   const [font, setFont] = useState<string>('script');
@@ -190,6 +202,7 @@ export const AiCardMakerPanel: React.FC<Props> = ({ ready, hasToken, consumeToke
 
   const selectCategory = (next: string) => {
     setCategory(next);
+    if (next === 'new-year') { setPrompt(NEW_YEAR_DEFAULT_PROMPT); setStyle('luxury-gold'); }
     const matched = TUNES[next] ? next : 'general';
     setTune(matched);
     if (playingRef.current) playTune(matched);
@@ -506,7 +519,7 @@ export const AiCardMakerPanel: React.FC<Props> = ({ ready, hasToken, consumeToke
   };
 
   const chip = (active: boolean) =>
-    `rounded-full border px-3.5 py-2 text-xs font-semibold transition ${active
+    `inline-flex min-h-11 items-center rounded-full border px-3.5 py-2 text-xs font-semibold transition ${active
       ? 'border-transparent bg-gradient-to-r from-[#ff7ac6] to-[#ffd166] text-[#24102b] font-extrabold'
       : 'border-white/20 bg-white/5 text-[#f5f3ff] hover:border-[#ffd166]/60'}`;
   const inputCls = 'w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm font-normal text-[#f5f3ff] placeholder:text-[#b8b3d9]/60 focus:border-[#ff7ac6] focus:outline-none focus:ring-2 focus:ring-[#ff7ac6]/30';
@@ -652,6 +665,17 @@ export const AiCardMakerPanel: React.FC<Props> = ({ ready, hasToken, consumeToke
               ))}
             </div>
           </div>
+          {category === 'new-year' && (
+            <div>
+              <p className="mb-2 text-xs font-bold text-[#e8e2f5]">New Year styles — tap to fill the prompt</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="New Year card styles">
+                {NEW_YEAR_STYLES.map(s => (
+                  <button type="button" key={s.label} aria-pressed={prompt === s.prompt}
+                    onClick={() => setPrompt(s.prompt)} className={chip(prompt === s.prompt) + ' min-h-11'}>{s.label}</button>
+                ))}
+              </div>
+            </div>
+          )}
           <div>
             <p className="mb-2 text-xs font-bold text-[#e8e2f5]">Style</p>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Style">
@@ -748,6 +772,7 @@ export const AiCardMakerPanel: React.FC<Props> = ({ ready, hasToken, consumeToke
                 className={`${inputCls} mt-1`}>
                 <option value="birthday">Birthday tune</option>
                 <option value="wedding">Wedding piano</option>
+                <option value="new-year">New Year celebration</option>
                 <option value="anniversary">Anniversary piano</option>
                 <option value="eid">Eid instrumental</option>
                 <option value="general">Cheerful</option>

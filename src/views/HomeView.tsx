@@ -49,6 +49,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [toolQuery, setToolQuery] = useState('');
   const [recentPaths, setRecentPaths] = useState<string[]>([]);
+  // Seasonal New Year strip: auto-hides after 2 Jan 2027 (kill-switch date),
+  // dismissible, remembered in this browser only.
+  const [newYearDismissed, setNewYearDismissed] = useState(() => {
+    try { return localStorage.getItem('tc-new-year-2027-dismissed') === '1'; } catch { return false; }
+  });
+  const showNewYearBanner = !newYearDismissed && new Date() <= new Date('2027-01-02T23:59:59');
   useEffect(() => { setRecentPaths(readRecentTools()); }, []);
   const recentTools = recentPaths
     .map(path => tools.find(tool => tool.path === path))
@@ -105,6 +111,22 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
         canonicalPath="/"
         jsonLd={jsonLd}
       />
+
+      {showNewYearBanner && (
+        <section aria-label="Happy New Year 2027" className="border-b border-amber-200 bg-gradient-to-r from-[#101736] via-[#1b2450] to-[#101736] text-white">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-3.5 text-center sm:px-6 lg:px-8">
+            <p className="text-sm sm:text-base"><strong className="text-amber-300">🎆 Happy New Year 2027!</strong>{' '}
+              Apne doston aur family ke liye free AI greeting card banao — no sign up.</p>
+            <a href="/ai-card-generator/?occasion=new-year"
+              className="inline-flex min-h-11 items-center rounded-full bg-amber-400 px-5 py-2.5 text-sm font-extrabold text-[#101736] hover:bg-amber-300">
+              Make a New Year Card
+            </a>
+            <button type="button" aria-label="Dismiss New Year banner"
+              onClick={() => { setNewYearDismissed(true); try { localStorage.setItem('tc-new-year-2027-dismissed', '1'); } catch { /* storage blocked */ } }}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white">✕</button>
+          </div>
+        </section>
+      )}
 
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-200/60 bg-gradient-to-b from-blue-50/40 via-white to-slate-50/50">

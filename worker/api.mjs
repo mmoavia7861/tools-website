@@ -319,6 +319,7 @@ const CARD_STYLE_LINES = {
   photo: "photorealistic, shot on 85mm lens, shallow depth of field, natural window light",
 };
 const CARD_OCCASIONS = {
+  "new-year": "Happy New Year 2027 celebration scene, golden fireworks, midnight skyline and sparkling confetti",
   birthday: "joyful birthday celebration scene, cake, balloons and confetti",
   wedding: "romantic wedding scene, flowers, rings and soft golden light",
   anniversary: "romantic anniversary scene, roses, candles, warm intimate light",

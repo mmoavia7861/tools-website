@@ -99,9 +99,33 @@ export default function App() {
     }
   }, [currentPath]);
 
+  // Set the tab title the instant the route changes, before the lazy view
+  // loads — otherwise the previous page's title (or a 404 title) lingers.
+  const applyRouteTitle = (path: string) => {
+    const clean = path.replace(/\/+$/, '') || '/';
+    const tool = INSTALLED_TOOLS.find(t => t.path === canonicalToolPath(clean));
+    const staticTitles: Record<string, string> = {
+      '/': 'Free Online Tools – PDF, QR & Image | ToolsCresta',
+      '/blog': 'Guides & Blog | ToolsCresta',
+      '/about': 'About ToolsCresta | Free Online Tools',
+      '/contact': 'Contact ToolsCresta | Support and Privacy Requests',
+      '/privacy-policy': 'Privacy Policy | ToolsCresta',
+      '/terms': 'Terms of Service | ToolsCresta',
+      '/acceptable-use': 'Acceptable Use Policy | ToolsCresta',
+      '/copyright-dmca': 'Copyright and DMCA Information | ToolsCresta',
+      '/admin': 'ToolsCresta Admin Sign-in',
+    };
+    if (tool) document.title = tool.title + ' Online Free | ToolsCresta';
+    else if (staticTitles[clean]) document.title = staticTitles[clean];
+    else if (clean.startsWith('/blog/')) document.title = 'Guides & Blog | ToolsCresta';
+    else if (clean.startsWith('/invite')) document.title = 'Invitation | ToolsCresta';
+    else document.title = 'Page not found | ToolsCresta';
+  };
+
   // Handle browser back/forward buttons
   useEffect(() => {
     const onPopState = () => {
+      applyRouteTitle(browserPath());
       setCurrentPath(browserPath());
     };
     window.addEventListener('popstate', onPopState);
@@ -112,6 +136,7 @@ export default function App() {
   const navigate = (path: string) => {
     const target = path === '/' ? `${basePrefix}/` : `${basePrefix}${path.replace(/\/$/, '')}/`;
     if (window.location.pathname !== target) {
+      applyRouteTitle(path);
       window.history.pushState({}, '', target);
       setCurrentPath(path);
       window.scrollTo(0, 0);

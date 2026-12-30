@@ -312,7 +312,7 @@ export const ToolAssistant: React.FC<{ navigate: (path: string) => void }> = ({ 
         className="ml-auto flex min-h-13 items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-blue-600/25 transition hover:scale-[1.03] hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transform-none"
       >
         {open ? <ChevronDown className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
-        <span>{open ? 'Close guide' : 'Ask ToolsCresta'}</span>
+        <span className={open ? '' : 'hidden sm:inline'}>{open ? 'Close guide' : 'Ask ToolsCresta'}</span>
         {!open && <Sparkles className="h-4 w-4 text-blue-100" />}
       </button>
     </div>

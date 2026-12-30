@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
       navigate(path);
     }
   };
-  const linkClass = 'text-slate-600 hover:text-blue-600 transition';
+  const linkClass = 'inline-flex min-h-11 items-center text-slate-600 hover:text-blue-600 transition sm:min-h-0';
   const headingClass = 'text-xs font-semibold uppercase tracking-wider text-slate-900';
 
   return (
@@ -110,6 +110,18 @@ export const Footer: React.FC<FooterProps> = ({ navigate, tools }) => {
             <p className="text-xs text-slate-500 leading-relaxed">
               Fast, secure, and private online utilities. Browser-first tools with optional server processing. See our Privacy Policy for details.
             </p>
+            <div className="flex flex-wrap gap-2 pt-1" aria-label="ToolsCresta on social media">
+              {[
+                ['Instagram', 'https://www.instagram.com/toolscrestaofficial/'],
+                ['Facebook', 'https://www.facebook.com/toolscrestaofficial/'],
+                ['TikTok', 'https://www.tiktok.com/@toolscrestaofficial'],
+              ].map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
+                  {label} @toolscrestaofficial
+                </a>
+              ))}
+            </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-emerald-700 font-medium sm:pt-2">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />

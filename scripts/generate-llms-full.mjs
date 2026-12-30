@@ -167,6 +167,7 @@ lines.push('- [Repair Corrupted PDF Online: Recover Pages That Still Read](' + O
 lines.push('- [Compare Two PDF Files Online: Find What Changed Free](' + ORIGIN + '/blog/compare-two-pdf-files-online/): Two versions of a contract or report, and one question: what changed? PDF comparison shows changed pages and added or removed words — here is how.');
 lines.push('- [Extract Images From PDF Online: Original Resolution, Free](' + ORIGIN + '/blog/extract-images-from-pdf-online/): Screenshots shrink the photos inside a PDF. Extracting pulls the embedded images out at their stored resolution — here is how to do it free.');
 lines.push('- [HTML to PDF With Urdu and Arabic Text, Free Online](' + ORIGIN + '/blog/html-to-pdf-urdu-arabic-text/): Urdu and Arabic text often breaks or disappears when pasted into PDF converters. Here is how to turn HTML or text with RTL script into a clean PDF free.');
+lines.push('- [Happy New Year 2027 Wishes, Messages & Free AI Card Maker](' + ORIGIN + '/blog/happy-new-year-2027-wishes-and-card-maker/): Happy New Year 2027 wishes for family, friends and colleagues — plus a free AI card maker to design your own animated greeting card in seconds.');
 lines.push('- [How to Compress an Image to 100 KB Online Free](' + ORIGIN + '/blog/compress-image-to-100-kb-online-free/): A form wants your photo under 100 KB. Target-size compression gets it there without guesswork — here are the steps and the honest limits.');
 lines.push('');
 lines.push('## About and policies');

@@ -990,6 +990,65 @@ The tool tells you when the target could not be reached and gives you the smalle
     readTime: '3 min read',
     createdAt: '2026-12-30T10:00:00Z',
     updatedAt: '2026-12-30T10:00:00Z'
+  },
+  {
+    id: 'post-21',
+    slug: 'happy-new-year-2027-wishes-and-card-maker',
+    title: "Happy New Year 2027 Wishes, Messages & Free AI Card Maker",
+    metaTitle: "Happy New Year 2027 Wishes, Messages & Free AI Card Maker | ToolsCresta",
+    metaDescription: "Send Happy New Year 2027 wishes with a free AI greeting card. Copy ready-made New Year messages for family, friends and colleagues, or design your own animated card in seconds \u2014 no sign up.",
+    excerpt: "Happy New Year 2027 wishes for family, friends and colleagues \u2014 plus a free AI card maker to design your own animated greeting card in seconds.",
+    content: `Happy New Year 2027! A forwarded picture says very little; a card you made yourself, with your own message on it, says you remembered. Below are ready-made Happy New Year 2027 wishes you can copy, and a free way to turn any of them into a beautiful AI greeting card — no sign up, no watermark.
+
+## How to make a New Year card free
+
+1. Open the [AI Card Generator](/ai-card-generator/?occasion=new-year) — the Happy New Year 2027 occasion is already selected.
+2. Pick a style: Golden Fireworks, Minimal White & Gold, Family Warmth, Corporate Professional, Islamic Geometric or Fun Confetti. Tap one and the prompt fills itself; edit it if you like.
+3. Write your headline and message. Your text is placed over the artwork, so spelling stays exactly as you typed it.
+4. Generate, then download the PNG or the animated version with music, and share it on WhatsApp, Instagram or Facebook.
+
+AI generation has a small daily free limit (3 free cards a day) so it stays free for everyone. Want to add a QR code to a printed card? The [QR code generator](/qr-code-generator/) makes one free. Need the card in a WhatsApp or Instagram size? The [image resizer](/image-resizer/) fits it exactly.
+
+## Happy New Year 2027 wishes for family
+
+- "Happy New Year 2027! May this year bring health, happiness and barakah to our family."
+- "Naya saal mubarak! Allah kare ye saal aap ke liye khushiyon aur kamyabi se bhara ho."
+
+## Happy New Year 2027 wishes for friends
+
+- "Happy New Year 2027, dost! Is saal goals bhi pure hon aur chai ki mehfilen bhi."
+- "Cheers to new beginnings, bigger dreams and the same great friends. Happy 2027!"
+
+## Happy New Year 2027 wishes for colleagues
+
+- "Wishing you a successful and prosperous New Year 2027. Thank you for a great year of collaboration."
+- "Happy New Year 2027! May the coming year bring new opportunities and continued success for you and your team."
+
+## Short New Year wishes for WhatsApp status
+
+- "2027, let's make it count. Happy New Year!"
+- "New year, new goals, same hustle. Happy New Year 2027!"
+
+## Frequently asked questions
+
+### Is the New Year card maker free?
+
+Yes — core card maker is free with no sign up; AI generation has a small daily free limit so it stays free for everyone.
+
+### Can I add my own message?
+
+Yes, write your name and message and it appears on the card before you download or share it.
+
+### Can I share the card on WhatsApp?
+
+Yes, download the card image and share it on WhatsApp, Instagram or Facebook.
+
+Ready? [Make your free Happy New Year 2027 card](/ai-card-generator/?occasion=new-year) now.`,
+    author: 'ToolsCresta Engineering',
+    published: true,
+    readTime: '2 min read',
+    createdAt: '2026-12-30T12:00:00Z',
+    updatedAt: '2026-12-30T12:00:00Z'
   }
 ];
 
