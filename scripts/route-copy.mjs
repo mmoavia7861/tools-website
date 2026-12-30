@@ -249,129 +249,136 @@ export const routeCopy = {
     ]
   },
   '/watermark-pdf/': {
-    intro: 'Use this tool to add a text or image watermark to every PDF page in your browser, transparency and angle control, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Add a watermark to a PDF free online: stamp your name, company, DRAFT or CONFIDENTIAL across every page, or use your own logo image instead of text. You control transparency and angle, so the mark stays visible without hiding the words underneath. Everything runs in your browser — the document is never uploaded — with no sign up and no watermark added by us. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [
-      'Type watermark text or choose a logo image, set transparency and angle, then select your PDF.',
-      'Wait for the real progress to finish in your browser.',
-      'Stamped on every page and downloaded; password-protected PDFs must be unlocked first.'
+      'Type the watermark text, or switch to a logo image and choose the picture.',
+      'Set transparency and angle; lighter and diagonal reads as a background mark, darker and straight reads as a stamp.',
+      'Select your PDF and check the page count.',
+      'Download the stamped PDF and open a middle page to confirm the mark looks right.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Mark invoices, quotations and price lists with your business name before sending.',
+      'Stamp DRAFT or SAMPLE on documents that are not final yet.',
+      'Put a faint logo behind certificates, notes and ebooks you share.'
     ],
-    detailsHeading: 'Watermark PDF without uploading your document',
+    detailsHeading: 'Text or logo watermark, on every page',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: Stamped on every page and downloaded; password-protected PDFs must be unlocked first.'
+      'A watermark does two jobs: it shows whose document this is, and it makes casual copying obvious. Text works best for words like DRAFT, CONFIDENTIAL or your company name; a logo image works best when the brand itself is the mark. Transparency is the control that matters most — too dark and the page is hard to read, too light and the mark disappears in print, so check one page at 100 percent before sending the file out.',
+      'Honest limit: the stamp is drawn on every page of the PDF you select, including pages where it may sit over important content, and password-protected PDFs must be unlocked first. A watermark discourages misuse; it does not lock the file — use Protect PDF when you need a password as well.'
     ]
   },
   '/add-page-numbers/': {
-    intro: 'Use this tool to add page numbers to a PDF in your browser with position, format and starting number, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Add page numbers to a PDF free online in the format you choose — plain numbers, Page 1 of 10, or your own wording with {n} for the current page and {total} for the page count. Pick the position and the starting number, which helps when the PDF is one chapter of a longer document. Numbering runs in your browser, so the file is never uploaded, with no sign up. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [
-      'Choose position, format ({n} and {total}) and starting number, then select your PDF.',
-      'Wait for the real progress to finish in your browser.',
-      'Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'
+      'Choose where numbers sit: bottom centre suits reports, bottom right suits bound documents.',
+      'Pick a format, or write your own using {n} and {total}, for example Page {n} of {total}.',
+      'Set the starting number if this file continues from an earlier part.',
+      'Select your PDF, then download and check the first and last pages.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Number a thesis, assignment or report so printed pages stay in order.',
+      'Add Page 1 of 10 to contracts and agreements before signing.',
+      'Continue numbering across chapters saved as separate PDFs.'
     ],
-    detailsHeading: 'Add Page Numbers without uploading your document',
+    detailsHeading: 'Page 1 of 10, in your position and format',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.'
+      'Readers trust a document more when every page says where it belongs, and Page 1 of 10 also proves no page is missing. The {total} part is counted from your actual file, not typed by hand, so it stays correct even after you merge or split pages and number the result again.',
+      'Honest limit: numbers are printed on every page, including a cover page, so add them after removing or separating a cover you want left blank. Existing printed numbers in the original are not removed. Password-protected PDFs must be unlocked first.'
     ]
   },
   '/crop-pdf/': {
-    intro: 'Use this tool to crop PDF margins from every page in your browser, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Crop a PDF free online by trimming margins from the top, bottom, left and right of every page. It is the fix for scans with wide white borders, slides exported with empty space, and pages where a header or footer should not be shared. You set each side as a percentage, and the same crop is applied to all pages in your browser — nothing is uploaded, no sign up. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [
-      'Set margin percentages for each side, then select your PDF.',
-      'Wait for the real progress to finish in your browser.',
-      'Every page cropped the same way; cropping hides area, use Redact to truly remove content.'
+      'Estimate how much white border to remove from each side, in percent.',
+      'Set top, bottom, left and right values; start small, because cropping every page equally can clip a page that sits differently.',
+      'Select your PDF and download the cropped copy.',
+      'Open a few pages, including the widest table or diagram, to confirm nothing important was cut.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Trim scanner borders so notes and book pages fill the screen.',
+      'Remove empty margins from exported slides before sharing.',
+      'Cut a repeated header or footer area off every page at once.'
     ],
-    detailsHeading: 'Crop PDF without uploading your document',
+    detailsHeading: 'Same crop on every page — check the widest page',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: Every page cropped the same way; cropping hides area, use Redact to truly remove content.'
+      'Percentage margins behave the same on A4, Letter and mixed-size files, which is why this tool uses percent instead of millimetres. The trade-off is that one setting must suit every page: a single wide table or rotated page can lose its edge while the rest look perfect, so the widest page is the one to check after downloading.',
+      'Honest limit: cropping hides the trimmed area from view; it is not a way to delete sensitive content, because hidden PDF content can sometimes be recovered. To truly remove text, use the Redact PDF tool. Password-protected PDFs must be unlocked first.'
     ]
   },
   '/html-to-pdf/': {
-    intro: 'Use this tool to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. There is no sign up and no watermark on downloads, and your pasted text is never uploaded to a server. Paste up to 500,000 characters; Urdu and Arabic text is rendered so the script shows correctly.',
+    intro: 'Convert HTML to PDF free online: paste HTML code or plain text and download a clean A4 PDF with selectable text. Headings, paragraphs and lists are kept, and Urdu and Arabic lines are rendered so the script shows correctly instead of breaking into boxes. Your pasted text is processed in your browser and never uploaded, with no sign up. Paste up to 500,000 characters at a time.',
     steps: [
-      'Paste HTML code or plain text; headings, paragraphs and lists are kept.',
-      'Wait for the real progress to finish in your browser.',
-      'Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.'
+      'Paste HTML from a page or editor, or paste plain text if that is all you have.',
+      'Check that headings and lists are marked up, because structure is what survives the conversion.',
+      'Convert and download the A4 PDF.',
+      'Open the PDF and confirm Urdu or Arabic lines read in the correct direction.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Save an article, invoice template or email draft as a tidy PDF.',
+      'Turn Urdu or Arabic notes into a shareable document without broken script.',
+      'Archive web text you are allowed to keep, without printing the whole page chrome.'
     ],
-    detailsHeading: 'HTML to PDF without uploading your document',
+    detailsHeading: 'Clean A4 text, with Urdu and Arabic kept readable',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.'
+      'This converter is built for words, not web design: it keeps the document structure — headings, paragraphs, lists — and lays it out as a readable A4 page. Urdu and Arabic are the hard part for most converters, so those lines are rendered as crisp images inside the PDF to preserve joining and direction, while English text stays selectable and searchable.',
+      'Honest limits: CSS styling, images and scripts are not reproduced, and URLs are never fetched, so paste the content itself rather than a link. Very long pastes are capped at 500,000 characters. For a pixel-perfect copy of a web page, print it from the browser instead.'
     ]
   },
   '/repair-pdf/': {
-    intro: 'Use this tool to repair a damaged PDF in your browser by rebuilding readable pages into a clean file, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Repair a corrupted PDF free online when a file will not open, opens blank, or breaks halfway through. The tool reads what is still readable and rebuilds those pages into a clean new PDF, in your browser, so a damaged personal or business document is never uploaded. No sign up and no watermark. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [
-      'Select the damaged PDF; readable pages are copied into a clean new document.',
-      'Wait for the real progress to finish in your browser.',
-      'Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'
+      'Select the damaged PDF, even if your reader refuses to open it.',
+      'Let the tool scan the file and copy every page it can still read.',
+      'Download the repaired PDF and check how many pages came back.',
+      'Compare against the original page count so you know exactly what is missing.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Recover a report or assignment after a bad download or interrupted copy.',
+      'Salvage readable pages from an old archive file that now errors.',
+      'Get a clean copy to merge, split or convert once it opens again.'
     ],
-    detailsHeading: 'Repair PDF without uploading your document',
+    detailsHeading: 'What repair can and cannot bring back',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.'
+      'Most PDF damage is structural: a broken cross-reference table or a truncated ending stops readers before they reach pages that are actually intact. Rebuilding copies those intact pages into a fresh, valid document, which is why repair often succeeds even when the original will not open at all.',
+      'Honest limit: pages whose data is destroyed cannot be invented back, and repair does not remove passwords — a protected file still needs its password and the Unlock PDF tool. If only a few pages return, the rest of the file was genuinely lost, and a fresh copy from the sender is the real fix.'
     ]
   },
   '/compare-pdf/': {
-    intro: 'Use this tool to compare two PDFs in your browser and see changed pages and added or removed words, no upload. There is no sign up and no watermark on downloads, and your files are never uploaded to a server. Two PDFs, each up to 25 MB and 200 pages.',
+    intro: 'Compare two PDF files free online and see exactly what changed between versions: which pages differ, and which words were added or removed. It answers the contract question — is this the same document I approved? — without reading both files side by side. Comparison runs in your browser, so neither version is uploaded, with no sign up. Two PDFs, each up to 25 MB and 200 pages.',
     steps: [
-      'Select the original PDF and the new version, then click Compare.',
-      'Wait for the real progress to finish in your browser.',
-      'See changed pages and added/removed words; scanned PDFs need OCR first.'
+      'Select the original PDF first, then the new version.',
+      'Click Compare and let both files be read on your device.',
+      'Review the changed pages, then the added and removed words on each.',
+      'Check numbers, dates and names first — small edits there matter most.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Verify a revised contract or quotation before signing or paying.',
+      'See what a teacher, editor or client changed in a returned document.',
+      'Confirm a regenerated report matches the version you already approved.'
     ],
-    detailsHeading: 'Compare PDF without uploading your document',
+    detailsHeading: 'Changed pages first, then added and removed words',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: See changed pages and added/removed words; scanned PDFs need OCR first.'
+      'Page-level results tell you where to look; word-level results tell you what actually changed. That order matters in long documents, where most pages are identical and only a clause, price or date moved. Because both files stay in your browser, comparing sensitive agreements does not hand them to a server.',
+      'Honest limit: comparison reads selectable text, so scanned PDFs must go through OCR first, and pure layout changes with identical words may not show as text differences. Password-protected PDFs must be unlocked before comparing.'
     ]
   },
   '/redact-pdf/': {
-    intro: 'Use this tool to redact a PDF in your browser with black boxes; hidden text is truly removed by flattening, no upload. There is no sign up and no watermark on downloads, and your file is never uploaded to a server. One PDF at a time, up to 25 MB and 200 pages.',
+    intro: 'Redact a PDF free online so sensitive text is truly removed, not just covered: drag black boxes over names, account numbers, addresses or signatures, and the downloaded file has that content deleted by flattening. This is the safe way to share a statement, ID copy or agreement with private parts hidden. Redaction runs in your browser, so the unredacted original is never uploaded. One PDF at a time, up to 25 MB and 200 pages.',
     steps: [
-      'Select your PDF and drag black boxes over sensitive parts on each page.',
-      'Wait for the real progress to finish in your browser.',
-      'Download the redacted PDF; text on redacted pages is no longer selectable.'
+      'Select your PDF and open each page that contains private details.',
+      'Drag a black box over every name, number or signature that must not be shared.',
+      'Zoom in and re-check edges, headers and footers, where details often hide.',
+      'Download the redacted PDF, then try selecting text where you redacted to confirm it is gone.'
     ],
     uses: [
-      'Everyday PDF work without installing software.',
-      'Private documents that should not be uploaded to a server.',
-      'Quick jobs on phone or computer, free with no account.'
+      'Hide account numbers and balances before sharing a bank statement.',
+      'Remove CNIC, phone and address details from document copies.',
+      'Share an agreement while keeping prices or signatures private.'
     ],
-    detailsHeading: 'Redact PDF without uploading your document',
+    detailsHeading: 'Permanent removal, not a black rectangle',
     details: [
-      'Most online PDF tools upload your file to their server first. This tool runs entirely in your browser: the file you select stays on your own device, which matters for personal and business documents.',
-      'Honest limit: Download the redacted PDF; text on redacted pages is no longer selectable.'
+      'Drawing a black shape over text in an editor only hides it visually — the words underneath can still be copied, searched and recovered. Real redaction deletes the covered content. Here, redacted pages are flattened into the file, so the hidden text is no longer selectable, searchable or extractable from the copy you send.',
+      'Honest limit: flattening means text on redacted pages is no longer selectable at all, and anything you miss with the boxes stays visible, so a careful final check matters. Keep your original private and share only the redacted copy. Password-protected PDFs must be unlocked first.'
     ]
   },
   '/sign-pdf/': {

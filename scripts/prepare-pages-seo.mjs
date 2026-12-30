@@ -406,7 +406,6 @@ for (const [route, title, description, introduction, heading] of routes) {
       }))
     });
   }
-  const webPageSchema = { '@context': 'https://schema.org', '@graph': graph };
   const crumbs = route.startsWith('/blog/') && route !== '/blog/'
     ? [['/', 'Home'], ['/blog/', 'Guides'], [route, title.split(' | ')[0]]]
     : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
@@ -428,16 +427,32 @@ for (const [route, title, description, introduction, heading] of routes) {
       datePublished: article.datePublished, dateModified: article.dateModified, url: loc,
       isPartOf: { '@id': canonicalOrigin + '/#website' }
     }).replace(/</g, '\\u003c') + '</script>' : '';
-  // og:image is added only when a 1200x630 branded image exists at public/assets/assets/og-image.jpg
-  // (copied to dist by the build). Until then, no image tag is emitted — never a broken one.
-  const hasOgImage = existsSync(join(root, 'assets', 'og-image.jpg'));
+  // Per-page og:image (WhatsApp/Facebook preview): each tool gets its own
+  // 1200x630 PNG generated at build time by scripts/generate-og-images.mjs
+  // into dist/assets/og/<tool>.png; homepage and blog index get home/blog
+  // variants; other pages keep the branded default. A tag is emitted only
+  // when the generated file exists in dist — never a broken preview.
+  const ogSlug = route === '/' ? 'home'
+    : route === '/blog/' || route.startsWith('/blog/') ? 'blog'
+    : route.replace(/^\/|\/$/g, '');
+  const ogPng = join(root, 'assets', 'og', ogSlug + '.png');
+  const ogImagePath = existsSync(ogPng) ? '/assets/og/' + ogSlug + '.png'
+    : existsSync(join(root, 'assets', 'og-image.jpg')) ? '/assets/og-image.jpg' : null;
+  const hasOgImage = Boolean(ogImagePath);
   const ogImageTags = hasOgImage ? [
-    '<meta property="og:image" content="' + canonicalOrigin + '/assets/og-image.jpg" />',
+    '<meta property="og:image" content="' + canonicalOrigin + ogImagePath + '" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="ToolsCresta — free online QR, PDF, image and video tools" />',
-    '<meta name="twitter:image" content="' + canonicalOrigin + '/assets/og-image.jpg" />'
+    '<meta property="og:image:alt" content="' + escapeText(title.split(' | ')[0]) + ' — ToolsCresta" />',
+    '<meta name="twitter:image" content="' + canonicalOrigin + ogImagePath + '" />',
+    '<meta name="twitter:image:alt" content="' + escapeText(title.split(' | ')[0]) + ' — ToolsCresta" />'
   ] : [];
+  if (ogImagePath) {
+    graph[3].image = canonicalOrigin + ogImagePath;
+    const app = graph.find(entry => entry['@type'] === 'SoftwareApplication');
+    if (app) app.image = canonicalOrigin + ogImagePath;
+  }
+  const webPageSchema = { '@context': 'https://schema.org', '@graph': graph };
   const tags = [
     '<link rel="canonical" href="' + escapeText(loc) + '" />',
     '<meta property="og:title" content="' + escapeText(title) + '" />',
@@ -455,8 +470,8 @@ for (const [route, title, description, introduction, heading] of routes) {
     articleSchema
   ].join('\n');
   const htmlWithoutOldSocialTags = homeHtml
-    .replace(/<meta property="og:(?:title|description|type)"[^>]*>\s*/gi, '')
-    .replace(/<meta name="twitter:card"[^>]*>\s*/gi, '');
+    .replace(/<meta property="og:(?:title|description|type|url|site_name|image(?::[a-z]+)?)"[^>]*>\s*/gi, '')
+    .replace(/<meta name="twitter:(?:card|title|description|image(?::alt)?)"[^>]*>\s*/gi, '');
   let html = htmlWithoutOldSocialTags
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + escapeText(title) + '</title>')
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/i, '<meta name="description" content="' + escapeText(description) + '" />')
@@ -523,7 +538,16 @@ const changedRoutes = new Set(['/', '/qr-code-generator/', '/merge-pdf/', '/spli
   '/blog/how-to-convert-jpg-to-pdf-online-free/', '/about/', '/contact/']);
 const changedRoutes20261226 = new Set(['/blog/how-to-make-whatsapp-qr-code-free/', '/blog/birthday-card-with-name-and-photo/', '/blog/how-to-ocr-urdu-pdf-online-free/', '/blog/how-to-redact-pdf-permanently-online-free/', '/blog/compress-multiple-pdfs-at-once/', '/blog/merge-pdf-without-uploading/', '/blog/visiting-card-with-qr-code/', '/blog/how-to-add-page-numbers-to-pdf/', '/blog/repair-corrupted-pdf-online/', '/blog/compare-two-pdf-files-online/', '/blog/extract-images-from-pdf-online/', '/blog/html-to-pdf-urdu-arabic-text/', '/qr-code-generator/', '/birthday-card-maker/', '/ocr-pdf/', '/redact-pdf/', '/compress-pdf/', '/merge-pdf/', '/visiting-card-generator/', '/add-page-numbers/', '/repair-pdf/', '/compare-pdf/', '/extract-images-from-pdf/', '/html-to-pdf/', '/wedding-card-maker/', '/blog/', '/blog/how-to-make-wedding-card-online-free-whatsapp/', '/blog/transparent-png-vs-jpeg-which-format-should-you-use/']);
 const changedRoutes20261229 = new Set(['/','/about/','/privacy-policy/','/terms/','/acceptable-use/','/copyright-dmca/','/image-compressor/','/image-resizer/','/image-converter/','/invitation-maker/','/background-remover/','/image-to-pdf/','/wedding-card-maker/','/birthday-card-maker/']);
-const changedRoutes20261230 = new Set(['/blog/compress-image-to-100-kb-online-free/', '/blog/', '/image-compressor/']);
+const changedRoutes20261230 = new Set(['/blog/compress-image-to-100-kb-online-free/', '/blog/', '/image-compressor/',
+  // 2026-12-30 prerender pass: per-tool OG images on every tool page,
+  // unique copy for the seven templated PDF tools, robots /invite/ rule.
+  '/', '/qr-code-generator/', '/compress-pdf/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/',
+  '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/',
+  '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/',
+  '/redact-pdf/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/pdf-to-jpg/',
+  '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
+  '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
+  '/image-resizer/', '/image-converter/', '/invitation-maker/']);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
@@ -538,7 +562,7 @@ const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot',
   'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
   'Google-Extended', 'Applebot-Extended', 'CCBot'];
 const robotsGroup = agent =>
-  'User-agent: ' + agent + '\nAllow: ' + base + '\nDisallow: ' + base + 'api/\n';
+  'User-agent: ' + agent + '\nAllow: ' + base + '\nDisallow: ' + base + 'api/\nDisallow: ' + base + 'invite/\n';
 writeFileSync(join(root, 'robots.txt'),
   '# ToolsCresta welcomes search and AI answer-engine crawlers.\n' +
   ['*', ...aiCrawlers].map(robotsGroup).join('\n') +

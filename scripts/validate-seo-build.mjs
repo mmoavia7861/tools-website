@@ -18,6 +18,8 @@ assert.ok(!urls.some(url => url.includes('/admin/') || url.includes('/invite/') 
 const lastmods = [...xml.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
 assert.equal(lastmods.length, urls.length, 'Every sitemap URL must carry a lastmod date');
 assert.match(robots, /Sitemap: https:\/\/toolscresta\.com\/sitemap\.xml/);
+assert.match(robots, /Disallow: \S*\/api\//, 'robots.txt must disallow /api/');
+assert.match(robots, /Disallow: \S*\/invite\//, 'robots.txt must disallow private /invite/ links');
 
 const titles = new Set();
 for (const url of urls) {
@@ -27,8 +29,23 @@ for (const url of urls) {
   const html = read(entry);
   assert.match(html, /<meta name="description" content="[^"]+"/, route + ' lacks a description');
   assert.match(html, /<meta property="og:url" content="https:\/\/toolscresta\.com\//, route + ' lacks primary OG URL');
-  assert.match(html, /<meta property="og:image" content="https:\/\/toolscresta\.com\/assets\/og-image\.jpg"/, route + ' lacks og:image');
-  assert.match(html, /<meta name="twitter:image" content="https:\/\/toolscresta\.com\/assets\/og-image\.jpg"/, route + ' lacks twitter:image');
+  // Per-page OG image (WhatsApp/Facebook preview): exactly one og:image,
+  // pointing at a real generated 1200x630 PNG for tool/home/blog pages.
+  const ogImages = [...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(ogImages.length, 1, route + ' must have exactly one og:image');
+  assert.match(html, new RegExp('<meta name="twitter:image" content="' +
+    ogImages[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"'), route + ' twitter:image must match og:image');
+  assert.match(html, /<meta property="og:image:width" content="1200" \/>/, route + ' lacks og:image:width');
+  assert.match(html, /<meta property="og:image:height" content="630" \/>/, route + ' lacks og:image:height');
+  assert.match(html, /<meta property="og:image:alt" content="[^"]+" \/>/, route + ' lacks og:image:alt');
+  const ogPath = new URL(ogImages[0]).pathname;
+  assert.ok(existsSync(join(root, ogPath.slice(1))), route + ' og:image file missing in dist: ' + ogPath);
+  if (ogPath.endsWith('.png')) {
+    const png = readFileSync(join(root, ogPath.slice(1)));
+    assert.equal(png.subarray(1, 4).toString(), 'PNG', route + ' og:image is not a PNG');
+    assert.equal(png.readUInt32BE(16), 1200, route + ' og:image width must be 1200');
+    assert.equal(png.readUInt32BE(20), 630, route + ' og:image height must be 630');
+  }
   assert.equal([...html.matchAll(/<meta name="twitter:card"/g)].length, 1, route + ' must have exactly one twitter:card');
   assert.match(html, /"@type":"(WebPage|AboutPage)"/, route + ' lacks WebPage structured data');
   // AEO entity graph on every public route.
@@ -43,8 +60,21 @@ for (const url of urls) {
     JSON.parse(block[1]);
   }
   const toolRoutes = ['/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/compress-pdf/', '/image-to-pdf/', '/edit-pdf/',
-    '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
-    '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
+    '/background-remover/', '/image-compressor/', '/image-resizer/', '/image-converter/',
+    '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
+    '/birthday-card-maker/', '/invitation-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
+  assert.equal(toolRoutes.length, 37, 'validator must cover all 37 tools');
+  // No-JS prerender: real content, headings, FAQ and crawlable links in HTML.
+  assert.match(html, /<h1>[^<]+<\/h1>/, route + ' lacks prerendered H1');
+  assert.ok((html.match(/<a href="https:\/\/toolscresta\.com\//g) || []).length >= 3,
+    route + ' lacks crawlable internal links in prerendered HTML');
+  if (toolRoutes.includes(route)) {
+    assert.equal(ogPath, '/assets/og/' + route.replace(/^\/|\/$/g, '') + '.png',
+      route + ' must use its own per-tool OG image');
+    assert.match(html, /<h2>How to use<\/h2>/, route + ' lacks prerendered steps');
+    assert.match(html, /<h2>Frequently asked questions<\/h2>/, route + ' lacks visible FAQ');
+    assert.match(html, /"@type":"BreadcrumbList"/, route + ' lacks BreadcrumbList schema');
+  }
   if (route === '/' || toolRoutes.includes(route)) {
     assert.match(html, /<h2>Quick answer<\/h2>/, route + ' lacks visible Quick answer block');
     assert.match(html, /<caption>Key facts<\/caption>/, route + ' lacks visible facts table');
