@@ -106,3 +106,12 @@
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
   .tc-pointer-layer { display: none !important; }
 }
+
+
+/* Mobile tap targets + overflow guards (360-390px retest fixes). */
+@media (max-width: 640px) {
+  button, [role="tab"] { min-height: 44px; }
+  input[type="color"] { min-width: 44px; min-height: 44px; }
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  img, canvas, video { max-width: 100%; }
+}

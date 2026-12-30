@@ -52,7 +52,7 @@ test('daily rate limit state allows 3, blocks 4th, refund restores one', async (
 test('panel is integrated into AI tab with categories, animation and downloads', async () => {
   const panel = await readFile(new URL('../src/components/AiCardMakerPanel.tsx', import.meta.url), 'utf8');
   const view = await readFile(new URL('../src/views/AICardGeneratorView.tsx', import.meta.url), 'utf8');
-  for (const word of ['birthday', 'wedding', 'anniversary', 'eid', 'general',
+  for (const word of ['new-year', 'Happy New Year 2027', 'Golden Fireworks', 'Islamic Geometric', 'birthday', 'wedding', 'anniversary', 'eid', 'general',
     'luxury-gold', 'pastel-dreamy', '3d-render', 'neon-party', 'floral-watercolor', 'photo-real', 'minimal', 'royal-wedding',
     'portrait', 'square', 'story', 'Animated card', 'Download PNG', 'Animated + Music (WebM)',
     '3 free cards per day', 'Surprise me', 'Share on WhatsApp', 'Copy share link', 'Regenerate',

@@ -1055,6 +1055,11 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
   // Render individual card side DOM for interactive preview
   const renderCardSideContent = (side: 'front' | 'back') => {
     const isFront = side === 'front';
+    // Sample-design placeholder: shown only while every personal field is
+    // blank, purely in the preview so the card never looks broken/empty.
+    // It is never part of cardData, so it can never reach a download.
+    const showSamplePlaceholder = isFront && !cardData.fullName && !cardData.jobTitle &&
+      !cardData.companyName && !cardData.phone && !cardData.email && !cardData.website;
     return (
       <div
         className="relative w-full h-full px-8 pt-9 pb-10 sm:px-9 sm:pt-10 sm:pb-11 transition-all duration-300 select-none overflow-hidden"
@@ -1069,6 +1074,15 @@ export const VisitingCardView: React.FC<{ embedded?: boolean }> = ({ embedded = 
               : '0px'
         }}
       >
+        {showSamplePlaceholder && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 flex flex-col items-start justify-center gap-1.5 px-9 opacity-70">
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: activeTheme.accent }}>Your Company</p>
+            <p className="text-2xl font-extrabold" style={{ color: activeTheme.primaryText }}>Your Name</p>
+            <p className="text-xs font-semibold" style={{ color: activeTheme.accent }}>Your Title</p>
+            <p className="mt-3 text-[11px]" style={{ color: activeTheme.accent }}>Your phone · Your email · Your website</p>
+            <p className="mt-1 text-[10px] italic" style={{ color: activeTheme.accent }}>Sample preview — type your details to replace this</p>
+          </div>
+        )}
         {/* Finish Sheen */}
         {cardData.finishStyle === 'glass' && (
           <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/5 pointer-events-none" />

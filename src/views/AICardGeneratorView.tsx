@@ -389,20 +389,15 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
         </button>)}
       </div>}
 
-      {(aiMode || kind !== 'visiting') && <>
-        <AiCardMakerPanel ready={BACKGROUND_READY} hasToken={Boolean(turnstileToken)} consumeToken={consumeTurnstileToken} releaseToken={releaseTurnstileToken} initialCategory={aiMode ? 'birthday' : kind} />
-        {(AI_READY||BACKGROUND_READY) && <div className="mt-4 space-y-2"><div ref={widgetRef}/><p className="text-xs text-slate-500">{turnstileStatus||'Complete anti-bot verification before using an AI option.'}</p></div>}
-      </>}
-
-      {aiMode && <div className="mt-8 flex gap-2" role="tablist" aria-label="AI card or templates">
+      {aiMode && <div className="order-2 mt-8 flex gap-2" role="tablist" aria-label="AI card or templates">
         <button type="button" role="tab" aria-selected={!showTemplates} onClick={() => setShowTemplates(false)}
           className={`rounded-full px-5 py-2.5 text-sm font-bold ${!showTemplates ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>AI Card</button>
         <button type="button" role="tab" aria-selected={showTemplates} onClick={() => setShowTemplates(true)}
           className={`rounded-full px-5 py-2.5 text-sm font-bold ${showTemplates ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>Templates</button>
       </div>}
-      {!aiMode && kind !== 'visiting' && <h2 className="mt-10 text-xl font-extrabold text-slate-900">Or choose a ready template</h2>}
+      {!aiMode && kind !== 'visiting' && <h2 className="order-1 mt-10 text-xl font-extrabold text-slate-900">Choose a ready template</h2>}
 
-      {(!aiMode || showTemplates) && <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-6 items-start">
+      {(!aiMode || showTemplates) && <div className={`${aiMode ? 'order-3' : 'order-2'} mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-6 items-start`}>
         <div className="space-y-5">
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2"><WandSparkles className="w-5 h-5 text-blue-600"/><h2 className="text-lg font-bold text-slate-900">Describe your card</h2></div>
@@ -588,6 +583,16 @@ export const AICardGeneratorView: React.FC<{ initialKind?: CardKind; embedded?: 
           </div>
         </section>
       </div>}
+      {/* Birthday/Wedding: ready templates first, AI design below.
+          AI page: AI panel stays on top. */}
+      <div className="flex flex-col">
+      {(aiMode || kind !== 'visiting') && <div className={aiMode ? 'order-1' : 'order-3'}>
+        {!aiMode && <h2 className="mt-12 text-xl font-extrabold text-slate-900">Or design with AI</h2>}
+        <AiCardMakerPanel ready={BACKGROUND_READY} hasToken={Boolean(turnstileToken)} consumeToken={consumeTurnstileToken} releaseToken={releaseTurnstileToken} initialCategory={aiMode ? (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('occasion') === 'new-year' ? 'new-year' : 'birthday') : kind} />
+        {(AI_READY||BACKGROUND_READY) && <div className="mt-4 space-y-2"><div ref={widgetRef}/><p className="text-xs text-slate-500">{turnstileStatus||'Complete anti-bot verification before using an AI option.'}</p></div>}
+      </div>}
+
+      </div>
 
       {kind !== 'visiting' && (
         <div className="mt-6">
