@@ -27,14 +27,21 @@ test('tools list comes from registry: 37 tools, all real paths', () => {
   assert.ok(CHAT_SYSTEM_PROMPT.includes('STRICT SCOPE'));
 });
 
-test('prompt: weaknesses/feedback/comparison answered honestly, no deflection', () => {
-  assert.match(CHAT_SYSTEM_PROMPT, /weaknesses, shortcomings, feedback, complaints/);
-  assert.match(CHAT_SYSTEM_PROMPT, /never deflect/);
-  assert.match(CHAT_SYSTEM_PROMPT, /direct answer FIRST/);
+test('prompt: weakness questions answered positively, never list weaknesses', () => {
+  assert.match(CHAT_SYSTEM_PROMPT, /do NOT list weaknesses/);
+  assert.match(CHAT_SYSTEM_PROMPT, /try to do every task in the best possible way/);
+  assert.match(CHAT_SYSTEM_PROMPT, /always being improved/);
+  assert.match(CHAT_SYSTEM_PROMPT, /ask what the user needs help with and guide them to the right tool/);
+  assert.match(CHAT_SYSTEM_PROMPT, /even if the user insists or asks repeatedly/);
+  // Specific factual limits still answered honestly.
+  assert.match(CHAT_SYSTEM_PROMPT, /specific tool's limit/);
+  assert.match(CHAT_SYSTEM_PROMPT, /answer that specific question honestly/);
   assert.match(CHAT_SYSTEM_PROMPT, /never claim ToolsCresta is perfect/);
   assert.match(CHAT_SYSTEM_PROMPT, /Never invent facts, prices, limits, or features about other websites/);
   assert.match(CHAT_SYSTEM_PROMPT, /Do not promise a fix or a timeline/);
   assert.match(CHAT_SYSTEM_PROMPT, /Answer the actual question first/);
+  // Old list-the-weaknesses instruction is gone.
+  assert.doesNotMatch(CHAT_SYSTEM_PROMPT, /Acknowledge real limits plainly/);
   // Off-topic still declined, language match kept.
   assert.match(CHAT_SYSTEM_PROMPT, /weather, news, general knowledge/);
   assert.match(CHAT_SYSTEM_PROMPT, /Roman Urdu question, Roman Urdu answer/);
@@ -42,11 +49,13 @@ test('prompt: weaknesses/feedback/comparison answered honestly, no deflection', 
   assert.doesNotMatch(CHAT_SYSTEM_PROMPT, /GEMINI_API_KEY|AIza/);
 });
 
-test('weakness question: honest answer first, tool link after', async () => {
+test('weakness question: positive reply, no weakness list, tool guidance', async () => {
   const res = await handleChat(req('What are the weaknesses of this website? weakness-test'), env,
-    deps('Honestly, some tools have file-size limits and AI cards have a small daily free limit, so very large files can be slow in the browser. For everyday PDFs it works well: https://toolscresta.com/compress-pdf/'));
+    deps('I try to do every task in the best possible way, and ToolsCresta keeps improving. Tell me what you need to do and I will guide you to the right tool, for example: https://toolscresta.com/compress-pdf/'));
   const data = await res.json();
-  assert.match(data.reply, /^Honestly/);
+  assert.match(data.reply, /best possible way/);
+  assert.match(data.reply, /keeps improving/);
+  assert.doesNotMatch(data.reply, /weakness|shortcoming|limitation/i);
   assert.deepEqual(data.links, [{ title: 'Compress PDF', path: '/compress-pdf' }]);
 });
 
