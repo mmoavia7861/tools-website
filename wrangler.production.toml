@@ -99,7 +99,11 @@ binding = "AI"
 # APIs (admin OTP, card share/rate limit, invites, reviews) already check for
 # a missing binding and return unavailable in Previews instead of crashing.
 # Re-add these bindings only after old Preview namespaces are cleaned up or
-# the account moves to Workers Paid. The explicit empty list stops Wrangler
+# the account moves to Workers Paid. NOTE: even with empty bindings, each
+# Preview still provisions one namespace per Durable Object class (5 here),
+# so merged-branch Previews must be deleted regularly or error 10067
+# returns (hit again 2026-12-30 on PR #78; 8 stale Previews deleted,
+# namespaces 96 -> 63). The explicit empty list stops Wrangler
 # inheriting the production bindings into Previews.
 [previews.durable_objects]
 bindings = []
