@@ -49,12 +49,23 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [toolQuery, setToolQuery] = useState('');
   const [recentPaths, setRecentPaths] = useState<string[]>([]);
-  // Seasonal New Year strip: auto-hides after 2 Jan 2027 (kill-switch date),
-  // dismissible, remembered in this browser only.
-  const [newYearDismissed, setNewYearDismissed] = useState(() => {
-    try { return localStorage.getItem('tc-new-year-2027-dismissed') === '1'; } catch { return false; }
-  });
-  const showNewYearBanner = !newYearDismissed && new Date() <= new Date('2027-01-02T23:59:59');
+  // Seasonal New Year 2027 theme (Ivory Gold): live countdown to
+  // 1 Jan 2027 (visitor's local midnight), auto-removes after 2 Jan 2027.
+  const showNewYearTheme = new Date() <= new Date('2027-01-02T23:59:59');
+  const [countdown, setCountdown] = useState(() => Math.max(0, new Date('2027-01-01T00:00:00').getTime() - Date.now()));
+  useEffect(() => {
+    if (!showNewYearTheme) return;
+    const tick = () => setCountdown(Math.max(0, new Date('2027-01-01T00:00:00').getTime() - Date.now()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [showNewYearTheme]);
+  const countdownParts = [
+    { value: Math.floor(countdown / 86400000), label: 'Days' },
+    { value: Math.floor(countdown / 3600000) % 24, label: 'Hours' },
+    { value: Math.floor(countdown / 60000) % 60, label: 'Minutes' },
+    { value: Math.floor(countdown / 1000) % 60, label: 'Seconds' }
+  ];
   useEffect(() => { setRecentPaths(readRecentTools()); }, []);
   const recentTools = recentPaths
     .map(path => tools.find(tool => tool.path === path))
@@ -112,39 +123,87 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
         jsonLd={jsonLd}
       />
 
-      {showNewYearBanner && (
-        <section aria-label="Happy New Year 2027" className="border-b border-amber-200 bg-gradient-to-r from-[#101736] via-[#1b2450] to-[#101736] text-white">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-3.5 text-center sm:px-6 lg:px-8">
-            <p className="text-sm sm:text-base"><strong className="text-amber-300">🎆 Happy New Year 2027!</strong>{' '}
-              Apne doston aur family ke liye free AI greeting card banao — no sign up.</p>
-            <a href="/ai-card-generator/?occasion=new-year"
-              className="inline-flex min-h-11 items-center rounded-full bg-amber-400 px-5 py-2.5 text-sm font-extrabold text-[#101736] hover:bg-amber-300">
-              Make a New Year Card
-            </a>
-            <button type="button" aria-label="Dismiss New Year banner"
-              onClick={() => { setNewYearDismissed(true); try { localStorage.setItem('tc-new-year-2027-dismissed', '1'); } catch { /* storage blocked */ } }}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white">✕</button>
-          </div>
-        </section>
-      )}
-
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-200/60 bg-gradient-to-b from-blue-50/40 via-white to-slate-50/50">
+      <section className={showNewYearTheme
+        ? 'relative overflow-hidden pt-12 pb-14 md:pt-16 md:pb-20 border-b border-[#E7D9B4] bg-[#FBF6EA]'
+        : 'relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-200/60 bg-gradient-to-b from-blue-50/40 via-white to-slate-50/50'}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-700 shadow-xs mb-6">
-            <ShieldCheck className="h-4 w-4" />
-            <span>{home.announcement}</span>
-          </div>
+          {showNewYearTheme ? (
+            <>
+              <p aria-hidden="true" className="mb-4 text-sm tracking-[0.9em] text-[#B8860B]">✦✦✦</p>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C99700] bg-[#FFFDF6] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#9A7200] shadow-xs mb-6">
+                <Sparkles className="h-4 w-4" />
+                <span>New Year 2027</span>
+              </div>
+              <h1 className="text-4xl font-extrabold tracking-tight text-[#14213D] sm:text-5xl md:text-6xl max-w-4xl mx-auto leading-tight">
+                Happy New Year <span className="text-[#B8860B]">2027</span><br />
+                Free Online Tools for Everyone
+              </h1>
+              <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
+                PDF, QR, image, video aur card tools — free, no sign up, no watermark.
+                Naye saal ka card banao aur apno ko bhejo.
+              </p>
+              <div className="mt-8 flex items-stretch justify-center gap-2.5 sm:gap-4" role="timer"
+                aria-label={countdown > 0 ? 'Countdown to New Year 2027' : 'Happy New Year 2027'}>
+                {countdownParts.map(part => (
+                  <div key={part.label} className="w-[70px] rounded-2xl border border-[#E7D9B4] bg-white px-2 py-3 shadow-sm sm:w-24 sm:py-4">
+                    <p className="text-3xl font-extrabold tabular-nums text-[#B8860B] sm:text-4xl">
+                      {String(part.value).padStart(2, '0')}
+                    </p>
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:text-xs">{part.label}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-700 shadow-xs mb-6">
+                <ShieldCheck className="h-4 w-4" />
+                <span>{home.announcement}</span>
+              </div>
+              <h1 className="text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl md:text-6xl max-w-4xl mx-auto leading-tight">
+                {home.headline} <br />
+                <span className="text-blue-600">{home.highlight}</span>
+              </h1>
+              <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
+                {home.description}
+              </p>
+            </>
+          )}
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl md:text-6xl max-w-4xl mx-auto leading-tight">
-            {home.headline} <br />
-            <span className="text-blue-600">{home.highlight}</span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
-            {home.description}
-          </p>
-
+          {showNewYearTheme ? (
+            <>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="/ai-card-generator/?occasion=new-year"
+                  className="flex min-h-12 items-center gap-2 rounded-full bg-[#B8860B] px-7 py-3.5 text-base font-extrabold text-white shadow-md shadow-[#B8860B]/25 hover:bg-[#9A7200] focus:outline-none focus:ring-2 focus:ring-[#B8860B] focus:ring-offset-2 transition">
+                  <span>Make a New Year Card</span>
+                  <ArrowRight className="h-5 w-5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('all-tools-heading')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="flex min-h-12 items-center gap-2 rounded-full border border-[#C99700] bg-[#FFFDF6] px-6 py-3.5 text-base font-bold text-[#14213D] hover:bg-white transition"
+                >
+                  Explore {tools.length} Free Tools
+                </button>
+              </div>
+              <div className="mt-12 grid grid-cols-2 gap-3 text-left lg:grid-cols-4 lg:gap-4 max-w-5xl mx-auto">
+                {[
+                  { icon: FileText, title: 'Compress PDF', text: 'PDF size kam karo, quality rakho', path: '/compress-pdf' },
+                  { icon: Sparkles, title: 'AI Card Maker', text: 'New Year card AI se banao', path: '/ai-card-generator' },
+                  { icon: QrCode, title: 'QR Generator', text: 'Free QR code seconds mein', path: '/qr-code-generator' },
+                  { icon: EyeOff, title: 'Background Remover', text: 'Photo ka background hatao', path: '/background-remover' }
+                ].map(card => (
+                  <button key={card.path} type="button" onClick={() => navigate(card.path)}
+                    className="rounded-2xl border border-[#E7D9B4] bg-white p-4 text-left shadow-xs hover:border-[#C99700] hover:shadow-md transition sm:p-5">
+                    <card.icon className="mb-2 h-5 w-5 text-[#B8860B]" />
+                    <span className="block text-sm font-bold text-[#14213D] sm:text-base">{card.title}</span>
+                    <span className="mt-1 block text-xs text-slate-500 sm:text-sm">{card.text}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
@@ -162,8 +221,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
               How ToolsCresta Protects Privacy
             </button>
           </div>
+          )}
 
           {/* Quick trust badges */}
+          {!showNewYearTheme && (
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
             <div className="flex items-center gap-2.5 rounded-xl bg-white/80 p-3 border border-slate-100 shadow-xs">
               <Cpu className="h-5 w-5 text-blue-600 shrink-0" />
@@ -194,6 +255,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
               </div>
             </div>
           </div>
+          )}
         </div>
       </section>
 

@@ -342,7 +342,7 @@ for (const [route, title, description, introduction, heading] of routes) {
       '</tbody></table></section>'
     : '';
   const newYearBannerHtml = route === '/' && new Date() <= new Date('2027-01-02T23:59:59')
-    ? '<section><h2>🎆 Happy New Year 2027!</h2><p>Apne doston aur family ke liye free AI greeting card banao — no sign up. ' +
+    ? '<section><h2>✦ Happy New Year 2027 — Free Online Tools for Everyone</h2><p>PDF, QR, image, video aur card tools — free, no sign up, no watermark. Naye saal ka card banao aur apno ko bhejo. ' +
       '<a href="' + canonicalOrigin + '/ai-card-generator/?occasion=new-year">Make a New Year Card</a></p></section>'
     : '';
   const fallback = '<div id="root"><main>' + newYearBannerHtml + '<h1>' + escapeText(heading || title.split(' | ')[0]) +
