@@ -95,7 +95,10 @@ binding = "AI"
 # APIs (admin OTP, card share/rate limit, invites, reviews) already check for
 # a missing binding and return unavailable in Previews instead of crashing.
 # Re-add these bindings only after old Preview namespaces are cleaned up or
-# the account moves to Workers Paid.
+# the account moves to Workers Paid. The explicit empty list stops Wrangler
+# inheriting the production bindings into Previews.
+[previews.durable_objects]
+bindings = []
 
 [[migrations]]
 tag = "toolscresta-invites-v1"
