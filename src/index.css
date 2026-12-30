@@ -115,3 +115,29 @@
   table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   img, canvas, video { max-width: 100%; }
 }
+
+
+/* New Year digit morph: 2026's 6 rises out, 2027's 7 rises in. */
+.ny-digit-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 1em;
+  vertical-align: baseline;
+}
+.ny-digit {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  transition: transform 1s linear, opacity 1s linear;
+  will-change: transform, opacity;
+}
+.ny-celebration { animation: ny-celebrate 1.6s ease-in-out infinite alternate; }
+@keyframes ny-celebrate {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-digit { transition: none; }
+  .ny-celebration { animation: none; }
+}

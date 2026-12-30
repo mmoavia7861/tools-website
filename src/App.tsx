@@ -8,6 +8,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
+import ErrorBoundary from './components/ErrorBoundary';
 const PointerEffects = React.lazy(() => import('./components/PointerEffects').then(module => ({ default: module.PointerEffects })));
 const ToolAssistant = React.lazy(() => import('./components/ToolAssistant').then(module => ({ default: module.ToolAssistant })));
 const ToolFeedback = React.lazy(() => import('./components/ToolFeedback').then(module => ({ default: module.ToolFeedback })));
@@ -380,9 +381,11 @@ export default function App() {
           const tool = INSTALLED_TOOLS.find(
             item => item.path === canonicalToolPath(currentPath.replace(/\/+$/, '') || '/'));
           return tool ? (
-            <React.Suspense fallback={null}>
-              <ToolFeedback toolId={tool.id} toolTitle={tool.title} />
-            </React.Suspense>
+            <ErrorBoundary fallback={null}>
+              <React.Suspense fallback={null}>
+                <ToolFeedback toolId={tool.id} toolTitle={tool.title} />
+              </React.Suspense>
+            </ErrorBoundary>
           ) : null;
         })()}
         <InstallAppBanner />
@@ -390,12 +393,18 @@ export default function App() {
       <Footer navigate={navigate} tools={liveTools} />
       <CookieBanner />
       {/* Optional enhancements are loaded only after core page assets finish. */}
-      {enableOptionalUi && (
-        <React.Suspense fallback={null}>
-          <PointerEffects />
-          <ToolAssistant navigate={navigate} />
-        </React.Suspense>
-      )}
+      {enableOptionalUi && (<>
+        <ErrorBoundary fallback={null}>
+          <React.Suspense fallback={null}>
+            <PointerEffects />
+          </React.Suspense>
+        </ErrorBoundary>
+        <ErrorBoundary fallback={null}>
+          <React.Suspense fallback={null}>
+            <ToolAssistant navigate={navigate} />
+          </React.Suspense>
+        </ErrorBoundary>
+      </>)}
     </div>
   );
 }

@@ -50,8 +50,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
   const [toolQuery, setToolQuery] = useState('');
   const [recentPaths, setRecentPaths] = useState<string[]>([]);
   // Seasonal New Year 2027 theme (Ivory Gold): live countdown to
-  // 1 Jan 2027 (visitor's local midnight), auto-removes after 2 Jan 2027.
-  const showNewYearTheme = new Date() <= new Date('2027-01-02T23:59:59');
+  // 1 Jan 2027 (visitor's local midnight), auto-removes after 10 Jan 2027.
+  const showNewYearTheme = new Date() <= new Date('2027-01-10T23:59:59');
   const [countdown, setCountdown] = useState(() => Math.max(0, new Date('2027-01-01T00:00:00').getTime() - Date.now()));
   useEffect(() => {
     if (!showNewYearTheme) return;
@@ -66,6 +66,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
     { value: Math.floor(countdown / 60000) % 60, label: 'Minutes' },
     { value: Math.floor(countdown / 1000) % 60, label: 'Seconds' }
   ];
+  // Digit morph: over the final 48 hours the 6 of 2026 rises and fades
+  // while the 7 of 2027 rises into its place, proportional to time left.
+  // At 1 Jan 2027 progress is 1: 6 gone, 7 settled. Reduced motion snaps.
+  const digitProgressRaw = Math.min(1, Math.max(0, 1 - countdown / (48 * 3600000)));
+  const prefersReducedMotion = typeof window !== 'undefined'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const digitProgress = prefersReducedMotion ? (countdown > 0 ? 0 : 1) : digitProgressRaw;
   useEffect(() => { setRecentPaths(readRecentTools()); }, []);
   const recentTools = recentPaths
     .map(path => tools.find(tool => tool.path === path))
@@ -136,13 +143,32 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
                 <span>New Year 2027</span>
               </div>
               <h1 className="text-4xl font-extrabold tracking-tight text-[#14213D] sm:text-5xl md:text-6xl max-w-4xl mx-auto leading-tight">
-                Happy New Year <span className="text-[#B8860B]">2027</span><br />
+                Happy New Year{' '}
+                <span className="whitespace-nowrap text-[#B8860B]">
+                  <span className="sr-only">{countdown > 0 ? '2026 turning into 2027' : '2027'}</span>
+                  <span aria-hidden="true">202</span><span aria-hidden="true" className="ny-digit-slot">
+                    <span className="ny-digit" style={{
+                      transform: `translateY(${(-digitProgress * 0.95).toFixed(3)}em)`,
+                      opacity: Math.max(0, 1 - digitProgress * 1.15)
+                    }}>6</span>
+                    <span className="ny-digit" style={{
+                      transform: `translateY(${((1 - digitProgress) * 0.95).toFixed(3)}em)`,
+                      opacity: Math.min(1, digitProgress * 1.15)
+                    }}>7</span>
+                  </span>
+                </span><br />
                 Free Online Tools for Everyone
               </h1>
               <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
                 PDF, QR, image, video aur card tools — free, no sign up, no watermark.
                 Naye saal ka card banao aur apno ko bhejo.
               </p>
+              {countdown === 0 && (
+                <p className="ny-celebration mt-8 text-xl font-extrabold text-[#B8860B] sm:text-2xl">
+                  🎆 2027 aa gaya — Happy New Year! 🎆
+                </p>
+              )}
+              {countdown > 0 && (
               <div className="mt-8 flex items-stretch justify-center gap-2.5 sm:gap-4" role="timer"
                 aria-label={countdown > 0 ? 'Countdown to New Year 2027' : 'Happy New Year 2027'}>
                 {countdownParts.map(part => (
@@ -154,6 +180,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
                   </div>
                 ))}
               </div>
+              )}
             </>
           ) : (
             <>
