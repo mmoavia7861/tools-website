@@ -2,6 +2,7 @@ import { AdminOtpState, handleAdminOtp } from "./admin-otp.mjs";
 import { handleContact } from "./contact.mjs";
 import { InviteState, handleInvite } from "./invite.mjs";
 import { ReviewState, handleReviews } from "./reviews.mjs";
+import { handleChat, chatEnabled, chatLegacy } from "./chat.mjs";
 export { AdminOtpState };
 export { CardRateLimitState };
 export { InviteState };
@@ -357,8 +358,9 @@ class CardRateLimitState {
     const url = new URL(request.url);
     const body = await request.json().catch(() => ({}));
     const day = typeof body.day === "string" ? body.day : "";
-    const limit = Math.max(0, Math.min(20, parseInt(body.limit, 10) || 3));
-    const key = "count:" + day;
+    const limit = Math.max(0, Math.min(100, parseInt(body.limit, 10) || 3));
+    const scope = typeof body.scope === "string" ? body.scope.slice(0, 24) : "card";
+    const key = "count:" + scope + ":" + day;
     const used = (await this.state.storage.get(key)) || 0;
     if (url.pathname === "/reserve") {
       if (used >= limit) return Response.json({ ok: false, remaining: 0 });
@@ -374,7 +376,7 @@ class CardRateLimitState {
   }
 }
 
-async function cardRateLimit(env, request, action, limit) {
+async function cardRateLimit(env, request, action, limit, scope = "card") {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const day = new Date().toISOString().slice(0, 10);
   if (env.CARD_RATE_LIMIT && typeof env.CARD_RATE_LIMIT.idFromName === "function") {
@@ -383,7 +385,7 @@ async function cardRateLimit(env, request, action, limit) {
     const stub = env.CARD_RATE_LIMIT.get(env.CARD_RATE_LIMIT.idFromName(name));
     const res = await stub.fetch("https://card-rate-limit/" + action, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ day, limit }),
+      body: JSON.stringify({ day, limit, scope }),
     });
     return res.json();
   }
@@ -852,7 +854,7 @@ export default {
       // Adobe credentials, or provider access tokens in status responses.
       const turnstileSiteKey = typeof env.TURNSTILE_SITE_KEY === "string"
         ? env.TURNSTILE_SITE_KEY.trim() : "";
-      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false });
+      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env) });
     }
     if (request.method === "GET" && path === "/api/health") {
       return reply({ success: true, status: "ok", service: "toolscresta-api" });
@@ -875,7 +877,12 @@ export default {
     if (path === "/api/card/share") return handleCardShareCreate(request, env);
     if (path === "/api/cards/generate-background") return handleCloudflareCardBackground(request, env);
     if (path === "/api/cards/generate-image") return handleImageCard(request, env);
-    if (path === "/api/assistant/chat" || path === "/api/cards/generate") return handleAi(request, env, path);
+    if (path === "/api/chat" || path === "/api/assistant/chat") return handleChat(request, env, {
+      reply, error, verifyTurnstile, jsonInput, limitRequests, clean, fetchTimed,
+      reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
+      refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),
+    });
+    if (path === "/api/cards/generate") return handleAi(request, env, path);
     if (path === "/api/convert/pdf-to-word" || path === "/api/convert/word-to-pdf")
       return handleAdobe(request, env, path.endsWith("pdf-to-word") ? "pdf-to-word" : "word-to-pdf");
     return error("API endpoint not found.", 404);

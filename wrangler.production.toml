@@ -23,6 +23,9 @@ OTP_FROM_EMAIL = "security@toolscresta.com"
 # AI Card Maker: free FLUX only. Gemini image is paid and stays OFF.
 IMAGE_PROVIDER = "flux"
 DAILY_LIMIT = "3"
+# Chatbot kill-switch: CHAT_ENABLED=0 hides chat; CHAT_LEGACY_GUIDE=1 restores old guide.
+CHAT_ENABLED = "1"
+CHAT_LEGACY_GUIDE = "0"
 
 [assets]
 directory = "./dist"

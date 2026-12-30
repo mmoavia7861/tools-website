@@ -58,14 +58,19 @@ test('configuration status never exposes API secrets', async () => {
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.deepEqual(await response.json(), {
     success: true, gemini: false, adobe: false, turnstile: false, workersAi: false,
-    turnstileSiteKey: '', pdfServerCompression: false
+    turnstileSiteKey: '', pdfServerCompression: false, chatEnabled: true, chatLegacyGuide: false
   });
 });
 
-test('Gemini endpoint must not fake an answer without keys', async () => {
-  const response = await worker.fetch(new Request(base + '/api/assistant/chat', { method: 'POST' }), env);
-  assert.equal(response.status, 503);
-  assert.equal((await response.json()).success, false);
+test('Chat endpoint without keys gives honest fallback, never a fake AI answer', async () => {
+  const response = await worker.fetch(new Request(base + '/api/chat', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'Is it free?', token: 'x'.repeat(20) }),
+  }), env);
+  const data = await response.json();
+  // No Turnstile secret in test env: clear verification message, no invented reply.
+  assert.equal(data.success, false);
+  assert.match(data.error, /Verification/);
 });
 
 test('Adobe endpoint must not claim conversion without credentials', async () => {
