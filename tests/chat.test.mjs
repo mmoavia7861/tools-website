@@ -27,6 +27,29 @@ test('tools list comes from registry: 37 tools, all real paths', () => {
   assert.ok(CHAT_SYSTEM_PROMPT.includes('STRICT SCOPE'));
 });
 
+test('prompt: weaknesses/feedback/comparison answered honestly, no deflection', () => {
+  assert.match(CHAT_SYSTEM_PROMPT, /weaknesses, shortcomings, feedback, complaints/);
+  assert.match(CHAT_SYSTEM_PROMPT, /never deflect/);
+  assert.match(CHAT_SYSTEM_PROMPT, /direct answer FIRST/);
+  assert.match(CHAT_SYSTEM_PROMPT, /never claim ToolsCresta is perfect/);
+  assert.match(CHAT_SYSTEM_PROMPT, /Never invent facts, prices, limits, or features about other websites/);
+  assert.match(CHAT_SYSTEM_PROMPT, /Do not promise a fix or a timeline/);
+  assert.match(CHAT_SYSTEM_PROMPT, /Answer the actual question first/);
+  // Off-topic still declined, language match kept.
+  assert.match(CHAT_SYSTEM_PROMPT, /weather, news, general knowledge/);
+  assert.match(CHAT_SYSTEM_PROMPT, /Roman Urdu question, Roman Urdu answer/);
+  // No secret material in the prompt.
+  assert.doesNotMatch(CHAT_SYSTEM_PROMPT, /GEMINI_API_KEY|AIza/);
+});
+
+test('weakness question: honest answer first, tool link after', async () => {
+  const res = await handleChat(req('What are the weaknesses of this website? weakness-test'), env,
+    deps('Honestly, some tools have file-size limits and AI cards have a small daily free limit, so very large files can be slow in the browser. For everyday PDFs it works well: https://toolscresta.com/compress-pdf/'));
+  const data = await res.json();
+  assert.match(data.reply, /^Honestly/);
+  assert.deepEqual(data.links, [{ title: 'Compress PDF', path: '/compress-pdf' }]);
+});
+
 test('Is it free? answer passes through with real link button', async () => {
   const res = await handleChat(req('Is it free? Do I need an account?'), env,
     deps('Yes, ToolsCresta tools are free, with no sign-up and no watermark. Open it here: https://toolscresta.com/compress-pdf/'));
