@@ -51,12 +51,23 @@ QR codes include built-in redundancy using Reed-Solomon error correction algorit
 - **Static QR Codes:** The encoded data (such as a URL, Wi-Fi password, or vCard) is permanently written into the barcode pattern. Static codes require no external server lookup, never expire, and do not track users.
 - **Dynamic QR Codes:** The code encodes a short tracking URL that redirects to the destination address. This allows destination changes after printing, but introduces dependency on the third-party redirect service and raises privacy considerations.
 
-ToolsCresta's QR Code Generator generates pure **static QR codes on-device**, ensuring total user privacy without server redirects or payload storage.`,
+ToolsCresta's QR Code Generator generates pure **static QR codes on-device**, ensuring total user privacy without server redirects or payload storage.
+
+## Frequently asked questions
+
+### Does a ToolsCresta QR code expire?
+No. It is a static QR code with no redirect server, expiry date or scan limit.
+
+### Can I change a QR code after printing it?
+No. The content is inside the printed pattern, so generate a new code if the link, number or message changes.
+
+### Is the QR code generator free?
+Yes. It is free with no sign up and no watermark, and the code is generated in your browser.`,
     author: 'ToolsCresta Engineering',
     published: true,
     readTime: '4 min read',
     createdAt: '2026-10-25T10:00:00Z',
-    updatedAt: '2026-10-25T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-2',
@@ -90,12 +101,23 @@ A robust, privacy-respecting PDF compressor addresses these layers systematicall
 
 Not every PDF can be compressed. A document composed entirely of clean vector text that has already been compacted with object streams cannot be reduced further without rasterizing the text into blurry pixels.
 
-ToolsCresta's PDF Compressor validates every file against its original byte length. If the document is already optimized, ToolsCresta reports this fact truthfully rather than fabricating fake savings.`,
+ToolsCresta's PDF Compressor validates every file against its original byte length. If the document is already optimized, ToolsCresta reports this fact truthfully rather than fabricating fake savings.
+
+## Frequently asked questions
+
+### Why did my PDF not become smaller?
+It may already be optimized or contain no images that can be recompressed. ToolsCresta returns the original unchanged instead of damaging readability to force a smaller size.
+
+### Does PDF compression keep text selectable?
+Yes. Embedded images are recompressed while text stays selectable.
+
+### Is PDF compression free and private?
+Yes. Compression runs in your browser with no sign up and no watermark, and you can compress up to 10 PDFs in one batch.`,
     author: 'ToolsCresta Engineering',
     published: true,
     readTime: '5 min read',
     createdAt: '2026-10-26T14:30:00Z',
-    updatedAt: '2026-10-26T14:30:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-3',
@@ -133,12 +155,23 @@ If a website claims to give you a "transparent JPEG", it is either mislabeled or
 
 1. **Keep the Master Cutout in PNG:** Always download the transparent master file as a PNG. This preserves hair strands, translucent glass, and soft shadows with clean sub-pixel anti-aliasing.
 2. **Flatten Only for Specific Publishing Targets:** If your final destination requires JPEG (such as certain e-commerce platforms with rigid format rules), select your exact canvas background color (such as pure white #FFFFFF) during export so edge pixels blend naturally.
-3. **Avoid Repeated Compression Cycles:** Re-saving lossy JPEGs causes cumulative generation loss. Keep your original cutout in PNG and generate flattened JPEGs on demand.`,
+3. **Avoid Repeated Compression Cycles:** Re-saving lossy JPEGs causes cumulative generation loss. Keep your original cutout in PNG and generate flattened JPEGs on demand.
+
+## Frequently asked questions
+
+### Does JPG support transparency?
+No. JPG has no alpha channel, so a transparent cutout must be saved as PNG or WebP.
+
+### Which format is best for a logo or cutout?
+PNG or WebP, because both can preserve a transparent background.
+
+### Which format is best for an ordinary photo?
+JPG is usually smaller for photographs where transparency is not needed.`,
     author: 'ToolsCresta Engineering',
     published: true,
     readTime: '4 min read',
     createdAt: '2026-10-27T09:15:00Z',
-    updatedAt: '2026-10-27T09:15:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   }
 ,
   {
@@ -197,7 +230,7 @@ No. The AI model runs in your browser on your device. The model file itself is d
     published: true,
     readTime: '5 min read',
     createdAt: '2026-12-20T10:00:00Z',
-    updatedAt: '2026-12-20T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-5',
@@ -251,7 +284,7 @@ Only people you send the link to. The details are inside the link itself and are
     published: true,
     readTime: '5 min read',
     createdAt: '2026-12-20T10:00:00Z',
-    updatedAt: '2026-12-20T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-6',
@@ -301,7 +334,7 @@ No. The free conversion runs in your browser on your device. That is also why ve
     published: true,
     readTime: '5 min read',
     createdAt: '2026-12-20T10:00:00Z',
-    updatedAt: '2026-12-20T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-7',
@@ -361,7 +394,7 @@ Convert first, then use Compress PDF to reduce the file size while keeping pages
     published: true,
     readTime: '4 min read',
     createdAt: '2026-12-23T10:00:00Z',
-    updatedAt: '2026-12-23T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-8',
@@ -413,7 +446,7 @@ No — the message is part of the code. Generate a new code if the message or nu
     published: true,
     readTime: '3 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-9',
@@ -463,7 +496,7 @@ Only people you send the link to. The details are inside the link and are not st
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-10',
@@ -510,7 +543,7 @@ One PDF at a time, up to 25 MB and 20 pages. Split a longer book into parts with
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-11',
@@ -557,7 +590,7 @@ Not in the downloaded file, which is the point. Keep your original PDF safe and 
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-12',
@@ -603,7 +636,7 @@ No. Embedded images are recompressed and text stays selectable.`,
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-13',
@@ -648,7 +681,7 @@ Yes, free with no sign up and no watermark on the combined PDF.`,
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-14',
@@ -695,7 +728,7 @@ No. The vCard is static and stored inside the code, so it works offline and neve
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-15',
@@ -741,7 +774,7 @@ Yes, set the starting number before downloading.`,
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-16',
@@ -790,7 +823,7 @@ No. Passwords are not removed by repair. Use unlock PDF with the correct passwor
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-17',
@@ -835,7 +868,7 @@ Which pages changed, and the words added and removed on those pages.`,
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-18',
@@ -881,7 +914,7 @@ It is probably a vector drawing rather than an embedded image. Convert that page
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-19',
@@ -926,7 +959,7 @@ No. URLs are not fetched; paste the HTML or text itself. CSS, images and scripts
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-26T10:00:00Z',
-    updatedAt: '2026-12-26T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-20',
@@ -989,7 +1022,7 @@ The tool tells you when the target could not be reached and gives you the smalle
     published: true,
     readTime: '3 min read',
     createdAt: '2026-12-30T10:00:00Z',
-    updatedAt: '2026-12-30T10:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   },
   {
     id: 'post-21',
@@ -1048,7 +1081,7 @@ Ready? [Make your free Happy New Year 2027 card](/ai-card-generator/?occasion=ne
     published: true,
     readTime: '2 min read',
     createdAt: '2026-12-30T12:00:00Z',
-    updatedAt: '2026-12-30T12:00:00Z'
+    updatedAt: '2027-01-01T00:00:00Z'
   }
 ];
 

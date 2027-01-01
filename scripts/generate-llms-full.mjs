@@ -12,10 +12,12 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { routeCopy } from './route-copy.mjs';
+import { blogArticles } from './blog-articles.mjs';
+const blogQuickAnswers = JSON.parse(readFileSync('src/data/blogQuickAnswers.json', 'utf8'));
 
 const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
 const ORIGIN = 'https://toolscresta.com';
-export const LAST_UPDATED = '2026-12-29';
+export const LAST_UPDATED = '2027-01-01';
 
 // Honest comparison notes: when this tool fits, and when another kind of
 // tool is the better answer. No competitor claims, no invented numbers.
@@ -146,6 +148,29 @@ for (const [route, name] of toolOrder) {
   lines.push('');
 }
 
+lines.push('## Guides — Quick answers and FAQs');
+lines.push('');
+for (const [route, article] of Object.entries(blogArticles)) {
+  const quick = blogQuickAnswers[route];
+  if (!quick) throw new Error('Missing blog Quick answer for ' + route);
+  lines.push('### ' + article.title);
+  lines.push('');
+  lines.push('URL: ' + ORIGIN + route);
+  lines.push('');
+  lines.push('Quick answer: ' + quick.quickAnswer);
+  lines.push('');
+  lines.push('Key facts:');
+  for (const [label, value] of quick.facts) lines.push('- ' + label + ': ' + value);
+  const stripTags = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").trim();
+  const faqs = [...article.html.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({ q: stripTags(q), a: stripTags(a) })).filter(({ q }) => q.endsWith('?'));
+  if (faqs.length) {
+    lines.push('');
+    lines.push('FAQ:');
+    for (const { q, a } of faqs) lines.push('- ' + q + ' ' + a);
+  }
+  lines.push('');
+}
 lines.push('## Guides');
 lines.push('');
 lines.push('- [How to Remove Background From an Image for Free](' + ORIGIN + '/blog/how-to-remove-background-from-image-free/): transparent PNG steps, edge tips, honest limits.');

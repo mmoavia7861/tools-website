@@ -2,7 +2,7 @@
 
 > ToolsCresta (https://toolscresta.com/) is a free online tools website with 37 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 Short version: https://toolscresta.com/llms.txt
 
 ## Entity
@@ -427,14 +427,15 @@ Key facts:
 - Limit: Stamped on every page and downloaded; password-protected PDFs must be unlocked first.
 
 How to use:
-1. Type watermark text or choose a logo image, set transparency and angle, then select your PDF.
-2. Wait for the real progress to finish in your browser.
-3. Stamped on every page and downloaded; password-protected PDFs must be unlocked first.
+1. Type the watermark text, or switch to a logo image and choose the picture.
+2. Set transparency and angle; lighter and diagonal reads as a background mark, darker and straight reads as a stamp.
+3. Select your PDF and check the page count.
+4. Download the stamped PDF and open a middle page to confirm the mark looks right.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Mark invoices, quotations and price lists with your business name before sending.
+- Stamp DRAFT or SAMPLE on documents that are not final yet.
+- Put a faint logo behind certificates, notes and ebooks you share.
 
 Comparison note: Choose ToolsCresta to add a text or image watermark to every PDF page in your browser, transparency and angle control, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -453,14 +454,15 @@ Key facts:
 - Limit: Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.
 
 How to use:
-1. Choose position, format ({n} and {total}) and starting number, then select your PDF.
-2. Wait for the real progress to finish in your browser.
-3. Numbers printed on every page and downloaded; password-protected PDFs must be unlocked first.
+1. Choose where numbers sit: bottom centre suits reports, bottom right suits bound documents.
+2. Pick a format, or write your own using {n} and {total}, for example Page {n} of {total}.
+3. Set the starting number if this file continues from an earlier part.
+4. Select your PDF, then download and check the first and last pages.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Number a thesis, assignment or report so printed pages stay in order.
+- Add Page 1 of 10 to contracts and agreements before signing.
+- Continue numbering across chapters saved as separate PDFs.
 
 Comparison note: Choose ToolsCresta to add page numbers to a PDF in your browser with position, format and starting number, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -479,14 +481,15 @@ Key facts:
 - Limit: Every page cropped the same way; cropping hides area, use Redact to truly remove content.
 
 How to use:
-1. Set margin percentages for each side, then select your PDF.
-2. Wait for the real progress to finish in your browser.
-3. Every page cropped the same way; cropping hides area, use Redact to truly remove content.
+1. Estimate how much white border to remove from each side, in percent.
+2. Set top, bottom, left and right values; start small, because cropping every page equally can clip a page that sits differently.
+3. Select your PDF and download the cropped copy.
+4. Open a few pages, including the widest table or diagram, to confirm nothing important was cut.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Trim scanner borders so notes and book pages fill the screen.
+- Remove empty margins from exported slides before sharing.
+- Cut a repeated header or footer area off every page at once.
 
 Comparison note: Choose ToolsCresta to crop PDF margins from every page in your browser, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -505,14 +508,15 @@ Key facts:
 - Limit: CSS, images and scripts are not reproduced; URLs are not fetched
 
 How to use:
-1. Paste HTML code or plain text; headings, paragraphs and lists are kept.
-2. Wait for the real progress to finish in your browser.
-3. Download the A4 PDF; CSS, images and scripts are not reproduced and URLs are not fetched.
+1. Paste HTML from a page or editor, or paste plain text if that is all you have.
+2. Check that headings and lists are marked up, because structure is what survives the conversion.
+3. Convert and download the A4 PDF.
+4. Open the PDF and confirm Urdu or Arabic lines read in the correct direction.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Save an article, invoice template or email draft as a tidy PDF.
+- Turn Urdu or Arabic notes into a shareable document without broken script.
+- Archive web text you are allowed to keep, without printing the whole page chrome.
 
 Comparison note: Choose ToolsCresta to convert pasted HTML or text to a clean A4 PDF in your browser, nothing uploaded. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -531,14 +535,15 @@ Key facts:
 - Limit: Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.
 
 How to use:
-1. Select the damaged PDF; readable pages are copied into a clean new document.
-2. Wait for the real progress to finish in your browser.
-3. Download the repaired PDF; unreadable pages cannot be recovered and passwords are not removed.
+1. Select the damaged PDF, even if your reader refuses to open it.
+2. Let the tool scan the file and copy every page it can still read.
+3. Download the repaired PDF and check how many pages came back.
+4. Compare against the original page count so you know exactly what is missing.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Recover a report or assignment after a bad download or interrupted copy.
+- Salvage readable pages from an old archive file that now errors.
+- Get a clean copy to merge, split or convert once it opens again.
 
 Comparison note: Choose ToolsCresta to repair a damaged PDF in your browser by rebuilding readable pages into a clean file, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -557,14 +562,15 @@ Key facts:
 - Limit: See changed pages and added/removed words; scanned PDFs need OCR first.
 
 How to use:
-1. Select the original PDF and the new version, then click Compare.
-2. Wait for the real progress to finish in your browser.
-3. See changed pages and added/removed words; scanned PDFs need OCR first.
+1. Select the original PDF first, then the new version.
+2. Click Compare and let both files be read on your device.
+3. Review the changed pages, then the added and removed words on each.
+4. Check numbers, dates and names first — small edits there matter most.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Verify a revised contract or quotation before signing or paying.
+- See what a teacher, editor or client changed in a returned document.
+- Confirm a regenerated report matches the version you already approved.
 
 Comparison note: Choose ToolsCresta to compare two PDFs in your browser and see changed pages and added or removed words, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -583,14 +589,15 @@ Key facts:
 - Limit: Download the redacted PDF; text on redacted pages is no longer selectable.
 
 How to use:
-1. Select your PDF and drag black boxes over sensitive parts on each page.
-2. Wait for the real progress to finish in your browser.
-3. Download the redacted PDF; text on redacted pages is no longer selectable.
+1. Select your PDF and open each page that contains private details.
+2. Drag a black box over every name, number or signature that must not be shared.
+3. Zoom in and re-check edges, headers and footers, where details often hide.
+4. Download the redacted PDF, then try selecting text where you redacted to confirm it is gone.
 
 Use cases:
-- Everyday PDF work without installing software.
-- Private documents that should not be uploaded to a server.
-- Quick jobs on phone or computer, free with no account.
+- Hide account numbers and balances before sharing a bank statement.
+- Remove CNIC, phone and address details from document copies.
+- Share an agreement while keeping prices or signatures private.
 
 Comparison note: Choose ToolsCresta to redact a PDF in your browser with black boxes; hidden text is truly removed by flattening, no upload. Choose a desktop PDF suite instead for very large files or advanced options this free browser tool does not offer.
 
@@ -1043,6 +1050,384 @@ Use cases:
 - Share the venue map and countdown in the same link.
 
 Comparison note: Choose ToolsCresta for a free animated invitation link with music, scratch reveal, countdown, map and private RSVP, no sign up. Anyone with the link can open it, so it suits guest lists you control; choose a printed card instead when the invitation itself is a keepsake.
+
+## Guides — Quick answers and FAQs
+
+### How QR Codes Work and When to Use Them: A Practical Guide
+
+URL: https://toolscresta.com/blog/how-qr-codes-work-and-when-to-use-them/
+
+Quick answer: A QR code stores data in a two-dimensional pattern that a phone camera can scan from different angles. ToolsCresta creates static QR codes in your browser: they never expire and have no scan limit, but the content cannot be changed after printing.
+
+Key facts:
+- Code type: Static
+- Expiry: None
+- Editable after printing: No
+- Privacy: Generated in your browser
+
+FAQ:
+- Static vs. Dynamic QR Codes
+
+Static QR Codes: The encoded data (such as a URL, Wi-Fi password, or vCard) is permanently written into the barcode pattern. Static codes require no external server lookup, never expire, and do not track users.
+Dynamic QR Codes: The code encodes a short tracking URL that redirects to the destination address. This allows destination changes after printing, but introduces dependency on the third-party redirect service and raises privacy considerations.
+
+ToolsCresta's QR Code Generator generates pure static QR codes on-device, ensuring total user privacy without server redirects or payload storage.Frequently asked questionsDoes a ToolsCresta QR code expire? No. It is a static QR code with no redirect server, expiry date or scan limit.
+- Can I change a QR code after printing it? No. The content is inside the printed pattern, so generate a new code if the link, number or message changes.
+- Is the QR code generator free? Yes. It is free with no sign up and no watermark, and the code is generated in your browser.
+
+### How to Reduce PDF File Size Without Ruining Readability
+
+URL: https://toolscresta.com/blog/how-to-reduce-pdf-file-size-without-ruining-readability/
+
+Quick answer: To reduce a PDF file size without ruining readability, recompress its embedded images while keeping text selectable. ToolsCresta compresses PDFs in your browser, shows real before-and-after sizes, and returns an already-optimized PDF unchanged instead of damaging it.
+
+Key facts:
+- Method: Image recompression
+- Text: Stays selectable
+- Batch: Up to 10 PDFs
+- Privacy: Processed in your browser
+
+FAQ:
+- Why did my PDF not become smaller? It may already be optimized or contain no images that can be recompressed. ToolsCresta returns the original unchanged instead of damaging readability to force a smaller size.
+- Does PDF compression keep text selectable? Yes. Embedded images are recompressed while text stays selectable.
+- Is PDF compression free and private? Yes. Compression runs in your browser with no sign up and no watermark, and you can compress up to 10 PDFs in one batch.
+
+### Transparent PNG vs JPEG: Which Format Should You Use?
+
+URL: https://toolscresta.com/blog/transparent-png-vs-jpeg-which-format-should-you-use/
+
+Quick answer: PNG supports transparency; JPG does not. Use PNG or WebP for logos and background-removal cutouts that need a transparent background, and JPG for ordinary photographs where a solid background is acceptable.
+
+Key facts:
+- PNG transparency: Yes
+- JPG transparency: No
+- Best for cutouts: PNG or WebP
+- Best for photos: JPG
+
+FAQ:
+- What Happens When You Save a Cutout as JPEG? Because JPEG has no alpha channel, attempting to save a transparent image as JPEG requires flattening the translucent and transparent pixels against a solid backdrop color (typically white or black).
+- Comparison Table
+FeaturePNGJPEGTransparency SupportFull 8-bit Alpha ChannelNone (Solid Color Only)Compression TypeLossless (DEFLATE / zlib)Lossy (Discrete Cosine Transform)Sharp Edge FidelityCrisp, no artifact halosEdge ringing / blockinessFile Size on Complex PhotosModerate to LargeSmall to MediumBest ForLogos, Cutouts, UI IconsPhotographs, Wallpapers, Scenery
+Best Practices for Background Removal Workflows
+
+Keep the Master Cutout in PNG: Always download the transparent master file as a PNG. This preserves hair strands, translucent glass, and soft shadows with clean sub-pixel anti-aliasing.
+Flatten Only for Specific Publishing Targets: If your final destination requires JPEG (such as certain e-commerce platforms with rigid format rules), select your exact canvas background color (such as pure white #FFFFFF) during export so edge pixels blend naturally.
+Avoid Repeated Compression Cycles: Re-saving lossy JPEGs causes cumulative generation loss. Keep your original cutout in PNG and generate flattened JPEGs on demand.
+
+Use the right format with ToolsCresta tools
+Does JPG support transparency? No — JPG has no alpha channel, so a transparent cutout must be PNG or WebP. Make the cutout with the background remover, then combine finished images into one document with the JPG to PDF converter.Frequently asked questionsDoes JPG support transparency? No. JPG has no alpha channel, so a transparent cutout must be saved as PNG or WebP.
+- Which format is best for a logo or cutout? PNG or WebP, because both can preserve a transparent background.
+- Which format is best for an ordinary photo? JPG is usually smaller for photographs where transparency is not needed.
+
+### How to Remove Background From an Image for Free
+
+URL: https://toolscresta.com/blog/how-to-remove-background-from-image-free/
+
+Quick answer: To remove an image background for free, select the photo in ToolsCresta, let the on-device AI cut out the subject, refine the edges if needed, and export transparent PNG or WebP. The photo is not uploaded; the first use downloads the AI model.
+
+Key facts:
+- Price: Free, no sign up
+- Transparent export: PNG or WebP
+- Upload: No
+- First use: AI model download, then cached
+
+FAQ:
+- Is it really free, and do I need an account? Yes, the core background remover is free and needs no account or sign up. You download the finished PNG, WebP or JPG directly.
+- Why is my downloaded image not transparent? You probably exported as JPG. JPG has no transparency channel, so export PNG or WebP when you need a transparent background.
+- Is my photo uploaded anywhere? No. The AI model runs in your browser on your device. The model file itself is downloaded from this site on first use and then cached by your browser.
+
+### Free Wedding Invitation Maker: Make a Wedding Card Online for WhatsApp
+
+URL: https://toolscresta.com/blog/how-to-make-wedding-card-online-free-whatsapp/
+
+Quick answer: To make a wedding card online for free, choose one of 18 ToolsCresta designs, add names, date, time, venue and photo, then download a WhatsApp 1080x1920 card or a print version. No sign up and no watermark.
+
+Key facts:
+- Designs: 18
+- WhatsApp size: 1080x1920
+- Watermark: None
+- Animated link: Available
+
+FAQ:
+- Is the wedding card maker free, and is there a watermark? The card maker is free, needs no sign up, and downloads do not carry a watermark.
+- Can I print the card I designed? Yes. Export a print size from the same design and take the file to a print shop, or print a test copy at home first to check colours.
+- Who can see my animated invitation? Only people you send the link to. The details are inside the link itself and are not stored on a server, but anyone with the link can open it, so share it privately.
+
+### How to Convert PDF to Word Online Free (Editable DOCX)
+
+URL: https://toolscresta.com/blog/how-to-convert-pdf-to-word-online-free/
+
+Quick answer: To convert PDF to Word online for free, select a text-based PDF in ToolsCresta and download an editable DOCX in your browser. Scanned PDFs have no selectable text and need OCR first; the converter says so instead of producing an empty file.
+
+Key facts:
+- Input: Text-based PDF
+- Output: Editable DOCX
+- Scanned PDF: Needs OCR first
+- Upload: No, in free browser conversion
+
+FAQ:
+- Is the PDF to Word converter free, and do I need an account? Yes, the free browser conversion needs no account or sign up, and the DOCX downloads without a watermark.
+- Will a scanned PDF convert to Word? Not in the free browser flow. A scan has no selectable text, so it needs OCR first. The converter detects this and explains it instead of producing a broken file.
+- Is my PDF uploaded to a server? No. The free conversion runs in your browser on your device. That is also why very large PDFs depend on your device's memory.
+
+### How to Convert JPG to PDF Online Free and Combine Photos Into One PDF
+
+URL: https://toolscresta.com/blog/how-to-convert-jpg-to-pdf-online-free/
+
+Quick answer: To convert JPG to PDF online for free, add JPG, PNG or WebP images to ToolsCresta in the order you want and download one combined PDF. Each image becomes a page, up to 100 pages, with no sign up.
+
+Key facts:
+- Images: JPG, PNG, WebP and GIF first frame
+- Limit: 15 MB each, 100 pages
+- Order: You arrange it
+- Sign up: Not needed
+
+FAQ:
+- Can I combine several JPG photos into one PDF? Yes. Add all the images in one batch and each becomes a page of a single PDF, up to 100 pages.
+- Is the JPG to PDF converter free? Yes, the ToolsCresta converter is free to use online without sign-up.
+- Can I convert PNG images too? Yes, PNG photos can be added the same way as JPG files.
+- Why was one of my images skipped? The tool lists skipped files by name with the reason, for example a file over the 15 MB per-image limit.
+- How do I make the PDF smaller for email? Convert first, then use Compress PDF to reduce the file size while keeping pages readable.
+
+### WhatsApp QR Code Generator: Let Customers Chat in One Scan
+
+URL: https://toolscresta.com/blog/how-to-make-whatsapp-qr-code-free/
+
+Quick answer: To make a WhatsApp QR code for free, choose WhatsApp in the ToolsCresta QR generator, enter your number with country code and an optional first message, then download PNG, JPG or SVG. The static code never expires but cannot be edited after printing.
+
+Key facts:
+- Code type: Static
+- Expiry: None
+- Downloads: PNG, JPG, SVG
+- Country code: Required
+
+FAQ:
+- Is the WhatsApp QR code generator free? Yes. It is free with no sign up and no watermark, and the code is generated in your browser.
+- Does the code expire or have a scan limit? No. It is a static code with no expiry and no scan limit, but its content cannot be changed after printing.
+- Can I change the message later? No — the message is part of the code. Generate a new code if the message or number changes.
+
+### Birthday Card With Name and Photo: Make One Free Online
+
+URL: https://toolscresta.com/blog/birthday-card-with-name-and-photo/
+
+Quick answer: To make a birthday card with a name and photo for free, choose one of 18 ToolsCresta designs, type the name and age, add a photo, and download a WhatsApp 1080x1920 card or print file. Fields start empty and downloads have no watermark.
+
+Key facts:
+- Designs: 18
+- WhatsApp size: 1080x1920
+- Watermark: None
+- Fields: Start empty
+
+FAQ:
+- Is the birthday card maker free, and is there a watermark? Yes, it is free, needs no sign up, and downloads carry no watermark.
+- Can I print the card? Yes. Export a print size from the same design as PNG, JPG or PDF.
+- Who can see my animated invitation? Only people you send the link to. The details are inside the link and are not stored on a server.
+
+### OCR PDF Urdu: Turn a Scanned Urdu PDF Into Text Free
+
+URL: https://toolscresta.com/blog/how-to-ocr-urdu-pdf-online-free/
+
+Quick answer: To OCR an Urdu PDF for free, select the scanned PDF in ToolsCresta, choose Urdu or English plus Urdu, and run OCR in your browser. Download the TXT file for recognised Urdu words and the searchable PDF for the original pages with a Latin text layer.
+
+Key facts:
+- Languages: English, Urdu, or both
+- Limit: 25 MB, 20 pages
+- Urdu words: In TXT download
+- Handwriting: Not recognised
+
+FAQ:
+- Is Urdu OCR really free? Yes, with no sign up and no watermark. OCR runs in your browser; the document is not uploaded.
+- Why is the Urdu text in the TXT file and not the PDF layer? The searchable PDF text layer carries Latin/English words; the plain text download is where the recognised Urdu words are kept. Both downloads are offered so you can pick the one your job needs.
+- How many pages can I OCR at once? One PDF at a time, up to 25 MB and 20 pages. Split a longer book into parts with the split PDF tool and OCR each part.
+
+### Redact PDF Online Free: Remove Sensitive Text Permanently
+
+URL: https://toolscresta.com/blog/how-to-redact-pdf-permanently-online-free/
+
+Quick answer: To redact a PDF permanently, drag black boxes over sensitive content in ToolsCresta and download the flattened result. Real redaction removes the hidden text; simply drawing a rectangle over selectable text does not.
+
+Key facts:
+- Hidden text: Removed by flattening
+- Limit: 25 MB, 200 pages
+- Upload: No
+- Selectable text on redacted pages: No
+
+FAQ:
+- Is the redacted text really removed? Yes. Redacted pages are flattened, so the covered text is not selectable or searchable in the downloaded file. Test it by searching for a redacted word.
+- Is redaction free and private? Yes — free, no sign up, no watermark, and processing runs in your browser so the file is never uploaded.
+- Can I undo a redaction? Not in the downloaded file, which is the point. Keep your original PDF safe and redact a copy.
+
+### Compress Multiple PDFs at Once: 10 Files Free in One Batch
+
+URL: https://toolscresta.com/blog/compress-multiple-pdfs-at-once/
+
+Quick answer: To compress multiple PDFs at once for free, add up to 10 PDFs to ToolsCresta, choose Light, Balanced or Strong, and download one ZIP. Each file is up to 25 MB, the batch total is 100 MB, and real measured sizes are shown.
+
+Key facts:
+- Batch: Up to 10 PDFs
+- Per file: 25 MB
+- Batch total: 100 MB
+- Output: One ZIP
+
+FAQ:
+- How many PDFs can I compress at once? Up to 10 PDFs in one batch, 25 MB each and 100 MB in total, downloaded as one ZIP.
+- Is batch compression free? Yes — free, no sign up, no watermark, and the files are compressed in your browser, not uploaded.
+- Does compression make text unselectable? No. Embedded images are recompressed and text stays selectable.
+
+### Merge PDF Without Uploading: Combine Files Privately Free
+
+URL: https://toolscresta.com/blog/merge-pdf-without-uploading/
+
+Quick answer: To merge PDFs without uploading, add up to 20 PDFs to ToolsCresta, drag them into order, and download one combined PDF. Merging runs in your browser, pages are copied exactly, and text stays selectable.
+
+Key facts:
+- Batch: Up to 20 PDFs
+- Per file: 25 MB
+- Batch total: 100 MB
+- Upload: No
+
+FAQ:
+- Are my PDFs really not uploaded? Correct. Merging runs in your browser on your device. The Wi-Fi-off test above proves it.
+- How many PDFs can I combine at once? Up to 20 PDFs, 25 MB each and 100 MB in total.
+- Is merging free, and is there a watermark? Yes, free with no sign up and no watermark on the combined PDF.
+
+### Visiting Card With QR Code: One Scan Saves Your Number
+
+URL: https://toolscresta.com/blog/visiting-card-with-qr-code/
+
+Quick answer: To make a visiting card with a QR code, choose one of 48 ToolsCresta templates, add your details and a QR vCard, WhatsApp or website code, then export print-ready 300 DPI PNG, JPG or PDF. One scan can save your contact details.
+
+Key facts:
+- Templates: 48
+- Print export: 300 DPI
+- QR types: vCard, WhatsApp, website and more
+- Watermark: None
+
+FAQ:
+- Is the visiting card maker free? Yes — free, no sign up, no watermark, and your details stay in your browser.
+- What files do I get for printing? 300 DPI PNG or JPG, or a two-page print PDF with front and back.
+- Does the QR code expire? No. The vCard is static and stored inside the code, so it works offline and never expires.
+
+### Add Page Numbers to PDF: "Page 1 of 10" Format Free
+
+URL: https://toolscresta.com/blog/how-to-add-page-numbers-to-pdf/
+
+Quick answer: To add page numbers to a PDF for free, choose the position, format and starting number in ToolsCresta, select the PDF, and download it. Formats include simple numbers and Page 1 of 10 style numbering.
+
+Key facts:
+- Formats: Number and Page X of Y
+- Position: Selectable
+- Limit: 25 MB, 200 pages
+- Upload: No
+
+FAQ:
+- Can I use the "Page 1 of 10" format? Yes. Use {n} for the current page and {total} for the total, for example "Page {n} of {total}".
+- Is adding page numbers free and private? Yes — free, no sign up, no watermark, and the PDF is processed in your browser, not uploaded.
+- Can numbering start from a number other than 1? Yes, set the starting number before downloading.
+
+### Repair Corrupted PDF Online: Recover Pages That Still Read
+
+URL: https://toolscresta.com/blog/repair-corrupted-pdf-online/
+
+Quick answer: To repair a corrupted PDF online for free, select the damaged file in ToolsCresta and download a rebuilt PDF containing the pages that can still be read. Unreadable pages cannot be recovered and passwords are not removed.
+
+Key facts:
+- Recovered: Readable pages
+- Unreadable pages: Cannot be recovered
+- Limit: 25 MB, 200 pages
+- Upload: No
+
+FAQ:
+- Is PDF repair free and private? Yes — free, no sign up, no watermark, and the damaged file is processed in your browser, not uploaded.
+- Will repair recover every page? Not always. Readable pages are rebuilt into a clean file; pages whose data is destroyed cannot be recovered.
+- Does repair remove a password? No. Passwords are not removed by repair. Use unlock PDF with the correct password instead.
+
+### Compare Two PDF Files Online: Find What Changed Free
+
+URL: https://toolscresta.com/blog/compare-two-pdf-files-online/
+
+Quick answer: To compare two PDF files online for free, select the original and new version in ToolsCresta and run Compare. It shows changed pages and added or removed words; scanned PDFs need OCR first.
+
+Key facts:
+- Files: 2 PDFs
+- Limit: 25 MB and 200 pages each
+- Shows: Changed pages and word changes
+- Scanned PDFs: Need OCR first
+
+FAQ:
+- Is PDF comparison free and private? Yes — free, no sign up, no watermark, and both files are compared in your browser, never uploaded.
+- Can it compare scanned PDFs? Not directly. Scanned pages have no selectable text, so run OCR first, then compare.
+- What exactly does the result show? Which pages changed, and the words added and removed on those pages.
+
+### Extract Images From PDF Online: Original Resolution, Free
+
+URL: https://toolscresta.com/blog/extract-images-from-pdf-online/
+
+Quick answer: To extract images from a PDF online for free, select the PDF in ToolsCresta and download embedded pictures as PNG files at their stored resolution, individually or in one ZIP. This is different from converting whole pages to images.
+
+Key facts:
+- Output: PNG at stored resolution
+- Batch output: ZIP available
+- Limit: 25 MB, 200 pages
+- Upload: No
+
+FAQ:
+- Is image extraction free and private? Yes — free, no sign up, no watermark, and extraction runs in your browser so the PDF is not uploaded.
+- What format do the images come out in? PNG files at their stored resolution, downloaded singly or together in a ZIP.
+- Why did a logo not appear in the list? It is probably a vector drawing rather than an embedded image. Convert that page with PDF to JPG instead.
+
+### HTML to PDF With Urdu and Arabic Text, Free Online
+
+URL: https://toolscresta.com/blog/html-to-pdf-urdu-arabic-text/
+
+Quick answer: To convert HTML or text with Urdu and Arabic script to PDF for free, paste it into ToolsCresta and download a clean A4 PDF. Headings, paragraphs and lists are kept; CSS, images and scripts are not reproduced and URLs are not fetched.
+
+Key facts:
+- Output: A4 PDF
+- Urdu and Arabic: Rendered correctly
+- URLs: Not fetched
+- Upload: No
+
+FAQ:
+- Does Urdu text really show correctly in the PDF? Yes. Urdu and Arabic lines are rendered as an image line so the script keeps its correct shape and direction.
+- Is the converter free and private? Yes — free, no sign up, no watermark, and the pasted text is converted in your browser, not uploaded.
+- Can I convert a web page by URL? No. URLs are not fetched; paste the HTML or text itself. CSS, images and scripts are not reproduced.
+
+### How to Compress an Image to 100 KB Online Free
+
+URL: https://toolscresta.com/blog/compress-image-to-100-kb-online-free/
+
+Quick answer: To compress an image to under 100 KB online for free, select it in ToolsCresta Image Compressor and set a 100 KB target size. The tool lowers quality first and dimensions only if needed, shows the real output size, and processes images in your browser.
+
+Key facts:
+- Target size: Set in KB
+- Batch: Up to 20 images
+- Upload: No
+- Output size: Real measured size shown
+
+FAQ:
+- Can I compress an image to exactly 100 KB? The tool aims for under your target, so the result is at or below 100 KB rather than exactly 100 KB. That is what upload forms actually check.
+- Is the image compressor free, and are my photos uploaded? Yes, it is free with no sign-up and no watermark, and your images are processed in your browser on your own device, not uploaded to a server.
+- Will compressing to 100 KB ruin my photo? It depends on the starting size. Dropping from 300 KB to 100 KB usually stays clear; forcing a multi-megabyte photo under 100 KB loses some detail.
+- Can I compress several images to 100 KB each at once? Yes. Add up to 20 images in one batch, set the target once, and each image is compressed to under that limit, with a ZIP download for the whole batch.
+- What if my image still will not go under 100 KB? The tool tells you when the target could not be reached and gives you the smallest honest result. Resize the image to smaller dimensions first, then run target-size compression again.
+
+### Happy New Year 2027 Wishes, Messages & Free AI Card Maker
+
+URL: https://toolscresta.com/blog/happy-new-year-2027-wishes-and-card-maker/
+
+Quick answer: Send Happy New Year 2027 wishes with a ready-made message for family, friends or colleagues, or make a free AI greeting card in ToolsCresta with your own headline and message. AI cards have a small daily free limit; templates remain available.
+
+Key facts:
+- Wishes: Family, friends, colleagues, short status
+- AI cards: 3 free per day per user
+- Sign up: Not needed
+- Share: Download or WhatsApp
+
+FAQ:
+- Is the New Year card maker free? Yes — core card maker is free with no sign up; AI generation has a small daily free limit so it stays free for everyone.
+- Can I add my own message? Yes, write your name and message and it appears on the card before you download or share it.
+- Can I share the card on WhatsApp? Yes, download the card image and share it on WhatsApp, Instagram or Facebook.
 
 ## Guides
 

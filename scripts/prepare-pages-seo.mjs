@@ -12,6 +12,7 @@ import { join } from 'node:path';
 // AEO answer-first content: the same data file the React ToolAnswerSection
 // renders, so visible Quick answer/facts and structured data never disagree.
 const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
+const blogQuickAnswers = JSON.parse(readFileSync('src/data/blogQuickAnswers.json', 'utf8'));
 
 // The publishing workflow sets these only after the Pages custom domain is configured.
 const origin = process.env.TOOLCRESTA_SITE_ORIGIN || 'https://mmoavia7861.github.io';
@@ -321,7 +322,26 @@ for (const [route, title, description, introduction, heading] of routes) {
     ? '<section><h2>Frequently asked questions</h2>' + faqs.map(({ q, a }) =>
       '<h3>' + escapeText(q) + '</h3><p>' + escapeText(a) + '</p>').join('') + '</section>' : '';
   const article = blogArticles[route];
-  const articleHtml = article ? '<article>' + article.html + '</article>' : '';
+  const blogQuick = blogQuickAnswers[route] || null;
+  const blogQuickHtml = blogQuick
+    ? '<section><h2>Quick answer</h2><p>' + escapeText(blogQuick.quickAnswer) + '</p>' +
+      '<table><caption>Key facts</caption><tbody>' +
+      blogQuick.facts.map(([label, value]) => '<tr><th scope="row">' + escapeText(label) +
+        '</th><td>' + escapeText(value) + '</td></tr>').join('') +
+      '</tbody></table></section>'
+    : '';
+  const articleHtml = article ? '<article>' + blogQuickHtml + article.html + '</article>' : '';
+  // FAQ schema is extracted from the visible article FAQ, so schema and
+  // page text cannot drift apart.
+  const stripTags = html => html.replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+  const articleFaqs = article
+    ? [...article.html.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+        .map(([, q, a]) => ({ q: stripTags(q), a: stripTags(a) }))
+        .filter(({ q }) => q.endsWith('?'))
+    : [];
+  const schemaFaqs = faqs.length ? faqs : articleFaqs;
   const sectionsHtml = (staticSections[route] || []).map(([heading, paragraphs]) =>
     '<section><h2>' + escapeText(heading) + '</h2>' +
     paragraphs.map(paragraph => '<p>' + escapeText(paragraph) + '</p>').join('') + '</section>').join('');
@@ -383,7 +403,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     {
       '@type': route === '/about/' ? 'AboutPage' : 'WebPage',
       '@id': loc + '#webpage', name: title, description, url: loc,
-      dateModified: blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20',
+      dateModified: blogArticles[route] ? blogArticles[route].dateModified : (aeoContent[route] ? '2027-01-01' : '2026-12-20'),
       isPartOf: { '@id': canonicalOrigin + '/#website' },
       publisher: { '@id': canonicalOrigin + '/#organization' },
       ...(route === '/about/' ? { about: { '@id': canonicalOrigin + '/#organization' } } : {})
@@ -421,14 +441,14 @@ for (const [route, title, description, introduction, heading] of routes) {
         '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(path)
       }))
     }).replace(/</g, '\\u003c') + '</script>';
-  const faqSchema = faqs.length ? '<script type="application/ld+json">' +
+  const faqSchema = schemaFaqs.length ? '<script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q,
+      mainEntity: schemaFaqs.map(({ q, a }) => ({ '@type': 'Question', name: q,
         acceptedAnswer: { '@type': 'Answer', text: a } }))
     }).replace(/</g, '\\u003c') + '</script>' : '';
   const articleSchema = article ? '<script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article',
-      headline: article.title, author: { '@type': 'Organization', name: article.author },
+      headline: article.title, description: blogQuick ? blogQuick.quickAnswer : description, mainEntityOfPage: loc, author: { '@type': 'Organization', name: article.author },
       publisher: { '@id': canonicalOrigin + '/#organization' },
       datePublished: article.datePublished, dateModified: article.dateModified, url: loc,
       isPartOf: { '@id': canonicalOrigin + '/#website' }
@@ -557,7 +577,7 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
-    (changedRoutes20261230.has(route) ? '2026-12-30' : changedRoutes20261229.has(route) ? '2026-12-29' : changedRoutes20261226.has(route) ? '2026-12-26' : changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
+    ((aeoContent[route] || blogArticles[route]) ? '2027-01-01' : changedRoutes20261230.has(route) ? '2026-12-30' : changedRoutes20261229.has(route) ? '2026-12-29' : changedRoutes20261226.has(route) ? '2026-12-26' : changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 // GEO: search and AI answer-engine crawlers are welcomed by name so

@@ -1,5 +1,6 @@
 import React from 'react';
 import aeoContent from '../data/aeoContent.json';
+import toolGuidance from '../data/toolGuidance.json';
 
 interface AeoEntry {
   quickAnswer: string;
@@ -7,6 +8,8 @@ interface AeoEntry {
 }
 
 const entries = aeoContent as Record<string, AeoEntry>;
+interface GuidanceEntry { steps: string[]; faqs: { q: string; a: string }[] }
+const guidance = toolGuidance as Record<string, GuidanceEntry>;
 
 const RELATED_GUIDES: Record<string, { slug: string; title: string }[]> = {
   '/compress-pdf/': [{ slug: 'how-to-reduce-pdf-file-size-without-ruining-readability', title: 'How to reduce PDF file size without ruining readability' }],
@@ -39,6 +42,7 @@ export const ToolAnswerSection: React.FC<{ path: string }> = ({ path }) => {
   const entry = entries[normalized];
   if (!entry) return null;
   const guides = RELATED_GUIDES[normalized] ?? [];
+  const guide = normalized === '/' ? null : guidance[normalized];
   return (
     <section aria-label="Quick answer and key facts" className="bg-white border-t border-slate-200/80">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10">
@@ -57,6 +61,23 @@ export const ToolAnswerSection: React.FC<{ path: string }> = ({ path }) => {
             </tbody>
           </table>
         </div>
+        {guide && (
+          <>
+            <h2 className="mt-10 text-xl font-bold tracking-tight text-slate-900">How to use</h2>
+            <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm sm:text-base leading-relaxed text-slate-700">
+              {guide.steps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+            <h2 className="mt-10 text-xl font-bold tracking-tight text-slate-900">Frequently asked questions</h2>
+            <div className="mt-3 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+              {guide.faqs.map(({ q, a }) => (
+                <details key={q} className="group px-4 py-3">
+                  <summary className="cursor-pointer font-semibold text-slate-900">{q}</summary>
+                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700">{a}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        )}
         <div className="mt-6 text-sm">
           {guides.map(guide => (
             <p key={guide.slug} className="mt-1">

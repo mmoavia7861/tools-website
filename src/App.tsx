@@ -56,7 +56,7 @@ const DocumentConverterView = React.lazy(() => import('./views/DocumentConverter
 const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView').then(module => ({ default: module.VideoCompressorView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 import { NotFoundView } from './views/NotFoundView';
-import { ToolAnswerSection } from './components/ToolAnswerSection';
+const ToolAnswerSection = React.lazy(() => import('./components/ToolAnswerSection').then(module => ({ default: module.ToolAnswerSection })));
 import { InstallAppBanner } from './components/InstallAppBanner';
 import { recordRecentTool } from './utils/recentTools';
 
@@ -375,7 +375,7 @@ export default function App() {
         {/* Answer-first Quick answer + facts table on the homepage and tool
             pages (same data as the static HTML/schema; renders nothing on
             blog, legal, admin or unknown routes). */}
-        <ToolAnswerSection path={currentPath} />
+        <React.Suspense fallback={null}><ToolAnswerSection path={currentPath} /></React.Suspense>
         {/* Real feedback + moderated reviews on every tool page. */}
         {(() => {
           const tool = INSTALLED_TOOLS.find(
