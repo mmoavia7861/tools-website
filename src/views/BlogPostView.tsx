@@ -3,6 +3,7 @@ import { usePublicBlogPosts } from '../services/blogContent';
 import { ArrowLeft, Clock, User, Calendar, ShieldCheck } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { AdSlot } from '../components/AdSlot';
+import blogQuickAnswers from '../data/blogQuickAnswers.json';
 
 
 interface BlogPostViewProps {
@@ -13,6 +14,7 @@ interface BlogPostViewProps {
 export const BlogPostView: React.FC<BlogPostViewProps> = ({ slug, navigate }) => {
   const { posts, loading } = usePublicBlogPosts();
   const post = posts.find((p) => p.slug === slug);
+  const quick = (blogQuickAnswers as Record<string, { quickAnswer: string; facts: string[][] }>)[`/blog/${slug}/`];
 
   if (loading) return <div role="status" className="py-20 text-center text-slate-600">Loading article…</div>;
 
@@ -220,6 +222,26 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ slug, navigate }) =>
 
           {/* Reserved Compliant Ad Slot between title and content */}
           <AdSlot slotId="article-top-banner" format="horizontal" />
+
+          {quick && (
+            <section aria-label="Quick answer and key facts" className="mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h2 className="text-xl font-bold tracking-tight text-slate-900">Quick answer</h2>
+              <p className="mt-3 leading-relaxed text-slate-700">{quick.quickAnswer}</p>
+              <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table className="w-full text-left text-sm">
+                  <caption className="sr-only">Key facts</caption>
+                  <tbody>
+                    {quick.facts.map(([label, value]) => (
+                      <tr key={label} className="border-b border-slate-100 last:border-b-0">
+                        <th scope="row" className="w-36 px-4 py-3 align-top font-semibold text-slate-900 bg-slate-50">{label}</th>
+                        <td className="px-4 py-3 text-slate-600">{value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           {/* Article Body */}
           <div className="prose prose-slate max-w-none">

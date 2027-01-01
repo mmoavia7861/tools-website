@@ -1,0 +1,443 @@
+{
+  "/blog/how-qr-codes-work-and-when-to-use-them/": {
+    "quickAnswer": "A QR code stores data in a two-dimensional pattern that a phone camera can scan from different angles. ToolsCresta creates static QR codes in your browser: they never expire and have no scan limit, but the content cannot be changed after printing.",
+    "facts": [
+      [
+        "Code type",
+        "Static"
+      ],
+      [
+        "Expiry",
+        "None"
+      ],
+      [
+        "Editable after printing",
+        "No"
+      ],
+      [
+        "Privacy",
+        "Generated in your browser"
+      ]
+    ]
+  },
+  "/blog/how-to-reduce-pdf-file-size-without-ruining-readability/": {
+    "quickAnswer": "To reduce a PDF file size without ruining readability, recompress its embedded images while keeping text selectable. ToolsCresta compresses PDFs in your browser, shows real before-and-after sizes, and returns an already-optimized PDF unchanged instead of damaging it.",
+    "facts": [
+      [
+        "Method",
+        "Image recompression"
+      ],
+      [
+        "Text",
+        "Stays selectable"
+      ],
+      [
+        "Batch",
+        "Up to 10 PDFs"
+      ],
+      [
+        "Privacy",
+        "Processed in your browser"
+      ]
+    ]
+  },
+  "/blog/transparent-png-vs-jpeg-which-format-should-you-use/": {
+    "quickAnswer": "PNG supports transparency; JPG does not. Use PNG or WebP for logos and background-removal cutouts that need a transparent background, and JPG for ordinary photographs where a solid background is acceptable.",
+    "facts": [
+      [
+        "PNG transparency",
+        "Yes"
+      ],
+      [
+        "JPG transparency",
+        "No"
+      ],
+      [
+        "Best for cutouts",
+        "PNG or WebP"
+      ],
+      [
+        "Best for photos",
+        "JPG"
+      ]
+    ]
+  },
+  "/blog/how-to-remove-background-from-image-free/": {
+    "quickAnswer": "To remove an image background for free, select the photo in ToolsCresta, let the on-device AI cut out the subject, refine the edges if needed, and export transparent PNG or WebP. The photo is not uploaded; the first use downloads the AI model.",
+    "facts": [
+      [
+        "Price",
+        "Free, no sign up"
+      ],
+      [
+        "Transparent export",
+        "PNG or WebP"
+      ],
+      [
+        "Upload",
+        "No"
+      ],
+      [
+        "First use",
+        "AI model download, then cached"
+      ]
+    ]
+  },
+  "/blog/how-to-make-wedding-card-online-free-whatsapp/": {
+    "quickAnswer": "To make a wedding card online for free, choose one of 18 ToolsCresta designs, add names, date, time, venue and photo, then download a WhatsApp 1080x1920 card or a print version. No sign up and no watermark.",
+    "facts": [
+      [
+        "Designs",
+        "18"
+      ],
+      [
+        "WhatsApp size",
+        "1080x1920"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Animated link",
+        "Available"
+      ]
+    ]
+  },
+  "/blog/how-to-convert-pdf-to-word-online-free/": {
+    "quickAnswer": "To convert PDF to Word online for free, select a text-based PDF in ToolsCresta and download an editable DOCX in your browser. Scanned PDFs have no selectable text and need OCR first; the converter says so instead of producing an empty file.",
+    "facts": [
+      [
+        "Input",
+        "Text-based PDF"
+      ],
+      [
+        "Output",
+        "Editable DOCX"
+      ],
+      [
+        "Scanned PDF",
+        "Needs OCR first"
+      ],
+      [
+        "Upload",
+        "No, in free browser conversion"
+      ]
+    ]
+  },
+  "/blog/how-to-convert-jpg-to-pdf-online-free/": {
+    "quickAnswer": "To convert JPG to PDF online for free, add JPG, PNG or WebP images to ToolsCresta in the order you want and download one combined PDF. Each image becomes a page, up to 100 pages, with no sign up.",
+    "facts": [
+      [
+        "Images",
+        "JPG, PNG, WebP and GIF first frame"
+      ],
+      [
+        "Limit",
+        "15 MB each, 100 pages"
+      ],
+      [
+        "Order",
+        "You arrange it"
+      ],
+      [
+        "Sign up",
+        "Not needed"
+      ]
+    ]
+  },
+  "/blog/how-to-make-whatsapp-qr-code-free/": {
+    "quickAnswer": "To make a WhatsApp QR code for free, choose WhatsApp in the ToolsCresta QR generator, enter your number with country code and an optional first message, then download PNG, JPG or SVG. The static code never expires but cannot be edited after printing.",
+    "facts": [
+      [
+        "Code type",
+        "Static"
+      ],
+      [
+        "Expiry",
+        "None"
+      ],
+      [
+        "Downloads",
+        "PNG, JPG, SVG"
+      ],
+      [
+        "Country code",
+        "Required"
+      ]
+    ]
+  },
+  "/blog/birthday-card-with-name-and-photo/": {
+    "quickAnswer": "To make a birthday card with a name and photo for free, choose one of 18 ToolsCresta designs, type the name and age, add a photo, and download a WhatsApp 1080x1920 card or print file. Fields start empty and downloads have no watermark.",
+    "facts": [
+      [
+        "Designs",
+        "18"
+      ],
+      [
+        "WhatsApp size",
+        "1080x1920"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Fields",
+        "Start empty"
+      ]
+    ]
+  },
+  "/blog/how-to-ocr-urdu-pdf-online-free/": {
+    "quickAnswer": "To OCR an Urdu PDF for free, select the scanned PDF in ToolsCresta, choose Urdu or English plus Urdu, and run OCR in your browser. Download the TXT file for recognised Urdu words and the searchable PDF for the original pages with a Latin text layer.",
+    "facts": [
+      [
+        "Languages",
+        "English, Urdu, or both"
+      ],
+      [
+        "Limit",
+        "25 MB, 20 pages"
+      ],
+      [
+        "Urdu words",
+        "In TXT download"
+      ],
+      [
+        "Handwriting",
+        "Not recognised"
+      ]
+    ]
+  },
+  "/blog/how-to-redact-pdf-permanently-online-free/": {
+    "quickAnswer": "To redact a PDF permanently, drag black boxes over sensitive content in ToolsCresta and download the flattened result. Real redaction removes the hidden text; simply drawing a rectangle over selectable text does not.",
+    "facts": [
+      [
+        "Hidden text",
+        "Removed by flattening"
+      ],
+      [
+        "Limit",
+        "25 MB, 200 pages"
+      ],
+      [
+        "Upload",
+        "No"
+      ],
+      [
+        "Selectable text on redacted pages",
+        "No"
+      ]
+    ]
+  },
+  "/blog/compress-multiple-pdfs-at-once/": {
+    "quickAnswer": "To compress multiple PDFs at once for free, add up to 10 PDFs to ToolsCresta, choose Light, Balanced or Strong, and download one ZIP. Each file is up to 25 MB, the batch total is 100 MB, and real measured sizes are shown.",
+    "facts": [
+      [
+        "Batch",
+        "Up to 10 PDFs"
+      ],
+      [
+        "Per file",
+        "25 MB"
+      ],
+      [
+        "Batch total",
+        "100 MB"
+      ],
+      [
+        "Output",
+        "One ZIP"
+      ]
+    ]
+  },
+  "/blog/merge-pdf-without-uploading/": {
+    "quickAnswer": "To merge PDFs without uploading, add up to 20 PDFs to ToolsCresta, drag them into order, and download one combined PDF. Merging runs in your browser, pages are copied exactly, and text stays selectable.",
+    "facts": [
+      [
+        "Batch",
+        "Up to 20 PDFs"
+      ],
+      [
+        "Per file",
+        "25 MB"
+      ],
+      [
+        "Batch total",
+        "100 MB"
+      ],
+      [
+        "Upload",
+        "No"
+      ]
+    ]
+  },
+  "/blog/visiting-card-with-qr-code/": {
+    "quickAnswer": "To make a visiting card with a QR code, choose one of 48 ToolsCresta templates, add your details and a QR vCard, WhatsApp or website code, then export print-ready 300 DPI PNG, JPG or PDF. One scan can save your contact details.",
+    "facts": [
+      [
+        "Templates",
+        "48"
+      ],
+      [
+        "Print export",
+        "300 DPI"
+      ],
+      [
+        "QR types",
+        "vCard, WhatsApp, website and more"
+      ],
+      [
+        "Watermark",
+        "None"
+      ]
+    ]
+  },
+  "/blog/how-to-add-page-numbers-to-pdf/": {
+    "quickAnswer": "To add page numbers to a PDF for free, choose the position, format and starting number in ToolsCresta, select the PDF, and download it. Formats include simple numbers and Page 1 of 10 style numbering.",
+    "facts": [
+      [
+        "Formats",
+        "Number and Page X of Y"
+      ],
+      [
+        "Position",
+        "Selectable"
+      ],
+      [
+        "Limit",
+        "25 MB, 200 pages"
+      ],
+      [
+        "Upload",
+        "No"
+      ]
+    ]
+  },
+  "/blog/repair-corrupted-pdf-online/": {
+    "quickAnswer": "To repair a corrupted PDF online for free, select the damaged file in ToolsCresta and download a rebuilt PDF containing the pages that can still be read. Unreadable pages cannot be recovered and passwords are not removed.",
+    "facts": [
+      [
+        "Recovered",
+        "Readable pages"
+      ],
+      [
+        "Unreadable pages",
+        "Cannot be recovered"
+      ],
+      [
+        "Limit",
+        "25 MB, 200 pages"
+      ],
+      [
+        "Upload",
+        "No"
+      ]
+    ]
+  },
+  "/blog/compare-two-pdf-files-online/": {
+    "quickAnswer": "To compare two PDF files online for free, select the original and new version in ToolsCresta and run Compare. It shows changed pages and added or removed words; scanned PDFs need OCR first.",
+    "facts": [
+      [
+        "Files",
+        "2 PDFs"
+      ],
+      [
+        "Limit",
+        "25 MB and 200 pages each"
+      ],
+      [
+        "Shows",
+        "Changed pages and word changes"
+      ],
+      [
+        "Scanned PDFs",
+        "Need OCR first"
+      ]
+    ]
+  },
+  "/blog/extract-images-from-pdf-online/": {
+    "quickAnswer": "To extract images from a PDF online for free, select the PDF in ToolsCresta and download embedded pictures as PNG files at their stored resolution, individually or in one ZIP. This is different from converting whole pages to images.",
+    "facts": [
+      [
+        "Output",
+        "PNG at stored resolution"
+      ],
+      [
+        "Batch output",
+        "ZIP available"
+      ],
+      [
+        "Limit",
+        "25 MB, 200 pages"
+      ],
+      [
+        "Upload",
+        "No"
+      ]
+    ]
+  },
+  "/blog/html-to-pdf-urdu-arabic-text/": {
+    "quickAnswer": "To convert HTML or text with Urdu and Arabic script to PDF for free, paste it into ToolsCresta and download a clean A4 PDF. Headings, paragraphs and lists are kept; CSS, images and scripts are not reproduced and URLs are not fetched.",
+    "facts": [
+      [
+        "Output",
+        "A4 PDF"
+      ],
+      [
+        "Urdu and Arabic",
+        "Rendered correctly"
+      ],
+      [
+        "URLs",
+        "Not fetched"
+      ],
+      [
+        "Upload",
+        "No"
+      ]
+    ]
+  },
+  "/blog/compress-image-to-100-kb-online-free/": {
+    "quickAnswer": "To compress an image to under 100 KB online for free, select it in ToolsCresta Image Compressor and set a 100 KB target size. The tool lowers quality first and dimensions only if needed, shows the real output size, and processes images in your browser.",
+    "facts": [
+      [
+        "Target size",
+        "Set in KB"
+      ],
+      [
+        "Batch",
+        "Up to 20 images"
+      ],
+      [
+        "Upload",
+        "No"
+      ],
+      [
+        "Output size",
+        "Real measured size shown"
+      ]
+    ]
+  },
+  "/blog/happy-new-year-2027-wishes-and-card-maker/": {
+    "quickAnswer": "Send Happy New Year 2027 wishes with a ready-made message for family, friends or colleagues, or make a free AI greeting card in ToolsCresta with your own headline and message. AI cards have a small daily free limit; templates remain available.",
+    "facts": [
+      [
+        "Wishes",
+        "Family, friends, colleagues, short status"
+      ],
+      [
+        "AI cards",
+        "3 free per day per user"
+      ],
+      [
+        "Sign up",
+        "Not needed"
+      ],
+      [
+        "Share",
+        "Download or WhatsApp"
+      ]
+    ]
+  }
+}

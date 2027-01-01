@@ -94,6 +94,10 @@ for (const url of urls) {
   assert.doesNotMatch(html, /<meta name="robots" content="noindex/i, 'Public sitemap entry incorrectly noindex: ' + route);
   if (route.startsWith('/blog/') && route !== '/blog/') {
     assert.match(html, /"@type":"Article"/, route + ' lacks Article structured data');
+    assert.match(html, /<h2>Quick answer<\/h2>/, route + ' lacks blog Quick answer');
+    assert.match(html, /<caption>Key facts<\/caption>/, route + ' lacks blog Key facts');
+    assert.match(html, /<h2>Frequently asked questions<\/h2>/, route + ' lacks visible blog FAQ');
+    assert.match(html, /"@type":"FAQPage"/, route + ' lacks blog FAQPage structured data');
     assert.match(html, /<meta property="og:type" content="article" \/>/, route + ' og:type must be article');
   }
 }
