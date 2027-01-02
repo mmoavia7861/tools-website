@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "37 tools: PDF, QR code, image, video and card makers"
+        "38 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 37 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 38 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -1257,5 +1257,39 @@
       ]
     ],
     "quickAnswer": "To make an animated invitation for free, add your event details in ToolsCresta, pick a theme and music, and publish a shareable link with a scratch-to-reveal date, countdown, venue map and private RSVP. No sign up is needed. Anyone with the link can open it, so send it only to your guests; links live for 180 days and are not indexed."
+  },
+  "/scan-to-pdf/": {
+    "applicationCategory": "BusinessApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Camera frames and photos are processed on your device; they are not uploaded"
+      ],
+      [
+        "Input",
+        "Phone camera capture or JPG, PNG and WebP photos, up to 50 pages, 25 MB per photo"
+      ],
+      [
+        "Output",
+        "One A4 PDF; ID card mode pairs front and back on a single page"
+      ],
+      [
+        "Limit",
+        "Auto crop needs a visible page edge against the surface; text in the PDF is a page picture, not selectable — use OCR PDF for searchable text"
+      ]
+    ],
+    "quickAnswer": "To scan a document to PDF for free, open ToolsCresta Scan to PDF, capture each page with your phone camera or upload photos, and download one A4 PDF. The page edge is auto-cropped, the Enhance filter whitens shadowed paper, and ID card mode puts front and back on one page. Scanning runs in your browser, so nothing is uploaded, with no sign up and no watermark."
   }
 }

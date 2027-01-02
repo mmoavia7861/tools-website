@@ -459,6 +459,25 @@ export const routeCopy = {
       'Combining images into one PDF is ideal for receipts, ID documents, homework pages and photo sets that are easier to share as one file than as many attachments. Each image can be up to 15 MB and a PDF can hold up to 100 pages; images over 100 megapixels are rejected with a clear message, and very large images that need processing are resized to a print-sharp size so older devices do not freeze.'
     ]
   },
+  '/scan-to-pdf/': {
+    intro: 'Use this scan to PDF tool online free to turn paper documents into a clean PDF with your phone camera or uploaded photos, right in your browser. Capture each page, let auto crop cut the table away from the page edge, clean shadowed paper with the Enhance filter, and download one A4 PDF. ID card mode puts the front and back of a card on a single page for forms that ask for one file. There is no sign up and no watermark, and your scans are never uploaded to a server. Up to 50 pages, 25 MB per photo.',
+    steps: [
+      'Choose Document mode, or ID card mode for front and back on one page.',
+      'Open the camera and capture each page straight from above, or upload photos you already took.',
+      'Check every preview: auto crop, Enhance or Black & white filter, rotation, order and edge trim.',
+      'Download the finished A4 PDF and open it to check every page before sending.'
+    ],
+    uses: [
+      'Scan signed forms, certificates and letters to send by email or WhatsApp.',
+      'Put ID card front and back on one page for an admission or job form.',
+      'Turn class notes, receipts and homework pages into one tidy PDF.'
+    ],
+    detailsHeading: 'Scan documents and ID cards without uploading them',
+    details: [
+      'Most scanner apps upload your documents to their cloud. This scanner runs entirely in your browser: camera frames and photos are cropped, enhanced and assembled into the PDF on your own device, which matters for ID cards, certificates and bank papers. Auto crop looks for the page edge against the surface and only crops when the edge is clear — when it is not, the full photo is kept and you can trim the edges yourself, so a page is never silently cut.',
+      'Honest limits: a badly angled photo stays angled, so retake it straight from above for the cleanest result; HEIC photos must be converted to JPG first because most browsers cannot open them; and the PDF holds page pictures, so text is not selectable. Run the finished scan through the free OCR PDF tool when you need searchable text, and compress the PDF afterwards if an upload form limits the file size.'
+    ]
+  },
   '/edit-pdf/': {
     intro: 'Edit PDF online free with this browser PDF editor — no download and no sign up needed. It lets you open a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
     steps: [

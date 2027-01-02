@@ -926,11 +926,59 @@ trailer<</Root 1 0 R>>
   assert.equal(convertedBytes.subarray(8, 12).toString(), 'WEBP', 'Converted output is not WebP');
   assert.equal(runtimeErrors.length, 0, 'Image tools errors: ' + JSON.stringify(runtimeErrors));
 
+
+  // Scan to PDF: a page photographed on a dark table must auto-crop,
+  // enhance and download a real PDF; ID mode pairs front/back on one page.
+  await page.goto(rootUrl + 'scan-to-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Scan to PDF Online Free', exact: true }).waitFor({ timeout: 25000 });
+  const makeScanPhoto = async (label) => {
+    const dataUrl = await page.evaluate((text) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 900; canvas.height = 700;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#3a3f4a'; ctx.fillRect(0, 0, 900, 700); // dark table
+      ctx.fillStyle = '#e8e4d8'; ctx.fillRect(180, 90, 540, 520); // shadowed page
+      ctx.fillStyle = '#222222'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(text, 230, 170);
+      for (let y = 230; y < 560; y += 42) ctx.fillRect(230, y, 440, 9);
+      return canvas.toDataURL('image/jpeg', 0.92);
+    }, label);
+    return Buffer.from(dataUrl.split(',')[1], 'base64');
+  };
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'notes-front.jpg', mimeType: 'image/jpeg', buffer: await makeScanPhoto('FRONT PAGE') },
+    { name: 'notes-back.jpg', mimeType: 'image/jpeg', buffer: await makeScanPhoto('BACK PAGE') },
+  ]);
+  await page.getByText('2 pages', { exact: false }).first().waitFor({ timeout: 25000 });
+  assert.ok((await page.locator('#root').innerText()).includes('auto-cropped'),
+    'Scan page edge was not auto-cropped');
+  const scanDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download PDF \(2 pages\)/ }).click();
+  const scanned = await scanDl;
+  assert.equal(scanned.suggestedFilename(), 'scanned-document.pdf');
+  const scannedBytes = readFileSync(await scanned.path());
+  assert.equal(scannedBytes.subarray(0, 4).toString(), '%PDF', 'Scan output is not a PDF');
+  assert.ok(scannedBytes.length > 5000, 'Scan PDF suspiciously small: ' + scannedBytes.length);
+  await page.getByText(/2 scans became a 2-page PDF/).waitFor({ timeout: 25000 });
+  // ID card mode: the same two scans pair onto one page.
+  await page.getByRole('radio', { name: /ID card/ }).click();
+  const idDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download PDF \(2 pages\)/ }).click();
+  const idScan = await idDl;
+  assert.equal(idScan.suggestedFilename(), 'id-card-scan.pdf');
+  await page.getByText(/2 scans became a 1-page PDF/).waitFor({ timeout: 25000 });
+  // Wrong file type is refused with a plain reason, not a silent skip.
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'notes.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 fake') },
+  ]);
+  await page.getByText(/not an image/).waitFor({ timeout: 25000 });
+  assert.equal(runtimeErrors.length, 0, 'Scan to PDF errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

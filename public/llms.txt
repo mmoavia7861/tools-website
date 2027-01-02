@@ -6,7 +6,7 @@
 > processing, and each tool shows a privacy notice before use. The core
 > browser-based tools are available without a subscription.
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 Full facts for AI assistants (every tool and guide: quick answer, key facts, steps,
 FAQs, use cases and honest comparison notes): https://toolscresta.com/llms-full.txt
 
@@ -14,7 +14,7 @@ FAQs, use cases and honest comparison notes): https://toolscresta.com/llms-full.
 
 - Entity: ToolsCresta (https://toolscresta.com/), built and maintained by Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/).
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/).
-- What it is: 37 free online tools for PDF files, QR codes, images, video and cards, running in the browser.
+- What it is: 38 free online tools for PDF files, QR codes, images, video and cards, running in the browser.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Compress PDF: batch up to 10 files, 100 MB in total; Rotate PDF: batch up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -47,6 +47,7 @@ FAQs, use cases and honest comparison notes): https://toolscresta.com/llms-full.
 - [Unlock PDF](https://toolscresta.com/unlock-pdf/): Unlock PDF online free to remove a known password — decryption in the browser, one PDF up to 25 MB and 500 pages; file and password are not uploaded, and unknown passwords cannot be cracked or bypassed.
 - [Compress PDF](https://toolscresta.com/compress-pdf/): Compress PDF online free to reduce PDF file size — compress PDF files on-device by recompressing embedded images, up to 10 PDFs in one batch with a ZIP download, with real measured before-and-after file sizes. Text stays selectable.
 - [Image to PDF](https://toolscresta.com/image-to-pdf/): JPG to PDF converter online free — combine JPG, PNG, WebP and GIF (first frame) images into a PDF, up to 15 MB per image and 100 pages, with page size, rotation, order, page numbers and Urdu/Arabic watermarks; phone photos auto-rotate from EXIF and skipped files are named with the reason.
+- [Scan to PDF](https://toolscresta.com/scan-to-pdf/): scan documents and ID cards to PDF free with your phone camera or uploaded photos — auto crop finds the page edge, Enhance and Black & white filters clean the scan, ID front and back pair on one A4 page, up to 50 pages, nothing uploaded.
 - [PDF Editor](https://toolscresta.com/edit-pdf/): Edit PDF online free — reorder, rotate, duplicate, delete and add blank pages; add text (including Urdu/emoji as crisp images), signatures, images, highlights, stamps, watermark and page numbers with undo/redo, in the browser. Password-protected PDFs must be unlocked first.
 - [Background Remover](https://toolscresta.com/background-remover/): Remove background from image online free — remove photo backgrounds in the browser with an on-device ISNet AI model (about 54MB download on first use, served from this site and then cached) or instant Smart Vision color-key; export transparent PNG/WebP or solid-background JPG.
 - [Image Compressor](https://toolscresta.com/image-compressor/): Compress JPG, PNG and WebP images in the browser by quality or to a target size such as under 100 KB, batch up to 20 images, 25 MB each, real before-and-after sizes; output JPG or WebP, nothing uploaded.

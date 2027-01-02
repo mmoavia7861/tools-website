@@ -388,6 +388,16 @@ export const routeFaqs = {
       a: 'Open this JPG to PDF converter in your phone browser, add your JPG, PNG or WebP images, arrange the order, preview, and download one combined PDF.'
     }
   ],
+  '/scan-to-pdf/': [
+    {q:'How do I scan a document to PDF with my phone?',a:'Open this page in your phone browser, tap Open camera, hold the phone straight above the page so it fills the frame, and capture each page. Check the previews, then download one A4 PDF. No app and no sign up are needed.'},
+    {q:'Is the Scan to PDF tool free?',a:'Yes. Scanning is free with no sign up and no watermark. One scan can hold up to 50 pages, 25 MB per photo.'},
+    {q:'Are my scans uploaded to a server?',a:'No. Camera frames and photos are cropped, enhanced and assembled into the PDF in your browser on your own device, so ID cards and certificates never leave it.'},
+    {q:'How does auto crop work, and what if it crops wrong?',a:'Auto crop looks for the page edge against the surface under it and cuts the table away. It only crops when the edge is clear; otherwise the full photo is kept. Every page has an undo for the crop and a trim slider, so you always stay in control.'},
+    {q:'Can I put ID card front and back on one page?',a:'Yes. Choose ID card mode, add the front first and the back second, and both sides are placed on a single A4 page. More cards continue on following pages in pairs.'},
+    {q:'Which filter should I choose?',a:'Enhance whitens shadowed paper and keeps colour — best for most scans. Black & white gives the sharpest text and smallest file. Grayscale keeps gray tones, and Original leaves the photo untouched.'},
+    {q:'Will the text in my scanned PDF be selectable?',a:'No. A scan is a picture of each page, so text is part of the image. Run the PDF through the free OCR PDF tool to make the text searchable and copyable.'},
+    {q:'Can I scan a HEIC photo from my iPhone?',a:'Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first, or capture the page with the camera here, which saves as JPG.'}
+  ],
   '/edit-pdf/': [
     {
       q: 'Is the PDF Editor free?',
@@ -712,6 +722,7 @@ const safetyFaqs = {
   '/unlock-pdf/': 'Yes. Your PDF is decrypted in your browser on your own device; the file and password are not uploaded. It only works with the correct password.',
   '/pdf-to-jpg/': 'Yes. Your PDF pages are rendered to images in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
+  '/scan-to-pdf/': 'Yes. Your camera captures and photos are scanned into a PDF in your browser on your own device and are not uploaded. Up to 50 pages, 25 MB per photo.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
   '/background-remover/': 'Yes. Your photo is processed on your device by the downloaded AI model and is never uploaded. The model (about 54MB) downloads from this site on first use and is then cached.',
   '/visiting-card-generator/': 'Yes. Your card is designed in your browser and the contact details you type stay on your device. Fields start empty, so only details you enter appear on the card.',
@@ -740,7 +751,7 @@ const toolNames = {
   '/ocr-pdf/': 'OCR PDF', '/sign-pdf/': 'Sign PDF',
   '/organize-pdf/': 'Organize PDF', '/compress-pdf/': 'Compress PDF',
   '/protect-pdf/': 'Protect PDF', '/unlock-pdf/': 'Unlock PDF',
-  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF',
+  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF', '/scan-to-pdf/': 'Scan to PDF',
   '/edit-pdf/': 'PDF Editor', '/background-remover/': 'Background Remover',
   '/visiting-card-generator/': 'Visiting Card Maker',
   '/ai-card-generator/': 'AI Card Generator',

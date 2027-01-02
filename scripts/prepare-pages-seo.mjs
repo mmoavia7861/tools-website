@@ -48,6 +48,7 @@ const routes = [
   ['/excel-to-pdf/', 'Excel to PDF Converter Online Free | ToolsCresta', 'Excel to PDF converter online free: convert XLSX or CSV spreadsheets to a clean PDF table in your browser. No sign up, file never uploaded.', 'Convert Excel to PDF online free into a clean, shareable PDF table.', 'Excel to PDF Converter Online Free'],
   ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free | ToolsCresta', 'PDF to JPG converter online free: turn PDF pages into JPG or PNG images in your browser at 72, 150 or 300 DPI. No sign up, no watermark, file never uploaded.', 'Convert PDF pages to JPG or PNG images online free, one page or all pages in a ZIP.', 'PDF to JPG Converter Online Free'],
   ['/image-to-pdf/', 'JPG to PDF Converter Online Free | ToolsCresta', 'JPG to PDF converter online free: convert JPG, PNG and WebP images to PDF, combine them into one file, and choose page size and order in your browser.', 'Convert JPG, PNG and WebP images to PDF online free, then download one combined PDF.', 'JPG to PDF Converter Online Free'],
+  ['/scan-to-pdf/', 'Scan to PDF Online Free – Camera Scanner | ToolsCresta', 'Scan to PDF online free with your phone camera or photos: auto crop, enhance, ID card front and back on one page. No sign up, nothing uploaded.', 'Scan documents and ID cards to PDF online free with your camera or photos.', 'Scan to PDF Online Free'],
   ['/edit-pdf/', 'Edit PDF Online Free – Sign & Fill | ToolsCresta', 'Edit PDF online free with this PDF editor: add or replace text, sign PDF online, fill forms, highlight, stamp and reorder pages. No sign up.', 'Edit PDF online free: add text, sign, fill forms, organize pages and download the edited document.', 'Edit PDF Online Free'],
   ['/background-remover/', 'Remove Background From Image Free | ToolsCresta', 'Remove background from image online free with an AI background remover in your browser. Download transparent PNG/WebP or solid JPG. No sign up.', 'Remove the background from a photo online free and download a transparent PNG or WebP.', 'Remove Background From Image Online Free'],
   ['/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta', 'Visiting card maker online free: design front and back business cards with 48 templates, a QR vCard and 300 DPI print-ready PNG, JPG or two-page PDF export.', 'Design a visiting card online free and download a print-ready business card.', 'Visiting Card Maker Online Free'],
@@ -122,6 +123,7 @@ const routeGuidance = {
   '/excel-to-pdf/': ['Select one Excel .xlsx or .csv file; every sheet is fitted to an A4 page, wide tables in landscape.', 'Download the PDF table; formulas show their last calculated value and charts are not reproduced.'],
   '/pdf-to-jpg/': ['Select one PDF, check its page count, and choose JPG or PNG at 72, 150 or 300 DPI.', 'Download one page image or all pages in a ZIP; password-protected PDFs must be unlocked first.'],
   '/image-to-pdf/': ['Add JPG, PNG or WebP images, select a page layout and choose their order.', 'Preview the PDF before downloading it; very large source images can exhaust memory on older devices.'],
+  '/scan-to-pdf/': ['Capture each page with the camera or upload photos; auto crop finds the page edge and the Enhance filter cleans shadowed paper.', 'Download one A4 PDF, or pair ID card front and back on a single page. Scans stay on your device; text is a page picture, so use OCR PDF for searchable text.'],
   '/edit-pdf/': ['Upload a PDF to arrange pages, add text and signature annotations, and preview edits.', 'Download the resulting PDF and check changes in a PDF reader.'],
   '/background-remover/': ['Select a photo and allow the browser to process its background; first-time AI model downloads may be large.', 'Refine difficult edges manually if necessary. PNG supports transparency, while JPEG does not.'],
   '/visiting-card-generator/': ['Enter business contact details and select a layout, typography and card size.', 'Check QR codes, spelling and print dimensions before exporting the design.'],
@@ -163,7 +165,8 @@ const relatedTools = {
   '/compare-pdf/': ['/edit-pdf/', '/ocr-pdf/', '/merge-pdf/', '/compress-pdf/'],
   '/redact-pdf/': ['/protect-pdf/', '/edit-pdf/', '/sign-pdf/', '/compress-pdf/'],
   '/pdf-to-jpg/': ['/image-to-pdf/', '/split-pdf/', '/compress-pdf/', '/edit-pdf/'],
-  '/image-to-pdf/': ['/image-compressor/', '/image-resizer/', '/image-converter/', '/pdf-to-jpg/'],
+  '/image-to-pdf/': ['/scan-to-pdf/', '/image-compressor/', '/image-resizer/', '/image-converter/'],
+  '/scan-to-pdf/': ['/ocr-pdf/', '/image-to-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/edit-pdf/': ['/merge-pdf/', '/pdf-to-word/', '/compress-pdf/', '/image-to-pdf/'],
   '/background-remover/': ['/image-compressor/', '/image-resizer/', '/image-converter/', '/image-to-pdf/'],
   '/image-compressor/': ['/image-resizer/', '/image-converter/', '/background-remover/', '/image-to-pdf/'],
@@ -218,8 +221,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 37 free tools', [
-      'ToolsCresta currently offers 37 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
+    ['The 38 free tools', [
+      'ToolsCresta currently offers 38 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -574,10 +577,11 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
   '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
   '/image-resizer/', '/image-converter/', '/invitation-maker/']);
+const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/']);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
-    ((aeoContent[route] || blogArticles[route]) ? '2027-01-01' : changedRoutes20261230.has(route) ? '2026-12-30' : changedRoutes20261229.has(route) ? '2026-12-29' : changedRoutes20261226.has(route) ? '2026-12-26' : changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
+    (changedRoutes20270102.has(route) ? '2027-01-02' : (aeoContent[route] || blogArticles[route]) ? '2027-01-01' : changedRoutes20261230.has(route) ? '2026-12-30' : changedRoutes20261229.has(route) ? '2026-12-29' : changedRoutes20261226.has(route) ? '2026-12-26' : changedRoutes.has(route) ? '2026-12-24' : blogArticles[route] ? blogArticles[route].dateModified : '2026-12-20') + '</lastmod></url>').join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 // GEO: search and AI answer-engine crawlers are welcomed by name so

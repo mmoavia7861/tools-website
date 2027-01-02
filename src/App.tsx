@@ -18,6 +18,7 @@ import { usePublicToolCatalog } from './services/siteContent';
 const QRGeneratorView = React.lazy(() => import('./views/QRGeneratorView').then(module => ({ default: module.QRGeneratorView })));
 const PDFCompressorView = React.lazy(() => import('./views/PDFCompressorView').then(module => ({ default: module.PDFCompressorView })));
 const ImageToPdfView = React.lazy(() => import('./views/ImageToPdfView').then(module => ({ default: module.ImageToPdfView })));
+const ScanToPdfView = React.lazy(() => import('./views/ScanToPdfView').then(module => ({ default: module.ScanToPdfView })));
 const MergePdfView = React.lazy(() => import('./views/MergePdfView').then(module => ({ default: module.MergePdfView })));
 const SplitPdfView = React.lazy(() => import('./views/SplitPdfView').then(module => ({ default: module.SplitPdfView })));
 const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(module => ({ default: module.RotatePdfView })));
@@ -256,6 +257,10 @@ export default function App() {
 
     if (path === '/image-to-pdf') {
       return <ImageToPdfView />;
+    }
+
+    if (path === '/scan-to-pdf') {
+      return <ScanToPdfView />;
     }
 
     if (path === '/edit-pdf') {
