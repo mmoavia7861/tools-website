@@ -1,8 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 41 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 42 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 58 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 69 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2027-01-02
 Short version: https://toolscresta.com/llms.txt
@@ -13,10 +11,10 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 61 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, fill PDF form, PDF to text converter, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI summarizer, chat with PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG/PNG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF, all calculators hub, percentage calculator, GPA calculator, CGPA calculator, age calculator, BMI calculator, EMI calculator, discount calculator, tip calculator, date difference calculator, time calculator, unit converter, scientific calculator, fraction calculator, average calculator, interest calculator, password generator, word counter.
+- What it is: 69 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, fill PDF form, PDF to text converter, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI summarizer, chat with PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG/PNG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF, all calculators hub, percentage calculator, GPA calculator, CGPA calculator, age calculator, BMI calculator, EMI calculator, discount calculator, tip calculator, date difference calculator, time calculator, unit converter, scientific calculator, fraction calculator, average calculator, interest calculator, password generator, word counter, video to MP3 converter, trim video, resize video, video to GIF maker, passport photo maker, image to text OCR, PDF to Markdown converter, text to speech.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
-- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; PDF to Text accepts up to 200 pages and 50 MB and needs selectable text (scanned PDFs need OCR); Fill PDF Form accepts up to 50 MB, click-anywhere Urdu is drawn correctly while built-in form fields hold English/Latin text only; Video Compressor accepts files up to 500 MB and encodes in real time.
+- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; PDF to Text accepts up to 200 pages and 50 MB and needs selectable text (scanned PDFs need OCR); Fill PDF Form accepts up to 50 MB, click-anywhere Urdu is drawn correctly while built-in form fields hold English/Latin text only; Video Compressor accepts files up to 500 MB and encodes in real time. Video to MP3, Trim Video, Resize Video and GIF Maker accept videos up to 200 MB and download the FFmpeg converter (about 31 MB) on first use, then cache it; GIF clips are limited to 15 seconds; Passport Photo Maker accepts one photo up to 25 MB and cannot guarantee authority acceptance; Image to Text OCR accepts images up to 25 MB in English and Urdu; PDF to Markdown accepts up to 200 pages and 50 MB, tables become plain lines and images are omitted; Text to Speech reads up to 5,000 characters with device voices and cannot download MP3 audio.
 
 ## How to cite ToolsCresta
 
@@ -1709,6 +1707,222 @@ Use cases:
 - Speech and presentation timing before you present.
 
 Comparison note: Choose ToolsCresta for live counts plus reading/speaking time and keyword density, privately in your browser. Choose a grammar checker when you need corrections, which counting alone cannot give.
+
+## Video to MP3 Converter Online Free — No Upload
+
+URL: https://toolscresta.com/video-to-mp3/
+
+Quick answer: ToolsCresta Video to MP3 Converter extracts the audio track from a video and saves it as MP3 at 128, 192 or 320 kbps. It is free, needs no sign-up, adds no watermark, and your video never leaves your device — conversion runs in your browser for videos up to 200 MB.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Video never leaves your device — FFmpeg.wasm runs in your browser
+- Output: MP3 at 128, 192 or 320 kbps
+- Limit: One video up to 200 MB; converter downloads about 31 MB on first use
+
+How to use:
+1. Select or drag in one video file up to 200 MB (MP4, WebM, MOV, MKV, M4V or AVI) and preview it.
+2. Choose the MP3 quality: 128 kbps for voice, 192 kbps balanced, or 320 kbps for music.
+3. Press Convert to MP3 and watch the real progress; you can cancel at any time.
+4. Play the finished MP3 on the page, check its size, then download it.
+
+Use cases:
+- Save the audio of a lecture or class recording to listen on the go.
+- Extract a voice note or interview soundtrack from a phone video.
+- Turn your own video recordings into MP3 files for a music player.
+
+Comparison note: Choose ToolsCresta to extract MP3 audio in your browser with no upload, no sign-up and no watermark, for videos up to 200 MB. Choose a desktop converter instead for batch jobs, files over 200 MB, or audio formats other than MP3.
+
+## Trim Video Online Free — Cut Video, No Upload
+
+URL: https://toolscresta.com/trim-video/
+
+Quick answer: ToolsCresta Trim Video cuts a video to the start and end times you choose, free in your browser with a preview player, sliders and exact time inputs. No sign-up, no watermark, and your video is never uploaded. Videos up to 200 MB; fast trim finishes in seconds.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Video never leaves your device — FFmpeg.wasm runs in your browser
+- Modes: Fast stream-copy trim or frame-accurate re-encode
+- Limit: One video up to 200 MB; MP4 output
+
+How to use:
+1. Select or drag in one video file up to 200 MB and watch the preview.
+2. Drag the start and end sliders, or type exact times, to choose the clip.
+3. Pick Fast trim for speed or Frame-accurate trim for an exact cut.
+4. Press Trim video, watch the real progress, then play and download the clip.
+
+Use cases:
+- Cut the best moment out of a long recording to share on WhatsApp.
+- Remove the shaky start and end of a phone video before posting it.
+- Extract one topic from a long lecture recording.
+
+Comparison note: Choose ToolsCresta to trim a video in your browser with preview, sliders and no upload or watermark, up to 200 MB. Choose a desktop editor instead for multi-clip timelines, effects, or files over 200 MB.
+
+## Resize Video Online Free — Change Resolution
+
+URL: https://toolscresta.com/resize-video/
+
+Quick answer: ToolsCresta Resize Video changes a video resolution to 1080p, 720p, 480p or 360p, crops to 9:16 or 1:1, or uses your custom size with aspect lock. It is free, needs no sign-up, adds no watermark, and your video never leaves your device. Videos up to 200 MB.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Video never leaves your device — FFmpeg.wasm runs in your browser
+- Presets: 1080p, 720p, 480p, 360p, 9:16 crop, 1:1 crop, custom with aspect lock
+- Limit: One video up to 200 MB; MP4 output
+
+How to use:
+1. Select or drag in one video file up to 200 MB and check its current resolution in the preview.
+2. Choose a preset (1080p, 720p, 480p, 360p, 9:16, 1:1) or type a custom width and height.
+3. Keep the aspect lock on to avoid stretching, then press Resize video.
+4. Watch the real progress, then play the result and download the MP4 with its new size shown.
+
+Use cases:
+- Shrink a 1080p video to 720p or 480p so it sends faster on WhatsApp.
+- Crop a landscape video to vertical 9:16 for reels, shorts and status.
+- Match an upload form or website player that demands an exact resolution.
+
+Comparison note: Choose ToolsCresta to resize or crop a video in your browser with presets, custom size and no upload or watermark, up to 200 MB. Choose a desktop editor instead for batch resizing, reframing with tracking, or files over 200 MB.
+
+## Video to GIF Maker Online Free — No Watermark
+
+URL: https://toolscresta.com/video-to-gif/
+
+Quick answer: ToolsCresta Video to GIF Maker turns a clip of up to 15 seconds into an animated GIF at 320, 480 or 640 pixels wide and 10, 15 or 24 FPS. It is free, needs no sign-up, adds no watermark, and your video never leaves your device.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Video never leaves your device — FFmpeg.wasm runs in your browser
+- Options: 320/480/640 px wide, 10/15/24 FPS, estimated size before converting
+- Limit: Clip up to 15 seconds; video up to 200 MB
+
+How to use:
+1. Select or drag in one video file up to 200 MB and watch the preview.
+2. Set the start and end times — clips can be up to 15 seconds.
+3. Choose width and FPS, and check the estimated GIF size.
+4. Press Make GIF, watch the real progress, then download the GIF with its real size shown.
+
+Use cases:
+- Turn a funny or memorable video moment into a GIF for chat.
+- Make a short product or app demo GIF for a website or README.
+- Share a reaction clip on WhatsApp, Telegram or social media.
+
+Comparison note: Choose ToolsCresta to make a GIF in your browser with size estimate, preview and no watermark or upload. Choose a desktop tool instead for GIFs longer than 15 seconds or frame-by-frame editing.
+
+## Passport Photo Maker Online Free — All Sizes
+
+URL: https://toolscresta.com/passport-photo-maker/
+
+Quick answer: ToolsCresta Passport Photo Maker crops your photo to Pakistan 35x45 mm (413x531 px), Pakistan online 350x467 px, US 2x2 inch (600x600 px), UK/EU 35x45 mm or India 2x2 inch, with a head guide, background colour and 4x6 print sheet. Free, no sign-up, and your photo never leaves your device.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Photo never leaves your device
+- Sizes: Pakistan 35x45 mm and 350x467 px, US 2x2 in, UK/EU 35x45 mm, India 2x2 in
+- Output: Single JPG at 300 DPI plus 4x6 inch print sheet at true size
+
+How to use:
+1. Select a clear front-facing photo (JPG, PNG or WebP, up to 25 MB).
+2. Choose your document size preset; the exact millimetres and pixels are shown.
+3. Drag the photo and use the zoom slider so your head fills the guide oval and your eyes sit on the eye line.
+4. Pick a background colour, then download the single JPG or the 4x6 inch print sheet.
+
+Use cases:
+- Pakistan passport, CNIC/NICOP and university card photos at 35x45 mm.
+- US visa and India passport photos at 2x2 inch without a studio visit.
+- A 4x6 print sheet of copies to print at home or a photo shop.
+
+Comparison note: Choose ToolsCresta to crop passport and ID photos to exact published sizes in your browser, with print sheet and no upload. Choose a photo studio instead when your authority requires a professionally taken photo or you need a guaranteed retake.
+
+## Image to Text Converter Online Free — OCR
+
+URL: https://toolscresta.com/image-to-text/
+
+Quick answer: ToolsCresta Image to Text Converter uses Tesseract OCR in your browser to extract English and Urdu text from images and screenshots. It is free, needs no sign-up, shows a confidence note, and your image never leaves your device.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Image never leaves your device — Tesseract OCR runs in your browser
+- Languages: English, Urdu, or English + Urdu
+- Limit: One image up to 25 MB; handwriting not recognised
+
+How to use:
+1. Select or drag in one image up to 25 MB (JPG, PNG or WebP) and check the preview.
+2. Choose English, Urdu, or English + Urdu to match the writing in the image.
+3. Optionally turn on the contrast boost for faint or shadowed photos.
+4. Press Extract text, watch the real progress, then edit, copy or download the TXT.
+
+Use cases:
+- Copy text out of a screenshot instead of retyping it.
+- Turn a textbook page photo into editable study notes.
+- Read Urdu or English text from a notice board photo.
+
+Comparison note: Choose ToolsCresta to OCR a single image or screenshot in English or Urdu in your browser, with no upload. Choose OCR PDF instead for multi-page scanned documents, or a specialist service for handwriting.
+
+## PDF to Markdown Converter Online Free
+
+URL: https://toolscresta.com/pdf-to-markdown/
+
+Quick answer: ToolsCresta PDF to Markdown Converter turns a PDF into clean Markdown with headings detected from font size and lists preserved, with preview and raw tabs. It is free, needs no sign-up, and your PDF never leaves your device. Up to 200 pages and 50 MB.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: PDF never leaves your device — pdf.js runs in your browser
+- Structure: Headings from font size, bullet and numbered lists, paragraphs
+- Limit: One PDF up to 200 pages and 50 MB; tables as plain lines, no images
+
+How to use:
+1. Select or drag in one PDF up to 200 pages and 50 MB with selectable text.
+2. Press Convert to Markdown and watch the page-by-page progress.
+3. Check the rendered preview tab, or switch to raw Markdown to see the .md source.
+4. Copy the Markdown or download the .md file.
+
+Use cases:
+- Feed PDF content into AI tools, RAG pipelines and chatbots as clean Markdown.
+- Turn lecture or report PDFs into editable notes in Obsidian or Notion.
+- Recover documentation structure — headings and lists — from a PDF manual.
+
+Comparison note: Choose ToolsCresta to convert a text PDF to structured Markdown in your browser for notes and AI tools, with no upload. Choose OCR PDF first for scanned documents, or PDF to Excel when tables are the point.
+
+## Text to Speech Online Free — Listen to Text
+
+URL: https://toolscresta.com/text-to-speech/
+
+Quick answer: ToolsCresta Text to Speech reads typed or pasted text aloud using your browser speechSynthesis voices, with speed and pitch control and sentence highlighting. It is free, needs no sign-up, and your text never leaves your device. Up to 5,000 characters at a time.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Text never leaves your device — browser speechSynthesis
+- Voices: Your device voices, English and Urdu where installed, speed and pitch control
+- Limit: 5,000 characters at a time; no MP3 download is possible from browser speech
+
+How to use:
+1. Type or paste your text — up to 5,000 characters, with a live count.
+2. Choose a voice from your device list and set speed and pitch.
+3. Press Play and follow the highlighted sentence as it is spoken.
+4. Pause, resume or stop at any time.
+
+Use cases:
+- Listen to study notes and assignments instead of reading them.
+- Proofread writing by hearing awkward sentences aloud.
+- Hear how English or Urdu words are pronounced by your device voice.
+
+Comparison note: Choose ToolsCresta to listen to text aloud free in your browser with device voices and sentence highlighting. Choose a studio voice service instead when you need a downloadable MP3 or a specific narrator voice.
 
 ## Guides — Quick answers and FAQs
 

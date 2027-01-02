@@ -2202,5 +2202,285 @@
         "a": "Yes. Your text is counted in your browser and is never sent or stored."
       }
     ]
+  },
+  "/video-to-mp3/": {
+    "steps": [
+      "Select or drag in one video file up to 200 MB (MP4, WebM, MOV, MKV, M4V or AVI) and preview it.",
+      "Choose the MP3 quality: 128 kbps for voice, 192 kbps balanced, or 320 kbps for music.",
+      "Press Convert to MP3 and watch the real progress; you can cancel at any time.",
+      "Play the finished MP3 on the page, check its size, then download it."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert a video to MP3 for free?",
+        "a": "Select your video on this page, choose 128, 192 or 320 kbps, and press Convert to MP3. The audio is extracted in your browser and the MP3 downloads when it is ready. No sign-up and no watermark."
+      },
+      {
+        "q": "Is my video uploaded to a server?",
+        "a": "No. FFmpeg.wasm converts the video in your browser on your own device. The only download is the converter itself (about 31 MB, first use only, then cached)."
+      },
+      {
+        "q": "What is the maximum video size?",
+        "a": "200 MB per video. Conversion uses your device memory, so very large files are refused with a clear message instead of crashing the tab — trim the video first if it is bigger."
+      },
+      {
+        "q": "Why is conversion slow on my phone?",
+        "a": "Your phone is doing the same encoding work a server would. Short clips finish quickly; long or 4K videos can take minutes. Keep the screen on and the tab open until the MP3 is ready, or use a computer for big files."
+      },
+      {
+        "q": "What if my video has no sound?",
+        "a": "The tool detects the missing audio track and tells you, instead of downloading a silent MP3. Check the original video plays with sound first."
+      },
+      {
+        "q": "Is my file uploaded when I use the Video to MP3 Converter?",
+        "a": "Your video is converted in your browser on your own device and is not uploaded. One video up to 200 MB; first use downloads the FFmpeg.wasm converter (about 31 MB) from this site."
+      }
+    ]
+  },
+  "/trim-video/": {
+    "steps": [
+      "Select or drag in one video file up to 200 MB and watch the preview.",
+      "Drag the start and end sliders, or type exact times, to choose the clip.",
+      "Pick Fast trim for speed or Frame-accurate trim for an exact cut.",
+      "Press Trim video, watch the real progress, then play and download the clip."
+    ],
+    "faqs": [
+      {
+        "q": "How do I trim a video for free?",
+        "a": "Select your video, set the start and end times with the sliders or time inputs while watching the preview, choose fast or frame-accurate trim, and download the MP4 clip. No sign-up and no watermark."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. Trimming runs in your browser with FFmpeg.wasm on your own device. Only the converter itself downloads (about 31 MB, first use only)."
+      },
+      {
+        "q": "Why does my fast-trimmed clip start a second early or late?",
+        "a": "Fast trim cuts at the nearest keyframe to avoid re-encoding. Choose Frame-accurate trim when the exact frame matters; it re-encodes and takes longer. If fast copy is not possible for your video codec (for example VP8/VP9 WebM into MP4), the tool re-encodes automatically and tells you."
+      },
+      {
+        "q": "What is the maximum file size?",
+        "a": "200 MB per video, because processing uses your device memory. Trim a smaller copy first if your video is bigger, or use a desktop editor for very large files."
+      },
+      {
+        "q": "Will trimming reduce quality?",
+        "a": "Fast trim keeps the original streams untouched, so quality is identical. Frame-accurate trim re-encodes at high quality, which looks the same for normal viewing."
+      },
+      {
+        "q": "Is my file uploaded when I use the Trim Video?",
+        "a": "Your video is trimmed in your browser on your own device and is not uploaded. One video up to 200 MB; first use downloads the FFmpeg.wasm converter (about 31 MB) from this site."
+      }
+    ]
+  },
+  "/resize-video/": {
+    "steps": [
+      "Select or drag in one video file up to 200 MB and check its current resolution in the preview.",
+      "Choose a preset (1080p, 720p, 480p, 360p, 9:16, 1:1) or type a custom width and height.",
+      "Keep the aspect lock on to avoid stretching, then press Resize video.",
+      "Watch the real progress, then play the result and download the MP4 with its new size shown."
+    ],
+    "faqs": [
+      {
+        "q": "How do I resize a video to 720p or 480p?",
+        "a": "Select your video, choose the 720p or 480p preset, and press Resize video. The long side becomes 1280 or 854 pixels with the shape preserved, and the MP4 downloads when ready."
+      },
+      {
+        "q": "How do I make a video vertical 9:16?",
+        "a": "Choose the 9:16 crop preset. The centre of the frame is cropped to 720x1280 for reels, shorts and status. Check the preview first so faces and text are not cut off at the edges."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. Resizing runs in your browser with FFmpeg.wasm on your own device; only the converter downloads (about 31 MB, first use only)."
+      },
+      {
+        "q": "Can I set an exact custom width and height?",
+        "a": "Yes. Type both numbers; with the aspect lock on, one side follows the other so the picture never stretches. Turn the lock off only when a form demands exact pixels."
+      },
+      {
+        "q": "Will resizing make the file smaller?",
+        "a": "Usually yes when you scale down, and the real new size is shown before download. For the smallest file at the same resolution, use the Video Compressor."
+      },
+      {
+        "q": "Is my file uploaded when I use the Resize Video?",
+        "a": "Your video is resized in your browser on your own device and is not uploaded. One video up to 200 MB; first use downloads the FFmpeg.wasm converter (about 31 MB) from this site."
+      }
+    ]
+  },
+  "/video-to-gif/": {
+    "steps": [
+      "Select or drag in one video file up to 200 MB and watch the preview.",
+      "Set the start and end times — clips can be up to 15 seconds.",
+      "Choose width and FPS, and check the estimated GIF size.",
+      "Press Make GIF, watch the real progress, then download the GIF with its real size shown."
+    ],
+    "faqs": [
+      {
+        "q": "How do I turn a video into a GIF for free?",
+        "a": "Select your video, set start and end times for a clip up to 15 seconds, choose width and FPS, and press Make GIF. Download the animated GIF with no watermark and no sign-up."
+      },
+      {
+        "q": "How long can my GIF be?",
+        "a": "Up to 15 seconds. Longer clips make GIF files too large to share, so trim a longer moment first with Trim Video, then make the GIF."
+      },
+      {
+        "q": "Why is my GIF file so large?",
+        "a": "GIF stores every frame as a picture. Wider size, higher FPS and longer clips multiply the size. Drop to 320 or 480 pixels wide and 10 or 15 FPS for a much smaller file."
+      },
+      {
+        "q": "Is there a watermark?",
+        "a": "No. The GIF is made in your browser and downloads clean, with no logo and no sign-up."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. Conversion runs on your own device with FFmpeg.wasm; only the converter downloads (about 31 MB, first use only)."
+      },
+      {
+        "q": "Is my file uploaded when I use the Video to GIF Maker?",
+        "a": "Your video is converted in your browser on your own device and is not uploaded. Clips up to 15 seconds; first use downloads the FFmpeg.wasm converter (about 31 MB) from this site."
+      }
+    ]
+  },
+  "/passport-photo-maker/": {
+    "steps": [
+      "Select a clear front-facing photo (JPG, PNG or WebP, up to 25 MB).",
+      "Choose your document size preset; the exact millimetres and pixels are shown.",
+      "Drag the photo and use the zoom slider so your head fills the guide oval and your eyes sit on the eye line.",
+      "Pick a background colour, then download the single JPG or the 4x6 inch print sheet."
+    ],
+    "faqs": [
+      {
+        "q": "What size is a Pakistan passport photo?",
+        "a": "35x45 mm printed, which is 413x531 pixels at 300 DPI. For the DGIP online portal upload, the file must be exactly 350x467 pixels — use the Pakistan online preset for that."
+      },
+      {
+        "q": "What size is a US visa or India passport photo?",
+        "a": "2x2 inch (51x51 mm), which is 600x600 pixels at 300 DPI. Choose the US visa or India passport preset and the output matches exactly."
+      },
+      {
+        "q": "Can I print the photos at home?",
+        "a": "Yes. Download the 4x6 inch print sheet (1200x1800 pixels at 300 DPI) and print it at 100% scale, actual size, on photo paper. Each copy is at true physical size; measure the first print before cutting."
+      },
+      {
+        "q": "Is my photo uploaded?",
+        "a": "No. Cropping and printing sheets are made in your browser on your own device. Your face photo is never sent anywhere."
+      },
+      {
+        "q": "Will my photo definitely be accepted?",
+        "a": "No tool can promise that. This maker matches the published size and gives you a head guide, but the authority decides acceptance on expression, lighting, glasses and background too. Check their latest requirements before applying."
+      },
+      {
+        "q": "How do I change the background to white or blue?",
+        "a": "The background colour here fills transparent areas. For a full change, first use the Background Remover to get a transparent PNG, then open that PNG here and pick white, light blue or light grey."
+      },
+      {
+        "q": "Is my file uploaded when I use the Passport Photo Maker?",
+        "a": "Your photo is cropped in your browser on your own device and is not uploaded. One photo up to 25 MB, JPG, PNG or WebP."
+      }
+    ]
+  },
+  "/image-to-text/": {
+    "steps": [
+      "Select or drag in one image up to 25 MB (JPG, PNG or WebP) and check the preview.",
+      "Choose English, Urdu, or English + Urdu to match the writing in the image.",
+      "Optionally turn on the contrast boost for faint or shadowed photos.",
+      "Press Extract text, watch the real progress, then edit, copy or download the TXT."
+    ],
+    "faqs": [
+      {
+        "q": "How do I extract text from an image for free?",
+        "a": "Select your image, choose the language, and press Extract text. Tesseract OCR reads it in your browser; then copy the text or download a TXT file. No sign-up."
+      },
+      {
+        "q": "Does it support Urdu text?",
+        "a": "Yes. Choose Urdu, or English + Urdu for mixed pages. Urdu language data downloads on first use, and clear printed Urdu reads best; handwriting is not recognised."
+      },
+      {
+        "q": "Why is some text wrong?",
+        "a": "OCR guesses letter shapes, so blur, tilt, shadows, small text and fancy fonts cause mistakes. Use a sharper, straighter, brighter image, try the contrast boost, and always proofread the editable result."
+      },
+      {
+        "q": "Is my image uploaded?",
+        "a": "No. OCR runs in your browser on your own device. Only the OCR engine and language data download from this site on first use."
+      },
+      {
+        "q": "Can it read a scanned PDF?",
+        "a": "Use the OCR PDF tool for PDFs — it reads every page and also gives a searchable PDF. This page is for single images and screenshots."
+      },
+      {
+        "q": "Is my file uploaded when I use the Image to Text Converter (OCR)?",
+        "a": "Your image is read in your browser on your own device and is not uploaded. One image up to 25 MB; first use downloads the OCR engine (about 6 MB) from this site."
+      }
+    ]
+  },
+  "/pdf-to-markdown/": {
+    "steps": [
+      "Select or drag in one PDF up to 200 pages and 50 MB with selectable text.",
+      "Press Convert to Markdown and watch the page-by-page progress.",
+      "Check the rendered preview tab, or switch to raw Markdown to see the .md source.",
+      "Copy the Markdown or download the .md file."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert a PDF to Markdown for free?",
+        "a": "Select your PDF, press Convert to Markdown, check the preview or raw tab, then copy the Markdown or download the .md file. No sign-up and no watermark."
+      },
+      {
+        "q": "Are headings and lists preserved?",
+        "a": "Yes, as far as the PDF allows: heading levels are detected from font size, bullet and numbered lines become Markdown lists, and paragraphs stay separated."
+      },
+      {
+        "q": "Are tables and images preserved?",
+        "a": "No. Tables become plain text lines and images are not included. For table data use PDF to Excel; for page images use PDF to JPG."
+      },
+      {
+        "q": "Can I use the output for AI or RAG?",
+        "a": "Yes. Clean Markdown with headings is exactly what most AI and RAG tools ingest best, and the file is generated on your device so private documents stay private."
+      },
+      {
+        "q": "Is my PDF uploaded?",
+        "a": "No. Conversion runs in your browser with pdf.js; your PDF is never sent anywhere. One PDF up to 200 pages and 50 MB."
+      },
+      {
+        "q": "What about scanned PDFs?",
+        "a": "A scanned PDF has no text layer to convert. The tool says so and links to OCR PDF and Image to Text, which read scanned pages in English and Urdu."
+      },
+      {
+        "q": "Is my file uploaded when I use the PDF to Markdown Converter?",
+        "a": "Your PDF is converted in your browser on your own device and is not uploaded. One PDF up to 200 pages and 50 MB; scanned PDFs need OCR first."
+      }
+    ]
+  },
+  "/text-to-speech/": {
+    "steps": [
+      "Type or paste your text — up to 5,000 characters, with a live count.",
+      "Choose a voice from your device list and set speed and pitch.",
+      "Press Play and follow the highlighted sentence as it is spoken.",
+      "Pause, resume or stop at any time."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert text to speech for free?",
+        "a": "Paste your text, choose a voice, set speed and pitch, and press Play. Your browser speaks it aloud with sentence highlighting. No sign-up."
+      },
+      {
+        "q": "Can I download the audio as MP3?",
+        "a": "No, and the page says so honestly: the browser speechSynthesis API plays sound but cannot save it as a file. This tool is for listening; there is no fake download button."
+      },
+      {
+        "q": "Does it support Urdu?",
+        "a": "If your device has an Urdu voice, it appears in the voice list and Urdu text is spoken with it. If no Urdu voice is installed, the tool tells you instead of reading Urdu with an English voice silently."
+      },
+      {
+        "q": "Is my text sent anywhere?",
+        "a": "No. Speech is generated by your browser on your device; your text is never uploaded or stored."
+      },
+      {
+        "q": "Why does long text stop on some sites but not here?",
+        "a": "Browsers cut off very long utterances, so this tool splits text into sentences and queues them one by one, highlighting each as it plays."
+      },
+      {
+        "q": "Is my file uploaded when I use the Text to Speech?",
+        "a": "Your text is spoken by your browser on your own device and is never sent or stored. Up to 5,000 characters at a time."
+      }
+    ]
   }
 }

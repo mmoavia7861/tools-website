@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "61 tools: PDF, QR code, image, video and card makers"
+        "69 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 61 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 69 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -2045,6 +2045,246 @@
       [
         "Limit",
         "Reading and speaking times are estimates; real pace varies by person and text difficulty."
+      ]
+    ]
+  },
+  "/video-to-mp3/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Video to MP3 Converter extracts the audio track from a video and saves it as MP3 at 128, 192 or 320 kbps. It is free, needs no sign-up, adds no watermark, and your video never leaves your device — conversion runs in your browser for videos up to 200 MB.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Video never leaves your device — FFmpeg.wasm runs in your browser"
+      ],
+      [
+        "Output",
+        "MP3 at 128, 192 or 320 kbps"
+      ],
+      [
+        "Limit",
+        "One video up to 200 MB; converter downloads about 31 MB on first use"
+      ]
+    ]
+  },
+  "/trim-video/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Trim Video cuts a video to the start and end times you choose, free in your browser with a preview player, sliders and exact time inputs. No sign-up, no watermark, and your video is never uploaded. Videos up to 200 MB; fast trim finishes in seconds.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Video never leaves your device — FFmpeg.wasm runs in your browser"
+      ],
+      [
+        "Modes",
+        "Fast stream-copy trim or frame-accurate re-encode"
+      ],
+      [
+        "Limit",
+        "One video up to 200 MB; MP4 output"
+      ]
+    ]
+  },
+  "/resize-video/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Resize Video changes a video resolution to 1080p, 720p, 480p or 360p, crops to 9:16 or 1:1, or uses your custom size with aspect lock. It is free, needs no sign-up, adds no watermark, and your video never leaves your device. Videos up to 200 MB.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Video never leaves your device — FFmpeg.wasm runs in your browser"
+      ],
+      [
+        "Presets",
+        "1080p, 720p, 480p, 360p, 9:16 crop, 1:1 crop, custom with aspect lock"
+      ],
+      [
+        "Limit",
+        "One video up to 200 MB; MP4 output"
+      ]
+    ]
+  },
+  "/video-to-gif/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Video to GIF Maker turns a clip of up to 15 seconds into an animated GIF at 320, 480 or 640 pixels wide and 10, 15 or 24 FPS. It is free, needs no sign-up, adds no watermark, and your video never leaves your device.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Video never leaves your device — FFmpeg.wasm runs in your browser"
+      ],
+      [
+        "Options",
+        "320/480/640 px wide, 10/15/24 FPS, estimated size before converting"
+      ],
+      [
+        "Limit",
+        "Clip up to 15 seconds; video up to 200 MB"
+      ]
+    ]
+  },
+  "/passport-photo-maker/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Passport Photo Maker crops your photo to Pakistan 35x45 mm (413x531 px), Pakistan online 350x467 px, US 2x2 inch (600x600 px), UK/EU 35x45 mm or India 2x2 inch, with a head guide, background colour and 4x6 print sheet. Free, no sign-up, and your photo never leaves your device.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Photo never leaves your device"
+      ],
+      [
+        "Sizes",
+        "Pakistan 35x45 mm and 350x467 px, US 2x2 in, UK/EU 35x45 mm, India 2x2 in"
+      ],
+      [
+        "Output",
+        "Single JPG at 300 DPI plus 4x6 inch print sheet at true size"
+      ]
+    ]
+  },
+  "/image-to-text/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Image to Text Converter uses Tesseract OCR in your browser to extract English and Urdu text from images and screenshots. It is free, needs no sign-up, shows a confidence note, and your image never leaves your device.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Image never leaves your device — Tesseract OCR runs in your browser"
+      ],
+      [
+        "Languages",
+        "English, Urdu, or English + Urdu"
+      ],
+      [
+        "Limit",
+        "One image up to 25 MB; handwriting not recognised"
+      ]
+    ]
+  },
+  "/pdf-to-markdown/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta PDF to Markdown Converter turns a PDF into clean Markdown with headings detected from font size and lists preserved, with preview and raw tabs. It is free, needs no sign-up, and your PDF never leaves your device. Up to 200 pages and 50 MB.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "PDF never leaves your device — pdf.js runs in your browser"
+      ],
+      [
+        "Structure",
+        "Headings from font size, bullet and numbered lists, paragraphs"
+      ],
+      [
+        "Limit",
+        "One PDF up to 200 pages and 50 MB; tables as plain lines, no images"
+      ]
+    ]
+  },
+  "/text-to-speech/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Text to Speech reads typed or pasted text aloud using your browser speechSynthesis voices, with speed and pitch control and sentence highlighting. It is free, needs no sign-up, and your text never leaves your device. Up to 5,000 characters at a time.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Text never leaves your device — browser speechSynthesis"
+      ],
+      [
+        "Voices",
+        "Your device voices, English and Urdu where installed, speed and pitch control"
+      ],
+      [
+        "Limit",
+        "5,000 characters at a time; no MP3 download is possible from browser speech"
       ]
     ]
   }

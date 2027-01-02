@@ -32,6 +32,8 @@ export const REVIEW_TOOL_IDS = [
   "unit-converter", "scientific-calculator", "fraction-calculator",
   "average-calculator", "interest-calculator", "password-generator",
   "word-counter",
+  "video-to-mp3", "trim-video", "resize-video", "video-to-gif",
+  "passport-photo-maker", "image-to-text", "pdf-to-markdown", "text-to-speech",
 ];
 const TOOL_ID_SET = new Set(REVIEW_TOOL_IDS);
 const MAX_PENDING = 500;

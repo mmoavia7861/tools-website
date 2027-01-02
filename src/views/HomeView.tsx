@@ -25,10 +25,10 @@ import { readRecentTools } from '../utils/recentTools';
 const TOOL_GROUPS = [
   { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
   { title: 'AI tools', paths: ['/ai-summarizer', '/chat-with-pdf', '/ai-card-generator'] },
-  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/fill-pdf-form', '/ocr-pdf', '/pdf-to-text', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/ai-pdf-summarizer', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
-  { title: 'QR, image & video tools', paths: ['/qr-code-generator', '/background-remover', '/image-compressor', '/image-resizer', '/image-converter', '/heic-to-jpg', '/compress-video'] },
+  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/fill-pdf-form', '/ocr-pdf', '/pdf-to-text', '/pdf-to-markdown', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/ai-pdf-summarizer', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
+  { title: 'QR, image & video tools', paths: ['/qr-code-generator', '/background-remover', '/image-compressor', '/image-resizer', '/image-converter', '/heic-to-jpg', '/passport-photo-maker', '/image-to-text', '/compress-video', '/video-to-mp3', '/trim-video', '/resize-video', '/video-to-gif'] },
   { title: 'Card Maker — visiting, wedding, birthday, AI & animated invitations', paths: ['/visiting-card-generator', '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker', '/invitation-maker'] },
-  { title: 'Calculators & everyday utilities', paths: ['/calculators', '/percentage-calculator', '/gpa-calculator', '/cgpa-calculator', '/age-calculator', '/bmi-calculator', '/emi-calculator', '/discount-calculator', '/tip-calculator', '/date-difference-calculator', '/time-calculator', '/unit-converter', '/scientific-calculator', '/fraction-calculator', '/average-calculator', '/interest-calculator', '/password-generator', '/word-counter'] }
+  { title: 'Calculators & everyday utilities', paths: ['/calculators', '/percentage-calculator', '/gpa-calculator', '/cgpa-calculator', '/age-calculator', '/bmi-calculator', '/emi-calculator', '/discount-calculator', '/tip-calculator', '/date-difference-calculator', '/time-calculator', '/unit-converter', '/scientific-calculator', '/fraction-calculator', '/average-calculator', '/interest-calculator', '/password-generator', '/word-counter', '/text-to-speech'] }
 ] as const;
 
 const groupedPaths = new Set<string>(TOOL_GROUPS.flatMap(group => [...group.paths]));
@@ -328,8 +328,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
             </div>
           )}
           <div className="space-y-6">
-            {visibleToolGroups.map(group => (
-              <div key={group.title}>
+            {visibleToolGroups.map((group, groupIndex) => (
+              <div key={group.title + groupIndex}
+                id={visibleToolGroups.findIndex(g => g.title === group.title) === groupIndex
+                  ? group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+                  : undefined}
+                className="scroll-mt-24">
                 <h3 className="mb-2 text-sm font-semibold text-slate-900">{group.title}</h3>
                 <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                   {group.tools.map(tool => (

@@ -45,12 +45,12 @@ if (tools.length < 30) {
 // cards amber, QR/invitation plum, video slate.
 const categoryOf = (id) => {
   if (id.includes('card') || id === 'invitation-maker') return ['Card & Invitation Maker', '#B45309'];
-  if (id.startsWith('image-') || id === 'background-remover' || id === 'heic-to-jpg') return ['Image Tool', '#0F766E'];
+  if (id.startsWith('image-') || id === 'background-remover' || id === 'heic-to-jpg' || id === 'passport-photo-maker') return ['Image Tool', '#0F766E'];
   if (id === 'qr-code-generator') return ['QR Code Tool', '#7C3AED'];
-  if (id === 'compress-video') return ['Video Tool', '#334155'];
+  if (id === 'compress-video' || id === 'video-to-mp3' || id === 'trim-video' || id === 'resize-video' || id === 'video-to-gif') return ['Video Tool', '#334155'];
   if (id === 'ai-summarizer' || id === 'chat-with-pdf') return ['AI Tool', '#047857'];
   if (id === 'password-generator') return ['Security Tool', '#065F46'];
-  if (id === 'word-counter') return ['Text Tool', '#9A3412'];
+  if (id === 'word-counter' || id === 'text-to-speech') return ['Text Tool', '#9A3412'];
   if (id === 'calculators' || id.endsWith('-calculator') || id === 'unit-converter') return ['Calculator', '#1D4ED8'];
   return ['PDF Tool', '#2563EB'];
 };

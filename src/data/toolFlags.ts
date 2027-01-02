@@ -20,7 +20,8 @@ export const TOOL_CHAT_PDF_ENABLED = !off(import.meta.env.VITE_TOOL_CHAT_PDF_ENA
  * shows a plain "temporarily unavailable" page; every other tool and
  * the rest of the site keep working. Unset means enabled.
  */
-const flag = (value: string | undefined) => value !== 'false';
+const flag = (value: string | undefined) =>
+  value === undefined || !['0', 'false', 'off', 'no'].includes(value.trim().toLowerCase());
 
 export const CALCULATORS_ENABLED = flag(import.meta.env.VITE_TOOL_CALCULATORS_ENABLED);
 
@@ -43,9 +44,19 @@ const TOOL_FLAGS: Record<string, boolean> = {
   '/interest-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_INTEREST_CALC_ENABLED),
   '/password-generator': flag(import.meta.env.VITE_TOOL_PASSWORD_GEN_ENABLED),
   '/word-counter': flag(import.meta.env.VITE_TOOL_WORD_COUNTER_ENABLED),
+  // Phase 2 (plan 5.1-5.6): one shared flag for the three FFmpeg video
+  // tools exactly as the plan names it, then one flag per other tool.
+  '/video-to-mp3': flag(import.meta.env.VITE_TOOL_VIDEO_TOOLS_ENABLED),
+  '/trim-video': flag(import.meta.env.VITE_TOOL_VIDEO_TOOLS_ENABLED),
+  '/resize-video': flag(import.meta.env.VITE_TOOL_VIDEO_TOOLS_ENABLED),
+  '/video-to-gif': flag(import.meta.env.VITE_TOOL_GIF_MAKER_ENABLED),
+  '/passport-photo-maker': flag(import.meta.env.VITE_TOOL_PASSPORT_PHOTO_ENABLED),
+  '/image-to-text': flag(import.meta.env.VITE_TOOL_IMAGE_TO_TEXT_ENABLED),
+  '/pdf-to-markdown': flag(import.meta.env.VITE_TOOL_PDF_TO_MARKDOWN_ENABLED),
+  '/text-to-speech': flag(import.meta.env.VITE_TOOL_TTS_ENABLED),
 };
 
-/** True for every path without a Phase 1 flag (all older tools). */
+/** True for every path without a Phase 1/2 flag (all older tools). */
 export function isToolFlagEnabled(path: string): boolean {
   const clean = path.replace(/\/+$/, '') || '/';
   return TOOL_FLAGS[clean] ?? true;

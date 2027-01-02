@@ -42,6 +42,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'sign-pdf', title: 'Sign PDF', description: 'Draw, type or upload a signature and place it on a PDF page in your browser.', path: '/sign-pdf' },
   { id: 'fill-pdf-form', title: 'Fill PDF Form', description: 'Fill PDF form fields or click anywhere to add text, tick marks and dates in your browser.', path: '/fill-pdf-form' },
   { id: 'pdf-to-text', title: 'PDF to Text Converter', description: 'Extract selectable text from a PDF in your browser: copy it or download a TXT file.', path: '/pdf-to-text' },
+  { id: 'pdf-to-markdown', title: 'PDF to Markdown Converter', description: 'Convert a PDF to clean Markdown with headings and lists in your browser: preview, copy or download the .md file.', path: '/pdf-to-markdown', category: 'PDF Tools', flag: 'TOOL_PDF_TO_MARKDOWN_ENABLED', clientSide: true, dailyLimit: null },
   { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG or PNG images in your browser.', path: '/pdf-to-jpg' },
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
   { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
@@ -55,12 +56,18 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'image-resizer', title: 'Image Resizer', description: 'Resize images to exact pixels, a percentage or a preset size in your browser.', path: '/image-resizer' },
   { id: 'image-converter', title: 'JPG PNG WebP Converter', description: 'Convert images between JPG, PNG and WebP in your browser.', path: '/image-converter' },
   { id: 'heic-to-jpg', title: 'HEIC to JPG Converter', description: 'Convert iPhone HEIC and HEIF photos to JPG or PNG in your browser, batch up to 20, 50 MB per photo, ZIP download.', path: '/heic-to-jpg', category: 'Image Tools', flag: 'TOOL_HEIC_ENABLED', clientSide: true, dailyLimit: null },
+  { id: 'passport-photo-maker', title: 'Passport Photo Maker', description: 'Make passport and ID photos in your browser: Pakistan 35x45mm and 350x467px, US 2x2 inch, UK/EU and India sizes, 300 DPI print sheet.', path: '/passport-photo-maker', category: 'Image Tools', flag: 'TOOL_PASSPORT_PHOTO_ENABLED', clientSide: true, dailyLimit: null },
+  { id: 'image-to-text', title: 'Image to Text Converter (OCR)', description: 'Extract English and Urdu text from images and screenshots in your browser with Tesseract OCR: edit, copy or download TXT.', path: '/image-to-text', category: 'Image Tools', flag: 'TOOL_IMAGE_TO_TEXT_ENABLED', clientSide: true, dailyLimit: null },
   { id: 'visiting-card-generator', title: 'Visiting Card Maker', description: 'One Card Maker: business cards with front/back, QR and 300 DPI print export.', path: '/visiting-card-generator' },
   { id: 'ai-card-generator', title: 'AI Card Generator', description: 'Design cards from a prompt with 18 ready designs per type and optional AI.', path: '/ai-card-generator' },
   { id: 'wedding-card-maker', title: 'Wedding Card Maker', description: '18 wedding designs, photo, WhatsApp and print invitation export.', path: '/wedding-card-maker' },
   { id: 'birthday-card-maker', title: 'Birthday Card Maker', description: '18 birthday designs with age and photo, WhatsApp and print export.', path: '/birthday-card-maker' },
   { id: 'invitation-maker', title: 'Animated Invitation Maker', description: 'Animated invitation link with music, scratch reveal, countdown, map and private RSVP.', path: '/invitation-maker' },
   { id: 'compress-video', title: 'Video Compressor', description: 'Compress supported videos locally in the browser.', path: '/compress-video' },
+  { id: 'video-to-mp3', title: 'Video to MP3 Converter', description: 'Extract MP3 audio from a video in your browser at 128, 192 or 320 kbps, up to 200 MB, nothing uploaded.', path: '/video-to-mp3', category: 'Video Tools', flag: 'TOOL_VIDEO_TOOLS_ENABLED', clientSide: true, dailyLimit: null },
+  { id: 'trim-video', title: 'Trim Video', description: 'Cut a video to the start and end times you choose in your browser, fast stream-copy or frame-accurate, up to 200 MB.', path: '/trim-video', category: 'Video Tools', flag: 'TOOL_VIDEO_TOOLS_ENABLED', clientSide: true, dailyLimit: null },
+  { id: 'resize-video', title: 'Resize Video', description: 'Change video resolution to 1080p, 720p, 480p or 360p, crop to 9:16 or 1:1, or set a custom size in your browser.', path: '/resize-video', category: 'Video Tools', flag: 'TOOL_VIDEO_TOOLS_ENABLED', clientSide: true, dailyLimit: null },
+  { id: 'video-to-gif', title: 'Video to GIF Maker', description: 'Turn a video clip of up to 15 seconds into an animated GIF in your browser, width and FPS options, no watermark.', path: '/video-to-gif', category: 'Video Tools', flag: 'TOOL_GIF_MAKER_ENABLED', clientSide: true, dailyLimit: null },
   { id: 'pdf-to-word', title: 'PDF to Word', description: 'Convert supported PDFs to editable Word documents.', path: '/pdf-to-word' },
   { id: 'word-to-pdf', title: 'Word to PDF', description: 'Create PDF documents from supported Word files.', path: '/word-to-pdf' },
   { id: 'calculators', title: 'All Calculators', description: '15 free calculators: percentage, GPA, CGPA, age, BMI, EMI, discount, dates, units and more.', path: '/calculators' },
@@ -80,7 +87,8 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'average-calculator', title: 'Average Calculator', description: 'Calculate mean, median, mode, sum, minimum and maximum of any number list.', path: '/average-calculator' },
   { id: 'interest-calculator', title: 'Interest Calculator', description: 'Calculate simple and compound interest with a year-by-year breakdown.', path: '/interest-calculator' },
   { id: 'password-generator', title: 'Password Generator', description: 'Generate strong random passwords in your browser; nothing is sent or stored.', path: '/password-generator' },
-  { id: 'word-counter', title: 'Word Counter', description: 'Count words, characters, sentences, reading time and keyword density live.', path: '/word-counter' }
+  { id: 'word-counter', title: 'Word Counter', description: 'Count words, characters, sentences, reading time and keyword density live.', path: '/word-counter' },
+  { id: 'text-to-speech', title: 'Text to Speech', description: 'Listen to typed or pasted text read aloud by your browser voices, English and Urdu where available, speed and pitch control.', path: '/text-to-speech', category: 'Utilities', flag: 'TOOL_TTS_ENABLED', clientSide: true, dailyLimit: null }
 ];
 
 const pathById = new Map(INSTALLED_TOOLS.map(item => [item.id, item.path]));

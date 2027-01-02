@@ -9,6 +9,7 @@ import { routeFaqs } from './route-faqs.mjs';
 import { routeCopy } from './route-copy.mjs';
 import { blogArticles } from './blog-articles.mjs';
 import { phase1Routes, phase1Guidance, phase1Related } from './phase1-tools-data.mjs';
+import { phase2Routes, phase2Guidance, phase2Related, phase2Categories } from './phase2-tools-data.mjs';
 import { join } from 'node:path';
 // AEO answer-first content: the same data file the React ToolAnswerSection
 // renders, so visible Quick answer/facts and structured data never disagree.
@@ -97,6 +98,7 @@ const routes = [
   ['/acceptable-use/', 'Acceptable Use Policy | ToolsCresta', 'Read guidelines against malware, phishing, unauthorized exploitation and other misuse of ToolsCresta.', 'Review acceptable use requirements that apply to this website.'],
   ['/copyright-dmca/', 'Copyright and DMCA Information | ToolsCresta', 'Learn how to report a suspected copyright issue involving ToolsCresta website content.', 'Learn how to report concerns about copyrighted content on this site.'],
   ...phase1Routes,
+  ...phase2Routes,
 ];
 
 const escapeText = str => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -152,6 +154,7 @@ const routeGuidance = {
   '/compress-video/': ['Choose a supported video and set the available size or quality options.', 'Compression depends on browser codecs and device memory. Verify playback and actual output size.'],
 };
 Object.assign(routeGuidance, phase1Guidance);
+Object.assign(routeGuidance, phase2Guidance);
 // Descriptive internal links: each tool page points to its closest related
 // tools with keyword-rich anchor text instead of a flat all-pages list.
 const relatedTools = {
@@ -222,7 +225,8 @@ const relatedTools = {
   '/contact/': ['/edit-pdf/', '/pdf-to-word/', '/background-remover/', '/qr-code-generator/']
 };
 Object.assign(relatedTools, phase1Related);
-relatedTools['/'] = [...relatedTools['/'], '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/password-generator/', '/word-counter/'];
+Object.assign(relatedTools, phase2Related);
+relatedTools['/'] = [...relatedTools['/'], '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/password-generator/', '/word-counter/', '/video-to-mp3/', '/trim-video/', '/passport-photo-maker/', '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/'];
 // Deeper static copy for the non-tool pages crawlers and AI assistants read:
 // blog index, About and Contact. Mirrors what the React views show; the About
 // page names the real person behind the site. No invented claims.
@@ -242,8 +246,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 61 free tools', [
-      'ToolsCresta currently offers 61 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, Fill PDF Form, PDF to Text Converter, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI Summarizer, Chat with PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word, Word to PDF, All Calculators, Percentage Calculator, GPA Calculator, CGPA Calculator, Age Calculator, BMI Calculator, EMI / Loan Calculator, Discount Calculator, Tip Calculator, Date Difference Calculator, Time Calculator, Unit Converter, Scientific Calculator, Fraction Calculator, Average Calculator, Interest Calculator, Password Generator and Word Counter.',
+    ['The 69 free tools', [
+      'ToolsCresta currently offers 69 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, Fill PDF Form, PDF to Text Converter, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI Summarizer, Chat with PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word, Word to PDF, All Calculators, Percentage Calculator, GPA Calculator, CGPA Calculator, Age Calculator, BMI Calculator, EMI / Loan Calculator, Discount Calculator, Tip Calculator, Date Difference Calculator, Time Calculator, Unit Converter, Scientific Calculator, Fraction Calculator, Average Calculator, Interest Calculator, Password Generator, Word Counter, Video to MP3 Converter, Trim Video, Resize Video, Video to GIF Maker, Passport Photo Maker, Image to Text Converter (OCR), PDF to Markdown Converter and Text to Speech.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -427,7 +431,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     {
       '@type': route === '/about/' ? 'AboutPage' : 'WebPage',
       '@id': loc + '#webpage', name: title, description, url: loc,
-      dateModified: blogArticles[route] ? blogArticles[route].dateModified : (phase1Routes.some(([path]) => path === route) ? '2027-01-02' : aeoContent[route] ? '2027-01-01' : '2026-12-20'),
+      dateModified: blogArticles[route] ? blogArticles[route].dateModified : ((phase1Routes.some(([path]) => path === route) || phase2Routes.some(([path]) => path === route)) ? '2027-01-02' : aeoContent[route] ? '2027-01-01' : '2026-12-20'),
       isPartOf: { '@id': canonicalOrigin + '/#website' },
       publisher: { '@id': canonicalOrigin + '/#organization' },
       ...(route === '/about/' ? { about: { '@id': canonicalOrigin + '/#organization' } } : {})
@@ -457,15 +461,24 @@ for (const [route, title, description, introduction, heading] of routes) {
     });
   }
   const calculatorRoutes = new Set(phase1Routes.map(([path]) => path));
+  const categoryAnchors = {
+    'Video Tools': '/#qr-image-video-tools',
+    'Image Tools': '/#qr-image-video-tools',
+    'PDF Tools': '/#pdf-document-tools',
+    'Utilities': '/#calculators-everyday-utilities',
+  };
   const crumbs = route.startsWith('/blog/') && route !== '/blog/'
     ? [['/', 'Home'], ['/blog/', 'Guides'], [route, title.split(' | ')[0]]]
     : calculatorRoutes.has(route) && route !== '/calculators/'
       ? [['/', 'Home'], ['/calculators/', 'Calculators'], [route, title.split(' | ')[0]]]
-      : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
+      : phase2Categories[route]
+        ? [['/', 'Home'], [categoryAnchors[phase2Categories[route]], phase2Categories[route]], [route, title.split(' | ')[0]]]
+        : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
   const crumbSchema = route === '/' ? '' : '<script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: crumbs.map(([path, name], i) => ({
-        '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(path)
+        '@type': 'ListItem', position: i + 1, name,
+        item: path.includes('#') ? canonicalOrigin + path : absoluteUrl(path)
       }))
     }).replace(/</g, '\\u003c') + '</script>';
   const faqSchema = schemaFaqs.length ? '<script type="application/ld+json">' +
@@ -613,7 +626,7 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
   '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
   '/image-resizer/', '/image-converter/', '/invitation-maker/']);
-const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/', '/', '/about/', ...phase1Routes.map(([path]) => path)]);
+const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/', '/', '/about/', ...phase1Routes.map(([path]) => path), ...phase2Routes.map(([path]) => path)]);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +

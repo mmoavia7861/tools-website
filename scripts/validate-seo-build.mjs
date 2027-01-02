@@ -66,8 +66,10 @@ for (const url of urls) {
     '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/cgpa-calculator/', '/age-calculator/',
     '/bmi-calculator/', '/emi-calculator/', '/discount-calculator/', '/tip-calculator/',
     '/date-difference-calculator/', '/time-calculator/', '/unit-converter/', '/scientific-calculator/',
-    '/fraction-calculator/', '/average-calculator/', '/interest-calculator/', '/password-generator/', '/word-counter/'];
-  assert.equal(toolRoutes.length, 61, 'validator must cover all 61 tools');
+    '/fraction-calculator/', '/average-calculator/', '/interest-calculator/', '/password-generator/', '/word-counter/',
+    '/video-to-mp3/', '/trim-video/', '/resize-video/', '/video-to-gif/', '/passport-photo-maker/',
+    '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/'];
+  assert.equal(toolRoutes.length, 69, 'validator must cover all 69 tools');
   // No-JS prerender: real content, headings, FAQ and crawlable links in HTML.
   assert.match(html, /<h1>[^<]+<\/h1>/, route + ' lacks prerendered H1');
   assert.ok((html.match(/<a href="https:\/\/toolscresta\.com\//g) || []).length >= 3,
@@ -126,6 +128,7 @@ assert.doesNotMatch(llmsFull, /<html/i, 'llms-full.txt must be plain text, not S
 for (const toolRoute of ['/edit-pdf/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
     '/image-to-pdf/', '/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
   '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/cgpa-calculator/', '/password-generator/', '/word-counter/',
+  '/video-to-mp3/', '/trim-video/', '/resize-video/', '/video-to-gif/', '/passport-photo-maker/', '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/',
   '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/']) {
   assert.ok(llmsFull.includes('https://toolscresta.com' + toolRoute),
     'llms-full.txt missing tool ' + toolRoute);
