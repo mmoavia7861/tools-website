@@ -18,6 +18,8 @@
  *
  * Keyed by route.
  */
+import { phase1RouteCopy } from './phase1-tools-data.mjs';
+
 export const routeCopy = {
   '/': {
     intro: 'ToolsCresta brings together free online tools for everyday QR, PDF and image jobs in one place, ready to use in your browser. You can create a QR code, compress a PDF or an image, resize a photo for Instagram, convert between JPG, PNG and WebP, edit a document, remove a photo background, or design a visiting, wedding or birthday card. The core tools are free browser tools with no sign up and no download, and many tools process your files on your own device instead of sending them to a server.',
@@ -822,3 +824,4 @@ export const routeCopy = {
     ]
   }
 };
+Object.assign(routeCopy, phase1RouteCopy);

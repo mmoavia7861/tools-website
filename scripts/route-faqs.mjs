@@ -11,6 +11,8 @@
  * Keyed by route. Rendered into the static HTML fallback and marked up as
  * FAQPage JSON-LD by scripts/prepare-pages-seo.mjs.
  */
+import { PHASE1_TOOLS, phase1Faqs } from './phase1-tools-data.mjs';
+
 export const routeFaqs = {
   '/': [
     {
@@ -817,6 +819,16 @@ const toolNames = {
   '/redact-pdf/': 'Redact PDF', '/pdf-to-text/': 'PDF to Text Converter',
   '/fill-pdf-form/': 'Fill PDF Form'
 };
+Object.assign(routeFaqs, phase1Faqs);
+for (const tool of PHASE1_TOOLS) {
+  const route = '/' + tool.id + '/';
+  toolNames[route] = tool.name;
+  safetyFaqs[route] = tool.id === 'password-generator'
+    ? 'Yes. Passwords are generated in your browser with crypto.getRandomValues and are never sent or stored; refreshing the page removes them.'
+    : tool.id === 'word-counter'
+      ? 'Yes. Your text is counted in your browser and is never sent or stored.'
+      : 'Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit.';
+}
 // De-duplicate questions that used to repeat verbatim across tool pages:
 // the appended privacy answer replaces the generic upload question, and
 // password questions are worded for the tool they sit on.

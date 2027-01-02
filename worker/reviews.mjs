@@ -26,6 +26,12 @@ export const REVIEW_TOOL_IDS = [
   "visiting-card-generator", "ai-card-generator", "wedding-card-maker",
   "birthday-card-maker", "invitation-maker", "compress-video",
   "pdf-to-word", "word-to-pdf",
+  "calculators", "percentage-calculator", "gpa-calculator", "cgpa-calculator",
+  "age-calculator", "bmi-calculator", "emi-calculator", "discount-calculator",
+  "tip-calculator", "date-difference-calculator", "time-calculator",
+  "unit-converter", "scientific-calculator", "fraction-calculator",
+  "average-calculator", "interest-calculator", "password-generator",
+  "word-counter",
 ];
 const TOOL_ID_SET = new Set(REVIEW_TOOL_IDS);
 const MAX_PENDING = 500;

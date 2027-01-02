@@ -1662,5 +1662,545 @@
         "a": "Your invitation details are stored only so the link you publish can open, and guest pages are not indexed. Anyone with the link can view it, so share it only with your guests."
       }
     ]
+  },
+  "/calculators/": {
+    "steps": [
+      "Pick a calculator from the cards on this page or the Calculators menu.",
+      "Type your numbers — the answer updates as you type.",
+      "Check the formula and worked example under the calculator.",
+      "Copy the result or open a related calculator."
+    ],
+    "faqs": [
+      {
+        "q": "Which calculators does ToolsCresta have?",
+        "a": "Percentage, GPA, CGPA, age, BMI, EMI/loan, discount, tip, date difference, time, unit converter, scientific, fraction, average and interest calculators — 15 in total, each on its own page."
+      },
+      {
+        "q": "Are the calculators free?",
+        "a": "Yes. Every calculator is free with no sign-up, no watermark and no daily limit, because the maths runs in your browser."
+      },
+      {
+        "q": "Is there a currency converter?",
+        "a": "No. Live exchange rates need a paid, reliable data feed, and a wrong rate can cost you money, so ToolsCresta does not guess currency rates."
+      },
+      {
+        "q": "Do the calculators work on mobile?",
+        "a": "Yes. Inputs are large tap targets with numeric keyboards, and the layout is tested at 360px wide."
+      },
+      {
+        "q": "Is my file uploaded when I use the All Calculators?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/percentage-calculator/": {
+    "steps": [
+      "Choose a mode: percent of a number, what percent, or percentage change.",
+      "Type the two numbers.",
+      "Read the live answer and the plain-words meaning under it.",
+      "Copy the result if you need it elsewhere."
+    ],
+    "faqs": [
+      {
+        "q": "How do I calculate marks percentage?",
+        "a": "Divide obtained marks by total marks, then multiply by 100. For 680 out of 850: (680 ÷ 850) × 100 = 80%."
+      },
+      {
+        "q": "How do I find percentage increase?",
+        "a": "Subtract the old value from the new value, divide by the old value, and multiply by 100. From 2,000 to 2,500 is a 25% increase."
+      },
+      {
+        "q": "What percentage is 680 of 850?",
+        "a": "80%. Use the “X is what % of Y” mode with X = 680 and Y = 850."
+      },
+      {
+        "q": "Can percentage be more than 100%?",
+        "a": "Yes, when the part is bigger than the whole — for example 150 is 150% of 100, which happens with growth figures."
+      },
+      {
+        "q": "Is my file uploaded when I use the Percentage Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/gpa-calculator/": {
+    "steps": [
+      "Add a row for each subject.",
+      "Enter credit hours and pick the grade, or type exact grade points.",
+      "Add or remove rows as needed.",
+      "Read your semester GPA, total credits and quality points."
+    ],
+    "faqs": [
+      {
+        "q": "How is GPA calculated?",
+        "a": "GPA = Sum(Credit Hours × Grade Points) ÷ Total Credit Hours. A 3-credit A contributes 12 quality points; divide the total by all credit hours."
+      },
+      {
+        "q": "What is a good GPA?",
+        "a": "On a 4.0 scale, 3.5 and above is generally strong, 3.0–3.49 is good, and below 2.0 is usually academic warning territory — exact rules differ by university."
+      },
+      {
+        "q": "Does every university use the same grade scale?",
+        "a": "No. Many use 4.0, some use 5.0 or 10, and grade points for A- or B+ vary. Pick your scale above, or type your university’s exact points in each row."
+      },
+      {
+        "q": "Do failed subjects count in GPA?",
+        "a": "Usually yes: an F adds 0 quality points but its credit hours still count in the denominator, which is why one F hurts. Check your university policy for repeat rules."
+      },
+      {
+        "q": "Is my file uploaded when I use the GPA Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/cgpa-calculator/": {
+    "steps": [
+      "Add a row for each completed semester.",
+      "Enter the semester GPA and its total credit hours.",
+      "Or switch to simple-average mode and enter GPAs only.",
+      "Read your CGPA and total credit hours."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between GPA and CGPA?",
+        "a": "GPA is one semester’s grade point average. CGPA is the cumulative average across all semesters, weighted by credit hours."
+      },
+      {
+        "q": "How do I convert CGPA to percentage?",
+        "a": "There is no single formula — every university converts differently. A rough estimate on a 4.0 scale is CGPA ÷ 4 × 100, so 3.37 is roughly 84%, but your university’s official conversion is the one that counts."
+      },
+      {
+        "q": "What CGPA is considered good?",
+        "a": "On a 4.0 scale, 3.5+ is strong for scholarships and competitive jobs, 3.0+ is good, and many employers shortlist around 3.0. Requirements vary."
+      },
+      {
+        "q": "Why is weighted CGPA more accurate than a simple average?",
+        "a": "Semesters carry different credit hours. Weighting stops a light 12-credit semester from counting the same as a heavy 18-credit one."
+      },
+      {
+        "q": "Is my file uploaded when I use the CGPA Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/age-calculator/": {
+    "steps": [
+      "Pick your date of birth.",
+      "Leave “age on” as today, or choose another date.",
+      "Read age in years, months and days, plus total days and weeks.",
+      "See your next birthday and the countdown to it."
+    ],
+    "faqs": [
+      {
+        "q": "How old am I today?",
+        "a": "Enter your date of birth above and the calculator shows your exact age today in years, months and days."
+      },
+      {
+        "q": "How many days until my birthday?",
+        "a": "The result shows your next birthday date and the exact number of days remaining."
+      },
+      {
+        "q": "Can I calculate age on a past or future date?",
+        "a": "Yes. Change the “age on” date to any day — useful for eligibility cutoffs and historical questions."
+      },
+      {
+        "q": "How is exact age calculated?",
+        "a": "By calendar subtraction: full years first, then full months, then remaining days, respecting month lengths and leap years."
+      },
+      {
+        "q": "Is my file uploaded when I use the Age Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/bmi-calculator/": {
+    "steps": [
+      "Choose metric or imperial units.",
+      "Enter your weight and height.",
+      "Read your BMI and category.",
+      "Check the healthy weight range for your height."
+    ],
+    "faqs": [
+      {
+        "q": "What is a healthy BMI?",
+        "a": "For most adults, 18.5 to 24.9 is the normal range. Below 18.5 is underweight, 25–29.9 overweight, and 30 or more obese."
+      },
+      {
+        "q": "Is BMI accurate for athletes?",
+        "a": "Not always. Muscle weighs more than fat, so muscular athletes can score “overweight” while being lean. Waist measurement and body-fat tests add context."
+      },
+      {
+        "q": "Does BMI work for children?",
+        "a": "Children and teens use age-and-sex percentile charts, not the adult categories on this page. Ask a paediatrician for the right chart."
+      },
+      {
+        "q": "Is this medical advice?",
+        "a": "No. General information only, not medical advice. Talk to a doctor about your personal health."
+      },
+      {
+        "q": "Is my file uploaded when I use the BMI Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/emi-calculator/": {
+    "steps": [
+      "Enter the loan amount.",
+      "Enter the annual interest rate in percent.",
+      "Set the term in years or months.",
+      "Read the monthly EMI, total interest and yearly schedule."
+    ],
+    "faqs": [
+      {
+        "q": "How is EMI calculated?",
+        "a": "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where r is the monthly interest rate and n the number of monthly payments. Early payments are mostly interest; later ones mostly principal."
+      },
+      {
+        "q": "Why does a longer term lower the EMI but cost more overall?",
+        "a": "Spreading principal over more months shrinks each payment, but interest is charged for longer, so total interest grows."
+      },
+      {
+        "q": "Does the EMI include bank fees and insurance?",
+        "a": "No. Processing fees, insurance and taxes are extra and differ by bank. Estimate only — bank terms can differ."
+      },
+      {
+        "q": "What happens if the interest rate is 0%?",
+        "a": "The EMI is simply loan amount divided by months, with zero total interest."
+      },
+      {
+        "q": "Is my file uploaded when I use the EMI / Loan Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/discount-calculator/": {
+    "steps": [
+      "Choose “find final price” or “find discount %”.",
+      "Enter the original price and the discount or final price.",
+      "Read the saving and final price in large numbers.",
+      "Copy the result before you pay."
+    ],
+    "faqs": [
+      {
+        "q": "What does 30% off mean?",
+        "a": "You save 30% of the original price and pay 70%. On 5,000, that is 1,500 saved and 3,500 to pay."
+      },
+      {
+        "q": "How do I combine two discounts, like 30% then extra 10%?",
+        "a": "Apply them one after another, not added: 5,000 → 3,500 after 30%, then 3,150 after extra 10%. The total saving is 37%, not 40%."
+      },
+      {
+        "q": "How do I find the discount percent from two prices?",
+        "a": "Use the second mode: ((Original − Final) ÷ Original) × 100. From 5,000 to 3,500 is 30% off."
+      },
+      {
+        "q": "Can discount be more than 100%?",
+        "a": "No — 100% off means free. A final price below zero is not a discount."
+      },
+      {
+        "q": "Is my file uploaded when I use the Discount Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/tip-calculator/": {
+    "steps": [
+      "Enter the bill amount.",
+      "Tap a tip percent or type your own.",
+      "Enter how many people are splitting.",
+      "Read the tip, total and per-person share."
+    ],
+    "faqs": [
+      {
+        "q": "How much tip should I give?",
+        "a": "10% is common for everyday service, 15% for good service and 20% for excellent service, but local custom varies — tip what the service deserved."
+      },
+      {
+        "q": "How do I split a bill equally?",
+        "a": "Add the tip to the bill, then divide by the number of people. This calculator shows the per-person amount directly."
+      },
+      {
+        "q": "Should I tip on the total including tax?",
+        "a": "Many people tip on the pre-tax subtotal; others tip on the full bill. Either is acceptable — the difference is usually small."
+      },
+      {
+        "q": "What if a service charge is already added?",
+        "a": "Check the bill first. If service charge is included, extra tip is optional."
+      },
+      {
+        "q": "Is my file uploaded when I use the Tip Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/date-difference-calculator/": {
+    "steps": [
+      "Pick the start date.",
+      "Pick the end date.",
+      "Read total days, weeks and the years-months-days gap.",
+      "Check working days if weekends should not count."
+    ],
+    "faqs": [
+      {
+        "q": "How many days are between two dates?",
+        "a": "Pick both dates above; the calculator subtracts them on the real calendar, including leap years."
+      },
+      {
+        "q": "How are working days counted?",
+        "a": "Monday to Friday only, including both the start and end dates. Public holidays are not removed because they differ by country."
+      },
+      {
+        "q": "What if the end date is before the start date?",
+        "a": "The gap is shown as a positive length with a note that the end date is earlier, so you can swap them if needed."
+      },
+      {
+        "q": "Does it count both the first and last day?",
+        "a": "Total days is the standard difference (end minus start). Working days include both endpoints, and the page labels it clearly."
+      },
+      {
+        "q": "Is my file uploaded when I use the Date Difference Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/time-calculator/": {
+    "steps": [
+      "Choose add/subtract durations, or start-to-end difference.",
+      "Enter hours, minutes and seconds, or the two clock times.",
+      "Read the total in hours, minutes and seconds.",
+      "Check total minutes and seconds under the result."
+    ],
+    "faqs": [
+      {
+        "q": "How do I add hours and minutes?",
+        "a": "Add minutes first and carry every 60 into an hour: 2:45 + 1:30 = 3:75, and 75 minutes is 1 hour 15, so the total is 4:15."
+      },
+      {
+        "q": "How do I find the difference between two times?",
+        "a": "Use the start/end mode. 9:00 AM to 5:30 PM is 8 hours 30 minutes."
+      },
+      {
+        "q": "What about overnight times, like 10 PM to 6 AM?",
+        "a": "The calculator treats an end earlier than the start as the next day and labels it, giving 8 hours."
+      },
+      {
+        "q": "Can I enter more than 60 minutes?",
+        "a": "Yes. Minutes and seconds above 59 are carried into hours automatically."
+      },
+      {
+        "q": "Is my file uploaded when I use the Time Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/unit-converter/": {
+    "steps": [
+      "Pick a category such as length or weight.",
+      "Type the value and choose the from unit.",
+      "Choose the to unit, or tap swap to reverse.",
+      "Read the converted value and its factor."
+    ],
+    "faqs": [
+      {
+        "q": "How many centimetres are in 1 foot?",
+        "a": "Exactly 30.48 cm. So 5 feet is 152.4 cm."
+      },
+      {
+        "q": "How do I convert Celsius to Fahrenheit?",
+        "a": "Multiply by 9, divide by 5, then add 32. 37 °C becomes 98.6 °F."
+      },
+      {
+        "q": "Is 1 GB equal to 1000 MB or 1024 MB?",
+        "a": "Both exist: GB uses 1000 (storage makers), GiB uses 1024 (many operating systems). This converter offers both and labels them."
+      },
+      {
+        "q": "Why is there no currency converter?",
+        "a": "Exchange rates move constantly and need a reliable live feed. A wrong rate can cost you money, so ToolsCresta does not guess."
+      },
+      {
+        "q": "Is my file uploaded when I use the Unit Converter?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/scientific-calculator/": {
+    "steps": [
+      "Choose degree or radian mode for trig.",
+      "Tap buttons or type an expression like sin(30) or 2^10.",
+      "Press = or Enter to calculate.",
+      "Reuse earlier answers from the history list."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between degree and radian mode?",
+        "a": "A full circle is 360 degrees or 2π radians. sin(30) is 0.5 in degree mode but about −0.988 in radian mode, so match the mode to your question."
+      },
+      {
+        "q": "How does log work here?",
+        "a": "log is base 10, so log(1000) = 3. ln is the natural logarithm, so ln(e) = 1."
+      },
+      {
+        "q": "Can I type with my keyboard?",
+        "a": "Yes. Type the expression and press Enter. Functions need brackets, for example sqrt(144)."
+      },
+      {
+        "q": "Is my expression sent anywhere?",
+        "a": "No. A safe parser on this page evaluates it in your browser; eval is never used."
+      },
+      {
+        "q": "Is my file uploaded when I use the Scientific Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/fraction-calculator/": {
+    "steps": [
+      "Enter the first fraction, with a whole part if it is mixed.",
+      "Choose +, −, × or ÷.",
+      "Enter the second fraction.",
+      "Read the simplified answer, decimal and steps."
+    ],
+    "faqs": [
+      {
+        "q": "How do I simplify a fraction?",
+        "a": "Divide numerator and denominator by their greatest common divisor. 6/20 divides by 2 to give 3/10."
+      },
+      {
+        "q": "What is a mixed number?",
+        "a": "A whole number plus a fraction, like 1 1/2, which equals 3/2. This calculator accepts and returns mixed numbers."
+      },
+      {
+        "q": "How do I divide fractions?",
+        "a": "Flip the second fraction and multiply: 1/2 ÷ 1/3 = 1/2 × 3/1 = 3/2."
+      },
+      {
+        "q": "Can the denominator be zero?",
+        "a": "No. A fraction with denominator zero is undefined, and the calculator says so instead of showing an error number."
+      },
+      {
+        "q": "Is my file uploaded when I use the Fraction Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/average-calculator/": {
+    "steps": [
+      "Paste or type your numbers, separated by commas, spaces or lines.",
+      "Read the mean in large type.",
+      "Check median, mode, sum, count, min and max.",
+      "Edit the list and watch every figure update live."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between mean and median?",
+        "a": "Mean adds everything and divides by the count, so extremes pull it. Median is the middle value and resists outliers. Both are shown here."
+      },
+      {
+        "q": "How do I calculate average marks?",
+        "a": "Add all subject marks and divide by the number of subjects. Paste the marks list and the mean appears instantly."
+      },
+      {
+        "q": "What if there is no mode?",
+        "a": "If no number repeats, there is no mode and the calculator says so plainly."
+      },
+      {
+        "q": "Can I paste numbers from a spreadsheet?",
+        "a": "Yes. Commas, spaces, tabs and new lines all work as separators."
+      },
+      {
+        "q": "Is my file uploaded when I use the Average Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/interest-calculator/": {
+    "steps": [
+      "Choose simple or compound interest.",
+      "Enter principal, annual rate and years.",
+      "For compound, pick how often interest is added.",
+      "Read interest earned, total amount and the yearly table."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between simple and compound interest?",
+        "a": "Simple interest is charged only on the original principal. Compound interest also earns on past interest, so it grows faster over time."
+      },
+      {
+        "q": "Why does compound interest give more?",
+        "a": "Each period’s interest joins the principal, so the next period earns interest on a bigger amount — 21,000 instead of 20,000 in the example above."
+      },
+      {
+        "q": "Does more frequent compounding help much?",
+        "a": "Monthly beats yearly slightly at the same rate, and daily beats monthly by a little less again. The rate and years matter far more."
+      },
+      {
+        "q": "Are taxes and bank charges included?",
+        "a": "No. Estimate only — bank terms, taxes and charges can differ and reduce the real return."
+      },
+      {
+        "q": "Is my file uploaded when I use the Interest Calculator?",
+        "a": "Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit."
+      }
+    ]
+  },
+  "/password-generator/": {
+    "steps": [
+      "Set the length with the slider, 8 to 64 characters.",
+      "Switch character types on or off, and exclude look-alikes if needed.",
+      "Generate five passwords and check the strength meter.",
+      "Copy one straight into your account signup or password manager."
+    ],
+    "faqs": [
+      {
+        "q": "Are generated passwords stored?",
+        "a": "No. Passwords are created in your browser, never sent to a server, never saved, and a page refresh removes them."
+      },
+      {
+        "q": "How long should a password be?",
+        "a": "At least 12–16 characters for important accounts, longer when the site allows. Length beats clever substitutions."
+      },
+      {
+        "q": "Is this truly random?",
+        "a": "Yes. It uses crypto.getRandomValues with rejection sampling for unbiased picks, and guarantees at least one character from each type you select. Math.random is never used."
+      },
+      {
+        "q": "What does the strength meter mean?",
+        "a": "It estimates entropy bits from length and pool size. It is a guide, not a guarantee — no password is “100% unhackable”, and reuse is still the biggest risk."
+      },
+      {
+        "q": "Is my file uploaded when I use the Password Generator?",
+        "a": "Yes. Passwords are generated in your browser with crypto.getRandomValues and are never sent or stored; refreshing the page removes them."
+      }
+    ]
+  },
+  "/word-counter/": {
+    "steps": [
+      "Type or paste your text into the box.",
+      "Watch word, character and sentence counts update live.",
+      "Check reading and speaking time for presentations.",
+      "Review keyword density, then copy the summary or clear the text."
+    ],
+    "faqs": [
+      {
+        "q": "How many words is a 5-minute speech?",
+        "a": "At about 130 words per minute speaking speed, 5 minutes is roughly 650 words. The speaking-time figure above uses the same rate."
+      },
+      {
+        "q": "Does it count characters with spaces?",
+        "a": "Both ways: characters with spaces and characters without spaces are shown side by side, because limits differ by platform."
+      },
+      {
+        "q": "Is my text saved or sent anywhere?",
+        "a": "No. Counting happens in your browser; text is not uploaded, stored or analysed on a server."
+      },
+      {
+        "q": "Does it work for Urdu and Roman Urdu text?",
+        "a": "Yes. Word detection is Unicode-aware, so Urdu script and Roman Urdu both count correctly."
+      },
+      {
+        "q": "Is my file uploaded when I use the Word Counter?",
+        "a": "Yes. Your text is counted in your browser and is never sent or stored."
+      }
+    ]
   }
 }
