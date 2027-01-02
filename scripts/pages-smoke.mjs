@@ -945,17 +945,34 @@ trailer<</Root 1 0 R>>
     }, label);
     return Buffer.from(dataUrl.split(',')[1], 'base64');
   };
-  await page.locator('input[type="file"]').setInputFiles([
+  await page.getByLabel('Upload document photos').setInputFiles([
     { name: 'notes-front.jpg', mimeType: 'image/jpeg', buffer: await makeScanPhoto('FRONT PAGE') },
     { name: 'notes-back.jpg', mimeType: 'image/jpeg', buffer: await makeScanPhoto('BACK PAGE') },
   ]);
   await page.getByText('2 pages', { exact: false }).first().waitFor({ timeout: 25000 });
   assert.ok((await page.locator('#root').innerText()).includes('auto-cropped'),
     'Scan page edge was not auto-cropped');
+  // Corner handles: open the editor, four 44px handles must exist.
+  await page.getByRole('button', { name: 'Adjust corners' }).first().click();
+  await page.getByRole('button', { name: 'Drag corner 1 of page 1' }).waitFor({ timeout: 25000 });
+  assert.equal(await page.getByRole('button', { name: /Drag corner \d of page 1/ }).count(), 4);
+  await page.getByRole('button', { name: 'Done — corners set' }).click();
+  await page.getByRole('slider', { name: 'Brightness', exact: true }).fill('10');
+  await page.getByRole('slider', { name: 'Contrast', exact: true }).fill('10');
+  // Per-page JPG download is a real JPEG.
+  const pageJpgDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download page 1 as JPG' }).click();
+  const pageJpg = await pageJpgDl;
+  assert.equal(pageJpg.suggestedFilename(), 'scanned-document-page-1.jpg');
+  const pageJpgBytes = readFileSync(await pageJpg.path());
+  assert.equal(pageJpgBytes[0], 0xff, 'Scan page JPG is not a JPEG');
+  assert.equal(pageJpgBytes[1], 0xd8, 'Scan page JPG is not a JPEG');
+  // Document name drives the PDF file name.
+  await page.getByLabel('Document name').fill('admission form');
   const scanDl = page.waitForEvent('download', { timeout: 25000 });
   await page.getByRole('button', { name: /Download PDF \(2 pages\)/ }).click();
   const scanned = await scanDl;
-  assert.equal(scanned.suggestedFilename(), 'scanned-document.pdf');
+  assert.equal(scanned.suggestedFilename(), 'admission-form.pdf');
   const scannedBytes = readFileSync(await scanned.path());
   assert.equal(scannedBytes.subarray(0, 4).toString(), '%PDF', 'Scan output is not a PDF');
   assert.ok(scannedBytes.length > 5000, 'Scan PDF suspiciously small: ' + scannedBytes.length);
@@ -965,18 +982,18 @@ trailer<</Root 1 0 R>>
   const idDl = page.waitForEvent('download', { timeout: 25000 });
   await page.getByRole('button', { name: /Download PDF \(2 pages\)/ }).click();
   const idScan = await idDl;
-  assert.equal(idScan.suggestedFilename(), 'id-card-scan.pdf');
+  assert.equal(idScan.suggestedFilename(), 'admission-form.pdf');
   await page.getByText(/2 scans became a 1-page PDF/).waitFor({ timeout: 25000 });
   // Wrong file type is refused with a plain reason, not a silent skip.
-  await page.locator('input[type="file"]').setInputFiles([
+  await page.getByLabel('Upload document photos').setInputFiles([
     { name: 'notes.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 fake') },
   ]);
   await page.getByText(/not an image/).waitFor({ timeout: 25000 });
   assert.equal(runtimeErrors.length, 0, 'Scan to PDF errors: ' + JSON.stringify(runtimeErrors));
 
-  // AI PDF Summarizer: text is extracted in the browser from a real PDF,
-  // only excerpts go to /api/pdf-ai (mocked here, with a fake Turnstile),
-  // and the summary + chat answer render with page citations.
+  // AI Summarizer + Chat with PDF (split tools): text is extracted in the
+  // browser from a real PDF, only excerpts go to /api/ai/* (mocked here,
+  // with a fake Turnstile), summary + chat answer render with citations.
   const { PDFDocument, StandardFonts } = await import('pdf-lib');
   const aiDoc = await PDFDocument.create();
   const aiFont = await aiDoc.embedFont(StandardFonts.Helvetica);
@@ -999,34 +1016,52 @@ trailer<</Root 1 0 R>>
     contentType: 'application/javascript',
     body: "window.turnstile={render:(el,opts)=>{setTimeout(()=>opts.callback('smoke-token-1234567890'),10);return 'w1';},remove:()=>{},reset:()=>{}};",
   }));
-  await page.route('**/api/pdf-ai', async route => {
+  await page.route('**/api/ai/*', async route => {
     aiRequest = JSON.parse(route.request().postData() || '{}');
     await route.fulfill({
       contentType: 'application/json',
       body: JSON.stringify({
-        success: true, remaining: 9,
+        success: true, remaining: aiRequest.mode === 'chat' ? 9 : 4,
         reply: aiRequest.mode === 'chat'
           ? 'Returns are allowed within 30 days with a receipt [p. 1].'
           : 'Overview: refunds within 30 days [p. 1]; delivery in five working days [p. 2].',
       }),
     });
   });
+  // Old combined URL redirects to the summarizer.
   await page.goto(rootUrl + 'ai-pdf-summarizer/', { waitUntil: 'domcontentloaded', timeout: 25000 });
-  await page.getByRole('heading', { name: 'AI PDF Summarizer Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.waitForURL(/ai-summarizer\/$/, { timeout: 25000 });
+  await page.getByRole('heading', { name: 'AI Summarizer Online Free', exact: true }).waitFor({ timeout: 25000 });
+  // Pasted-text summary first (no file needed).
+  await page.getByLabel('Text to summarize').fill(
+    'The refund policy allows returns within 30 days of purchase with a receipt. '.repeat(4));
+  await page.getByText('Verification complete.').waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Summarize', exact: true }).click();
+  await page.getByText(/Overview: refunds within 30 days/).waitFor({ timeout: 25000 });
+  assert.equal(aiRequest.mode, 'summarize');
+  assert.equal(aiRequest.source, 'text');
+  await page.getByText(/Free summaries left today: 4/).waitFor({ timeout: 25000 });
+  // PDF summary: page-marked excerpts, never raw PDF bytes.
+  await page.getByRole('button', { name: 'PDF file' }).click();
   await page.locator('input[type="file"]').setInputFiles([
     { name: 'policy.pdf', mimeType: 'application/pdf', buffer: Buffer.from(aiPdfBytes) },
   ]);
   await page.getByText(/2 pages, .*characters of text/).waitFor({ timeout: 25000 });
   await page.getByText('Verification complete.').waitFor({ timeout: 25000 });
-  await page.getByRole('button', { name: /Summarize PDF/ }).click();
+  await page.getByRole('button', { name: 'Summarize', exact: true }).click();
   await page.getByText(/Overview: refunds within 30 days/).waitFor({ timeout: 25000 });
   assert.equal(aiRequest.mode, 'summarize');
   assert.ok(aiRequest.text.includes('[Page 1]') && aiRequest.text.includes('refund policy'),
     'AI request must carry page-marked excerpts, got: ' + String(aiRequest.text).slice(0, 200));
   assert.ok(!aiRequest.text.includes('%PDF'), 'Raw PDF bytes must never be sent to the AI endpoint');
-  await page.getByText(/Free AI requests left today: 9/).waitFor({ timeout: 25000 });
-  // Chat mode: question goes with matching excerpts, answer cites the page.
-  await page.getByRole('button', { name: /Chat with PDF/ }).click();
+  await page.getByText(/Free summaries left today: 4/).waitFor({ timeout: 25000 });
+  // Chat with PDF is its own page/tool now.
+  await page.goto(rootUrl + 'chat-with-pdf/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Chat with PDF Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'policy.pdf', mimeType: 'application/pdf', buffer: Buffer.from(aiPdfBytes) },
+  ]);
+  await page.getByText(/2 pages, .*characters of text/).waitFor({ timeout: 25000 });
   await page.getByText('Verification complete.').waitFor({ timeout: 25000 });
   await page.getByLabel('Ask a question about this PDF').fill('What is the refund policy?');
   await page.getByRole('button', { name: 'Ask', exact: true }).click();
@@ -1034,7 +1069,7 @@ trailer<</Root 1 0 R>>
   assert.equal(aiRequest.mode, 'chat');
   assert.equal(aiRequest.question, 'What is the refund policy?');
   await page.unrouteAll({ behavior: 'ignoreErrors' });
-  assert.equal(runtimeErrors.length, 0, 'AI PDF Summarizer errors: ' + JSON.stringify(runtimeErrors));
+  assert.equal(runtimeErrors.length, 0, 'AI Summarizer/Chat errors: ' + JSON.stringify(runtimeErrors));
 
   // HEIC to JPG: a real HEIC photo (CC0 sample, 320x427, base64 fixture
   // because this repo is updated through a text-only API) must decode in
@@ -1066,9 +1101,22 @@ trailer<</Root 1 0 R>>
   const heicZipDl = page.waitForEvent('download', { timeout: 25000 });
   await page.getByRole('button', { name: /Download all 2 JPGs \(ZIP\)/ }).click();
   const heicZip = await heicZipDl;
-  assert.equal(heicZip.suggestedFilename(), 'toolscresta-heic-to-jpg.zip');
+  assert.equal(heicZip.suggestedFilename(), 'toolscresta-heic-converted.zip');
   const heicZipBytes = readFileSync(await heicZip.path());
   assert.equal(heicZipBytes.subarray(0, 2).toString(), 'PK', 'HEIC batch output is not a ZIP');
+  assert.ok((await page.locator('#root').innerText()).includes('before'),
+    'HEIC results must show before/after sizes');
+  // PNG output: real PNG magic bytes.
+  await page.getByRole('button', { name: /PNG — lossless/ }).click();
+  await page.getByRole('button', { name: 'Convert 2 photos to PNG' }).click();
+  await page.getByText('2 PNGs ready').waitFor({ timeout: 60000 });
+  const heicPngDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download', exact: true }).first().click();
+  const heicPng = await heicPngDl;
+  assert.equal(heicPng.suggestedFilename(), 'IMG_4021.png');
+  const heicPngBytes = readFileSync(await heicPng.path());
+  assert.deepEqual([...heicPngBytes.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47],
+    'HEIC PNG output is not a PNG');
   // A JPG renamed to .heic is refused with a plain reason.
   await page.locator('input[type="file"]').setInputFiles([
     { name: 'fake.heic', mimeType: 'image/heic', buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1]) },
@@ -1080,7 +1128,7 @@ trailer<</Root 1 0 R>>
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-pdf-summarizer', 'heic-to-jpg']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

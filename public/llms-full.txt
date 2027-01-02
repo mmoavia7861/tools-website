@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 40 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 41 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2027-01-02
 Short version: https://toolscresta.com/llms.txt
@@ -11,7 +11,7 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 40 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI PDF summarizer, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.
+- What it is: 41 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI summarizer, chat with PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG/PNG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -745,58 +745,88 @@ Comparison note: Choose ToolsCresta to combine JPG, PNG and WebP images into one
 
 URL: https://toolscresta.com/scan-to-pdf/
 
-Quick answer: To scan a document to PDF for free, open ToolsCresta Scan to PDF, capture each page with your phone camera or upload photos, and download one A4 PDF. The page edge is auto-cropped, the Enhance filter whitens shadowed paper, and ID card mode puts front and back on one page. Scanning runs in your browser, so nothing is uploaded, with no sign up and no watermark.
+Quick answer: To scan a document to PDF for free, open ToolsCresta Scan to PDF, capture each page with your phone camera or upload photos, drag the four corners to the page edges, and download one A4 PDF. Perspective correction straightens an angled photo, the Magic Color filter whitens shadowed paper, and ID card mode puts front and back on one page. Scanning runs in your browser, so nothing is uploaded, with no sign up and no watermark.
 
 Key facts:
 - Price: Free
 - Sign up: Not required
 - Watermark: None
 - Privacy: Camera frames and photos are processed on your device; they are not uploaded
-- Input: Phone camera capture or JPG, PNG and WebP photos, up to 50 pages, 25 MB per photo
-- Output: One A4 PDF; ID card mode pairs front and back on a single page
-- Limit: Auto crop needs a visible page edge against the surface; text in the PDF is a page picture, not selectable — use OCR PDF for searchable text
+- Input: Phone camera capture or JPG, PNG and WebP photos, up to 50 pages, 25 MB per photo; draggable corners with perspective correction
+- Output: One A4 PDF with your document name, or any page as JPG; ID card mode pairs front and back on a single page
+- Limit: Corner detection needs a visible page edge (drag the handles yourself when it misses); perspective correction straightens shape but cannot sharpen blur; text in the PDF is a page picture, not selectable — use OCR PDF for searchable text
 
 How to use:
 1. Choose Document mode, or ID card mode for front and back on one page.
 2. Open the camera and capture each page straight from above, or upload photos you already took.
-3. Check every preview: auto crop, Enhance or Black & white filter, rotation, order and edge trim.
-4. Download the finished A4 PDF and open it to check every page before sending.
+3. Tap Adjust corners and drag the handles onto the document corners; pick Magic Color, Grayscale or Black & white and set brightness/contrast.
+4. Retake any blurry page, fix rotation and order, name the document, or save a single page as JPG.
+5. Download the finished A4 PDF and open it to check every page before sending.
 
 Use cases:
 - Scan signed forms, certificates and letters to send by email or WhatsApp.
 - Put ID card front and back on one page for an admission or job form.
 - Turn class notes, receipts and homework pages into one tidy PDF.
 
-Comparison note: Choose ToolsCresta to scan documents and ID cards to PDF in the browser — camera capture or photos, auto crop, Enhance and Black & white filters, ID front and back on one page, nothing uploaded. Choose a dedicated scanner app instead for automatic perspective straightening of badly angled pages or cloud document storage, which this free browser tool does not claim.
+Comparison note: Choose ToolsCresta to scan documents and ID cards to PDF in the browser — camera capture or photos, draggable corner handles with perspective correction, Magic Color and Black & white filters, brightness/contrast, retake, document name, per-page JPG, ID front and back on one page, nothing uploaded, no watermark. Choose a dedicated scanner app instead for cloud document storage or automatic text recognition, which this free browser tool does not claim.
 
-## AI PDF Summarizer Online Free
+## AI Summarizer Online Free
 
-URL: https://toolscresta.com/ai-pdf-summarizer/
+URL: https://toolscresta.com/ai-summarizer/
 
-Quick answer: To summarize a PDF with AI for free, open ToolsCresta AI PDF Summarizer, select your PDF, and choose a short, detailed or bullet summary — or chat with the PDF and ask questions. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 AI requests a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first.
+Quick answer: To summarize text or a PDF with AI for free, open ToolsCresta AI Summarizer, paste your text or select a PDF, and choose a short, medium or detailed summary in paragraphs, bullet points or simple words. It is free with no sign up, 5 summaries a day, for text up to 30,000 characters or a PDF up to 50 pages; scanned PDFs need OCR first, and your text is not stored.
 
 Key facts:
 - Price: Free
 - Sign up: Not required
 - Watermark: None
-- Free limit: 10 AI requests per day (summaries and chat questions together)
-- Privacy: The PDF file stays on your device; text is extracted in the browser and only the excerpts needed for the answer are sent to the AI service. ToolsCresta does not store them
+- Free limit: 5 summaries per day
+- Privacy: Pasted text, or excerpts extracted from your PDF in your browser, are sent to the AI service only to make the summary; ToolsCresta does not store them and a PDF file stays on your device
+- Input: Pasted text up to 30,000 characters, or one PDF up to 25 MB and 50 pages with selectable text
+- Output: Short, medium or detailed summary in paragraphs, bullet points or simple words, in the language of your input including Roman Urdu; copy or download as text
+- Limit: Scanned PDFs need OCR first; very long documents are summarized from excerpts across the start, middle and end; an AI summary is not a replacement for the original
+
+How to use:
+1. Paste your text, or select a PDF — its text is read in your browser, page by page.
+2. Choose the summary length (short, medium or detailed) and style (paragraph, bullets or simple words).
+3. Complete the quick verification and press Summarize.
+4. Read the summary with the before/after word count; copy it or download it as text.
+
+Use cases:
+- Summarize a long article, report or research paper before a meeting.
+- Turn lecture notes into bullet points for revision.
+- Get a simple-words explanation of a difficult document.
+
+Comparison note: Choose ToolsCresta to summarize pasted text or a PDF free — short, medium or detailed, paragraph, bullet or simple-words style, in the language of your input including Roman Urdu, 5 free summaries a day, text up to 30,000 characters or PDF up to 50 pages, text not stored. Choose a paid AI service instead for very long books, scanned PDFs without OCR, or unlimited daily summaries, which this free tool does not claim.
+
+## Chat with PDF Online Free
+
+URL: https://toolscresta.com/chat-with-pdf/
+
+Quick answer: To chat with a PDF for free, open ToolsCresta Chat with PDF, select your PDF, and ask questions about it. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 questions a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first and your PDF is not stored.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Free limit: 10 questions per day
+- Privacy: The PDF file stays on your device; text is extracted in the browser and only the excerpts needed for your question are sent to the AI service. ToolsCresta does not store them
 - Input: One PDF up to 25 MB and 100 pages with selectable text
-- Output: Short, detailed or bullet summary, or chat answers with page citations like [p. 3]; English, Urdu or Roman Urdu
-- Limit: Scanned PDFs need OCR first; very long documents are answered from excerpts across the start, middle and end; AI answers can contain mistakes
+- Output: Chat answers that come only from your document and cite the page like [p. 3]; English, Urdu or Roman Urdu
+- Limit: Scanned PDFs need OCR first; if the answer is not in the PDF the AI says so instead of guessing; AI answers can contain mistakes
 
 How to use:
 1. Select or drop your PDF — its text is read in your browser, page by page.
-2. Choose Summarize for a short, detailed or bullet summary, or Chat with PDF to ask questions.
-3. Pick the answer language: same as the document, English, Urdu or Roman Urdu.
-4. Complete the quick verification and read the answer with page citations; copy or download the summary as text.
+2. Tap a suggested question or type your own.
+3. Complete the quick verification and press Ask.
+4. Read the answer with page citations and verify important facts on the cited page.
 
 Use cases:
-- Summarize a long report, research paper or contract before a meeting.
 - Ask a textbook or lecture PDF questions and see exactly which page answers them.
 - Get the key numbers, dates and deadlines out of a notice or agreement.
+- Check what a contract or policy actually says before signing.
 
-Comparison note: Choose ToolsCresta to summarize a PDF or chat with it free — short, detailed or bullet summaries and answers that cite the page, in English, Urdu or Roman Urdu, 10 free AI requests a day, PDF up to 25 MB and 100 pages. Choose a paid AI document service instead for very long books, scanned PDFs without OCR, or unlimited daily questions, which this free tool does not claim.
+Comparison note: Choose ToolsCresta to chat with a PDF free — answers only from your document citing the page, in English, Urdu or Roman Urdu, 10 free questions a day, PDF up to 25 MB and 100 pages, PDF not stored. Choose a paid AI document service instead for very long books, scanned PDFs without OCR, or unlimited daily questions, which this free tool does not claim.
 
 ## Free QR Code Generator Online
 
@@ -1084,29 +1114,29 @@ Comparison note: Choose ToolsCresta to convert between JPG, PNG and WebP in your
 
 URL: https://toolscresta.com/heic-to-jpg/
 
-Quick answer: To convert HEIC to JPG for free, select your iPhone HEIC or HEIF photos in ToolsCresta — up to 20 at once — set the JPG quality, and download. Conversion runs in your browser, so photos are not uploaded, dimensions stay the same, and there is no sign up or watermark. The JPG opens on Windows, Android, email and upload forms that reject HEIC.
+Quick answer: To convert HEIC to JPG for free, select your iPhone HEIC or HEIF photos in ToolsCresta — up to 20 at once, 50 MB per photo — choose JPG or PNG, set the JPG quality, and download. Conversion runs in your browser, so photos are not uploaded, dimensions stay the same, before/after sizes are shown, and there is no sign up or watermark. The JPG opens on Windows, Android, email and upload forms that reject HEIC.
 
 Key facts:
 - Price: Free
 - Sign up: Not required
 - Watermark: None
-- Privacy: Photos are decoded and converted on your device; they are not uploaded, and EXIF/location data is not copied into the JPG
-- Input: HEIC or HEIF iPhone photos, up to 20 at once, 25 MB each
-- Output: JPG at the same pixel dimensions, quality you choose, single downloads or one ZIP
-- Limit: Only the main still photo is converted (a Live Photo video part is not included); a JPG can be larger than the HEIC original because HEIC compresses harder
+- Privacy: Photos are decoded and converted on your device; they are not uploaded, and EXIF/location data is not copied into the output
+- Input: HEIC or HEIF iPhone photos, up to 20 at once, 50 MB per photo
+- Output: JPG or PNG at the same pixel dimensions, quality you choose for JPG, single downloads or one ZIP, before/after sizes shown
+- Limit: Only the main still photo is converted (a Live Photo video part is not included); PNG files are much larger, and a JPG can be larger than the HEIC original because HEIC compresses harder
 
 How to use:
-1. Select up to 20 HEIC or HEIF photos from your iPhone.
-2. Set the JPG quality — 92% keeps phone photos sharp.
+1. Select up to 20 HEIC or HEIF photos from your iPhone, 50 MB per photo.
+2. Choose JPG or PNG and set the JPG quality — 90% keeps phone photos sharp.
 3. Press Convert and wait for each photo to decode in your browser.
-4. Download each JPG, or all of them in one ZIP, and open one to check it.
+4. Check the before/after size of each photo, then download singly or all in one ZIP.
 
 Use cases:
 - Open iPhone photos on a Windows or Android computer.
 - Upload a photo to a form, portal or email that rejects HEIC.
 - Send photos to family or clients whose devices cannot open HEIC.
 
-Comparison note: Choose ToolsCresta to convert iPhone HEIC and HEIF photos to JPG in your browser, batch up to 20 at the same dimensions with quality control and ZIP download, nothing uploaded and EXIF/location data not copied. Choose the iPhone Photos app instead for Live Photo video export or keeping original metadata, which this free tool does not claim.
+Comparison note: Choose ToolsCresta to convert iPhone HEIC and HEIF photos to JPG or PNG in your browser, batch up to 20, 50 MB per photo, same dimensions with quality control, before/after sizes and ZIP download, nothing uploaded and EXIF/location data not copied. Choose the iPhone Photos app instead for Live Photo video export or keeping original metadata, which this free tool does not claim.
 
 ## Animated Invitation Maker Online Free
 

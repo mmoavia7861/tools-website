@@ -3,7 +3,7 @@ import { handleContact } from "./contact.mjs";
 import { InviteState, handleInvite } from "./invite.mjs";
 import { ReviewState, handleReviews } from "./reviews.mjs";
 import { handleChat, chatEnabled, chatLegacy } from "./chat.mjs";
-import { handlePdfAi, pdfAiEnabled } from "./pdf-ai.mjs";
+import { handlePdfAi, pdfAiEnabled, summarizerEnabled, chatPdfEnabled } from "./pdf-ai.mjs";
 export { AdminOtpState };
 export { CardRateLimitState };
 export { InviteState };
@@ -855,7 +855,7 @@ export default {
       // Adobe credentials, or provider access tokens in status responses.
       const turnstileSiteKey = typeof env.TURNSTILE_SITE_KEY === "string"
         ? env.TURNSTILE_SITE_KEY.trim() : "";
-      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env), pdfAiEnabled: pdfAiEnabled(env) });
+      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env), pdfAiEnabled: pdfAiEnabled(env), summarizerEnabled: summarizerEnabled(env), chatPdfEnabled: chatPdfEnabled(env) });
     }
     if (request.method === "GET" && path === "/api/health") {
       return reply({ success: true, status: "ok", service: "toolscresta-api" });
@@ -883,11 +883,26 @@ export default {
       reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
       refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),
     });
-    if (path === "/api/pdf-ai") return handlePdfAi(request, env, {
-      reply, error, verifyTurnstile, jsonInput, limitRequests, clean, fetchTimed,
-      reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
-      refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),
-    });
+    if (path === "/api/pdf-ai" || path === "/api/ai/summarize" || path === "/api/ai/chat-pdf") {
+      // Identical-input AI cache in the edge Cache API, keyed only by a
+      // SHA-256 hash (no user text in the key); 7-day TTL set by pdf-ai.
+      const aiCache = typeof caches !== "undefined" ? caches.default : null;
+      const cacheUrl = (key) => "https://toolscresta.com/__ai-cache/" + key;
+      return handlePdfAi(request, env, {
+        reply, error, verifyTurnstile, jsonInput, limitRequests, clean, fetchTimed,
+        reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
+        refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),
+        cacheGet: aiCache ? async (key) => {
+          const hit = await aiCache.match(cacheUrl(key));
+          return hit ? await hit.text() : null;
+        } : null,
+        cachePut: aiCache ? async (key, value, ttl) => {
+          await aiCache.put(cacheUrl(key), new Response(value, {
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=" + ttl },
+          }));
+        } : null,
+      }, path === "/api/ai/summarize" ? "summarize" : path === "/api/ai/chat-pdf" ? "chat" : undefined);
+    }
     if (path === "/api/cards/generate") return handleAi(request, env, path);
     if (path === "/api/convert/pdf-to-word" || path === "/api/convert/word-to-pdf")
       return handleAdobe(request, env, path.endsWith("pdf-to-word") ? "pdf-to-word" : "word-to-pdf");

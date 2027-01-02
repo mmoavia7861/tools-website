@@ -48,8 +48,9 @@ const routes = [
   ['/excel-to-pdf/', 'Excel to PDF Converter Online Free | ToolsCresta', 'Excel to PDF converter online free: convert XLSX or CSV spreadsheets to a clean PDF table in your browser. No sign up, file never uploaded.', 'Convert Excel to PDF online free into a clean, shareable PDF table.', 'Excel to PDF Converter Online Free'],
   ['/pdf-to-jpg/', 'PDF to JPG Converter Online Free | ToolsCresta', 'PDF to JPG converter online free: turn PDF pages into JPG or PNG images in your browser at 72, 150 or 300 DPI. No sign up, no watermark, file never uploaded.', 'Convert PDF pages to JPG or PNG images online free, one page or all pages in a ZIP.', 'PDF to JPG Converter Online Free'],
   ['/image-to-pdf/', 'JPG to PDF Converter Online Free | ToolsCresta', 'JPG to PDF converter online free: convert JPG, PNG and WebP images to PDF, combine them into one file, and choose page size and order in your browser.', 'Convert JPG, PNG and WebP images to PDF online free, then download one combined PDF.', 'JPG to PDF Converter Online Free'],
-  ['/scan-to-pdf/', 'Scan to PDF Online Free – Camera Scanner | ToolsCresta', 'Scan to PDF online free with your phone camera or photos: auto crop, enhance, ID card front and back on one page. No sign up, nothing uploaded.', 'Scan documents and ID cards to PDF online free with your camera or photos.', 'Scan to PDF Online Free'],
-  ['/ai-pdf-summarizer/', 'AI PDF Summarizer Online Free – Chat with PDF | ToolsCresta', 'AI PDF summarizer online free: summarize a PDF or chat with it, answers cite the page. English, Urdu or Roman Urdu. No sign up, 10 free AI requests a day.', 'Summarize a PDF with AI online free, or chat with it and get answers that cite the page.', 'AI PDF Summarizer Online Free'],
+  ['/scan-to-pdf/', 'Scan to PDF Online Free — Document Scanner | ToolsCresta', 'Scan documents to PDF free with your phone camera. Auto edge detection, draggable corners, perspective correction, filters, multi-page. No upload, no sign-up.', 'Scan documents and ID cards to PDF online free with your camera or photos.', 'Scan to PDF Online Free'],
+  ['/ai-summarizer/', 'AI Summarizer Online Free — Text & PDF | ToolsCresta', 'Summarize long text and PDFs free with AI. Short, bullet or simple summaries in seconds. 5 free summaries a day, no sign up.', 'Summarize long text or a PDF with AI online free, in paragraphs, bullets or simple words.', 'AI Summarizer Online Free'],
+  ['/chat-with-pdf/', 'Chat with PDF Online Free — Ask Questions | ToolsCresta', 'Upload a PDF and ask questions about it free with AI. Answers come only from your document and cite the page. 10 free questions a day, no sign up.', 'Chat with a PDF online free and get answers that cite the page.', 'Chat with PDF Online Free'],
   ['/edit-pdf/', 'Edit PDF Online Free – Sign & Fill | ToolsCresta', 'Edit PDF online free with this PDF editor: add or replace text, sign PDF online, fill forms, highlight, stamp and reorder pages. No sign up.', 'Edit PDF online free: add text, sign, fill forms, organize pages and download the edited document.', 'Edit PDF Online Free'],
   ['/background-remover/', 'Remove Background From Image Free | ToolsCresta', 'Remove background from image online free with an AI background remover in your browser. Download transparent PNG/WebP or solid JPG. No sign up.', 'Remove the background from a photo online free and download a transparent PNG or WebP.', 'Remove Background From Image Online Free'],
   ['/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta', 'Visiting card maker online free: design front and back business cards with 48 templates, a QR vCard and 300 DPI print-ready PNG, JPG or two-page PDF export.', 'Design a visiting card online free and download a print-ready business card.', 'Visiting Card Maker Online Free'],
@@ -61,7 +62,7 @@ const routes = [
   ['/compress-video/', 'Compress Video Online Free | ToolsCresta', 'Compress video online free to reduce video file size in your browser, with the output format and real resulting size shown before you save.', 'Reduce video file size online free and verify the real output size before saving.', 'Compress Video Online Free'],
   ['/image-compressor/', 'Image Compressor Online Free | ToolsCresta', 'Compress JPG, PNG and WebP images free in your browser: quality slider or compress to a target size like 100 KB, batch up to 20 images. No sign up, no upload.', 'Compress images online free by quality or to a target size, with real before-and-after sizes.', 'Image Compressor Online Free'],
   ['/image-resizer/', 'Image Resizer Online Free | ToolsCresta', 'Resize JPG, PNG and WebP images free in your browser: exact pixels, percentage, or presets like Instagram 1080x1080. Batch, no sign up, no upload.', 'Resize images online free to exact pixels, a percentage or a preset size.', 'Image Resizer Online Free'],
-  ['/heic-to-jpg/', 'HEIC to JPG Converter Online Free | ToolsCresta', 'Convert HEIC to JPG online free: batch iPhone HEIC and HEIF photos to JPG in your browser, quality control, ZIP download. No sign up, nothing uploaded.', 'Convert iPhone HEIC and HEIF photos to JPG online free.', 'HEIC to JPG Converter Online Free'],
+  ['/heic-to-jpg/', 'HEIC to JPG Converter Online Free — No Upload | ToolsCresta', 'Convert iPhone HEIC photos to JPG or PNG free in your browser. No upload, no sign-up, batch conversion with preview, 50 MB per photo.', 'Convert iPhone HEIC and HEIF photos to JPG or PNG online free.', 'HEIC to JPG Converter Online Free'],
   ['/image-converter/', 'JPG PNG WebP Converter Online Free | ToolsCresta', 'Convert JPG to PNG, PNG to JPG, JPG to WebP and more, free in your browser. Batch up to 20 images, quality control, transparency warning. No sign up, no upload.', 'Convert images between JPG, PNG and WebP online free at the same dimensions.', 'JPG PNG WebP Converter Online Free'],
   ['/invitation-maker/', 'Animated Invitation Maker Online Free | ToolsCresta', 'Animated invitation maker free: wedding, mehndi, walima or birthday invitation link with music, scratch reveal, countdown, map and RSVP.', 'Create a free animated invitation link with music, scratch reveal, countdown, calendar, map and RSVP, then share it on WhatsApp.', 'Animated Invitation Maker Online Free'],
   ['/blog/', 'Free Online Tools Guides and Tutorials | ToolsCresta', 'Guides for free online tools: remove image backgrounds, make wedding cards for WhatsApp, convert PDF to Word, create QR codes and compress PDFs.', 'Practical guides for the free ToolsCresta tools, written with honest limits and real steps.'],
@@ -125,8 +126,9 @@ const routeGuidance = {
   '/excel-to-pdf/': ['Select one Excel .xlsx or .csv file; every sheet is fitted to an A4 page, wide tables in landscape.', 'Download the PDF table; formulas show their last calculated value and charts are not reproduced.'],
   '/pdf-to-jpg/': ['Select one PDF, check its page count, and choose JPG or PNG at 72, 150 or 300 DPI.', 'Download one page image or all pages in a ZIP; password-protected PDFs must be unlocked first.'],
   '/image-to-pdf/': ['Add JPG, PNG or WebP images, select a page layout and choose their order.', 'Preview the PDF before downloading it; very large source images can exhaust memory on older devices.'],
-  '/scan-to-pdf/': ['Capture each page with the camera or upload photos; auto crop finds the page edge and the Enhance filter cleans shadowed paper.', 'Download one A4 PDF, or pair ID card front and back on a single page. Scans stay on your device; text is a page picture, so use OCR PDF for searchable text.'],
-  '/ai-pdf-summarizer/': ['Select a PDF up to 25 MB and 100 pages; its text is read in your browser, then choose Summarize or Chat with PDF and an answer language.', 'Read the summary or answer with page citations like [p. 3] and verify important facts on the cited page. 10 free AI requests a day; scanned PDFs need OCR first.'],
+  '/scan-to-pdf/': ['Capture each page with the camera or upload photos; drag the four corner handles to the page edges and perspective correction straightens the angled photo, while the Magic Color filter cleans shadowed paper.', 'Download one A4 PDF with your document name, save any page as JPG, or pair ID card front and back on a single page. Scans stay on your device; text is a page picture, so use OCR PDF for searchable text.'],
+  '/ai-summarizer/': ['Paste text up to 30,000 characters or select a PDF up to 25 MB and 50 pages; PDF text is read in your browser, then choose length, style and answer language.', 'Read the summary with the before/after word count and copy or download it as text. 5 free summaries a day; scanned PDFs need OCR first.'],
+  '/chat-with-pdf/': ['Select a PDF up to 25 MB and 100 pages; its text is read in your browser, then ask a question in English, Urdu or Roman Urdu.', 'Read the answer with page citations like [p. 3] and verify important facts on the cited page. 10 free questions a day; scanned PDFs need OCR first.'],
   '/edit-pdf/': ['Upload a PDF to arrange pages, add text and signature annotations, and preview edits.', 'Download the resulting PDF and check changes in a PDF reader.'],
   '/background-remover/': ['Select a photo and allow the browser to process its background; first-time AI model downloads may be large.', 'Refine difficult edges manually if necessary. PNG supports transparency, while JPEG does not.'],
   '/visiting-card-generator/': ['Enter business contact details and select a layout, typography and card size.', 'Check QR codes, spelling and print dimensions before exporting the design.'],
@@ -137,7 +139,7 @@ const routeGuidance = {
   '/word-to-pdf/': ['Convert a DOCX document into a downloadable PDF with headings, colour, tables, images and headers/footers preserved.', 'Exact Word fonts, floating text boxes, shapes and footnotes may differ from the source.'],
   '/image-compressor/': ['Select up to 20 JPG, PNG or WebP images and choose a quality level or a target size in KB.', 'Download JPG or WebP results with real before-and-after sizes; nothing is uploaded.'],
   '/image-resizer/': ['Select up to 20 images and choose exact pixels, a percentage, or a preset such as Instagram 1080x1080.', 'Download resized images singly or in one ZIP; presets fit inside the box without cropping.'],
-  '/heic-to-jpg/': ['Select up to 20 HEIC or HEIF iPhone photos and set the JPG quality.', 'Download JPGs at the same dimensions, singly or in one ZIP. Photos are converted in your browser; EXIF and location data are not copied.'],
+  '/heic-to-jpg/': ['Select up to 20 HEIC or HEIF iPhone photos, 50 MB per photo, choose JPG or PNG and set the JPG quality.', 'Download at the same dimensions with before/after sizes shown, singly or in one ZIP. Photos are converted in your browser; EXIF and location data are not copied.'],
   '/image-converter/': ['Select up to 20 JPG, PNG or WebP images and choose the output format.', 'Download converted images at the same dimensions; converting transparency to JPG flattens onto your chosen background color.'],
   '/invitation-maker/': ['Choose an event type and theme, add names, date, venue and optional photos, then preview the animated invitation.', 'Publish the link and send it only to your guests; anyone with the link can open it, and links live 180 days.'],
   '/compress-video/': ['Choose a supported video and set the available size or quality options.', 'Compression depends on browser codecs and device memory. Verify playback and actual output size.'],
@@ -170,8 +172,9 @@ const relatedTools = {
   '/redact-pdf/': ['/protect-pdf/', '/edit-pdf/', '/sign-pdf/', '/compress-pdf/'],
   '/pdf-to-jpg/': ['/image-to-pdf/', '/split-pdf/', '/compress-pdf/', '/edit-pdf/'],
   '/image-to-pdf/': ['/scan-to-pdf/', '/heic-to-jpg/', '/image-compressor/', '/image-resizer/', '/image-converter/'],
-  '/scan-to-pdf/': ['/ocr-pdf/', '/ai-pdf-summarizer/', '/image-to-pdf/', '/compress-pdf/'],
-  '/ai-pdf-summarizer/': ['/ocr-pdf/', '/pdf-to-word/', '/compress-pdf/', '/edit-pdf/'],
+  '/scan-to-pdf/': ['/image-to-pdf/', '/compress-pdf/', '/ocr-pdf/', '/edit-pdf/'],
+  '/ai-summarizer/': ['/chat-with-pdf/', '/ocr-pdf/', '/pdf-to-word/', '/compress-pdf/'],
+  '/chat-with-pdf/': ['/ai-summarizer/', '/ocr-pdf/', '/pdf-to-word/', '/edit-pdf/'],
   '/edit-pdf/': ['/merge-pdf/', '/pdf-to-word/', '/compress-pdf/', '/image-to-pdf/'],
   '/background-remover/': ['/image-compressor/', '/image-resizer/', '/image-converter/', '/image-to-pdf/'],
   '/image-compressor/': ['/image-resizer/', '/image-converter/', '/background-remover/', '/image-to-pdf/'],
@@ -227,8 +230,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 40 free tools', [
-      'ToolsCresta currently offers 40 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI PDF Summarizer, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
+    ['The 41 free tools', [
+      'ToolsCresta currently offers 41 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI Summarizer, Chat with PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -548,10 +551,22 @@ for (const [alias, primary, title] of [
   ['visiting-card', '/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta'],
   ['visiting-card-maker', '/visiting-card-generator/', 'Visiting Card Maker Online Free | ToolsCresta'],
   ['video-compressor', '/compress-video/', 'Compress Video Online Free | ToolsCresta'],
+  // Old combined AI tool split into /ai-summarizer/ + /chat-with-pdf/;
+  // the old URL redirects to the summarizer (also in public/_redirects).
+  ['ai-pdf-summarizer', '/ai-summarizer/', 'AI Summarizer Online Free — Text & PDF | ToolsCresta'],
 ]) {
-  const aliasHtml = homeHtml
+  let aliasHtml = homeHtml
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>')
     .replace(/<link rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonicalOrigin + primary + '" />');
+  if (!aliasHtml.includes('rel="canonical"')) {
+    aliasHtml = aliasHtml.replace('</head>',
+      '<link rel="canonical" href="' + canonicalOrigin + primary + '" />\n  </head>');
+  }
+  if (alias === 'ai-pdf-summarizer') {
+    aliasHtml = aliasHtml.replace('</head>',
+      // Relative so the redirect also works on the GitHub Pages mirror base.
+      '<meta http-equiv="refresh" content="0; url=..' + primary + '" />\n  </head>');
+  }
   mkdirSync(join(root, alias), { recursive: true });
   writeFileSync(join(root, alias, 'index.html'), aliasHtml);
 }
@@ -583,7 +598,7 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
   '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
   '/image-resizer/', '/image-converter/', '/invitation-maker/']);
-const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-pdf-summarizer/', '/heic-to-jpg/', '/']);
+const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/']);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +

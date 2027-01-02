@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AI_PDF_MAX_CHARS, chatExcerpts, checkAiPdfLimits, chunkPages,
-  cleanPageText, questionTerms, summaryExcerpts, type AiPdfPage,
+  AI_PDF_MAX_CHARS, AI_SUMMARIZER_DAILY_LIMIT, AI_SUMMARIZER_MAX_CHARS,
+  AI_SUMMARIZER_MAX_PAGES, CHAT_PDF_DAILY_LIMIT, CHAT_PDF_MAX_PAGES,
+  chatExcerpts, checkAiPdfLimits, chunkPages, cleanPageText, countWords,
+  questionTerms, summaryExcerpts, type AiPdfPage,
 } from './aiPdf';
 
 const pages = (n: number, fill: (p: number) => string): AiPdfPage[] =>
@@ -69,4 +71,16 @@ test('chat: no match falls back to the opening, never empty', () => {
 
 test('default cap is the documented free-quota guard', () => {
   assert.equal(AI_PDF_MAX_CHARS, 48000);
+});
+
+test('split tools carry the plan limits: 5 summaries, 10 questions', () => {
+  assert.equal(AI_SUMMARIZER_DAILY_LIMIT, 5);
+  assert.equal(CHAT_PDF_DAILY_LIMIT, 10);
+  assert.equal(AI_SUMMARIZER_MAX_CHARS, 30000);
+  assert.equal(AI_SUMMARIZER_MAX_PAGES, 50);
+  assert.equal(CHAT_PDF_MAX_PAGES, 100);
+  assert.throws(() => checkAiPdfLimits('a.pdf', 100, 51, AI_SUMMARIZER_MAX_PAGES), /50 pages/);
+  checkAiPdfLimits('a.pdf', 100, 50, AI_SUMMARIZER_MAX_PAGES);
+  assert.equal(countWords('one two  three\nfour'), 4);
+  assert.equal(countWords('   '), 0);
 });

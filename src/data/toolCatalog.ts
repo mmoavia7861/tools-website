@@ -14,7 +14,11 @@ export interface ToolEntry {
   status: 'installed' | 'draft';
 }
 
-type InstalledTool = { id: string; title: string; description: string; path: string };
+type InstalledTool = {
+  id: string; title: string; description: string; path: string;
+  /** Plan registry fields (PDF section 2) for tools with a kill-switch. */
+  category?: string; flag?: string; clientSide?: boolean; dailyLimit?: number | null;
+};
 export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'qr-code-generator', title: 'QR Code Generator', description: 'Generate downloadable QR codes in your browser.', path: '/qr-code-generator' },
   { id: 'compress-pdf', title: 'Compress PDF', description: 'Optimize PDF files and report actual file-size changes.', path: '/compress-pdf' },
@@ -40,14 +44,15 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
   { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
   { id: 'image-to-pdf', title: 'Image to PDF', description: 'Combine JPG, PNG and WebP images into a PDF.', path: '/image-to-pdf' },
-  { id: 'ai-pdf-summarizer', title: 'AI PDF Summarizer', description: 'Summarize a PDF with AI or chat with it: answers cite the page. Short, detailed or bullet summary, 10 free AI requests a day.', path: '/ai-pdf-summarizer' },
-  { id: 'scan-to-pdf', title: 'Scan to PDF', description: 'Scan documents and ID cards to PDF with your camera or photos: auto crop, enhance, front and back on one page, in your browser.', path: '/scan-to-pdf' },
+  { id: 'ai-summarizer', title: 'AI Summarizer', description: 'Summarize long text or a PDF with AI: short, medium or detailed summary in paragraph, bullet or simple words. 5 free summaries a day.', path: '/ai-summarizer', category: 'AI Tools', flag: 'TOOL_SUMMARIZER_ENABLED', clientSide: false, dailyLimit: 5 },
+  { id: 'chat-with-pdf', title: 'Chat with PDF', description: 'Upload a PDF and ask questions about it: answers come only from your document and cite the page. 10 free questions a day.', path: '/chat-with-pdf', category: 'AI Tools', flag: 'TOOL_CHAT_PDF_ENABLED', clientSide: false, dailyLimit: 10 },
+  { id: 'scan-to-pdf', title: 'Scan to PDF', description: 'Scan documents to PDF with your camera or photos: drag the corners, perspective correction straightens the page, Magic Color filter, in your browser.', path: '/scan-to-pdf', category: 'PDF Tools', flag: 'TOOL_SCAN_TO_PDF_ENABLED', clientSide: true, dailyLimit: null },
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },
   { id: 'image-compressor', title: 'Image Compressor', description: 'Compress JPG, PNG and WebP images by quality or to a target size in your browser.', path: '/image-compressor' },
   { id: 'image-resizer', title: 'Image Resizer', description: 'Resize images to exact pixels, a percentage or a preset size in your browser.', path: '/image-resizer' },
   { id: 'image-converter', title: 'JPG PNG WebP Converter', description: 'Convert images between JPG, PNG and WebP in your browser.', path: '/image-converter' },
-  { id: 'heic-to-jpg', title: 'HEIC to JPG Converter', description: 'Convert iPhone HEIC and HEIF photos to JPG in your browser, batch up to 20 with ZIP download.', path: '/heic-to-jpg' },
+  { id: 'heic-to-jpg', title: 'HEIC to JPG Converter', description: 'Convert iPhone HEIC and HEIF photos to JPG or PNG in your browser, batch up to 20, 50 MB per photo, ZIP download.', path: '/heic-to-jpg', category: 'Image Tools', flag: 'TOOL_HEIC_ENABLED', clientSide: true, dailyLimit: null },
   { id: 'visiting-card-generator', title: 'Visiting Card Maker', description: 'One Card Maker: business cards with front/back, QR and 300 DPI print export.', path: '/visiting-card-generator' },
   { id: 'ai-card-generator', title: 'AI Card Generator', description: 'Design cards from a prompt with 18 ready designs per type and optional AI.', path: '/ai-card-generator' },
   { id: 'wedding-card-maker', title: 'Wedding Card Maker', description: '18 wedding designs, photo, WhatsApp and print invitation export.', path: '/wedding-card-maker' },
@@ -122,6 +127,7 @@ export function visibleTools(items: ToolEntry[]): ToolEntry[] {
 export function canonicalToolPath(path: string): string {
   if (path === '/visiting-card' || path === '/visiting-card-maker') return '/visiting-card-generator';
   if (path === '/video-compressor') return '/compress-video';
+  if (path === '/ai-pdf-summarizer') return '/ai-summarizer';
   return path;
 }
 

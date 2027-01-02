@@ -2,12 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PDFDocument } from 'pdf-lib';
 import {
+  applyBrightnessContrast,
   applyScanFilter,
   buildScanPdf,
+  cornersFromCrop,
   detectDocumentBounds,
   fitRect,
+  isUsableQuad,
   otsuThreshold,
+  sanitizeDocumentName,
+  scanPageJpgName,
   validateScanFile,
+  warpPerspective,
+  warpedSize,
+  type ScanCorners,
 } from './scanToPdf';
 import { validatePdfBytes } from './pdf';
 
@@ -141,4 +149,53 @@ test('id-card mode pairs front and back on one page', async () => {
 
 test('buildScanPdf refuses an empty scan', async () => {
   await assert.rejects(() => buildScanPdf([], 'document'), /at least one page/);
+});
+
+test('perspective warp straightens an angled quad into a rectangle', () => {
+  // Dark table, white page photographed at an angle (trapezoid).
+  const rgba = photo(200, 200, [30, 30, 30]);
+  for (let y = 40; y < 170; y++) {
+    const inset = Math.round((y - 40) * 0.25);
+    paint(rgba, 200, 60 - inset + 30, y, 150 + inset, y + 1, [240, 240, 235]);
+  }
+  const corners: ScanCorners = [
+    { x: 0.45, y: 0.2 }, { x: 0.75, y: 0.2 },
+    { x: 0.9, y: 0.85 }, { x: 0.3, y: 0.85 },
+  ];
+  assert.equal(isUsableQuad(corners), true);
+  const size = warpedSize(corners, 200, 200, 1000);
+  const out = warpPerspective(rgba, 200, 200, corners, size.width, size.height);
+  // Centre and near-corner pixels of the warped page are paper-white,
+  // not table-dark: the trapezoid became a full rectangle.
+  const at = (x: number, y: number) => out[(y * size.width + x) * 4];
+  assert.ok(at(Math.floor(size.width / 2), Math.floor(size.height / 2)) > 200);
+  assert.ok(at(2, 2) > 200, `top-left ${at(2, 2)}`);
+  assert.ok(at(size.width - 3, size.height - 3) > 200, 'bottom-right');
+});
+
+test('warp of the full frame is an identity resize', () => {
+  const rgba = photo(10, 10, [200, 100, 50]);
+  const out = warpPerspective(rgba, 10, 10, cornersFromCrop({ x: 0, y: 0, width: 1, height: 1 }), 10, 10);
+  assert.equal(out[0], 200);
+  assert.equal(out[1], 100);
+});
+
+test('brightness and contrast move pixels the right way', () => {
+  const bright = photo(4, 4, [100, 100, 100]);
+  applyBrightnessContrast(bright, 50, 0);
+  assert.ok(bright[0] > 150, `bright ${bright[0]}`);
+  const dark = photo(4, 4, [100, 100, 100]);
+  applyBrightnessContrast(dark, -50, 0);
+  assert.ok(dark[0] < 60, `dark ${dark[0]}`);
+  const contrast = photo(4, 4, [180, 180, 180]);
+  applyBrightnessContrast(contrast, 0, 60);
+  assert.ok(contrast[0] > 210, `contrast ${contrast[0]}`);
+});
+
+test('document name is sanitized for downloads', () => {
+  assert.equal(sanitizeDocumentName('Admission Form.pdf'), 'Admission-Form');
+  assert.equal(sanitizeDocumentName('  a/b:c*d  '), 'a-b-c-d');
+  assert.equal(sanitizeDocumentName(''), 'scanned-document');
+  assert.equal(scanPageJpgName('My Notes', 0), 'My-Notes-page-1.jpg');
+  assert.equal(scanPageJpgName('', 2), 'scanned-document-page-3.jpg');
 });

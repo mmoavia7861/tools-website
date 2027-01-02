@@ -6,13 +6,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const source = readFileSync('src/data/toolCatalog.ts', 'utf8');
 const block = source.match(/INSTALLED_TOOLS[^=]*=\s*\[([\s\S]*?)\n\];/);
 if (!block) throw new Error('INSTALLED_TOOLS not found in toolCatalog.ts');
-const tools = [...block[1].matchAll(/\{\s*id:\s*'([^']+)',\s*title:\s*'([^']+)',\s*description:\s*'([^']+)',\s*path:\s*'([^']+)'\s*\}/g)]
+const tools = [...block[1].matchAll(/\{\s*id:\s*'([^']+)',\s*title:\s*'([^']+)',\s*description:\s*'([^']+)',\s*path:\s*'([^']+)'[^}]*\}/g)]
   .map(m => ({ id: m[1], title: m[2], description: m[3], path: m[4] }));
 if (tools.length < 30) throw new Error('Parsed only ' + tools.length + ' tools — registry format changed?');
 const limits = {
   'ai-card-generator': 'AI artwork: 3 free cards/day per user',
   'invitation-maker': '5 invitations/day per user, links expire after 180 days',
-  'ai-pdf-summarizer': '10 free AI requests/day per user, PDF up to 25 MB and 100 pages, scanned PDFs need OCR first',
+  'ai-summarizer': '5 free summaries/day per user, text up to 30,000 characters or PDF up to 50 pages, scanned PDFs need OCR first',
+  'chat-with-pdf': '10 free questions/day per user, PDF up to 25 MB and 100 pages, scanned PDFs need OCR first',
 };
 const lines = tools.map(t =>
   '- ' + t.title + ' | ' + t.description + ' | https://toolscresta.com' + t.path + '/' +

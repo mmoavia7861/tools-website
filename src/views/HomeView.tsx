@@ -23,7 +23,8 @@ import { usePublicHomeSettings } from '../services/siteContent';
 import { readRecentTools } from '../utils/recentTools';
 
 const TOOL_GROUPS = [
-  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/ai-pdf-summarizer', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
+  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
+  { title: 'AI tools', paths: ['/ai-summarizer', '/chat-with-pdf', '/ai-card-generator'] },
   { title: 'QR, image & video tools', paths: ['/qr-code-generator', '/background-remover', '/image-compressor', '/image-resizer', '/image-converter', '/heic-to-jpg', '/compress-video'] },
   { title: 'Card Maker — visiting, wedding, birthday, AI & animated invitations', paths: ['/visiting-card-generator', '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker', '/invitation-maker'] }
 ] as const;

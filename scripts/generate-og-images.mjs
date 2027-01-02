@@ -35,7 +35,7 @@ for (const weight of [400, 600, 700]) {
 
 const catalog = readFileSync(join(root, 'src', 'data', 'toolCatalog.ts'), 'utf8');
 const tools = [...catalog.matchAll(
-  /\{\s*id:\s*'([a-z0-9-]+)',\s*title:\s*'([^']+)',\s*description:\s*'([^']+)',\s*path:\s*'([^']+)'\s*\}/g
+  /\{\s*id:\s*'([a-z0-9-]+)',\s*title:\s*'([^']+)',\s*description:\s*'([^']+)',\s*path:\s*'([^']+)'[^}]*\}/g
 )].map(([, id, title, description, path]) => ({ id, title, description, path }));
 if (tools.length < 30) {
   throw new Error(`Parsed only ${tools.length} tools from toolCatalog.ts — refusing to generate a partial OG set.`);
@@ -48,6 +48,7 @@ const categoryOf = (id) => {
   if (id.startsWith('image-') || id === 'background-remover' || id === 'heic-to-jpg') return ['Image Tool', '#0F766E'];
   if (id === 'qr-code-generator') return ['QR Code Tool', '#7C3AED'];
   if (id === 'compress-video') return ['Video Tool', '#334155'];
+  if (id === 'ai-summarizer' || id === 'chat-with-pdf') return ['AI Tool', '#047857'];
   return ['PDF Tool', '#2563EB'];
 };
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  heicBrandFromHeader, isHeicName, uniqueOutputNames, validateHeicFile,
+  HEIC_MAX_FILE_BYTES, heicBrandFromHeader, isHeicName, uniqueOutputNames, validateHeicFile,
 } from './heicToJpg';
 
 function ftyp(major: string, compatible: string[] = []): Uint8Array {
@@ -42,7 +42,9 @@ test('isHeicName matches HEIC/HEIF extensions only', () => {
 
 test('validateHeicFile refuses empty, oversize, wrong type and renamed files', () => {
   assert.match(validateHeicFile({ name: 'a.heic', size: 0, type: 'image/heic' }) || '', /empty/);
-  assert.match(validateHeicFile({ name: 'a.heic', size: 26 * 1024 * 1024, type: 'image/heic' }) || '', /25 MB/);
+  assert.equal(HEIC_MAX_FILE_BYTES, 50 * 1024 * 1024);
+  assert.equal(validateHeicFile({ name: 'a.heic', size: 49 * 1024 * 1024, type: 'image/heic' }), null);
+  assert.match(validateHeicFile({ name: 'a.heic', size: 51 * 1024 * 1024, type: 'image/heic' }) || '', /50 MB/);
   assert.match(validateHeicFile({ name: 'a.jpg', size: 100, type: 'image/jpeg' }) || '', /only HEIC or HEIF/);
   const jpgHeader = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1]);
   assert.match(

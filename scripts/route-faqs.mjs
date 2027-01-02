@@ -389,24 +389,32 @@ export const routeFaqs = {
     }
   ],
   '/scan-to-pdf/': [
-    {q:'How do I scan a document to PDF with my phone?',a:'Open this page in your phone browser, tap Open camera, hold the phone straight above the page so it fills the frame, and capture each page. Check the previews, then download one A4 PDF. No app and no sign up are needed.'},
+    {q:'How do I scan a document to PDF with my phone?',a:'Open this page in your phone browser, tap Open camera and capture each page — or upload photos. Drag the four corner handles onto the document edges so perspective correction straightens it, check the preview, then download one A4 PDF. No app and no sign up are needed.'},
     {q:'Is the Scan to PDF tool free?',a:'Yes. Scanning is free with no sign up and no watermark. One scan can hold up to 50 pages, 25 MB per photo.'},
     {q:'Are my scans uploaded to a server?',a:'No. Camera frames and photos are cropped, enhanced and assembled into the PDF in your browser on your own device, so ID cards and certificates never leave it.'},
-    {q:'How does auto crop work, and what if it crops wrong?',a:'Auto crop looks for the page edge against the surface under it and cuts the table away. It only crops when the edge is clear; otherwise the full photo is kept. Every page has an undo for the crop and a trim slider, so you always stay in control.'},
+    {q:'How do the corner handles and perspective correction work?',a:'Corner detection first looks for the page edge against the surface. Tap Adjust corners and drag the four numbered handles onto the real document corners; perspective correction then warps the angled photo into a straight rectangle. You always stay in control, and Retake replaces a blurry page.'},
     {q:'Can I put ID card front and back on one page?',a:'Yes. Choose ID card mode, add the front first and the back second, and both sides are placed on a single A4 page. More cards continue on following pages in pairs.'},
-    {q:'Which filter should I choose?',a:'Enhance whitens shadowed paper and keeps colour — best for most scans. Black & white gives the sharpest text and smallest file. Grayscale keeps gray tones, and Original leaves the photo untouched.'},
+    {q:'Which filter should I choose?',a:'Magic Color whitens shadowed paper and keeps colour — best for most scans. Black & white gives the sharpest text and smallest file. Grayscale keeps gray tones, and Original leaves the photo untouched.'},
+    {q:'Can I download one page as JPG, and name the document?',a:'Yes. Every page has a JPG button that saves that straightened page as an image, and the Document name field sets the PDF file name. Pages live only in the browser tab, so download before refreshing.'},
+    {q:'Why is my scan blurry?',a:'Perspective correction straightens shape but cannot sharpen blur. Hold the phone steady in good light, fill the frame with the page, avoid your shadow, and retake the page if text still looks soft.'},
     {q:'Will the text in my scanned PDF be selectable?',a:'No. A scan is a picture of each page, so text is part of the image. Run the PDF through the free OCR PDF tool to make the text searchable and copyable.'},
     {q:'Can I scan a HEIC photo from my iPhone?',a:'Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first with the free HEIC to JPG Converter on this site, or capture the page with the camera here, which saves as JPG.'}
   ],
-  '/ai-pdf-summarizer/': [
-    {q:'How do I summarize a PDF with AI for free?',a:'Open this page, select your PDF, choose Short, Detailed or Bullet points, complete the quick verification and press Summarize PDF. The summary appears with page citations and can be copied or downloaded as text. No sign up is needed.'},
-    {q:'Is the AI PDF Summarizer free? What is the limit?',a:'Yes, it is free with no sign up and no watermark. You get 10 free AI requests per day (summaries and chat questions together), one PDF up to 25 MB and 100 pages at a time.'},
-    {q:'Can I chat with my PDF and ask questions?',a:'Yes. Choose Chat with PDF, ask anything about the document, and the AI answers only from the document with the page cited, like [p. 3]. If the answer is not in the document, it says so instead of guessing.'},
-    {q:'Is my PDF uploaded to a server?',a:'Your PDF file stays on your device — text is extracted in your browser. Only the text excerpts needed for your summary or question are sent to the AI service to produce the answer, and ToolsCresta does not store them.'},
+  '/ai-summarizer/': [
+    {q:'How do I summarize text or a PDF with AI for free?',a:'Paste your text or select a PDF, choose short, medium or detailed and paragraph, bullets or simple words, complete the quick verification and press Summarize. The summary can be copied or downloaded as text. No sign up is needed.'},
+    {q:'How many free summaries do I get per day?',a:'5 free summaries per day, with no sign up and no watermark. Pasted text can be up to 30,000 characters; one PDF up to 25 MB and 50 pages at a time. When the free limit finishes, come back tomorrow — all other tools stay free and unlimited.'},
+    {q:'Is my text stored?',a:'No. Your pasted text, or the text excerpts extracted from your PDF in your browser, are sent to the AI service only to make the summary. ToolsCresta does not store them, and a PDF file itself never leaves your device.'},
+    {q:'Which languages are supported?',a:'The summary comes in the language of your input — Roman Urdu input gets a Roman Urdu summary — or you can choose English, Urdu or Roman Urdu before summarizing.'},
     {q:'Can it summarize a scanned PDF?',a:'Not directly. A scan is a picture of each page with no selectable text, so the tool says so plainly. Run the scan through the free OCR PDF tool first to make it searchable, then summarize that PDF here.'},
-    {q:'Which languages can the summary be in?',a:'The same language as the document, or English, Urdu or Roman Urdu — pick before summarizing or asking. The document itself can be in any language the AI understands.'},
-    {q:'How accurate is the AI summary?',a:'Answers are built only from your document and important facts cite the page, so you can verify them. AI can still make mistakes, and very long documents are summarized from excerpts across the start, middle and end — the page tells you when excerpts were used.'},
-    {q:'What if my PDF is longer than 100 pages?',a:'Split it first with the free Split PDF tool, then summarize each part here. One request reads up to 100 pages and 25 MB.'}
+    {q:'How accurate is the AI summary?',a:'It is built only from what you gave, with no outside information added, and PDF facts can cite the page. AI can still make mistakes, so read the original before important decisions.'}
+  ],
+  '/chat-with-pdf/': [
+    {q:'How do I chat with a PDF for free?',a:'Select your PDF, tap a suggested question or type your own, complete the quick verification and press Ask. Answers cite the page, like [p. 3]. No sign up is needed.'},
+    {q:'How many free questions do I get per day?',a:'10 free questions per day, one PDF up to 25 MB and 100 pages. When the free limit finishes, come back tomorrow — all other tools stay free and unlimited.'},
+    {q:'Is my PDF stored?',a:'No. Your PDF file stays on your device and its text is extracted in your browser; only the excerpts needed for your question are sent to the AI service, and ToolsCresta does not store them. The chat history lives only in this page session.'},
+    {q:'What if the answer is not in the PDF?',a:'The AI says plainly that it is not in the PDF instead of guessing or answering from outside knowledge, and suggests what to ask instead.'},
+    {q:'Can it read a scanned PDF?',a:'Not directly. A scan has no selectable text, so run it through the free OCR PDF tool first to make it searchable, then chat with that PDF here.'},
+    {q:'Which languages can I ask in?',a:'Ask in English, Urdu or Roman Urdu; answers follow your question language, or pick English, Urdu or Roman Urdu before asking.'}
   ],
   '/edit-pdf/': [
     {
@@ -707,9 +715,12 @@ export const routeFaqs = {
     { q: 'Does converting change the image size in pixels?', a: 'No. Width and height stay exactly the same; use the Image Resizer if you also need different dimensions.' }
   ],
   '/heic-to-jpg/': [
-    { q: 'How do I convert HEIC to JPG for free?', a: 'Select your HEIC or HEIF photos on this page, set the JPG quality, and press Convert. Each photo is decoded in your browser and downloaded as a JPG at the same dimensions. No sign up and no watermark.' },
-    { q: 'Can I convert several HEIC photos at once?', a: 'Yes, up to 20 photos in one batch, 25 MB each. Download the JPGs one by one or all together in one ZIP.' },
-    { q: 'Will the JPG be the same size and quality as the HEIC?', a: 'Pixel dimensions stay exactly the same. At 92% quality the JPG looks as sharp as the original for normal viewing, but the file can be larger than the HEIC because HEIC compresses harder than JPG.' },
+    { q: 'How do I convert HEIC to JPG for free?', a: 'Select your HEIC or HEIF photos on this page, choose JPG or PNG, set the JPG quality, and press Convert. Each photo is decoded in your browser and downloaded at the same dimensions, with before/after sizes shown. No sign up and no watermark.' },
+    { q: 'Can I convert several HEIC photos at once?', a: 'Yes, up to 20 photos in one batch, 50 MB per photo. Download them one by one or all together in one ZIP.' },
+    { q: 'Will the JPG be the same size and quality as the HEIC?', a: 'Pixel dimensions stay exactly the same. At 90% quality the JPG looks as sharp as the original for normal viewing, but the file can be larger than the HEIC because HEIC compresses harder than JPG.' },
+    { q: 'Should I choose JPG or PNG?', a: 'JPG is smaller and opens everywhere — right for sharing, email and upload forms. PNG is lossless and keeps every pixel, but photo files become much larger. Both keep the same dimensions.' },
+    { q: 'Why will my iPhone photo not open on Windows?', a: 'iPhones save photos as HEIC, which Windows, older Android phones and many websites cannot open. Converting to JPG here fixes that without uploading the photo.' },
+    { q: 'Is my photo uploaded?', a: 'No. Decoding and conversion happen in your browser on your own device; the photo is never uploaded, and EXIF/location data is not copied into the output.' },
     { q: 'What happens to a Live Photo?', a: 'Only the main still photo is converted to JPG. The short video part of a Live Photo is not included.' },
     { q: 'How do I stop my iPhone saving HEIC photos?', a: 'Open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPG; existing HEIC photos still need converting here.' }
   ],
@@ -739,7 +750,8 @@ const safetyFaqs = {
   '/unlock-pdf/': 'Yes. Your PDF is decrypted in your browser on your own device; the file and password are not uploaded. It only works with the correct password.',
   '/pdf-to-jpg/': 'Yes. Your PDF pages are rendered to images in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
-  '/ai-pdf-summarizer/': 'Your PDF file stays on your device and its text is extracted in your browser; only the excerpts needed for your summary or question are sent to the AI service, and ToolsCresta does not store them. 10 free AI requests a day, up to 25 MB and 100 pages.',
+  '/ai-summarizer/': 'Your pasted text, or excerpts extracted from your PDF in your browser, are sent to the AI service only to make the summary, and ToolsCresta does not store them. A PDF file itself stays on your device. 5 free summaries a day; text up to 30,000 characters, PDF up to 25 MB and 50 pages.',
+  '/chat-with-pdf/': 'Your PDF file stays on your device and its text is extracted in your browser; only the excerpts needed for your question are sent to the AI service, and ToolsCresta does not store them. 10 free questions a day, up to 25 MB and 100 pages.',
   '/scan-to-pdf/': 'Yes. Your camera captures and photos are scanned into a PDF in your browser on your own device and are not uploaded. Up to 50 pages, 25 MB per photo.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
   '/background-remover/': 'Yes. Your photo is processed on your device by the downloaded AI model and is never uploaded. The model (about 54MB) downloads from this site on first use and is then cached.',
@@ -753,7 +765,7 @@ const safetyFaqs = {
   '/image-compressor/': 'Yes. Your images are compressed in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
   '/image-resizer/': 'Yes. Your images are resized in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
   '/image-converter/': 'Yes. Your images are converted in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
-  '/heic-to-jpg/': 'Yes. Your HEIC photos are decoded and converted to JPG in your browser on your own device and are not uploaded; EXIF and location data are not copied into the JPG. Up to 20 photos, 25 MB each. The first conversion downloads the free decoder from this site.',
+  '/heic-to-jpg/': 'Yes. Your HEIC photos are decoded and converted to JPG or PNG in your browser on your own device and are not uploaded; EXIF and location data are not copied into the output. Up to 20 photos, 50 MB per photo. The first conversion downloads the free decoder from this site.',
   '/watermark-pdf/': 'Yes. Your PDF and watermark text or logo are stamped in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/add-page-numbers/': 'Yes. Page numbers are printed in your browser on your own device and the file is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/crop-pdf/': 'Yes. Your PDF is cropped in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
@@ -770,7 +782,7 @@ const toolNames = {
   '/ocr-pdf/': 'OCR PDF', '/sign-pdf/': 'Sign PDF',
   '/organize-pdf/': 'Organize PDF', '/compress-pdf/': 'Compress PDF',
   '/protect-pdf/': 'Protect PDF', '/unlock-pdf/': 'Unlock PDF',
-  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF', '/scan-to-pdf/': 'Scan to PDF', '/ai-pdf-summarizer/': 'AI PDF Summarizer',
+  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF', '/scan-to-pdf/': 'Scan to PDF', '/ai-summarizer/': 'AI Summarizer', '/chat-with-pdf/': 'Chat with PDF',
   '/edit-pdf/': 'PDF Editor', '/background-remover/': 'Background Remover',
   '/visiting-card-generator/': 'Visiting Card Maker',
   '/ai-card-generator/': 'AI Card Generator',
