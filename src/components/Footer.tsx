@@ -24,13 +24,13 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     paths: [
       '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/pdf-to-excel',
       '/excel-to-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf',
-      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf',
+      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf', '/pdf-to-text',
     ],
   },
   {
     heading: 'Security & More',
     paths: [
-      '/sign-pdf', '/protect-pdf', '/unlock-pdf', '/redact-pdf',
+      '/sign-pdf', '/fill-pdf-form', '/protect-pdf', '/unlock-pdf', '/redact-pdf',
       '/compare-pdf', '/repair-pdf',
     ],
   },

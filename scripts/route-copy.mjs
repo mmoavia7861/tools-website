@@ -764,6 +764,44 @@ export const routeCopy = {
       'Honest limits: only the main still photo is converted, so a Live Photo\'s video part is not included; EXIF and location data are not copied into the JPG, which protects your privacy but means photo apps will not show where it was taken; and a JPG can be larger than the HEIC original because HEIC compresses harder. To stop future HEIC files, open iPhone Settings, Camera, Formats and choose Most Compatible.'
     ]
   },
+  '/pdf-to-text/': {
+    intro: 'Extract text from a PDF online free, right in your browser. Select a PDF with selectable text, choose all pages or a range like 1-3, 5, and copy the text or download it as a TXT file with a page marker before each page. There is no sign up and no watermark, and your PDF is never uploaded to a server.',
+    steps: [
+      'Select one PDF up to 200 pages and 50 MB.',
+      'Choose all pages, or type a page range like 1-3, 5.',
+      'Press Extract text and check the word and character count.',
+      'Copy all the text, or download it as a TXT file.'
+    ],
+    uses: [
+      'Copy assignment or report text out of a PDF without retyping it.',
+      'Pull quotes and references from a research paper PDF.',
+      'Turn a text-based PDF into plain text for notes or another app.'
+    ],
+    detailsHeading: 'Selectable text vs scanned pages',
+    details: [
+      'This tool reads the text layer that is really inside the PDF, keeping line and paragraph order page by page. That is fast and exact for documents created from Word, Google Docs or a website.',
+      'Honest limits: a scanned PDF is a picture of words and has no text layer, so the tool says so plainly and points you to OCR PDF (English and Urdu) instead of showing an empty box. Password-protected PDFs must be unlocked first, and complex multi-column layouts may need a quick tidy after extraction.'
+    ]
+  },
+  '/fill-pdf-form/': {
+    intro: 'Fill a PDF form online free, right in your browser — no printing, no scanning, no sign up. If the PDF has real form fields, type straight into the blue boxes; if it has none, click anywhere on the page to add text, a tick mark or today\'s date. Preview the finished PDF, then download exactly what you previewed. Your form is never uploaded.',
+    steps: [
+      'Select one PDF form up to 50 MB.',
+      'Type into the blue form fields, or choose Text, Tick mark or Today\'s date and click where it belongs.',
+      'Zoom in for small print on a phone, and use Undo if you tap the wrong spot.',
+      'Preview the filled PDF, then download it and open it to check.'
+    ],
+    uses: [
+      'Fill a university admission or application form without a printer.',
+      'Complete an office or bank form PDF on your phone.',
+      'Add a tick mark and date to a consent or declaration form.'
+    ],
+    detailsHeading: 'Real fields, click-anywhere text, and the Urdu limit',
+    details: [
+      'Built-in AcroForm fields (text, checkbox, dropdown, radio) are filled and flattened into the page, so every PDF reader shows your answers in the same place. Click-anywhere text, tick marks and dates are drawn at the exact spot you clicked, and the preview is rendered from the same file that downloads, so nothing shifts.',
+      'Honest limits: click-anywhere text supports Urdu, drawn exactly as your browser shapes it; a built-in form field can only hold English/Latin text in this free tool, and Urdu typed there is refused with a clear message instead of being saved as broken text. Password-protected forms must be unlocked first. For a signature, finish here and add it with Sign PDF.'
+    ]
+  },
   '/invitation-maker/': {
     intro: 'Make an animated invitation link for a wedding, mehndi, walima, birthday or other event: pick a theme, add names, date and venue, choose music, and share one link on WhatsApp. Guests open it to a scratch-to-reveal date, a countdown, a venue map and a private RSVP. No sign up is needed, and the link lives for 180 days.',
     steps: [

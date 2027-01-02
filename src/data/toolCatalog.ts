@@ -40,6 +40,8 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'redact-pdf', title: 'Redact PDF', description: 'Black out sensitive parts of a PDF and truly remove the hidden text.', path: '/redact-pdf' },
   { id: 'ocr-pdf', title: 'OCR PDF', description: 'Turn a scanned PDF into searchable text and a searchable PDF in your browser. English and Urdu.', path: '/ocr-pdf' },
   { id: 'sign-pdf', title: 'Sign PDF', description: 'Draw, type or upload a signature and place it on a PDF page in your browser.', path: '/sign-pdf' },
+  { id: 'fill-pdf-form', title: 'Fill PDF Form', description: 'Fill PDF form fields or click anywhere to add text, tick marks and dates in your browser.', path: '/fill-pdf-form' },
+  { id: 'pdf-to-text', title: 'PDF to Text Converter', description: 'Extract selectable text from a PDF in your browser: copy it or download a TXT file.', path: '/pdf-to-text' },
   { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG or PNG images in your browser.', path: '/pdf-to-jpg' },
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
   { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
