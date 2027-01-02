@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "38 tools: PDF, QR code, image, video and card makers"
+        "39 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 38 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 39 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -1291,5 +1291,43 @@
       ]
     ],
     "quickAnswer": "To scan a document to PDF for free, open ToolsCresta Scan to PDF, capture each page with your phone camera or upload photos, and download one A4 PDF. The page edge is auto-cropped, the Enhance filter whitens shadowed paper, and ID card mode puts front and back on one page. Scanning runs in your browser, so nothing is uploaded, with no sign up and no watermark."
+  },
+  "/ai-pdf-summarizer/": {
+    "applicationCategory": "BusinessApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Free limit",
+        "10 AI requests per day (summaries and chat questions together)"
+      ],
+      [
+        "Privacy",
+        "The PDF file stays on your device; text is extracted in the browser and only the excerpts needed for the answer are sent to the AI service. ToolsCresta does not store them"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 100 pages with selectable text"
+      ],
+      [
+        "Output",
+        "Short, detailed or bullet summary, or chat answers with page citations like [p. 3]; English, Urdu or Roman Urdu"
+      ],
+      [
+        "Limit",
+        "Scanned PDFs need OCR first; very long documents are answered from excerpts across the start, middle and end; AI answers can contain mistakes"
+      ]
+    ],
+    "quickAnswer": "To summarize a PDF with AI for free, open ToolsCresta AI PDF Summarizer, select your PDF, and choose a short, detailed or bullet summary — or chat with the PDF and ask questions. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 AI requests a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first."
   }
 }

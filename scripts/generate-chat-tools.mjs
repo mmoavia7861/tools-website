@@ -12,6 +12,7 @@ if (tools.length < 30) throw new Error('Parsed only ' + tools.length + ' tools â
 const limits = {
   'ai-card-generator': 'AI artwork: 3 free cards/day per user',
   'invitation-maker': '5 invitations/day per user, links expire after 180 days',
+  'ai-pdf-summarizer': '10 free AI requests/day per user, PDF up to 25 MB and 100 pages, scanned PDFs need OCR first',
 };
 const lines = tools.map(t =>
   '- ' + t.title + ' | ' + t.description + ' | https://toolscresta.com' + t.path + '/' +

@@ -40,6 +40,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
   { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
   { id: 'image-to-pdf', title: 'Image to PDF', description: 'Combine JPG, PNG and WebP images into a PDF.', path: '/image-to-pdf' },
+  { id: 'ai-pdf-summarizer', title: 'AI PDF Summarizer', description: 'Summarize a PDF with AI or chat with it: answers cite the page. Short, detailed or bullet summary, 10 free AI requests a day.', path: '/ai-pdf-summarizer' },
   { id: 'scan-to-pdf', title: 'Scan to PDF', description: 'Scan documents and ID cards to PDF with your camera or photos: auto crop, enhance, front and back on one page, in your browser.', path: '/scan-to-pdf' },
   { id: 'edit-pdf', title: 'PDF Editor', description: 'Edit, sign and organize PDF pages.', path: '/edit-pdf' },
   { id: 'background-remover', title: 'Background Remover', description: 'Remove the background from photos and images.', path: '/background-remover' },

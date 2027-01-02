@@ -942,6 +942,48 @@
       }
     ]
   },
+  "/ai-pdf-summarizer/": {
+    "steps": [
+      "Select or drop your PDF — its text is read in your browser, page by page.",
+      "Choose Summarize for a short, detailed or bullet summary, or Chat with PDF to ask questions.",
+      "Pick the answer language: same as the document, English, Urdu or Roman Urdu.",
+      "Complete the quick verification and read the answer with page citations; copy or download the summary as text."
+    ],
+    "faqs": [
+      {
+        "q": "How do I summarize a PDF with AI for free?",
+        "a": "Open this page, select your PDF, choose Short, Detailed or Bullet points, complete the quick verification and press Summarize PDF. The summary appears with page citations and can be copied or downloaded as text. No sign up is needed."
+      },
+      {
+        "q": "Is the AI PDF Summarizer free? What is the limit?",
+        "a": "Yes, it is free with no sign up and no watermark. You get 10 free AI requests per day (summaries and chat questions together), one PDF up to 25 MB and 100 pages at a time."
+      },
+      {
+        "q": "Can I chat with my PDF and ask questions?",
+        "a": "Yes. Choose Chat with PDF, ask anything about the document, and the AI answers only from the document with the page cited, like [p. 3]. If the answer is not in the document, it says so instead of guessing."
+      },
+      {
+        "q": "Can it summarize a scanned PDF?",
+        "a": "Not directly. A scan is a picture of each page with no selectable text, so the tool says so plainly. Run the scan through the free OCR PDF tool first to make it searchable, then summarize that PDF here."
+      },
+      {
+        "q": "Which languages can the summary be in?",
+        "a": "The same language as the document, or English, Urdu or Roman Urdu — pick before summarizing or asking. The document itself can be in any language the AI understands."
+      },
+      {
+        "q": "How accurate is the AI summary?",
+        "a": "Answers are built only from your document and important facts cite the page, so you can verify them. AI can still make mistakes, and very long documents are summarized from excerpts across the start, middle and end — the page tells you when excerpts were used."
+      },
+      {
+        "q": "What if my PDF is longer than 100 pages?",
+        "a": "Split it first with the free Split PDF tool, then summarize each part here. One request reads up to 100 pages and 25 MB."
+      },
+      {
+        "q": "Is my file uploaded when I use the AI PDF Summarizer?",
+        "a": "Your PDF file stays on your device and its text is extracted in your browser; only the excerpts needed for your summary or question are sent to the AI service, and ToolsCresta does not store them. 10 free AI requests a day, up to 25 MB and 100 pages."
+      }
+    ]
+  },
   "/edit-pdf/": {
     "steps": [
       "Upload the PDF you want to change (up to 25 MB, not password-protected).",

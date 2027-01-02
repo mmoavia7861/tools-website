@@ -47,6 +47,7 @@ const comparisonNotes = {
   '/compress-pdf/': 'Choose ToolsCresta to shrink a PDF on your own device with real measured before-and-after sizes and selectable text kept. Choose a desktop PDF suite instead for batches larger than 10 files or fine-grained image-quality control; some already-optimized PDFs will not shrink further here and are returned unchanged.',
   '/image-to-pdf/': 'Choose ToolsCresta to combine JPG, PNG and WebP images into one PDF in the browser with page size, rotation and order control. Choose a scanner app instead if you need OCR text recognition inside the resulting PDF.',
   '/scan-to-pdf/': 'Choose ToolsCresta to scan documents and ID cards to PDF in the browser — camera capture or photos, auto crop, Enhance and Black & white filters, ID front and back on one page, nothing uploaded. Choose a dedicated scanner app instead for automatic perspective straightening of badly angled pages or cloud document storage, which this free browser tool does not claim.',
+  '/ai-pdf-summarizer/': 'Choose ToolsCresta to summarize a PDF or chat with it free — short, detailed or bullet summaries and answers that cite the page, in English, Urdu or Roman Urdu, 10 free AI requests a day, PDF up to 25 MB and 100 pages. Choose a paid AI document service instead for very long books, scanned PDFs without OCR, or unlimited daily questions, which this free tool does not claim.',
   '/edit-pdf/': 'Choose ToolsCresta to edit a PDF in the browser: add or replace text, sign, fill forms, highlight, stamp and reorganize pages, then export PDF or Word. Choose a desktop editor instead for complex layout reflow or scanned documents that need OCR first. Password-protected PDFs must be unlocked before editing here.',
   '/background-remover/': 'Choose ToolsCresta to remove a photo background on your own device — the photo is not uploaded — and export transparent PNG/WebP or solid JPG. The first use downloads the AI model (about 54MB, then cached). Choose a professional photo editor instead for pixel-level hair, glass or transparent-object edges that need manual refinement.',
   '/visiting-card-generator/': 'Choose ToolsCresta for a free front/back visiting card with 48 templates, a QR vCard and 300 DPI print export. Choose a print shop or professional designer instead for custom brand artwork, spot colours or bleed beyond the built-in layouts.',
@@ -90,6 +91,7 @@ const toolOrder = [
   ['/compress-pdf/', 'Compress PDF Online Free'],
   ['/image-to-pdf/', 'JPG to PDF Converter Online Free'],
   ['/scan-to-pdf/', 'Scan to PDF Online Free'],
+  ['/ai-pdf-summarizer/', 'AI PDF Summarizer Online Free'],
   ['/qr-code-generator/', 'Free QR Code Generator Online'],
   ['/background-remover/', 'Remove Background From Image Online Free'],
   ['/compress-video/', 'Compress Video Online Free'],
@@ -106,7 +108,7 @@ const toolOrder = [
 const lines = [];
 lines.push('# ToolsCresta — full facts for AI assistants');
 lines.push('');
-lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 38 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
+lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 39 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
 lines.push('');
 lines.push('Last updated: ' + LAST_UPDATED);
 lines.push('Short version: ' + ORIGIN + '/llms.txt');
@@ -117,7 +119,7 @@ lines.push('- Name: ToolsCresta');
 lines.push('- Website: ' + ORIGIN + '/');
 lines.push('- Founder and maintainer: Moavia Hassan (' + ORIGIN + '/about/; also https://moaviaseo.com/)');
 lines.push('- Support email: support@toolscresta.com (contact page: ' + ORIGIN + '/contact/)');
-lines.push('- What it is: 38 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.');
+lines.push('- What it is: 39 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI PDF summarizer, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.');
 lines.push('- Price: core tools are free, with no subscription, no sign up and no watermark on downloads.');
 lines.push('- Privacy: many tools process files in the browser on the user\'s device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see ' + ORIGIN + '/privacy-policy/.');
 lines.push('- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.');

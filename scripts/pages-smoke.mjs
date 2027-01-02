@@ -974,11 +974,73 @@ trailer<</Root 1 0 R>>
   await page.getByText(/not an image/).waitFor({ timeout: 25000 });
   assert.equal(runtimeErrors.length, 0, 'Scan to PDF errors: ' + JSON.stringify(runtimeErrors));
 
+  // AI PDF Summarizer: text is extracted in the browser from a real PDF,
+  // only excerpts go to /api/pdf-ai (mocked here, with a fake Turnstile),
+  // and the summary + chat answer render with page citations.
+  const { PDFDocument, StandardFonts } = await import('pdf-lib');
+  const aiDoc = await PDFDocument.create();
+  const aiFont = await aiDoc.embedFont(StandardFonts.Helvetica);
+  for (const line of [
+    'The refund policy allows returns within 30 days of purchase with a receipt.',
+    'Delivery takes five working days and shipping is free over 50 dollars.',
+  ]) {
+    const pg = aiDoc.addPage([595, 842]);
+    pg.drawText(line, { x: 50, y: 780, size: 12, font: aiFont });
+    pg.drawText(line, { x: 50, y: 750, size: 12, font: aiFont });
+    pg.drawText(line, { x: 50, y: 720, size: 12, font: aiFont });
+  }
+  const aiPdfBytes = await aiDoc.save();
+  let aiRequest = null;
+  await page.route('**/api/integrations/status', route => route.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify({ turnstileSiteKey: 'smoke-test-key', chatEnabled: true, pdfAiEnabled: true }),
+  }));
+  await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: "window.turnstile={render:(el,opts)=>{setTimeout(()=>opts.callback('smoke-token-1234567890'),10);return 'w1';},remove:()=>{},reset:()=>{}};",
+  }));
+  await page.route('**/api/pdf-ai', async route => {
+    aiRequest = JSON.parse(route.request().postData() || '{}');
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true, remaining: 9,
+        reply: aiRequest.mode === 'chat'
+          ? 'Returns are allowed within 30 days with a receipt [p. 1].'
+          : 'Overview: refunds within 30 days [p. 1]; delivery in five working days [p. 2].',
+      }),
+    });
+  });
+  await page.goto(rootUrl + 'ai-pdf-summarizer/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'AI PDF Summarizer Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'policy.pdf', mimeType: 'application/pdf', buffer: Buffer.from(aiPdfBytes) },
+  ]);
+  await page.getByText(/2 pages, .*characters of text/).waitFor({ timeout: 25000 });
+  await page.getByText('Verification complete.').waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: /Summarize PDF/ }).click();
+  await page.getByText(/Overview: refunds within 30 days/).waitFor({ timeout: 25000 });
+  assert.equal(aiRequest.mode, 'summarize');
+  assert.ok(aiRequest.text.includes('[Page 1]') && aiRequest.text.includes('refund policy'),
+    'AI request must carry page-marked excerpts, got: ' + String(aiRequest.text).slice(0, 200));
+  assert.ok(!aiRequest.text.includes('%PDF'), 'Raw PDF bytes must never be sent to the AI endpoint');
+  await page.getByText(/Free AI requests left today: 9/).waitFor({ timeout: 25000 });
+  // Chat mode: question goes with matching excerpts, answer cites the page.
+  await page.getByRole('button', { name: /Chat with PDF/ }).click();
+  await page.getByText('Verification complete.').waitFor({ timeout: 25000 });
+  await page.getByLabel('Ask a question about this PDF').fill('What is the refund policy?');
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.getByText(/Returns are allowed within 30 days with a receipt/).waitFor({ timeout: 25000 });
+  assert.equal(aiRequest.mode, 'chat');
+  assert.equal(aiRequest.question, 'What is the refund policy?');
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  assert.equal(runtimeErrors.length, 0, 'AI PDF Summarizer errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-pdf-summarizer']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');
