@@ -50,18 +50,32 @@ async function loadFfmpeg(onProgress?: (p: FfmpegProgress) => void, startedAt = 
         percent: 2,
         elapsedSeconds: (Date.now() - startedAt) / 1000,
       });
-      const [{ FFmpeg }, { fetchFile }, core, wasm] = await Promise.all([
+      const [{ FFmpeg }, { fetchFile }, core] = await Promise.all([
         import('@ffmpeg/ffmpeg'),
         import('@ffmpeg/util'),
         import('@ffmpeg/core?url'),
-        import('@ffmpeg/core/wasm?url'),
       ]);
       void fetchFile; // part of the lazy bundle; input bytes come from File directly
       const ffmpeg = new FFmpeg() as unknown as FfmpegLike;
       const absolute = (url: string) => new URL(url, window.location.href).href;
+      // The 32 MB WASM core is shipped as same-origin chunks (each under
+      // Cloudflare's 25 MiB asset limit) and joined here into one Blob.
+      const base = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}assets/ffmpeg/`;
+      const manifestResponse = await fetch(absolute(`${base}manifest.json`));
+      if (!manifestResponse.ok) throw new Error('FFmpeg manifest unavailable');
+      const manifest = await manifestResponse.json() as { totalSize: number; parts: Array<{ name: string; size: number }> };
+      const chunks = await Promise.all(manifest.parts.map(async (part) => {
+        const response = await fetch(absolute(`${base}${part.name}`));
+        if (!response.ok) throw new Error(`FFmpeg chunk unavailable: ${part.name}`);
+        const buffer = await response.arrayBuffer();
+        if (buffer.byteLength !== part.size) throw new Error(`FFmpeg chunk size mismatch: ${part.name}`);
+        return buffer;
+      }));
+      const wasmBlob = new Blob(chunks, { type: 'application/wasm' });
+      if (wasmBlob.size !== manifest.totalSize) throw new Error('FFmpeg core size mismatch');
       await ffmpeg.load({
         coreURL: absolute((core as { default: string }).default),
-        wasmURL: absolute((wasm as { default: string }).default),
+        wasmURL: URL.createObjectURL(wasmBlob),
       });
       instance = ffmpeg;
       return ffmpeg;
