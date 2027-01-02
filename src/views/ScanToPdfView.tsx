@@ -498,7 +498,7 @@ export const ScanToPdfView: React.FC = () => {
               <span>
                 Private by design: camera frames and photos are processed on your device and never
                 uploaded. Honest limits — auto crop needs a visible page edge, a badly angled photo
-                stays angled (retake it straighter), HEIC photos must be converted to JPG first, and the
+                stays angled (retake it straighter), HEIC photos must be converted to JPG first (free HEIC to JPG Converter on this site), and the
                 PDF holds page pictures, so text is not selectable. Need searchable text? Run the scan
                 through the free <a className="font-semibold text-blue-700 underline" href="/ocr-pdf/">OCR PDF</a> tool.
               </span>

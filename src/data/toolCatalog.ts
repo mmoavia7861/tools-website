@@ -47,6 +47,7 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'image-compressor', title: 'Image Compressor', description: 'Compress JPG, PNG and WebP images by quality or to a target size in your browser.', path: '/image-compressor' },
   { id: 'image-resizer', title: 'Image Resizer', description: 'Resize images to exact pixels, a percentage or a preset size in your browser.', path: '/image-resizer' },
   { id: 'image-converter', title: 'JPG PNG WebP Converter', description: 'Convert images between JPG, PNG and WebP in your browser.', path: '/image-converter' },
+  { id: 'heic-to-jpg', title: 'HEIC to JPG Converter', description: 'Convert iPhone HEIC and HEIF photos to JPG in your browser, batch up to 20 with ZIP download.', path: '/heic-to-jpg' },
   { id: 'visiting-card-generator', title: 'Visiting Card Maker', description: 'One Card Maker: business cards with front/back, QR and 300 DPI print export.', path: '/visiting-card-generator' },
   { id: 'ai-card-generator', title: 'AI Card Generator', description: 'Design cards from a prompt with 18 ready designs per type and optional AI.', path: '/ai-card-generator' },
   { id: 'wedding-card-maker', title: 'Wedding Card Maker', description: '18 wedding designs, photo, WhatsApp and print invitation export.', path: '/wedding-card-maker' },

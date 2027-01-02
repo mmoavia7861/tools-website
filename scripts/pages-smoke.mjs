@@ -1036,11 +1036,51 @@ trailer<</Root 1 0 R>>
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   assert.equal(runtimeErrors.length, 0, 'AI PDF Summarizer errors: ' + JSON.stringify(runtimeErrors));
 
+  // HEIC to JPG: a real HEIC photo (CC0 sample, 320x427, base64 fixture
+  // because this repo is updated through a text-only API) must decode in
+  // the browser and download as a real JPG at the same dimensions; a JPG
+  // renamed to .heic must be refused plainly.
+  await page.goto(rootUrl + 'heic-to-jpg/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'HEIC to JPG Converter Online Free', exact: true }).waitFor({ timeout: 25000 });
+  const heicBytes = Buffer.from(
+    readFileSync(resolve('scripts/fixtures/heic-tiny-320x427.base64.txt'), 'utf8').replace(/\s/g, ''),
+    'base64',
+  );
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'IMG_4021.heic', mimeType: 'image/heic', buffer: heicBytes },
+    { name: 'IMG_4022.heif', mimeType: 'image/heif', buffer: heicBytes },
+  ]);
+  await page.getByText('2 photos selected').waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Convert 2 photos to JPG' }).click();
+  await page.getByText('2 JPGs ready').waitFor({ timeout: 60000 });
+  assert.ok((await page.locator('#root').innerText()).includes('320×427'),
+    'HEIC result must report the real decoded dimensions');
+  const heicDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download', exact: true }).first().click();
+  const heicJpg = await heicDl;
+  assert.equal(heicJpg.suggestedFilename(), 'IMG_4021.jpg');
+  const heicJpgBytes = readFileSync(await heicJpg.path());
+  assert.equal(heicJpgBytes[0], 0xff, 'HEIC output is not a JPEG');
+  assert.equal(heicJpgBytes[1], 0xd8, 'HEIC output is not a JPEG');
+  assert.ok(heicJpgBytes.length > 5000, 'HEIC JPG suspiciously small: ' + heicJpgBytes.length);
+  const heicZipDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download all 2 JPGs \(ZIP\)/ }).click();
+  const heicZip = await heicZipDl;
+  assert.equal(heicZip.suggestedFilename(), 'toolscresta-heic-to-jpg.zip');
+  const heicZipBytes = readFileSync(await heicZip.path());
+  assert.equal(heicZipBytes.subarray(0, 2).toString(), 'PK', 'HEIC batch output is not a ZIP');
+  // A JPG renamed to .heic is refused with a plain reason.
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'fake.heic', mimeType: 'image/heic', buffer: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1]) },
+  ]);
+  await page.getByText(/not HEIC\/HEIF/).waitFor({ timeout: 25000 });
+  assert.equal(runtimeErrors.length, 0, 'HEIC to JPG errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-pdf-summarizer']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-pdf-summarizer', 'heic-to-jpg']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

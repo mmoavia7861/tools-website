@@ -60,10 +60,10 @@ for (const url of urls) {
     JSON.parse(block[1]);
   }
   const toolRoutes = ['/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/compress-pdf/', '/image-to-pdf/', '/scan-to-pdf/', '/ai-pdf-summarizer/', '/edit-pdf/',
-    '/background-remover/', '/image-compressor/', '/image-resizer/', '/image-converter/',
+    '/background-remover/', '/image-compressor/', '/image-resizer/', '/image-converter/', '/heic-to-jpg/',
     '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
     '/birthday-card-maker/', '/invitation-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
-  assert.equal(toolRoutes.length, 39, 'validator must cover all 39 tools');
+  assert.equal(toolRoutes.length, 40, 'validator must cover all 40 tools');
   // No-JS prerender: real content, headings, FAQ and crawlable links in HTML.
   assert.match(html, /<h1>[^<]+<\/h1>/, route + ' lacks prerendered H1');
   assert.ok((html.match(/<a href="https:\/\/toolscresta\.com\//g) || []).length >= 3,

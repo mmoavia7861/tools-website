@@ -86,6 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Image Compressor', path: '/image-compressor', icon: ImageDown },
     { label: 'Image Resizer', path: '/image-resizer', icon: Scaling },
     { label: 'JPG PNG WebP Converter', path: '/image-converter', icon: RefreshCcw },
+    { label: 'HEIC to JPG Converter', path: '/heic-to-jpg', icon: FileImage },
   ]);
   const linkItems = visible([
     { label: 'QR Generator', path: '/qr-code-generator', icon: QrCode },

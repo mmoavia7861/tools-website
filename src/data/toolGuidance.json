@@ -934,7 +934,7 @@
       },
       {
         "q": "Can I scan a HEIC photo from my iPhone?",
-        "a": "Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first, or capture the page with the camera here, which saves as JPG."
+        "a": "Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first with the free HEIC to JPG Converter on this site, or capture the page with the camera here, which saves as JPG."
       },
       {
         "q": "Is my file uploaded when I use the Scan to PDF?",
@@ -1477,6 +1477,40 @@
       {
         "q": "Is my file uploaded when I use the JPG PNG WebP Converter?",
         "a": "Yes. Your images are converted in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each."
+      }
+    ]
+  },
+  "/heic-to-jpg/": {
+    "steps": [
+      "Select up to 20 HEIC or HEIF photos from your iPhone.",
+      "Set the JPG quality — 92% keeps phone photos sharp.",
+      "Press Convert and wait for each photo to decode in your browser.",
+      "Download each JPG, or all of them in one ZIP, and open one to check it."
+    ],
+    "faqs": [
+      {
+        "q": "How do I convert HEIC to JPG for free?",
+        "a": "Select your HEIC or HEIF photos on this page, set the JPG quality, and press Convert. Each photo is decoded in your browser and downloaded as a JPG at the same dimensions. No sign up and no watermark."
+      },
+      {
+        "q": "Can I convert several HEIC photos at once?",
+        "a": "Yes, up to 20 photos in one batch, 25 MB each. Download the JPGs one by one or all together in one ZIP."
+      },
+      {
+        "q": "Will the JPG be the same size and quality as the HEIC?",
+        "a": "Pixel dimensions stay exactly the same. At 92% quality the JPG looks as sharp as the original for normal viewing, but the file can be larger than the HEIC because HEIC compresses harder than JPG."
+      },
+      {
+        "q": "What happens to a Live Photo?",
+        "a": "Only the main still photo is converted to JPG. The short video part of a Live Photo is not included."
+      },
+      {
+        "q": "How do I stop my iPhone saving HEIC photos?",
+        "a": "Open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPG; existing HEIC photos still need converting here."
+      },
+      {
+        "q": "Is my file uploaded when I use the HEIC to JPG Converter?",
+        "a": "Yes. Your HEIC photos are decoded and converted to JPG in your browser on your own device and are not uploaded; EXIF and location data are not copied into the JPG. Up to 20 photos, 25 MB each. The first conversion downloads the free decoder from this site."
       }
     ]
   },

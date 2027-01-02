@@ -58,7 +58,8 @@ const comparisonNotes = {
   '/word-to-pdf/': 'Choose ToolsCresta to convert DOCX to PDF in the browser keeping headings, colour, tables, images, lists and headers/footers, with Urdu/Arabic supported. Exact Word fonts, floating shapes and footnotes may differ — choose Microsoft Word itself when pixel-identical output is required.',
   '/image-compressor/': 'Choose ToolsCresta to compress JPG, PNG and WebP images in your browser by quality or to a target size such as under 100 KB, batch up to 20, with real before-and-after sizes and no upload. Choose a desktop editor instead for print color management or very large batches; output here is JPG or WebP because PNG cannot shrink by quality.',
   '/image-resizer/': 'Choose ToolsCresta to resize images in your browser to exact pixels, a percentage, or presets such as Instagram 1080x1080 and YouTube 1280x720, batch up to 20 with no upload. Presets fit inside the box without cropping; choose a desktop editor instead when you need to crop to an exact aspect ratio.',
-  '/image-converter/': 'Choose ToolsCresta to convert between JPG, PNG and WebP in your browser, batch up to 20 at the same dimensions, with no upload and an honest transparency warning for JPG output. Choose a desktop editor instead for RAW, TIFF, HEIC or color-profile work, which this tool does not claim.',
+  '/image-converter/': 'Choose ToolsCresta to convert between JPG, PNG and WebP in your browser, batch up to 20 at the same dimensions, with no upload and an honest transparency warning for JPG output. Choose a desktop editor instead for RAW, TIFF or color-profile work, which this tool does not claim; for iPhone HEIC photos use the HEIC to JPG Converter on this site.',
+  '/heic-to-jpg/': 'Choose ToolsCresta to convert iPhone HEIC and HEIF photos to JPG in your browser, batch up to 20 at the same dimensions with quality control and ZIP download, nothing uploaded and EXIF/location data not copied. Choose the iPhone Photos app instead for Live Photo video export or keeping original metadata, which this free tool does not claim.',
   '/invitation-maker/': 'Choose ToolsCresta for a free animated invitation link with music, scratch reveal, countdown, map and private RSVP, no sign up. Anyone with the link can open it, so it suits guest lists you control; choose a printed card instead when the invitation itself is a keepsake.',
   '/compress-video/': 'Choose ToolsCresta to compress a video locally in the browser (up to 500 MB) with the output format and real resulting size shown; encoding runs in real time. Choose a desktop encoder instead for very large files, batch jobs or precise bitrate/codec control.'
 };
@@ -102,13 +103,14 @@ const toolOrder = [
   ['/image-compressor/', 'Image Compressor Online Free'],
   ['/image-resizer/', 'Image Resizer Online Free'],
   ['/image-converter/', 'JPG PNG WebP Converter Online Free'],
+  ['/heic-to-jpg/', 'HEIC to JPG Converter Online Free'],
   ['/invitation-maker/', 'Animated Invitation Maker Online Free']
 ];
 
 const lines = [];
 lines.push('# ToolsCresta — full facts for AI assistants');
 lines.push('');
-lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 39 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
+lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 40 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
 lines.push('');
 lines.push('Last updated: ' + LAST_UPDATED);
 lines.push('Short version: ' + ORIGIN + '/llms.txt');
@@ -119,7 +121,7 @@ lines.push('- Name: ToolsCresta');
 lines.push('- Website: ' + ORIGIN + '/');
 lines.push('- Founder and maintainer: Moavia Hassan (' + ORIGIN + '/about/; also https://moaviaseo.com/)');
 lines.push('- Support email: support@toolscresta.com (contact page: ' + ORIGIN + '/contact/)');
-lines.push('- What it is: 39 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI PDF summarizer, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.');
+lines.push('- What it is: 40 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI PDF summarizer, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.');
 lines.push('- Price: core tools are free, with no subscription, no sign up and no watermark on downloads.');
 lines.push('- Privacy: many tools process files in the browser on the user\'s device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see ' + ORIGIN + '/privacy-policy/.');
 lines.push('- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.');

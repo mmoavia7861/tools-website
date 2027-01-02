@@ -45,7 +45,7 @@ if (tools.length < 30) {
 // cards amber, QR/invitation plum, video slate.
 const categoryOf = (id) => {
   if (id.includes('card') || id === 'invitation-maker') return ['Card & Invitation Maker', '#B45309'];
-  if (id.startsWith('image-') || id === 'background-remover') return ['Image Tool', '#0F766E'];
+  if (id.startsWith('image-') || id === 'background-remover' || id === 'heic-to-jpg') return ['Image Tool', '#0F766E'];
   if (id === 'qr-code-generator') return ['QR Code Tool', '#7C3AED'];
   if (id === 'compress-video') return ['Video Tool', '#334155'];
   return ['PDF Tool', '#2563EB'];

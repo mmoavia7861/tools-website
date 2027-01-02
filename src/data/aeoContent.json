@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "39 tools: PDF, QR code, image, video and card makers"
+        "40 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 39 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 40 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -1329,5 +1329,39 @@
       ]
     ],
     "quickAnswer": "To summarize a PDF with AI for free, open ToolsCresta AI PDF Summarizer, select your PDF, and choose a short, detailed or bullet summary — or chat with the PDF and ask questions. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 AI requests a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first."
+  },
+  "/heic-to-jpg/": {
+    "applicationCategory": "MultimediaApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Photos are decoded and converted on your device; they are not uploaded, and EXIF/location data is not copied into the JPG"
+      ],
+      [
+        "Input",
+        "HEIC or HEIF iPhone photos, up to 20 at once, 25 MB each"
+      ],
+      [
+        "Output",
+        "JPG at the same pixel dimensions, quality you choose, single downloads or one ZIP"
+      ],
+      [
+        "Limit",
+        "Only the main still photo is converted (a Live Photo video part is not included); a JPG can be larger than the HEIC original because HEIC compresses harder"
+      ]
+    ],
+    "quickAnswer": "To convert HEIC to JPG for free, select your iPhone HEIC or HEIF photos in ToolsCresta — up to 20 at once — set the JPG quality, and download. Conversion runs in your browser, so photos are not uploaded, dimensions stay the same, and there is no sign up or watermark. The JPG opens on Windows, Android, email and upload forms that reject HEIC."
   }
 }
