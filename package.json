@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
-    "build": "node scripts/generate-phase1-content.mjs && node scripts/generate-chat-tools.mjs && node scripts/generate-tool-guidance.mjs && node scripts/generate-llms-full.mjs && node scripts/generate-og-image.mjs && node scripts/generate-og-images.mjs && node scripts/generate-favicon.mjs && vite build && node scripts/fetch-bg-model.mjs && node scripts/fetch-ocr-assets.mjs",
+    "build": "node scripts/generate-phase1-content.mjs && node scripts/generate-phase2-content.mjs && node scripts/generate-chat-tools.mjs && node scripts/generate-tool-guidance.mjs && node scripts/generate-llms-full.mjs && node scripts/generate-og-image.mjs && node scripts/generate-og-images.mjs && node scripts/generate-favicon.mjs && vite build && node scripts/fetch-bg-model.mjs && node scripts/fetch-ocr-assets.mjs && node scripts/split-ffmpeg-core.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
@@ -16,6 +16,9 @@
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2",
     "@fontsource/great-vibes": "^6.0.2",
     "@fontsource/playfair-display": "^6.0.1",
     "@fontsource/plus-jakarta-sans": "^6.0.1",
@@ -35,7 +38,7 @@
     "lucide-react": "^0.546.0",
     "mammoth": "^1.11.0",
     "motion": "^12.23.24",
-    "onnxruntime-web": "^1.21.0",
+    "onnxruntime-web": "1.21.0",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "6.4.299",
     "qrcode": "^1.5.4",

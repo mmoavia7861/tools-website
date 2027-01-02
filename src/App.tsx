@@ -80,6 +80,15 @@ const InvitationMakerView = React.lazy(() => import('./views/InvitationMakerView
 const InviteGuestView = React.lazy(() => import('./views/InviteGuestView').then(module => ({ default: module.InviteGuestView })));
 const DocumentConverterView = React.lazy(() => import('./views/DocumentConverterView').then(module => ({ default: module.DocumentConverterView })));
 const VideoCompressorView = React.lazy(() => import('./views/VideoCompressorView').then(module => ({ default: module.VideoCompressorView })));
+// Phase 2 tools (plan 5.1-5.6): each its own lazy chunk and URL.
+const VideoToMp3View = React.lazy(() => import('./views/VideoToolsViews').then(module => ({ default: module.VideoToMp3View })));
+const TrimVideoView = React.lazy(() => import('./views/VideoToolsViews').then(module => ({ default: module.TrimVideoView })));
+const ResizeVideoView = React.lazy(() => import('./views/VideoToolsViews').then(module => ({ default: module.ResizeVideoView })));
+const VideoToGifView = React.lazy(() => import('./views/VideoToolsViews').then(module => ({ default: module.VideoToGifView })));
+const PassportPhotoView = React.lazy(() => import('./views/PassportPhotoView').then(module => ({ default: module.PassportPhotoView })));
+const ImageToTextView = React.lazy(() => import('./views/Phase2TextViews').then(module => ({ default: module.ImageToTextView })));
+const PdfToMarkdownView = React.lazy(() => import('./views/Phase2TextViews').then(module => ({ default: module.PdfToMarkdownView })));
+const TextToSpeechView = React.lazy(() => import('./views/Phase2TextViews').then(module => ({ default: module.TextToSpeechView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 import { NotFoundView } from './views/NotFoundView';
 const ToolAnswerSection = React.lazy(() => import('./components/ToolAnswerSection').then(module => ({ default: module.ToolAnswerSection })));
@@ -368,6 +377,17 @@ export default function App() {
     if (path === '/compress-video' || path === '/video-compressor') {
       return <VideoCompressorView />;
     }
+
+    // Phase 2: video tools, passport photo, image OCR, PDF to Markdown,
+    // text to speech — separate pages, old tools untouched (plan 5.1-5.6).
+    if (path === '/video-to-mp3') return <VideoToMp3View />;
+    if (path === '/trim-video') return <TrimVideoView />;
+    if (path === '/resize-video') return <ResizeVideoView />;
+    if (path === '/video-to-gif') return <VideoToGifView />;
+    if (path === '/passport-photo-maker') return <PassportPhotoView />;
+    if (path === '/image-to-text') return <ImageToTextView />;
+    if (path === '/pdf-to-markdown') return <PdfToMarkdownView />;
+    if (path === '/text-to-speech') return <TextToSpeechView />;
 
     if (path === '/blog') {
       return <BlogView navigate={navigate} />;

@@ -24,7 +24,7 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     paths: [
       '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/pdf-to-excel',
       '/excel-to-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf',
-      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf', '/pdf-to-text',
+      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf', '/pdf-to-text', '/pdf-to-markdown',
     ],
   },
   {
@@ -38,7 +38,14 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     heading: 'Image & More',
     paths: [
       '/qr-code-generator', '/background-remover', '/image-compressor',
-      '/image-resizer', '/image-converter', '/heic-to-jpg', '/compress-video',
+      '/image-resizer', '/image-converter', '/heic-to-jpg', '/passport-photo-maker',
+      '/image-to-text',
+    ],
+  },
+  {
+    heading: 'Video Tools',
+    paths: [
+      '/compress-video', '/video-to-mp3', '/trim-video', '/resize-video', '/video-to-gif',
     ],
   },
   {
@@ -59,7 +66,7 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
   },
   {
     heading: 'Utilities',
-    paths: ['/password-generator', '/word-counter'],
+    paths: ['/password-generator', '/word-counter', '/text-to-speech'],
   },
   {
     heading: 'Card Maker',

@@ -12,6 +12,7 @@
  * FAQPage JSON-LD by scripts/prepare-pages-seo.mjs.
  */
 import { PHASE1_TOOLS, phase1Faqs } from './phase1-tools-data.mjs';
+import { PHASE2_TOOLS, phase2Faqs } from './phase2-tools-data.mjs';
 
 export const routeFaqs = {
   '/': [
@@ -820,6 +821,12 @@ const toolNames = {
   '/fill-pdf-form/': 'Fill PDF Form'
 };
 Object.assign(routeFaqs, phase1Faqs);
+Object.assign(routeFaqs, phase2Faqs);
+for (const tool of PHASE2_TOOLS) {
+  const route = '/' + tool.id + '/';
+  toolNames[route] = tool.name;
+  safetyFaqs[route] = tool.privacy;
+}
 for (const tool of PHASE1_TOOLS) {
   const route = '/' + tool.id + '/';
   toolNames[route] = tool.name;

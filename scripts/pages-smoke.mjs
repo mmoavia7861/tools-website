@@ -1286,11 +1286,258 @@ trailer<</Root 1 0 R>>
   assert.equal(runtimeErrors.length, 0, 'Phase 1 calculator errors: ' + JSON.stringify(runtimeErrors));
 
 
+  // ---- Phase 2 tools (plan 5.1-5.6): real files end to end ----
+  // Fixtures are generated in the browser (canvas + MediaRecorder), so CI
+  // needs no binary test files and every conversion runs on a real file.
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const slug of ['video-to-mp3', 'trim-video', 'resize-video', 'video-to-gif',
+    'passport-photo-maker', 'image-to-text', 'pdf-to-markdown', 'text-to-speech']) {
+    await page.goto(rootUrl + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+    await page.locator('#root h1').first().waitFor({ timeout: 25000 });
+    await page.getByRole('heading', { name: 'Quick answer', exact: true }).waitFor({ timeout: 25000 });
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(overflow <= 1, slug + ' horizontal overflow at 360px: ' + overflow + 'px');
+  }
+  // Mobile menu search finds a Phase 2 tool.
+  await page.goto(rootUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await page.getByPlaceholder('Search tools — try GPA…').fill('gif');
+  await page.locator('header').getByRole('button', { name: 'Video to GIF Maker', exact: true }).waitFor({ timeout: 25000 });
+  await page.setViewportSize({ width: 1365, height: 900 });
+
+  const phase2Fixtures = await page.evaluate(async () => {
+    const toBase64 = async (blob) => {
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(binary);
+    };
+    // Real 2.5s video with sound: moving canvas + 440 Hz tone.
+    const canvas = document.createElement('canvas');
+    canvas.width = 320; canvas.height = 240;
+    const ctx = canvas.getContext('2d');
+    const stream = canvas.captureStream(15);
+    const audioCtx = new AudioContext();
+    const oscillator = audioCtx.createOscillator();
+    oscillator.frequency.value = 440;
+    const destination = audioCtx.createMediaStreamDestination();
+    oscillator.connect(destination);
+    oscillator.start();
+    destination.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+    const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    const chunks = [];
+    recorder.ondataavailable = event => chunks.push(event.data);
+    const started = performance.now();
+    const draw = () => {
+      const t = (performance.now() - started) / 1000;
+      ctx.fillStyle = '#14532d'; ctx.fillRect(0, 0, 320, 240);
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(40 + t * 90, 120, 34, 0, Math.PI * 2); ctx.fill();
+      if (t < 2.6) requestAnimationFrame(draw);
+    };
+    draw();
+    recorder.start(200);
+    await new Promise(done => setTimeout(done, 2500));
+    const videoBlob = await new Promise(done => {
+      recorder.onstop = () => done(new Blob(chunks, { type: 'video/webm' }));
+      recorder.stop();
+    });
+    oscillator.stop();
+    await audioCtx.close();
+
+    // Portrait-style photo for the passport maker.
+    const photo = document.createElement('canvas');
+    photo.width = 800; photo.height = 1000;
+    const pctx = photo.getContext('2d');
+    pctx.fillStyle = '#ffffff'; pctx.fillRect(0, 0, 800, 1000);
+    pctx.fillStyle = '#1e3a8a'; pctx.fillRect(180, 700, 440, 300);
+    pctx.fillStyle = '#e8b48c';
+    pctx.beginPath(); pctx.ellipse(400, 430, 170, 220, 0, 0, Math.PI * 2); pctx.fill();
+    pctx.fillStyle = '#111827';
+    pctx.beginPath(); pctx.ellipse(400, 250, 175, 90, 0, Math.PI, Math.PI * 2); pctx.fill();
+    const photoBlob = await new Promise(done => photo.toBlob(done, 'image/png'));
+
+    // Clear printed text for OCR.
+    const text = document.createElement('canvas');
+    text.width = 1400; text.height = 420;
+    const tctx = text.getContext('2d');
+    tctx.fillStyle = '#ffffff'; tctx.fillRect(0, 0, 1400, 420);
+    tctx.fillStyle = '#000000';
+    tctx.font = 'bold 84px Arial, sans-serif';
+    tctx.fillText('ToolsCresta OCR test', 60, 150);
+    tctx.font = '64px Arial, sans-serif';
+    tctx.fillText('Invoice number 12345', 60, 300);
+    const textBlob = await new Promise(done => text.toBlob(done, 'image/png'));
+
+    return {
+      video: await toBase64(videoBlob),
+      photo: await toBase64(photoBlob),
+      textImage: await toBase64(textBlob),
+    };
+  });
+  const phase2Video = Buffer.from(phase2Fixtures.video, 'base64');
+  assert.ok(phase2Video.length > 10000, 'generated smoke video is suspiciously small');
+
+  const downloadBytes = async (download) => {
+    const path = await download.path();
+    assert.ok(path, 'download produced no file');
+    return readFileSync(path);
+  };
+  const jpegSize = (bytes) => {
+    let offset = 2;
+    while (offset < bytes.length - 9) {
+      if (bytes[offset] !== 0xff) break;
+      const marker = bytes[offset + 1];
+      const length = bytes.readUInt16BE(offset + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return { height: bytes.readUInt16BE(offset + 5), width: bytes.readUInt16BE(offset + 7) };
+      }
+      offset += 2 + length;
+    }
+    return null;
+  };
+
+  // Video to MP3: FFmpeg.wasm lazy-loads, converts, downloads a real MP3.
+  await page.goto(rootUrl + 'video-to-mp3/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'smoke.webm', mimeType: 'video/webm', buffer: phase2Video });
+  await page.getByRole('button', { name: 'Convert to MP3' }).click();
+  const mp3DownloadButton = page.getByRole('button', { name: /Download .*\.mp3/ });
+  await mp3DownloadButton.waitFor({ timeout: 180000 });
+  const mp3Promise = page.waitForEvent('download', { timeout: 25000 });
+  await mp3DownloadButton.click();
+  const mp3Bytes = await downloadBytes(await mp3Promise);
+  assert.ok(mp3Bytes.length > 5000, 'MP3 download too small: ' + mp3Bytes.length);
+  assert.ok(mp3Bytes.subarray(0, 3).toString() === 'ID3' || (mp3Bytes[0] === 0xff && (mp3Bytes[1] & 0xe0) === 0xe0),
+    'MP3 download has no MP3 header');
+
+  // Trim Video: 0:00-0:02 clip downloads as MP4.
+  await page.goto(rootUrl + 'trim-video/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'smoke.webm', mimeType: 'video/webm', buffer: phase2Video });
+  await page.getByLabel('End time', { exact: true }).fill('0:02');
+  await page.getByRole('button', { name: 'Trim video' }).click();
+  const trimDownloadButton = page.getByRole('button', { name: /Download .*\.mp4/ });
+  await trimDownloadButton.waitFor({ timeout: 180000 });
+  const trimPromise = page.waitForEvent('download', { timeout: 25000 });
+  await trimDownloadButton.click();
+  const trimBytes = await downloadBytes(await trimPromise);
+  assert.ok(trimBytes.subarray(4, 8).toString() === 'ftyp', 'trimmed download is not an MP4');
+
+  // Resize Video: 480p preset reports exact output size and downloads MP4.
+  await page.goto(rootUrl + 'resize-video/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'smoke.webm', mimeType: 'video/webm', buffer: phase2Video });
+  await page.getByRole('button', { name: /480p/ }).click();
+  await page.getByText(/Output size:/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Resize video' }).click();
+  const resizeDownloadButton = page.getByRole('button', { name: /Download .*\.mp4/ });
+  await resizeDownloadButton.waitFor({ timeout: 180000 });
+  const resizePromise = page.waitForEvent('download', { timeout: 25000 });
+  await resizeDownloadButton.click();
+  const resizeBytes = await downloadBytes(await resizePromise);
+  assert.ok(resizeBytes.subarray(4, 8).toString() === 'ftyp', 'resized download is not an MP4');
+
+  // GIF Maker: estimate shown first, real animated GIF downloads.
+  await page.goto(rootUrl + 'video-to-gif/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'smoke.webm', mimeType: 'video/webm', buffer: phase2Video });
+  await page.getByLabel('End time', { exact: true }).fill('0:02');
+  await page.getByText(/Estimated GIF size:/).waitFor({ timeout: 25000 });
+  await page.getByRole('button', { name: 'Make GIF' }).click();
+  const gifDownloadButton = page.getByRole('button', { name: /Download .*\.gif/ });
+  await gifDownloadButton.waitFor({ timeout: 180000 });
+  const gifPromise = page.waitForEvent('download', { timeout: 25000 });
+  await gifDownloadButton.click();
+  const gifBytes = await downloadBytes(await gifPromise);
+  assert.equal(gifBytes.subarray(0, 6).toString(), 'GIF89a', 'GIF download header mismatch');
+  assert.ok(gifBytes.length > 5000, 'GIF download too small: ' + gifBytes.length);
+
+  // Passport Photo Maker: exact 413x531 single + 1200x1800 sheet, 300 DPI tag.
+  await page.goto(rootUrl + 'passport-photo-maker/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'portrait.png', mimeType: 'image/png', buffer: Buffer.from(phase2Fixtures.photo, 'base64') });
+  await page.getByText(/Output:/).waitFor({ timeout: 25000 });
+  const singlePromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download single photo/ }).click();
+  const singleBytes = await downloadBytes(await singlePromise);
+  assert.deepEqual(jpegSize(singleBytes), { width: 413, height: 531 },
+    'passport single photo must be exactly 413x531');
+  assert.equal(singleBytes[13], 1, 'passport JPEG density unit must be dots-per-inch');
+  assert.equal(singleBytes.readUInt16BE(14), 300, 'passport JPEG X density must be 300 DPI');
+  const sheetPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: /Download print sheet/ }).click();
+  const sheetBytes = await downloadBytes(await sheetPromise);
+  assert.deepEqual(jpegSize(sheetBytes), { width: 1200, height: 1800 },
+    'passport print sheet must be exactly 1200x1800 (4x6 at 300 DPI)');
+  assert.ok((await page.locator('#root').innerText()).includes('acceptance is decided by them'),
+    'passport page must carry the authority-acceptance disclaimer');
+
+  // Image to Text OCR: Tesseract reads the generated text image.
+  await page.goto(rootUrl + 'image-to-text/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'text.png', mimeType: 'image/png', buffer: Buffer.from(phase2Fixtures.textImage, 'base64') });
+  await page.getByRole('button', { name: 'Extract text' }).click();
+  await page.waitForFunction(
+    () => /ToolsCresta|12345/.test(document.querySelector('#image-ocr-result')?.value || ''),
+    null, { timeout: 180000 });
+  const imageOcrText = await page.locator('#image-ocr-result').inputValue();
+  assert.match(imageOcrText, /12345/, 'OCR missed the invoice number: ' + imageOcrText);
+  const txtPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download .txt' }).click();
+  const txtBytes = await downloadBytes(await txtPromise);
+  assert.match(txtBytes.toString(), /12345/, 'OCR .txt download lost the text');
+
+  // PDF to Markdown: headings/list detected, .md downloads, scanned honesty.
+  const mdPdfDoc = await PDFDocument.create();
+  const mdPage = mdPdfDoc.addPage([595, 842]);
+  const mdBold = await mdPdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const mdRegular = await mdPdfDoc.embedFont(StandardFonts.Helvetica);
+  mdPage.drawText('Quarterly Report', { x: 50, y: 760, size: 26, font: mdBold });
+  mdPage.drawText('Sales summary', { x: 50, y: 710, size: 18, font: mdBold });
+  mdPage.drawText('Revenue grew this quarter across every region.', { x: 50, y: 680, size: 11, font: mdRegular });
+  mdPage.drawText('- First point', { x: 50, y: 650, size: 11, font: mdRegular });
+  mdPage.drawText('- Second point', { x: 50, y: 630, size: 11, font: mdRegular });
+  const mdPdfBytes = Buffer.from(await mdPdfDoc.save());
+  await page.goto(rootUrl + 'pdf-to-markdown/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles(
+    { name: 'report.pdf', mimeType: 'application/pdf', buffer: mdPdfBytes });
+  await page.getByRole('button', { name: 'Convert to Markdown' }).click();
+  await page.getByRole('button', { name: 'Download .md' }).waitFor({ timeout: 60000 });
+  const mdPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download .md' }).click();
+  const mdText = (await downloadBytes(await mdPromise)).toString();
+  assert.match(mdText, /^# Quarterly Report/m, 'Markdown H1 missing: ' + mdText.slice(0, 200));
+  assert.match(mdText, /^- First point/m, 'Markdown list missing: ' + mdText.slice(0, 300));
+
+  // Text to Speech: honest no-MP3 note, Play highlights, Stop resets.
+  await page.goto(rootUrl + 'text-to-speech/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByLabel('Text to read aloud').fill('Hello from ToolsCresta. This is a listening test.');
+  const ttsText = await page.locator('#root').innerText();
+  assert.match(ttsText, /no MP3 download/i, 'TTS page must state there is no MP3 download');
+  assert.equal(await page.getByRole('button', { name: /download/i }).count(), 0,
+    'TTS page must not offer a fake download button');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.waitForFunction(
+    () => document.querySelector('#root')?.innerText.includes('Hello from ToolsCresta'),
+    null, { timeout: 25000 });
+  // Headless Chromium has no speech voices, so the utterance can finish
+  // instantly and Stop disables itself; with real device voices Stop stays
+  // enabled and must reset the player. Either state is correct here —
+  // audible output itself needs a real device and is not claimed.
+  await page.waitForTimeout(1000);
+  const stopButton = page.getByRole('button', { name: 'Stop', exact: true });
+  if (await stopButton.isEnabled()) await stopButton.click();
+  assert.equal(runtimeErrors.length, 0, 'Phase 2 browser errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form', 'calculators', 'percentage-calculator', 'gpa-calculator', 'cgpa-calculator', 'password-generator', 'word-counter']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form', 'calculators', 'percentage-calculator', 'gpa-calculator', 'cgpa-calculator', 'password-generator', 'word-counter', 'video-to-mp3', 'trim-video', 'resize-video', 'video-to-gif', 'passport-photo-maker', 'image-to-text', 'pdf-to-markdown', 'text-to-speech']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

@@ -15,6 +15,9 @@ RankNova adheres to strict commercial license compliance. Below is an audit of c
 | `motion` | ^12.23.24 | MIT | Accessible microanimations |
 | `tailwindcss` | ^4.3.3 | MIT | Utility CSS design framework |
 | `react` & `react-dom` | ^19.0.1 | MIT | Client-side rendering framework |
+| `@ffmpeg/ffmpeg` & `@ffmpeg/util` | 0.12.15 / 0.12.2 | MIT | FFmpeg.wasm browser bindings (Video to MP3, Trim/Resize Video, GIF Maker) |
+| `@ffmpeg/core` | 0.12.10 | GPL-2.0-or-later | FFmpeg WebAssembly core (single-thread), lazy-loaded from this site only when a video tool runs |
+| `tesseract.js` & `tesseract.js-core` | 6.0.1 / 6.1.2 | Apache-2.0 | Browser OCR engine (OCR PDF, Image to Text) |
 
 ## AI Background Removal Provider Licensing Considerations
 
