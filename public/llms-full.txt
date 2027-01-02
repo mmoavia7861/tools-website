@@ -1,6 +1,8 @@
 # ToolsCresta — full facts for AI assistants
 
 > ToolsCresta (https://toolscresta.com/) is a free online tools website with 41 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 42 browser-based tools for PDF files, QR codes, images, video and cards. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 58 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2027-01-02
 Short version: https://toolscresta.com/llms.txt
@@ -11,10 +13,10 @@ Short version: https://toolscresta.com/llms.txt
 - Website: https://toolscresta.com/
 - Founder and maintainer: Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/)
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/)
-- What it is: 41 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI summarizer, chat with PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG/PNG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF.
+- What it is: 61 free online tools — QR code generator, compress PDF, merge PDF, split PDF, rotate PDF, organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, extract images from PDF, watermark PDF, add page numbers, crop PDF, HTML to PDF, repair PDF, compare PDF, redact PDF, OCR PDF, sign PDF, fill PDF form, PDF to text converter, PDF to JPG, protect PDF, unlock PDF, image to PDF, scan to PDF, AI summarizer, chat with PDF, PDF editor, background remover, image compressor, image resizer, JPG PNG WebP converter, HEIC to JPG/PNG converter, visiting card maker, AI card generator, wedding card maker, birthday card maker, animated invitation maker, video compressor, PDF to Word, Word to PDF, all calculators hub, percentage calculator, GPA calculator, CGPA calculator, age calculator, BMI calculator, EMI calculator, discount calculator, tip calculator, date difference calculator, time calculator, unit converter, scientific calculator, fraction calculator, average calculator, interest calculator, password generator, word counter.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files in the browser on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use; see https://toolscresta.com/privacy-policy/.
-- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; Video Compressor accepts files up to 500 MB and encodes in real time.
+- Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; PDF to Text accepts up to 200 pages and 50 MB and needs selectable text (scanned PDFs need OCR); Fill PDF Form accepts up to 50 MB, click-anywhere Urdu is drawn correctly while built-in form fields hold English/Latin text only; Video Compressor accepts files up to 500 MB and encodes in real time.
 
 ## How to cite ToolsCresta
 
@@ -1110,6 +1112,62 @@ Use cases:
 
 Comparison note: Choose ToolsCresta to convert between JPG, PNG and WebP in your browser, batch up to 20 at the same dimensions, with no upload and an honest transparency warning for JPG output. Choose a desktop editor instead for RAW, TIFF or color-profile work, which this tool does not claim; for iPhone HEIC photos use the HEIC to JPG Converter on this site.
 
+## PDF to Text Converter Online Free
+
+URL: https://toolscresta.com/pdf-to-text/
+
+Quick answer: To extract text from a PDF for free, select your PDF in ToolsCresta PDF to Text Converter, choose all pages or a range like 1-3, 5, and press Extract text. Copy the result or download a TXT file. It runs in your browser so the PDF is not uploaded, with no sign up and no watermark, for PDFs up to 200 pages and 50 MB. Scanned PDFs have no text layer and need the OCR PDF tool instead.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Text is extracted in your browser on your device; the PDF is not uploaded
+- Input: One PDF with selectable text, up to 200 pages and 50 MB; all pages or a range like 1-3, 5
+- Output: Copyable text with a page marker per page, word and character count, and a TXT download
+- Limit: Scanned PDFs have no text layer and need OCR PDF (English and Urdu); password-protected PDFs must be unlocked first
+
+How to use:
+1. Select one PDF up to 200 pages and 50 MB.
+2. Choose all pages, or type a page range like 1-3, 5.
+3. Press Extract text and check the word and character count.
+4. Copy all the text, or download it as a TXT file.
+
+Use cases:
+- Copy assignment or report text out of a PDF without retyping it.
+- Pull quotes and references from a research paper PDF.
+- Turn a text-based PDF into plain text for notes or another app.
+
+Comparison note: Choose ToolsCresta to extract selectable text from a PDF in your browser — all pages or a chosen range, copy or TXT download, word count, nothing uploaded, up to 200 pages and 50 MB. Choose OCR PDF instead for scanned PDFs, which have no text layer.
+
+## Fill PDF Form Online Free
+
+URL: https://toolscresta.com/fill-pdf-form/
+
+Quick answer: To fill a PDF form for free, open ToolsCresta Fill PDF Form, select your PDF, and type into its real form fields — or click anywhere on the page to add text, a tick mark or today's date if the form has no fields. Preview the finished PDF and download exactly what you previewed. It runs in your browser so your form is not uploaded, with no sign up, no printing and no watermark, for PDFs up to 50 MB.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: The form is filled in your browser on your device; it is not uploaded
+- Input: One PDF form up to 50 MB, with real AcroForm fields or none at all
+- Output: A filled PDF: form fields flattened into the page plus click-anywhere text, tick marks and dates; preview matches the download
+- Limit: Click-anywhere Urdu is drawn correctly; built-in form fields hold English/Latin text only and refuse Urdu plainly; password-protected forms must be unlocked first
+
+How to use:
+1. Select one PDF form up to 50 MB.
+2. Type into the blue form fields, or choose Text, Tick mark or Today's date and click where it belongs.
+3. Zoom in for small print on a phone, and use Undo if you tap the wrong spot.
+4. Preview the filled PDF, then download it and open it to check.
+
+Use cases:
+- Fill a university admission or application form without a printer.
+- Complete an office or bank form PDF on your phone.
+- Add a tick mark and date to a consent or declaration form.
+
+Comparison note: Choose ToolsCresta to fill a PDF form in your browser — real AcroForm fields flattened into the page, plus click-anywhere text, tick marks and dates, preview matching the download, nothing uploaded, up to 50 MB. Choose Sign PDF to add a signature, and a desktop suite for certified digital signatures.
+
 ## HEIC to JPG Converter Online Free
 
 URL: https://toolscresta.com/heic-to-jpg/
@@ -1136,7 +1194,7 @@ Use cases:
 - Upload a photo to a form, portal or email that rejects HEIC.
 - Send photos to family or clients whose devices cannot open HEIC.
 
-Comparison note: Choose ToolsCresta to convert iPhone HEIC and HEIF photos to JPG or PNG in your browser, batch up to 20, 50 MB per photo, same dimensions with quality control, before/after sizes and ZIP download, nothing uploaded and EXIF/location data not copied. Choose the iPhone Photos app instead for Live Photo video export or keeping original metadata, which this free tool does not claim.
+Comparison note: Choose ToolsCresta to convert iPhone HEIC and HEIF photos to JPG in your browser, batch up to 20 at the same dimensions with quality control and ZIP download, nothing uploaded and EXIF/location data not copied. Choose the iPhone Photos app instead for Live Photo video export or keeping original metadata, which this free tool does not claim.
 
 ## Animated Invitation Maker Online Free
 
@@ -1165,6 +1223,492 @@ Use cases:
 - Share the venue map and countdown in the same link.
 
 Comparison note: Choose ToolsCresta for a free animated invitation link with music, scratch reveal, countdown, map and private RSVP, no sign up. Anyone with the link can open it, so it suits guest lists you control; choose a printed card instead when the invitation itself is a keepsake.
+
+## Free Online Calculators — Percentage, GPA, BMI & More
+
+URL: https://toolscresta.com/calculators/
+
+Quick answer: ToolsCresta has 15 free calculators — percentage, GPA, CGPA, age, BMI, EMI, discount, tip, date difference, time, unit converter, scientific, fraction, average and interest. Each one is free, needs no sign-up, and calculates instantly in your browser with the formula and a worked example on the page.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Each calculator shows its own formula on its page, so you can check the maths instead of trusting a black box.
+- Worked example: For example, the Percentage Calculator shows that 680 out of 850 marks is 80%, and the CGPA Calculator weights each semester by its credit hours.
+- Limit: No currency or tax calculator: live rates and tax slabs change, and a wrong figure would mislead you.
+
+How to use:
+1. Pick a calculator from the cards on this page or the Calculators menu.
+2. Type your numbers — the answer updates as you type.
+3. Check the formula and worked example under the calculator.
+4. Copy the result or open a related calculator.
+
+Use cases:
+- Work out marks percentage, GPA and CGPA at semester end.
+- Check a loan EMI, discount or tip before you pay.
+- Convert units, dates and time without installing an app.
+
+Comparison note: Choose ToolsCresta for 15 free calculators with formulas and worked examples and no sign-up. Choose a specialist finance or tax service for regulated advice, which these calculators do not claim to give.
+
+## Percentage Calculator Online Free — Marks & Percentage Change
+
+URL: https://toolscresta.com/percentage-calculator/
+
+Quick answer: To calculate marks percentage, divide obtained marks by total marks and multiply by 100 — 680 out of 850 is 80%. This free percentage calculator also finds a percent of any number and percentage increase or decrease, instantly in your browser with no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Percentage = (Part ÷ Whole) × 100. Percent of a number: Y × X ÷ 100. Percentage change = ((New − Old) ÷ Old) × 100.
+- Worked example: Total marks 850, obtained 680: (680 ÷ 850) × 100 = 80%. A price rising from 2,000 to 2,500 is ((2,500 − 2,000) ÷ 2,000) × 100 = 25% increase.
+- Limit: The whole (or old value) cannot be zero, because dividing by zero has no meaningful percentage.
+
+How to use:
+1. Choose a mode: percent of a number, what percent, or percentage change.
+2. Type the two numbers.
+3. Read the live answer and the plain-words meaning under it.
+4. Copy the result if you need it elsewhere.
+
+Use cases:
+- Marks percentage for school, college and university results.
+- Price increase or decrease in percent for shopping and business.
+- Discount and growth figures checked in seconds.
+
+Comparison note: Choose ToolsCresta for marks percentage plus increase/decrease in one free page with the formula shown. Choose a spreadsheet when you need percentages for hundreds of rows at once.
+
+## GPA Calculator Online Free — Semester GPA with Credit Hours
+
+URL: https://toolscresta.com/gpa-calculator/
+
+Quick answer: To calculate GPA, multiply each subject’s credit hours by its grade points, add them up, and divide by total credit hours. This free GPA calculator does it live on the 4.0 scale (5.0 and 10 also available) with no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: GPA = Sum(Credit Hours × Grade Points) ÷ Total Credit Hours. On the 4.0 scale: A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, B- = 2.7, C+ = 2.3, C = 2.0, C- = 1.7, D+ = 1.3, D = 1.0, F = 0.0.
+- Worked example: Math 3 credits grade A (4.0), English 3 credits grade B+ (3.3), Physics 4 credits grade B (3.0): points = 12 + 9.9 + 12 = 33.9, credits = 10, GPA = 33.9 ÷ 10 = 3.39.
+- Limit: Grade points differ between universities; confirm your scale before treating the result as official.
+
+How to use:
+1. Add a row for each subject.
+2. Enter credit hours and pick the grade, or type exact grade points.
+3. Add or remove rows as needed.
+4. Read your semester GPA, total credits and quality points.
+
+Use cases:
+- Check your semester GPA before the result card arrives.
+- See how one weak subject pulls the weighted average down.
+- Plan which subjects to improve next semester.
+
+Comparison note: Choose ToolsCresta to weight subjects by credit hours on 4.0, 5.0 or 10 scales for free. Choose your university portal for the official transcript GPA, which this calculator cannot replace.
+
+## CGPA Calculator Online Free — Cumulative GPA Calculator
+
+URL: https://toolscresta.com/cgpa-calculator/
+
+Quick answer: To calculate CGPA, multiply each semester GPA by that semester’s credit hours, add the results, and divide by total credit hours. This free CGPA calculator does the weighted maths live, with a simple-average mode if you do not know your credits.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: CGPA = Sum(Semester GPA × Semester Credit Hours) ÷ Total Credit Hours. Simple mode: CGPA = average of all semester GPAs.
+- Worked example: Semester 1: GPA 3.20, 15 credits. Semester 2: GPA 3.50, 18 credits. Semester 3: GPA 3.39, 16 credits. CGPA = (48 + 63 + 54.24) ÷ 49 = 165.24 ÷ 49 = 3.37.
+- Limit: Percentage conversion is only a rough estimate; every university uses its own formula.
+
+How to use:
+1. Add a row for each completed semester.
+2. Enter the semester GPA and its total credit hours.
+3. Or switch to simple-average mode and enter GPAs only.
+4. Read your CGPA and total credit hours.
+
+Use cases:
+- Track your cumulative GPA across semesters.
+- Check scholarship or internship CGPA cut-offs.
+- See what next semester’s GPA you need to reach a target CGPA.
+
+Comparison note: Choose ToolsCresta for credit-hour-weighted CGPA plus a clearly labelled simple-average mode. Choose your university for the official CGPA and percentage conversion.
+
+## Age Calculator Online Free — Calculate Age from Date of Birth
+
+URL: https://toolscresta.com/age-calculator/
+
+Quick answer: Enter your date of birth to get your exact age in years, months and days, plus total days lived and days until your next birthday. This free age calculator uses real calendar maths and needs no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Age = chosen date − date of birth, counted in calendar years, then months, then days.
+- Worked example: Born 15 March 2005, checked on 2 January 2027: age is 21 years, 9 months and 18 days. The next birthday is 15 March 2027.
+- Limit: Dates use the Gregorian calendar; a 29 February birthday is counted on 1 March in non-leap years.
+
+How to use:
+1. Pick your date of birth.
+2. Leave “age on” as today, or choose another date.
+3. Read age in years, months and days, plus total days and weeks.
+4. See your next birthday and the countdown to it.
+
+Use cases:
+- Fill age fields on admission, job and ID forms correctly.
+- Check eligibility age on a specific cutoff date.
+- Count days until a birthday for planning.
+
+Comparison note: Choose ToolsCresta for exact calendar age with birthday countdown, free. Choose an official document when a form needs legally recorded date of birth.
+
+## BMI Calculator Online Free — Body Mass Index Calculator
+
+URL: https://toolscresta.com/bmi-calculator/
+
+Quick answer: BMI is weight in kilograms divided by height in metres squared — 70 kg at 1.75 m gives a BMI of 22.9, in the normal range. This free BMI calculator works in metric and imperial units and shows your healthy weight range.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: BMI = Weight (kg) ÷ (Height (m) × Height (m)). Categories: below 18.5 underweight, 18.5–24.9 normal, 25–29.9 overweight, 30 and above obese.
+- Worked example: Weight 70 kg, height 175 cm (1.75 m): BMI = 70 ÷ (1.75 × 1.75) = 70 ÷ 3.0625 = 22.9 — Normal.
+- Limit: General information only, not medical advice.
+
+How to use:
+1. Choose metric or imperial units.
+2. Enter your weight and height.
+3. Read your BMI and category.
+4. Check the healthy weight range for your height.
+
+Use cases:
+- A quick general health screening number at home.
+- Track BMI change over months of diet or training.
+- Understand which category a clinic chart would place you in.
+
+Comparison note: Choose ToolsCresta for a free BMI with healthy weight range in both unit systems. Choose a clinician for personal health assessment, which BMI alone cannot give.
+
+## EMI Calculator Online Free — Loan Monthly Installment Calculator
+
+URL: https://toolscresta.com/emi-calculator/
+
+Quick answer: EMI is calculated from loan amount, monthly interest rate and number of payments — 1,000,000 at 12% for 5 years is about 22,244 a month. This free EMI calculator shows total interest and a year-by-year schedule with no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the monthly rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly payments.
+- Worked example: Loan 1,000,000 at 12% a year for 5 years (60 months): r = 0.01, EMI ≈ 22,244 per month. Total repayment ≈ 1,334,667, of which interest ≈ 334,667.
+- Limit: Estimate only — bank fees, insurance and exact terms can differ.
+
+How to use:
+1. Enter the loan amount.
+2. Enter the annual interest rate in percent.
+3. Set the term in years or months.
+4. Read the monthly EMI, total interest and yearly schedule.
+
+Use cases:
+- Compare home, car and personal loan offers honestly.
+- See how a longer term lowers EMI but raises total interest.
+- Plan a monthly budget around a real installment figure.
+
+Comparison note: Choose ToolsCresta for EMI plus total interest and a yearly schedule, free. Choose your bank’s official offer letter for the binding installment.
+
+## Discount Calculator Online Free — Sale Price Calculator
+
+URL: https://toolscresta.com/discount-calculator/
+
+Quick answer: A 30% discount on 5,000 saves 1,500 and leaves a final price of 3,500. This free discount calculator works both ways — percent to price, and two prices to percent — instantly in your browser.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Discount amount = Original price × Discount% ÷ 100. Final price = Original price − Discount amount. Reverse: Discount% = ((Original − Final) ÷ Original) × 100.
+- Worked example: Price 5,000 with 30% off: saving = 5,000 × 30 ÷ 100 = 1,500, final price = 3,500.
+- Limit: Taxes and delivery charges are not included in the sale price.
+
+How to use:
+1. Choose “find final price” or “find discount %”.
+2. Enter the original price and the discount or final price.
+3. Read the saving and final price in large numbers.
+4. Copy the result before you pay.
+
+Use cases:
+- Check sale prices in shops and online stores.
+- Verify the real percent behind a “was / now” price tag.
+- Work out student, staff or member discount prices.
+
+Comparison note: Choose ToolsCresta for both discount directions with the saving shown plainly. Choose the shop receipt for taxes and charges added at checkout.
+
+## Tip Calculator Online Free — Split Bill Calculator
+
+URL: https://toolscresta.com/tip-calculator/
+
+Quick answer: A 10% tip on a 4,000 bill is 400, making 4,400 total — split between 4 people, that is 1,100 each. This free tip calculator splits any bill instantly with no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Tip = Bill × Tip% ÷ 100. Total = Bill + Tip. Per person = Total ÷ Number of people.
+- Worked example: Bill 4,000, tip 10%, 4 people: tip = 400, total = 4,400, each person pays 1,100.
+- Limit: Local tipping custom varies; the percent is always your choice.
+
+How to use:
+1. Enter the bill amount.
+2. Tap a tip percent or type your own.
+3. Enter how many people are splitting.
+4. Read the tip, total and per-person share.
+
+Use cases:
+- Split a restaurant bill fairly between friends.
+- Tip delivery riders and service staff a fair percent.
+- Check a service charge already added to the bill.
+
+Comparison note: Choose ToolsCresta for tip plus equal split in one free page. Choose a payment app when you need to actually collect each share.
+
+## Date Difference Calculator Online Free — Days Between Dates
+
+URL: https://toolscresta.com/date-difference-calculator/
+
+Quick answer: From 1 January 2027 to 15 March 2027 there are 73 days, or 10 weeks and 3 days. This free date difference calculator also counts working days and needs no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Difference = end date − start date in calendar days. Working days count Monday to Friday, including both the start and end dates.
+- Worked example: 1 January 2027 to 15 March 2027 is 73 days (2027 is not a leap year) — 10 weeks and 3 days.
+- Limit: Public holidays are not removed from working days; they differ by country.
+
+How to use:
+1. Pick the start date.
+2. Pick the end date.
+3. Read total days, weeks and the years-months-days gap.
+4. Check working days if weekends should not count.
+
+Use cases:
+- Count days to a deadline, exam or event.
+- Work out notice periods and contract durations.
+- Find how many working days a project really has.
+
+Comparison note: Choose ToolsCresta for calendar days plus working days in one free page. Choose your HR or court calendar when official holidays decide the count.
+
+## Time Calculator Online Free — Add & Subtract Time
+
+URL: https://toolscresta.com/time-calculator/
+
+Quick answer: Adding time means converting to minutes or seconds first: 2 hr 45 min plus 1 hr 30 min equals 4 hr 15 min. This free time calculator adds, subtracts and finds durations between clock times instantly.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Convert everything to seconds, add or subtract, then convert back to hours : minutes : seconds.
+- Worked example: 2 hours 45 minutes + 1 hour 30 minutes = 4 hours 15 minutes. From 9:00 AM to 5:30 PM is 8 hours 30 minutes.
+- Limit: Clock difference assumes the end is the same day, or the next day when it is earlier than the start.
+
+How to use:
+1. Choose add/subtract durations, or start-to-end difference.
+2. Enter hours, minutes and seconds, or the two clock times.
+3. Read the total in hours, minutes and seconds.
+4. Check total minutes and seconds under the result.
+
+Use cases:
+- Add up work hours, study sessions and workout sets.
+- Find shift length from start and end times.
+- Total video, audio or travel durations.
+
+Comparison note: Choose ToolsCresta for duration maths and shift length in one free page. Choose a timesheet system for payroll records.
+
+## Unit Converter Online Free — Length, Weight, Temperature
+
+URL: https://toolscresta.com/unit-converter/
+
+Quick answer: 5 feet is 152.4 centimetres, 100 kilograms is 220.46 pounds, and 37 °C is 98.6 °F. This free unit converter covers length, weight, temperature, area, volume, speed and data with the factor shown for every answer.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Each unit has a fixed factor to its base unit (for example 1 foot = 0.3048 metres). Temperature uses a formula: Fahrenheit = Celsius × 9 ÷ 5 + 32.
+- Worked example: 5 feet = 5 × 30.48 = 152.4 cm. 100 kg = 220.46 pounds. 37 °C = 37 × 9 ÷ 5 + 32 = 98.6 °F.
+- Limit: No currency conversion: live exchange rates are not guessed.
+
+How to use:
+1. Pick a category such as length or weight.
+2. Type the value and choose the from unit.
+3. Choose the to unit, or tap swap to reverse.
+4. Read the converted value and its factor.
+
+Use cases:
+- Convert height and weight between metric and imperial.
+- Check file sizes between KB, MB and GB.
+- Convert cooking, travel and sports measurements.
+
+Comparison note: Choose ToolsCresta for seven unit categories with factors shown, free. Choose your bank or a live rate source for currency, which this tool deliberately does not fake.
+
+## Scientific Calculator Online Free — Sin Cos Log & More
+
+URL: https://toolscresta.com/scientific-calculator/
+
+Quick answer: sin(30°) equals 0.5, the square root of 144 is 12, and 2^10 is 1024. This free scientific calculator handles trig, logs, powers and factorials in degree or radian mode, with a history list and no sign-up.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Standard order of operations: brackets first, then powers and factorials, then multiply/divide, then add/subtract. Trig uses the selected degree or radian mode.
+- Worked example: sin(30°) = 0.5. Square root of 144 = 12. 2^10 = 1024.
+- Limit: Factorial accepts whole numbers from 0 to 170; results beyond JavaScript number range are reported, not faked.
+
+How to use:
+1. Choose degree or radian mode for trig.
+2. Tap buttons or type an expression like sin(30) or 2^10.
+3. Press = or Enter to calculate.
+4. Reuse earlier answers from the history list.
+
+Use cases:
+- School, college and university maths homework.
+- Engineering and physics calculations on any device.
+- Quick trig, log and power checks without an app.
+
+Comparison note: Choose ToolsCresta for a free scientific calculator with history and both angle modes. Choose a graphing calculator or CAS when you need plots or symbolic algebra.
+
+## Fraction Calculator Online Free — Add Subtract Multiply Divide
+
+URL: https://toolscresta.com/fraction-calculator/
+
+Quick answer: 1/2 + 1/3 equals 5/6 because both fractions are rewritten over denominator 6. This free fraction calculator shows every step, simplifies with the GCD, and gives the decimal and mixed-number forms.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Add/subtract over a common denominator, multiply straight across, divide by flipping the second fraction, then simplify by the greatest common divisor (GCD).
+- Worked example: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 ≈ 0.833. 3/4 × 2/5 = 6/20 = 3/10.
+- Limit: Denominators cannot be zero; answers are always fully simplified.
+
+How to use:
+1. Enter the first fraction, with a whole part if it is mixed.
+2. Choose +, −, × or ÷.
+3. Enter the second fraction.
+4. Read the simplified answer, decimal and steps.
+
+Use cases:
+- School and college fraction homework with working shown.
+- Recipe and measurement scaling in halves and quarters.
+- Check simplified answers before submitting work.
+
+Comparison note: Choose ToolsCresta for fraction answers with steps a student can learn from. Choose a textbook or teacher when the question is about method marks, not just the result.
+
+## Average Calculator Online Free — Mean Median Mode
+
+URL: https://toolscresta.com/average-calculator/
+
+Quick answer: The average of 10, 20, 30 and 40 is 25 — sum 100 divided by count 4 — and the median is also 25. This free average calculator also gives mode, sum, min and max for any pasted list.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Mean = Sum of numbers ÷ Count of numbers. Median is the middle value after sorting; mode is the most repeated value.
+- Worked example: Numbers 10, 20, 30, 40: sum = 100, count = 4, mean = 25. Median = (20 + 30) ÷ 2 = 25.
+- Limit: Non-numeric words in the list are ignored; check the count matches your list.
+
+How to use:
+1. Paste or type your numbers, separated by commas, spaces or lines.
+2. Read the mean in large type.
+3. Check median, mode, sum, count, min and max.
+4. Edit the list and watch every figure update live.
+
+Use cases:
+- Average marks across subjects or tests.
+- Typical price, score or measurement from a list.
+- Spot outliers by comparing mean with median.
+
+Comparison note: Choose ToolsCresta for mean, median and mode together, free. Choose a spreadsheet when the data needs sorting, filtering or charts.
+
+## Interest Calculator Online Free — Simple & Compound Interest
+
+URL: https://toolscresta.com/interest-calculator/
+
+Quick answer: Simple interest on 100,000 at 10% for 2 years is 20,000, while yearly compounding gives 21,000 because the second year earns interest on the first year’s interest. This free interest calculator shows both with a year-by-year breakdown.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Numbers you type are calculated in your browser and are never sent or stored
+- Formula: Simple Interest = P × R × T ÷ 100. Compound Amount = P × (1 + R ÷ (100 × n))^(n × T), where n is how many times a year interest is added.
+- Worked example: Simple: 100,000 at 10% for 2 years earns 100,000 × 10 × 2 ÷ 100 = 20,000, total 120,000. Compound yearly: 100,000 × 1.10² = 121,000, interest 21,000.
+- Limit: Estimate only — taxes, fees and exact bank terms can differ.
+
+How to use:
+1. Choose simple or compound interest.
+2. Enter principal, annual rate and years.
+3. For compound, pick how often interest is added.
+4. Read interest earned, total amount and the yearly table.
+
+Use cases:
+- Compare savings and fixed-deposit offers.
+- See why compounding frequency matters over years.
+- Estimate investment growth before committing money.
+
+Comparison note: Choose ToolsCresta to compare simple versus compound growth year by year, free. Choose your bank’s official rate sheet for guaranteed returns.
+
+## Strong Password Generator Online Free — Secure & Private
+
+URL: https://toolscresta.com/password-generator/
+
+Quick answer: This password generator creates strong random passwords in your browser using crypto.getRandomValues, with length 8–64 and uppercase, lowercase, number and symbol toggles. Passwords are never sent or stored, and five options are generated at once with copy buttons.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Passwords are generated in your browser with crypto.getRandomValues and are never sent or stored
+- Formula: Strength is estimated as entropy bits = length × log2(character pool size). Longer passwords and larger pools both raise the bits; around 80+ bits is very hard to brute-force.
+- Worked example: A 16-character password using all four character types draws from a pool of about 90 characters: 16 × log2(90) ≈ 104 bits of entropy — rated Excellent on this page.
+- Limit: No password is unhackable; use a unique password per account and enable two-factor authentication where offered.
+
+How to use:
+1. Set the length with the slider, 8 to 64 characters.
+2. Switch character types on or off, and exclude look-alikes if needed.
+3. Generate five passwords and check the strength meter.
+4. Copy one straight into your account signup or password manager.
+
+Use cases:
+- New account passwords that are long and unique.
+- Wi-Fi, router and admin passwords.
+- Replace reused weak passwords one account at a time.
+
+Comparison note: Choose ToolsCresta for crypto-random passwords generated on-device with nothing stored. Choose a password manager to store them safely afterwards, which this page deliberately does not do.
+
+## Word Counter Online Free — Count Words & Characters
+
+URL: https://toolscresta.com/word-counter/
+
+Quick answer: Paste text to count words, characters with and without spaces, sentences, paragraphs, reading time and speaking time instantly. This free word counter updates live, shows keyword density, and never sends your text anywhere.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Privacy: Your text is counted in your browser and is never sent or stored
+- Formula: Words are counted as letter/number groups (apostrophes and hyphens inside a word stay joined). Reading time ≈ words ÷ 200 per minute; speaking time ≈ words ÷ 130 per minute.
+- Worked example: A 1,000-word essay takes about 5 minutes to read silently (1,000 ÷ 200) and about 7 minutes 42 seconds to speak aloud (1,000 ÷ 130).
+- Limit: Reading and speaking times are estimates; real pace varies by person and text difficulty.
+
+How to use:
+1. Type or paste your text into the box.
+2. Watch word, character and sentence counts update live.
+3. Check reading and speaking time for presentations.
+4. Review keyword density, then copy the summary or clear the text.
+
+Use cases:
+- Essay and assignment word limits for students.
+- Blog posts, captions and ad copy length checks.
+- Speech and presentation timing before you present.
+
+Comparison note: Choose ToolsCresta for live counts plus reading/speaking time and keyword density, privately in your browser. Choose a grammar checker when you need corrections, which counting alone cannot give.
 
 ## Guides — Quick answers and FAQs
 

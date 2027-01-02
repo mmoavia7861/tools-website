@@ -40,6 +40,8 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'redact-pdf', title: 'Redact PDF', description: 'Black out sensitive parts of a PDF and truly remove the hidden text.', path: '/redact-pdf' },
   { id: 'ocr-pdf', title: 'OCR PDF', description: 'Turn a scanned PDF into searchable text and a searchable PDF in your browser. English and Urdu.', path: '/ocr-pdf' },
   { id: 'sign-pdf', title: 'Sign PDF', description: 'Draw, type or upload a signature and place it on a PDF page in your browser.', path: '/sign-pdf' },
+  { id: 'fill-pdf-form', title: 'Fill PDF Form', description: 'Fill PDF form fields or click anywhere to add text, tick marks and dates in your browser.', path: '/fill-pdf-form' },
+  { id: 'pdf-to-text', title: 'PDF to Text Converter', description: 'Extract selectable text from a PDF in your browser: copy it or download a TXT file.', path: '/pdf-to-text' },
   { id: 'pdf-to-jpg', title: 'PDF to JPG', description: 'Convert PDF pages to JPG or PNG images in your browser.', path: '/pdf-to-jpg' },
   { id: 'protect-pdf', title: 'Protect PDF', description: 'Add a password to a PDF with AES-256 encryption in your browser.', path: '/protect-pdf' },
   { id: 'unlock-pdf', title: 'Unlock PDF', description: 'Remove a known password from your PDF in your browser.', path: '/unlock-pdf' },
@@ -60,7 +62,25 @@ export const INSTALLED_TOOLS: readonly InstalledTool[] = [
   { id: 'invitation-maker', title: 'Animated Invitation Maker', description: 'Animated invitation link with music, scratch reveal, countdown, map and private RSVP.', path: '/invitation-maker' },
   { id: 'compress-video', title: 'Video Compressor', description: 'Compress supported videos locally in the browser.', path: '/compress-video' },
   { id: 'pdf-to-word', title: 'PDF to Word', description: 'Convert supported PDFs to editable Word documents.', path: '/pdf-to-word' },
-  { id: 'word-to-pdf', title: 'Word to PDF', description: 'Create PDF documents from supported Word files.', path: '/word-to-pdf' }
+  { id: 'word-to-pdf', title: 'Word to PDF', description: 'Create PDF documents from supported Word files.', path: '/word-to-pdf' },
+  { id: 'calculators', title: 'All Calculators', description: '15 free calculators: percentage, GPA, CGPA, age, BMI, EMI, discount, dates, units and more.', path: '/calculators' },
+  { id: 'percentage-calculator', title: 'Percentage Calculator', description: 'Calculate percentage, marks percentage and percentage increase or decrease instantly.', path: '/percentage-calculator' },
+  { id: 'gpa-calculator', title: 'GPA Calculator', description: 'Calculate semester GPA from subjects, credit hours and grades on the 4.0 scale.', path: '/gpa-calculator' },
+  { id: 'cgpa-calculator', title: 'CGPA Calculator', description: 'Calculate cumulative CGPA from semester GPAs weighted by credit hours.', path: '/cgpa-calculator' },
+  { id: 'age-calculator', title: 'Age Calculator', description: 'Calculate exact age in years, months and days, with next birthday countdown.', path: '/age-calculator' },
+  { id: 'bmi-calculator', title: 'BMI Calculator', description: 'Calculate body mass index in metric or imperial units with healthy weight range.', path: '/bmi-calculator' },
+  { id: 'emi-calculator', title: 'EMI / Loan Calculator', description: 'Calculate loan monthly installment, total interest and yearly repayment schedule.', path: '/emi-calculator' },
+  { id: 'discount-calculator', title: 'Discount Calculator', description: 'Calculate discount amount, final sale price or discount percent from two prices.', path: '/discount-calculator' },
+  { id: 'tip-calculator', title: 'Tip Calculator', description: 'Calculate tip and split the bill equally between people.', path: '/tip-calculator' },
+  { id: 'date-difference-calculator', title: 'Date Difference Calculator', description: 'Calculate days, weeks and working days between two dates.', path: '/date-difference-calculator' },
+  { id: 'time-calculator', title: 'Time Calculator', description: 'Add and subtract hours, minutes and seconds, or find duration between clock times.', path: '/time-calculator' },
+  { id: 'unit-converter', title: 'Unit Converter', description: 'Convert length, weight, temperature, area, volume, speed and data units.', path: '/unit-converter' },
+  { id: 'scientific-calculator', title: 'Scientific Calculator', description: 'Scientific calculator with trig, logarithms, powers, roots and factorial.', path: '/scientific-calculator' },
+  { id: 'fraction-calculator', title: 'Fraction Calculator', description: 'Add, subtract, multiply, divide and simplify fractions with step-by-step working.', path: '/fraction-calculator' },
+  { id: 'average-calculator', title: 'Average Calculator', description: 'Calculate mean, median, mode, sum, minimum and maximum of any number list.', path: '/average-calculator' },
+  { id: 'interest-calculator', title: 'Interest Calculator', description: 'Calculate simple and compound interest with a year-by-year breakdown.', path: '/interest-calculator' },
+  { id: 'password-generator', title: 'Password Generator', description: 'Generate strong random passwords in your browser; nothing is sent or stored.', path: '/password-generator' },
+  { id: 'word-counter', title: 'Word Counter', description: 'Count words, characters, sentences, reading time and keyword density live.', path: '/word-counter' }
 ];
 
 const pathById = new Map(INSTALLED_TOOLS.map(item => [item.id, item.path]));
@@ -79,7 +99,7 @@ const text = (value: unknown, max: number): string =>
 export function validateToolCatalog(raw: unknown): ToolEntry[] | null {
   if (!raw || typeof raw !== 'object' || !('items' in raw) || !Array.isArray(raw.items)) return null;
   const items = raw.items as unknown[];
-  if (items.length > 60) return null;
+  if (items.length > 100) return null;
   const seen = new Set<string>();
   const result: ToolEntry[] = [];
   for (const source of items) {

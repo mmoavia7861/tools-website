@@ -4,6 +4,7 @@ import { resolve, sep, extname } from 'node:path';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, HeadingLevel } from 'docx';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 
 const root = resolve('dist');
 const mime = {
@@ -1124,11 +1125,172 @@ trailer<</Root 1 0 R>>
   await page.getByText(/not HEIC\/HEIF/).waitFor({ timeout: 25000 });
   assert.equal(runtimeErrors.length, 0, 'HEIC to JPG errors: ' + JSON.stringify(runtimeErrors));
 
+  // PDF to Text + Fill PDF Form (Phase 1): real PDFs generated here, filled
+  // and extracted in the browser, downloads reopened and checked.
+  const smokeDoc = await PDFDocument.create();
+  const smokeFont = await smokeDoc.embedFont(StandardFonts.Helvetica);
+  const smokePage = smokeDoc.addPage([612, 792]);
+  smokePage.drawText('Admission Form', { x: 50, y: 730, size: 18, font: smokeFont });
+  smokePage.drawText('Name:', { x: 50, y: 690, size: 12, font: smokeFont });
+  smokePage.drawText('Smoke extraction line', { x: 50, y: 650, size: 12, font: smokeFont });
+  const smokeForm = smokeDoc.getForm();
+  const smokeName = smokeForm.createTextField('student.name');
+  smokeName.addToPage(smokePage, { x: 110, y: 682, width: 240, height: 20, font: smokeFont });
+  const smokeAgree = smokeForm.createCheckBox('student.agree');
+  smokeAgree.addToPage(smokePage, { x: 110, y: 636, width: 16, height: 16 });
+  smokeDoc.addPage([612, 792]).drawText('Second page words', { x: 50, y: 720, size: 12, font: smokeFont });
+  const smokeFormBytes = Buffer.from(await smokeDoc.save());
+  const blankDoc = await PDFDocument.create();
+  blankDoc.addPage([612, 792]);
+  const blankBytes = Buffer.from(await blankDoc.save());
+
+  await page.goto(rootUrl + 'pdf-to-text/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'PDF to Text Converter Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'admission.pdf', mimeType: 'application/pdf', buffer: smokeFormBytes },
+  ]);
+  await page.getByText(/2 pages/).first().waitFor({ timeout: 25000 });
+  await page.getByLabel('Pages to extract').fill('1');
+  await page.getByRole('button', { name: 'Extract text' }).click();
+  await page.getByText(/Text extracted from 1 page/).waitFor({ timeout: 25000 });
+  const extracted = await page.locator('#pdf-text-result').inputValue();
+  assert.ok(extracted.includes('Smoke extraction line'), 'PDF to Text lost the page text: ' + extracted.slice(0, 200));
+  assert.ok(extracted.includes('— Page 1 —'), 'PDF to Text must mark pages');
+  assert.ok(!extracted.includes('Second page words'), 'Page range 1 must not include page 2');
+  const txtDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download .txt' }).click();
+  const txtFile = await txtDl;
+  assert.equal(txtFile.suggestedFilename(), 'admission.txt');
+  assert.ok(readFileSync(await txtFile.path(), 'utf8').includes('Smoke extraction line'),
+    'Downloaded TXT does not contain the extracted text');
+  // Scanned/blank PDF: honest message + OCR link, not an empty box.
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'scan.pdf', mimeType: 'application/pdf', buffer: blankBytes },
+  ]);
+  await page.getByRole('button', { name: 'Extract text' }).click();
+  await page.getByText('This looks like a scanned PDF').waitFor({ timeout: 25000 });
+  assert.ok(await page.getByRole('link', { name: /Open OCR PDF/ }).isVisible(), 'Scanned PDF must link to OCR PDF');
+  assert.equal(runtimeErrors.length, 0, 'PDF to Text errors: ' + JSON.stringify(runtimeErrors));
+
+  await page.goto(rootUrl + 'fill-pdf-form/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('heading', { name: 'Fill PDF Form Online Free', exact: true }).waitFor({ timeout: 25000 });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'admission.pdf', mimeType: 'application/pdf', buffer: smokeFormBytes },
+  ]);
+  await page.getByText(/2 fillable fields found/).waitFor({ timeout: 25000 });
+  await page.locator('input[aria-label="student.name"]').last().fill('Ali Raza');
+  await page.locator('input[aria-label="student.agree"]').last().check();
+  const pageImg = page.getByAltText(/Page 1 of admission\.pdf/);
+  await pageImg.waitFor({ timeout: 25000 });
+  // Click-anywhere English text, Urdu text, a tick and a date; undo the date.
+  await pageImg.click({ position: { x: 90, y: 430 } });
+  await page.locator('#fill-ann-text').fill('Smoke anywhere');
+  await pageImg.click({ position: { x: 90, y: 500 } });
+  await page.locator('#fill-ann-text').fill('علی رضا');
+  await page.getByRole('button', { name: 'Tick mark' }).click();
+  await pageImg.click({ position: { x: 320, y: 430 } });
+  await page.getByRole('button', { name: "Today's date" }).click();
+  await pageImg.click({ position: { x: 320, y: 500 } });
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await page.getByRole('button', { name: 'Preview filled PDF' }).click();
+  await page.getByRole('button', { name: 'Edit again' }).waitFor({ timeout: 25000 });
+  const filledDl = page.waitForEvent('download', { timeout: 25000 });
+  await page.getByRole('button', { name: 'Download filled PDF' }).click();
+  const filledFile = await filledDl;
+  assert.equal(filledFile.suggestedFilename(), 'admission-filled.pdf');
+  const filledBytes = readFileSync(await filledFile.path());
+  assert.equal(filledBytes.subarray(0, 4).toString(), '%PDF', 'Filled download is not a PDF');
+  const reopened = await PDFDocument.load(filledBytes);
+  assert.equal(reopened.getPageCount(), 2, 'Filled PDF page count changed');
+  assert.equal(reopened.getForm().getFields().length, 0, 'Filled fields must be flattened');
+  assert.ok(filledBytes.includes(Buffer.from('Ali Raza')) || filledBytes.length > smokeFormBytes.length,
+    'Filled PDF does not look filled');
+  assert.equal(runtimeErrors.length, 0, 'Fill PDF Form errors: ' + JSON.stringify(runtimeErrors));
+
+  // 360px mobile: neither new tool may scroll sideways.
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const slug of ['pdf-to-text', 'fill-pdf-form']) {
+    await page.goto(rootUrl + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+    await page.waitForTimeout(600);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 1, slug + ' overflows a 360px viewport by ' + overflow + 'px');
+  }
+  await page.setViewportSize({ width: 1365, height: 900 });
+  // Phase 1 calculators + password + word counter at 360px: every page
+  // renders its worked-example result live, with no horizontal scroll and
+  // never a NaN/Infinity answer (plan sections 3B, 4.4-4.6).
+  await page.setViewportSize({ width: 360, height: 800 });
+  const phase1Expectations = [
+    ['calculators', 'Percentage Calculator'],
+    ['percentage-calculator', '80%'],
+    ['gpa-calculator', '3.39'],
+    ['cgpa-calculator', '3.37'],
+    ['bmi-calculator', '22.9'],
+    ['emi-calculator', '22,244'],
+    ['discount-calculator', 'Final price: 3,500'],
+    ['tip-calculator', '1,100 per person'],
+    ['date-difference-calculator', '73 days'],
+    ['time-calculator', '4 hr 15 min'],
+    ['unit-converter', '152.4'],
+    ['scientific-calculator', '0.5'],
+    ['fraction-calculator', '5/6'],
+    ['average-calculator', 'Average: 25'],
+    ['interest-calculator', 'Total: 121,000'],
+    ['password-generator', 'Strength:'],
+    ['word-counter', 'Words'],
+  ];
+  for (const [slug, expected] of phase1Expectations) {
+    await page.goto(rootUrl + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+    await page.locator('#root h1').first().waitFor({ timeout: 25000 });
+    await page.waitForFunction(
+      text => document.querySelector('#root')?.innerText.includes(text),
+      expected, { timeout: 25000 });
+    const bodyText = await page.locator('#root').innerText();
+    assert.ok(!/\bNaN\b|\bInfinity\b/.test(bodyText), slug + ' shows NaN/Infinity');
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(overflow <= 1, slug + ' horizontal overflow at 360px: ' + overflow + 'px');
+  }
+  // Age worked example needs its fixed dates.
+  await page.goto(rootUrl + 'age-calculator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByLabel('Date of birth').fill('2005-03-15');
+  await page.getByLabel('Age on date').fill('2027-01-02');
+  await page.getByText('21 years, 9 months, 18 days').waitFor({ timeout: 25000 });
+  // Invalid input gives a plain message, never NaN.
+  await page.goto(rootUrl + 'percentage-calculator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByLabel(/Whole/).fill('0');
+  await page.getByText(/Enter both numbers/).waitFor({ timeout: 25000 });
+  assert.ok(!(await page.locator('#root').innerText()).includes('NaN'), 'percentage invalid input shows NaN');
+  // Passwords: five options, chosen length, copy buttons present.
+  await page.goto(rootUrl + 'password-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.waitForFunction(() => document.querySelectorAll('#root code').length === 5, null, { timeout: 25000 });
+  const passwordLengths = await page.evaluate(() =>
+    [...document.querySelectorAll('#root code')].map(el => el.textContent.length));
+  assert.deepEqual(passwordLengths, [16, 16, 16, 16, 16]);
+  // Word counter live counts + density from the sample text.
+  await page.goto(rootUrl + 'word-counter/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('button', { name: 'Load sample text' }).click();
+  await page.getByRole('heading', { name: /Keyword density/ }).waitFor({ timeout: 25000 });
+  // Mobile menu: search finds GPA, accordion lists calculators at 44px rows.
+  await page.goto(rootUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await page.getByPlaceholder('Search tools — try GPA…').fill('gpa');
+  await page.getByRole('button', { name: 'GPA Calculator', exact: true }).waitFor({ timeout: 25000 });
+  await page.getByPlaceholder('Search tools — try GPA…').fill('');
+  await page.getByRole('button', { name: 'Calculators', exact: true }).click();
+  const calcRow = page.getByRole('button', { name: 'Percentage Calculator', exact: true });
+  await calcRow.waitFor({ timeout: 25000 });
+  const rowHeight = await calcRow.evaluate(el => el.getBoundingClientRect().height);
+  assert.ok(rowHeight >= 44, 'mobile calculator row under 44px: ' + rowHeight);
+  await page.setViewportSize({ width: 1365, height: 900 });
+  assert.equal(runtimeErrors.length, 0, 'Phase 1 calculator errors: ' + JSON.stringify(runtimeErrors));
+
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form', 'calculators', 'percentage-calculator', 'gpa-calculator', 'cgpa-calculator', 'password-generator', 'word-counter']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

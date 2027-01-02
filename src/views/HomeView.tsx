@@ -25,8 +25,10 @@ import { readRecentTools } from '../utils/recentTools';
 const TOOL_GROUPS = [
   { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/ocr-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
   { title: 'AI tools', paths: ['/ai-summarizer', '/chat-with-pdf', '/ai-card-generator'] },
+  { title: 'PDF & document tools', paths: ['/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf', '/pdf-to-excel', '/excel-to-pdf', '/sign-pdf', '/fill-pdf-form', '/ocr-pdf', '/pdf-to-text', '/pdf-to-powerpoint', '/powerpoint-to-pdf', '/extract-images-from-pdf', '/watermark-pdf', '/add-page-numbers', '/crop-pdf', '/html-to-pdf', '/repair-pdf', '/compare-pdf', '/redact-pdf', '/pdf-to-jpg', '/protect-pdf', '/unlock-pdf', '/compress-pdf', '/image-to-pdf', '/scan-to-pdf', '/ai-pdf-summarizer', '/edit-pdf', '/pdf-to-word', '/word-to-pdf'] },
   { title: 'QR, image & video tools', paths: ['/qr-code-generator', '/background-remover', '/image-compressor', '/image-resizer', '/image-converter', '/heic-to-jpg', '/compress-video'] },
-  { title: 'Card Maker — visiting, wedding, birthday, AI & animated invitations', paths: ['/visiting-card-generator', '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker', '/invitation-maker'] }
+  { title: 'Card Maker — visiting, wedding, birthday, AI & animated invitations', paths: ['/visiting-card-generator', '/ai-card-generator', '/wedding-card-maker', '/birthday-card-maker', '/invitation-maker'] },
+  { title: 'Calculators & everyday utilities', paths: ['/calculators', '/percentage-calculator', '/gpa-calculator', '/cgpa-calculator', '/age-calculator', '/bmi-calculator', '/emi-calculator', '/discount-calculator', '/tip-calculator', '/date-difference-calculator', '/time-calculator', '/unit-converter', '/scientific-calculator', '/fraction-calculator', '/average-calculator', '/interest-calculator', '/password-generator', '/word-counter'] }
 ] as const;
 
 const groupedPaths = new Set<string>(TOOL_GROUPS.flatMap(group => [...group.paths]));
@@ -161,7 +163,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
                 Free Online Tools for Everyone
               </h1>
               <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
-                PDF, QR, image, video aur card tools — free, no sign up, no watermark.
+                PDF, QR, image, video, card aur calculator tools — free, no sign up, no watermark.
                 Naye saal ka card banao aur apno ko bhejo.
               </p>
               {countdown === 0 && (
@@ -299,13 +301,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
               type="search"
               value={toolQuery}
               onChange={event => setToolQuery(event.target.value)}
-              placeholder="Search tools — try PDF, QR, card, video…"
+              placeholder="Search tools — try PDF, QR, GPA, BMI, password…"
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
             />
           </div>
           {visibleToolGroups.length === 0 && (
             <p className="mb-6 text-sm text-slate-600" role="status">
-              No tool matches “{toolQuery.trim()}”. Try “PDF”, “QR”, “card” or clear the search to see all tools.
+              No tool matches “{toolQuery.trim()}”. Try “PDF”, “QR”, “GPA” or clear the search to see all tools.
             </p>
           )}
           {recentTools.length > 0 && !normalizedQuery && (
@@ -363,7 +365,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate, tools }) => {
               Essential Production Tools
             </h2>
             <p className="mt-2 text-slate-600 text-sm sm:text-base">
-              Explore purpose-built QR, PDF, image and card tools. Check each tool’s supported formats, limitations and privacy notes.
+              Explore purpose-built QR, PDF, image, card and calculator tools. Check each tool’s supported formats, limitations and privacy notes.
             </p>
           </div>
 

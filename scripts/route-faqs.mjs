@@ -11,6 +11,8 @@
  * Keyed by route. Rendered into the static HTML fallback and marked up as
  * FAQPage JSON-LD by scripts/prepare-pages-seo.mjs.
  */
+import { PHASE1_TOOLS, phase1Faqs } from './phase1-tools-data.mjs';
+
 export const routeFaqs = {
   '/': [
     {
@@ -724,6 +726,19 @@ export const routeFaqs = {
     { q: 'What happens to a Live Photo?', a: 'Only the main still photo is converted to JPG. The short video part of a Live Photo is not included.' },
     { q: 'How do I stop my iPhone saving HEIC photos?', a: 'Open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPG; existing HEIC photos still need converting here.' }
   ],
+  '/pdf-to-text/': [
+    { q: 'How do I extract text from a PDF for free?', a: 'Select your PDF on this page, choose all pages or a range like 1-3, 5, and press Extract text. Copy the result or download it as a TXT file. No sign up and no watermark.' },
+    { q: 'Does it work on scanned PDFs?', a: 'No. A scanned PDF is a picture of words with no text layer, so there is nothing to extract. The tool tells you plainly and links to OCR PDF, which reads scanned pages in English and Urdu.' },
+    { q: 'Can I extract specific pages only?', a: 'Yes. Type a page range such as 1-3, 5 and only those pages are extracted, each with its page marker.' },
+    { q: 'What are the limits?', a: 'One PDF up to 200 pages and 50 MB, so your browser stays responsive. Split a larger PDF first, then extract each part.' }
+  ],
+  '/fill-pdf-form/': [
+    { q: 'How do I fill a PDF form for free?', a: 'Select your PDF form, type into the blue form fields or click anywhere on the page to add text, a tick mark or today\'s date, preview the result, and download. No printing and no sign up.' },
+    { q: 'Can I fill a form with no fields?', a: 'Yes. Choose Text, Tick mark or Today\'s date and click exactly where the answer belongs on the page. Zoom helps on a phone, and Undo removes a misplaced item.' },
+    { q: 'Can I add a tick mark and the date?', a: 'Yes. The Tick mark tool places a clear check mark where you click, and Today\'s date inserts the current date in YYYY-MM-DD form, which you can edit.' },
+    { q: 'Can I write Urdu in the form?', a: 'Click-anywhere text supports Urdu and is drawn exactly as your browser shapes it. A built-in form field can only hold English/Latin text in this free tool; Urdu typed there is refused with a clear message rather than saved as broken text.' },
+    { q: 'Will the preview match the download?', a: 'Yes. The preview is rendered from the same filled file that downloads, and filled form fields are flattened into the page so every reader shows the same result.' }
+  ],
   '/invitation-maker/': [
     { q: 'Who can open my invitation link?', a: 'Anyone with the link can open it, so send it only to your guests. Invitation pages are not indexed by search engines.' },
     { q: 'How long does the invitation link live?', a: 'Links live for 180 days from publishing.' },
@@ -773,6 +788,8 @@ const safetyFaqs = {
   '/repair-pdf/': 'Yes. Your damaged PDF is rebuilt in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages; unreadable pages cannot be recovered.',
   '/compare-pdf/': 'Yes. Both PDF versions are compared in your browser on your own device and neither is uploaded. Two PDFs, each up to 25 MB and 200 pages.',
   '/redact-pdf/': 'Yes. Redaction runs in your browser on your own device, so the unredacted original is never uploaded. One PDF up to 25 MB and 200 pages.',
+  '/pdf-to-text/': 'Yes. Your PDF text is extracted in your browser on your own device and is not uploaded. One PDF up to 200 pages and 50 MB; scanned PDFs need OCR PDF instead.',
+  '/fill-pdf-form/': 'Yes. Your form is filled in your browser on your own device and is not uploaded, which matters because forms hold personal details. One PDF up to 50 MB; password-protected forms must be unlocked first.',
   '/invitation-maker/': 'Your invitation details are stored only so the link you publish can open, and guest pages are not indexed. Anyone with the link can view it, so share it only with your guests.'
 };
 const toolNames = {
@@ -799,8 +816,19 @@ const toolNames = {
   '/watermark-pdf/': 'Watermark PDF', '/add-page-numbers/': 'Add Page Numbers',
   '/crop-pdf/': 'Crop PDF', '/html-to-pdf/': 'HTML to PDF',
   '/repair-pdf/': 'Repair PDF', '/compare-pdf/': 'Compare PDF',
-  '/redact-pdf/': 'Redact PDF'
+  '/redact-pdf/': 'Redact PDF', '/pdf-to-text/': 'PDF to Text Converter',
+  '/fill-pdf-form/': 'Fill PDF Form'
 };
+Object.assign(routeFaqs, phase1Faqs);
+for (const tool of PHASE1_TOOLS) {
+  const route = '/' + tool.id + '/';
+  toolNames[route] = tool.name;
+  safetyFaqs[route] = tool.id === 'password-generator'
+    ? 'Yes. Passwords are generated in your browser with crypto.getRandomValues and are never sent or stored; refreshing the page removes them.'
+    : tool.id === 'word-counter'
+      ? 'Yes. Your text is counted in your browser and is never sent or stored.'
+      : 'Yes. The numbers you type are calculated in your browser and are never sent or stored. No sign up and no daily limit.';
+}
 // De-duplicate questions that used to repeat verbatim across tool pages:
 // the appended privacy answer replaces the generic upload question, and
 // password questions are worded for the tool they sit on.
