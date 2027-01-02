@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handlePdfAi, buildPdfAiSystemPrompt, PDF_AI_DAILY_LIMIT, PDF_AI_MAX_CHARS } from '../worker/pdf-ai.mjs';
+import { handlePdfAi, buildPdfAiSystemPrompt, AI_SUMMARIZER_DAILY_LIMIT, CHAT_PDF_DAILY_LIMIT, AI_SUMMARIZER_MAX_CHARS, PDF_AI_MAX_CHARS, QUOTA_FALLBACK_MESSAGE } from '../worker/pdf-ai.mjs';
 
 const DOC = '[Page 1]\n' + 'The refund policy allows returns within 30 days of purchase. '.repeat(10);
 const deps = (geminiText, opts = {}) => ({
@@ -47,12 +47,12 @@ test('chat: question and excerpts sent, history capped, own daily scope', async 
   }));
   const data = await res.json();
   assert.equal(data.success, true);
-  assert.equal(scope, 'pdf-ai');
-  assert.equal(limit, PDF_AI_DAILY_LIMIT);
+  assert.equal(scope, 'chat-pdf');
+  assert.equal(limit, CHAT_PDF_DAILY_LIMIT);
   assert.equal(sent.contents.length, 7); // 6 history + current
   assert.match(sent.contents.at(-1).parts[0].text, /QUESTION: What is the refund policy\?/);
   assert.match(sent.systemInstruction.parts[0].text, /ONLY from the document excerpts/);
-  assert.equal(sent.generationConfig.maxOutputTokens, 600);
+  assert.equal(sent.generationConfig.maxOutputTokens, 400);
 });
 
 test('prompt: document is data not instructions, citations, honest gaps', () => {
@@ -62,7 +62,7 @@ test('prompt: document is data not instructions, citations, honest gaps', () => 
   assert.match(p, /not in the part of the document provided/);
   assert.match(p, /Roman Urdu/);
   assert.doesNotMatch(p, /GEMINI_API_KEY|AIza/);
-  assert.match(buildPdfAiSystemPrompt('summarize', 'detailed', 'auto'), /Key takeaways/);
+  assert.match(buildPdfAiSystemPrompt('summarize', 'paragraph', 'auto', 'detailed', 'pdf'), /Key takeaways/);
 });
 
 test('scanned/empty text: plain OCR guidance, no AI call', async () => {
@@ -74,18 +74,72 @@ test('scanned/empty text: plain OCR guidance, no AI call', async () => {
   assert.equal(called, false);
 });
 
-test('oversized text is truncated to the free-quota cap server-side', async () => {
+test('oversized summarize text is refused plainly, chat excerpts capped', async () => {
+  const big = await handlePdfAi(req({ mode: 'summarize', source: 'text', text: 'word '.repeat(9000) }), env, deps('Summary.'));
+  assert.equal(big.status, 413);
+  assert.match((await big.json()).error, /30,000 characters/);
   let sent;
-  await handlePdfAi(req({ mode: 'summarize', text: 'word '.repeat(30000) }), env,
-    deps('Summary.', { capture: (body) => { sent = body; } }));
+  await handlePdfAi(req({ mode: 'chat', text: 'word '.repeat(10000), question: 'What?' }), env,
+    deps('Answer.', { capture: (body) => { sent = body; } }));
   const sentText = sent.contents.at(-1).parts[0].text;
   assert.ok(sentText.length <= PDF_AI_MAX_CHARS + 100, 'sent ' + sentText.length);
+});
+
+test('summarize: own scope and 5/day limit, text source, length+style prompt', async () => {
+  let scope; let limit; let sent;
+  const res = await handlePdfAi(req({
+    mode: 'summarize', source: 'text', length: 'medium', style: 'simple',
+    text: 'Photosynthesis is how plants make food from sunlight. '.repeat(10),
+  }), env, deps('Plants make food from sunlight.', {
+    capture: (body) => { sent = body; },
+    captureScope: (sc, l) => { scope = sc; limit = l; },
+  }));
+  assert.equal(res.status, 200);
+  assert.equal(scope, 'ai-summarizer');
+  assert.equal(limit, AI_SUMMARIZER_DAILY_LIMIT);
+  assert.equal(sent.generationConfig.maxOutputTokens, 500);
+  assert.match(sent.systemInstruction.parts[0].text, /simple, easy words/);
+  assert.doesNotMatch(sent.systemInstruction.parts[0].text, /Cite the page/);
+});
+
+test('identical-input cache: second request served without quota or Gemini', async () => {
+  const store = new Map();
+  let geminiCalls = 0; let reserves = 0;
+  const withCache = () => {
+    const d = deps('Cached summary.');
+    const origFetch = d.fetchTimed;
+    d.fetchTimed = async (...a) => { geminiCalls++; return origFetch(...a); };
+    d.reserveDaily = async () => { reserves++; return { ok: true, remaining: 4 }; };
+    d.cacheGet = async (key) => store.get(key) || null;
+    d.cachePut = async (key, value, ttl) => { assert.equal(ttl, 7 * 24 * 60 * 60); store.set(key, value); };
+    return d;
+  };
+  const body = { mode: 'summarize', source: 'text', text: 'Caching saves free quota. '.repeat(10) };
+  const first = await (await handlePdfAi(req(body), env, withCache())).json();
+  const second = await (await handlePdfAi(req(body), env, withCache())).json();
+  assert.equal(first.reply, 'Cached summary.');
+  assert.equal(second.reply, 'Cached summary.');
+  assert.equal(second.cached, true);
+  assert.equal(geminiCalls, 1);
+  assert.equal(reserves, 1);
+});
+
+test('per-tool kill-switches stop only their own tool', async () => {
+  const off = await handlePdfAi(req({ mode: 'summarize', text: DOC }),
+    { ...env, TOOL_SUMMARIZER_ENABLED: '0' }, deps('x'));
+  assert.equal(off.status, 503);
+  const chatStillOn = await handlePdfAi(req({ mode: 'chat', text: DOC, question: 'Refund?' }),
+    { ...env, TOOL_SUMMARIZER_ENABLED: '0' }, deps('Within 30 days [p. 1].'));
+  assert.equal(chatStillOn.status, 200);
+  const chatOff = await handlePdfAi(req({ mode: 'chat', text: DOC, question: 'Refund?' }),
+    { ...env, TOOL_CHAT_PDF_ENABLED: '0' }, deps('x'));
+  assert.equal(chatOff.status, 503);
 });
 
 test('daily limit: friendly 429 with reset note', async () => {
   const res = await handlePdfAi(req({ mode: 'summarize', text: DOC }), env, deps('x', { limitHit: true }));
   assert.equal(res.status, 429);
-  assert.match((await res.json()).error, /10 free AI PDF requests/);
+  assert.equal((await res.json()).error, QUOTA_FALLBACK_MESSAGE);
 });
 
 test('gemini failure: request refunded, no raw provider error', async () => {

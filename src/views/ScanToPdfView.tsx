@@ -7,10 +7,14 @@ import { SEOHead } from '../components/SEOHead';
 import { AdSlot } from '../components/AdSlot';
 import { formatBytes } from '../utils/pdf';
 import {
-  FULL_CROP, SCAN_MAX_DIMENSION, SCAN_MAX_PAGES, applyScanFilter, buildScanPdf,
-  detectDocumentBounds, validateScanFile,
-  type CropRect, type ScanFilter, type ScanMode, type ScanPageImage,
+  FULL_CORNERS, FULL_CROP, SCAN_MAX_DIMENSION, SCAN_MAX_PAGES, applyBrightnessContrast,
+  applyScanFilter, buildScanPdf, cornersFromCrop, detectDocumentBounds,
+  isUsableQuad, sanitizeDocumentName, scanPageJpgName, validateScanFile,
+  warpPerspective, warpedSize,
+  type CropRect, type ScanCorners, type ScanFilter, type ScanMode, type ScanPageImage,
 } from '../utils/scanToPdf';
+import { ToolUnavailable } from '../components/ToolUnavailable';
+import { TOOL_SCAN_TO_PDF_ENABLED } from '../data/toolFlags';
 
 interface ScanPage {
   id: number;
@@ -22,11 +26,12 @@ interface ScanPage {
   crop: CropRect;
   autoCropped: boolean;
   trim: number; // manual extra inset, 0..0.4 of each side
+  corners: ScanCorners; // draggable document corners (perspective warp)
   previewUrl: string;
 }
 
 const FILTERS: { id: ScanFilter; label: string; hint: string }[] = [
-  { id: 'enhance', label: 'Enhance', hint: 'Shadowed paper goes white, ink dark, colours stay. Best for most scans.' },
+  { id: 'enhance', label: 'Magic Color', hint: 'Shadowed paper goes white, ink dark, colours stay. Best for most scans.' },
   { id: 'bw', label: 'Black & white', hint: 'Pure black ink on white. Sharpest text, smallest PDF.' },
   { id: 'grayscale', label: 'Grayscale', hint: 'Gray tones kept, colour removed. Good for photos in documents.' },
   { id: 'original', label: 'Original', hint: 'No filter — the photo exactly as taken.' },
@@ -41,33 +46,49 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-function effectiveCrop(page: ScanPage): CropRect {
-  const t = page.trim;
-  return {
-    x: page.crop.x + page.crop.width * t,
-    y: page.crop.y + page.crop.height * t,
-    width: page.crop.width * (1 - 2 * t),
-    height: page.crop.height * (1 - 2 * t),
-  };
-}
-
 /** Crop, rotate, filter and JPEG-encode one page on a canvas. */
 async function processPage(
   page: ScanPage,
   filter: ScanFilter,
   maxDimension: number,
   quality: number,
+  brightness = 0,
+  contrast = 0,
 ): Promise<{ blob: Blob; width: number; height: number }> {
   const image = await loadImage(page.url);
-  const crop = effectiveCrop(page);
-  const sx = crop.x * image.naturalWidth;
-  const sy = crop.y * image.naturalHeight;
-  const sw = Math.max(1, crop.width * image.naturalWidth);
-  const sh = Math.max(1, crop.height * image.naturalHeight);
+  // Source pixels at a capped size, then perspective-warp the corner quad
+  // into a straight rectangle (trim insets the quad toward its centre).
+  const srcScale = Math.min(1, (maxDimension * 1.5) / Math.max(image.naturalWidth, image.naturalHeight));
+  const srcW = Math.max(1, Math.round(image.naturalWidth * srcScale));
+  const srcH = Math.max(1, Math.round(image.naturalHeight * srcScale));
+  const src = document.createElement('canvas');
+  src.width = srcW; src.height = srcH;
+  const srcCtx = src.getContext('2d', { willReadFrequently: true });
+  if (!srcCtx) throw new Error('Canvas is not available in this browser.');
+  srcCtx.drawImage(image, 0, 0, srcW, srcH);
+  const centre = {
+    x: page.corners.reduce((sum, c) => sum + c.x, 0) / 4,
+    y: page.corners.reduce((sum, c) => sum + c.y, 0) / 4,
+  };
+  const quad = page.corners.map(c => ({
+    x: c.x + (centre.x - c.x) * page.trim,
+    y: c.y + (centre.y - c.y) * page.trim,
+  })) as ScanCorners;
+  const usable = isUsableQuad(quad) ? quad : FULL_CORNERS;
+  const size = warpedSize(usable, srcW, srcH, maxDimension);
+  const warped = warpPerspective(
+    srcCtx.getImageData(0, 0, srcW, srcH).data, srcW, srcH, usable, size.width, size.height);
+  const flat = document.createElement('canvas');
+  flat.width = size.width; flat.height = size.height;
+  const flatCtx = flat.getContext('2d');
+  if (!flatCtx) throw new Error('Canvas is not available in this browser.');
+  const pixels = new ImageData(new Uint8ClampedArray(warped), size.width, size.height);
+  applyScanFilter(pixels.data, filter);
+  applyBrightnessContrast(pixels.data, brightness, contrast);
+  flatCtx.putImageData(pixels, 0, 0);
   const rotated = page.rotation % 180 !== 0;
-  const scale = Math.min(1, maxDimension / Math.max(sw, sh));
-  const outW = Math.max(1, Math.round((rotated ? sh : sw) * scale));
-  const outH = Math.max(1, Math.round((rotated ? sw : sh) * scale));
+  const outW = rotated ? size.height : size.width;
+  const outH = rotated ? size.width : size.height;
   const canvas = document.createElement('canvas');
   canvas.width = outW;
   canvas.height = outH;
@@ -77,17 +98,65 @@ async function processPage(
   ctx.fillRect(0, 0, outW, outH);
   ctx.translate(outW / 2, outH / 2);
   ctx.rotate((page.rotation * Math.PI) / 180);
-  ctx.drawImage(image, sx, sy, sw, sh,
-    (-sw * scale) / 2, (-sh * scale) / 2, sw * scale, sh * scale);
-  if (filter !== 'original') {
-    const pixels = ctx.getImageData(0, 0, outW, outH);
-    applyScanFilter(pixels.data, filter);
-    ctx.putImageData(pixels, 0, 0);
-  }
+  ctx.drawImage(flat, -size.width / 2, -size.height / 2);
   const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
   if (!blob) throw new Error('The page could not be encoded. Try a smaller photo.');
   return { blob, width: outW, height: outH };
 }
+
+function saveBlob(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/** Draggable corner handles over the original photo (44px touch targets). */
+const CornerEditor: React.FC<{
+  page: ScanPage; index: number;
+  onChange: (corners: ScanCorners) => void;
+}> = ({ page, index, onChange }) => {
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const drag = (cornerIndex: number) => (event: React.PointerEvent) => {
+    event.preventDefault();
+    const box = boxRef.current;
+    if (!box) return;
+    const move = (e: PointerEvent) => {
+      const rect = box.getBoundingClientRect();
+      const next = page.corners.map((c, i) => i === cornerIndex
+        ? { x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+            y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)) }
+        : c) as ScanCorners;
+      onChange(next);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  const points = page.corners.map(c => `${c.x * 100},${c.y * 100}`).join(' ');
+  return (
+    <div ref={boxRef} className="relative mt-2 touch-none select-none overflow-hidden rounded-xl bg-slate-900">
+      <img src={page.url} alt={`Original photo for page ${index + 1} — drag the corners to the document edges`}
+        className="block w-full" draggable={false} />
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points={points} fill="rgba(37,99,235,0.15)" stroke="#2563eb" strokeWidth="0.8" />
+      </svg>
+      {page.corners.map((corner, i) => (
+        <button key={i} type="button"
+          aria-label={`Drag corner ${i + 1} of page ${index + 1}`}
+          onPointerDown={drag(i)}
+          className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-blue-600/90 text-xs font-bold text-white shadow"
+          style={{ left: `${corner.x * 100}%`, top: `${corner.y * 100}%` }}>
+          {i + 1}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 /** Look for the document edge on a downscaled copy of the photo. */
 async function findAutoCrop(url: string): Promise<CropRect | null> {
@@ -120,6 +189,12 @@ export const ScanToPdfView: React.FC = () => {
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<string>('');
+  const [brightness, setBrightness] = useState(0);
+  const [contrast, setContrast] = useState(0);
+  const [documentName, setDocumentName] = useState('');
+  const [editingCorners, setEditingCorners] = useState<number | null>(null);
+  const retakeIdRef = useRef<number | null>(null);
+  const retakeInputRef = useRef<HTMLInputElement | null>(null);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [cameraError, setCameraError] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -150,7 +225,7 @@ export const ScanToPdfView: React.FC = () => {
     (async () => {
       for (const page of pages) {
         try {
-          const { blob } = await processPage(page, filter, 900, 0.82);
+          const { blob } = await processPage(page, filter, 900, 0.82, brightness, contrast);
           if (cancelled) return;
           const previewUrl = URL.createObjectURL(blob);
           setPages(prev => prev.map(item => {
@@ -166,9 +241,11 @@ export const ScanToPdfView: React.FC = () => {
     })();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, pages.map(p => `${p.id}:${p.rotation}:${p.trim}:${p.crop.x},${p.crop.y},${p.crop.width},${p.crop.height}`).join('|')]);
+  }, [filter, brightness, contrast, pages.map(p => `${p.id}:${p.rotation}:${p.trim}:${p.corners.map(c => `${c.x.toFixed(3)},${c.y.toFixed(3)}`).join(';')}`).join('|')]);
 
   const addBlob = async (blob: Blob, name: string) => {
+    const retakeId = retakeIdRef.current;
+    retakeIdRef.current = null;
     const url = URL.createObjectURL(blob);
     try {
       const image = await loadImage(url);
@@ -182,10 +259,20 @@ export const ScanToPdfView: React.FC = () => {
         rotation: 0,
         crop: crop ?? FULL_CROP,
         autoCropped: Boolean(crop),
+        corners: crop ? cornersFromCrop(crop) : FULL_CORNERS,
         trim: 0,
         previewUrl: '',
       };
-      setPages(prev => [...prev, page].slice(0, SCAN_MAX_PAGES));
+      if (retakeId !== null) {
+        setPages(prev => prev.map(item => {
+          if (item.id !== retakeId) return item;
+          URL.revokeObjectURL(item.url);
+          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          return { ...page, id: item.id };
+        }));
+      } else {
+        setPages(prev => [...prev, page].slice(0, SCAN_MAX_PAGES));
+      }
       setResult('');
     } catch {
       URL.revokeObjectURL(url);
@@ -289,15 +376,15 @@ export const ScanToPdfView: React.FC = () => {
     try {
       const images: ScanPageImage[] = [];
       for (const page of pages) {
-        const { blob, width, height } = await processPage(page, filter, SCAN_MAX_DIMENSION, 0.88);
+        const { blob, width, height } = await processPage(page, filter, SCAN_MAX_DIMENSION, 0.88, brightness, contrast);
         images.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), width, height });
       }
-      const bytes = await buildScanPdf(images, mode);
+      const bytes = await buildScanPdf(images, mode, documentName.trim() || undefined);
       const blob = new Blob([bytes as unknown as BlobPart], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = mode === 'id-card' ? 'id-card-scan.pdf' : 'scanned-document.pdf';
+      a.download = sanitizeDocumentName(documentName, mode === 'id-card' ? 'id-card-scan' : 'scanned-document') + '.pdf';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -311,11 +398,22 @@ export const ScanToPdfView: React.FC = () => {
     }
   };
 
+  const downloadPageJpg = async (page: ScanPage, index: number) => {
+    try {
+      const { blob } = await processPage(page, filter, SCAN_MAX_DIMENSION, 0.9, brightness, contrast);
+      saveBlob(blob, scanPageJpgName(documentName, index));
+    } catch (e) {
+      setErrors([e instanceof Error ? e.message : 'That page could not be saved as JPG.']);
+    }
+  };
+
+  if (!TOOL_SCAN_TO_PDF_ENABLED) return <ToolUnavailable name="Scan to PDF" />;
+
   return (
     <>
       <SEOHead
-        title="Scan to PDF Online Free – Camera Scanner | ToolsCresta"
-        description="Scan to PDF online free with your phone camera or photos: auto crop, enhance, ID card front and back on one page. No sign up, nothing uploaded."
+        title="Scan to PDF Online Free — Document Scanner | ToolsCresta"
+        description="Scan documents to PDF free with your phone camera. Auto edge detection, draggable corners, perspective correction, filters, multi-page. No upload, no sign-up."
         canonicalPath="/scan-to-pdf"
         jsonLd={{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'ToolsCresta Scan to PDF', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }}
       />
@@ -327,9 +425,10 @@ export const ScanToPdfView: React.FC = () => {
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900">Scan to PDF Online Free</h1>
             <p className="mt-3 text-slate-600">
-              Turn paper into a clean PDF with your phone camera or uploaded photos. The page edge is
-              auto-cropped, shadows are cleaned with the Enhance filter, and ID card front and back can
-              share one page. Everything runs in your browser — scans are never uploaded.
+              Turn paper into a clean PDF with your phone camera or uploaded photos. Drag the four
+              corners to the page edges and perspective correction straightens an angled photo into a
+              flat rectangle; the Magic Color filter cleans shadows, and ID card front and back can
+              share one page. Camera is only used to scan — photos never leave your device.
             </p>
           </div>
 
@@ -403,6 +502,33 @@ export const ScanToPdfView: React.FC = () => {
               </div>
             </div>
 
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="block text-xs font-semibold text-slate-600">
+                Brightness: {brightness}
+                <input type="range" min={-100} max={100} step={1} value={brightness}
+                  aria-label="Brightness" onChange={e => setBrightness(Number(e.target.value))}
+                  className="mt-1 w-full" />
+              </label>
+              <label className="block text-xs font-semibold text-slate-600">
+                Contrast: {contrast}
+                <input type="range" min={-100} max={100} step={1} value={contrast}
+                  aria-label="Contrast" onChange={e => setContrast(Number(e.target.value))}
+                  className="mt-1 w-full" />
+              </label>
+            </div>
+
+            <div>
+              <label htmlFor="scan-document-name" className="text-sm font-bold text-slate-900">Document name</label>
+              <input id="scan-document-name" type="text" value={documentName} maxLength={80}
+                onChange={e => setDocumentName(e.target.value)}
+                placeholder="e.g. admission-form (PDF downloads with this name)"
+                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none" />
+              <p className="mt-1 text-xs text-slate-500">Pages live only in this browser tab — refreshing or closing the page removes them, so download your PDF before leaving.</p>
+            </div>
+            <input ref={retakeInputRef} type="file" accept="image/*" className="hidden"
+              aria-label="Retake page photo"
+              onChange={e => { const f = e.target.files?.[0]; if (f) void addFiles([f]); e.target.value = ''; }} />
+
             {errors.length > 0 && (
               <div className="space-y-2">
                 {errors.map((error, i) => (
@@ -457,13 +583,37 @@ export const ScanToPdfView: React.FC = () => {
                         {page.autoCropped && (
                           <button type="button" aria-label={`Undo auto crop on page ${index + 1}`}
                             title="Undo auto crop"
-                            onClick={() => updatePage(page.id, { crop: FULL_CROP, autoCropped: false })}
+                            onClick={() => updatePage(page.id, { crop: FULL_CROP, autoCropped: false, corners: FULL_CORNERS })}
                             className={iconBtn}><RefreshCcw className="h-4 w-4" /></button>
                         )}
                         <button type="button" aria-label={`Delete page ${index + 1}`}
                           onClick={() => removePage(page.id)}
                           className={`${iconBtn} ml-auto text-red-600 hover:text-red-700`}><Trash2 className="h-4 w-4" /></button>
                       </div>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <button type="button" aria-expanded={editingCorners === page.id}
+                          onClick={() => setEditingCorners(editingCorners === page.id ? null : page.id)}
+                          className="min-h-11 rounded-lg border border-blue-300 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">
+                          {editingCorners === page.id ? 'Done — corners set' : 'Adjust corners'}
+                        </button>
+                        <button type="button" aria-label={`Retake page ${index + 1}`}
+                          onClick={() => { retakeIdRef.current = page.id; retakeInputRef.current?.click(); }}
+                          className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+                          Retake
+                        </button>
+                        <button type="button" aria-label={`Download page ${index + 1} as JPG`}
+                          onClick={() => void downloadPageJpg(page, index)}
+                          className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+                          JPG
+                        </button>
+                      </div>
+                      {editingCorners === page.id && (
+                        <>
+                          <CornerEditor page={page} index={index}
+                            onChange={corners => updatePage(page.id, { corners })} />
+                          <p className="mt-1 text-xs text-slate-500">Drag each numbered handle onto the matching document corner — the preview above straightens as you drag.</p>
+                        </>
+                      )}
                       <label className="mt-2 block text-xs font-semibold text-slate-600">
                         Trim edges: {Math.round(page.trim * 100)}%
                         <input type="range" min={0} max={40} step={1} value={Math.round(page.trim * 100)}
@@ -497,8 +647,10 @@ export const ScanToPdfView: React.FC = () => {
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
                 Private by design: camera frames and photos are processed on your device and never
-                uploaded. Honest limits — auto crop needs a visible page edge, a badly angled photo
-                stays angled (retake it straighter), HEIC photos must be converted to JPG first (free HEIC to JPG Converter on this site), and the
+                uploaded, and there is no watermark. Honest limits — corner detection works best when
+                the page contrasts with the surface (drag the handles yourself when it misses),
+                perspective correction straightens the page shape but cannot sharpen a blurry or
+                shadow-covered photo, HEIC photos must be converted to JPG first (free HEIC to JPG Converter on this site), and the
                 PDF holds page pictures, so text is not selectable. Need searchable text? Run the scan
                 through the free <a className="font-semibold text-blue-700 underline" href="/ocr-pdf/">OCR PDF</a> tool.
               </span>
@@ -508,11 +660,12 @@ export const ScanToPdfView: React.FC = () => {
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
             <h2 className="text-xl font-bold text-slate-900">How to scan a document to PDF</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Place the page on a darker, plain surface in good light. Open the camera, hold the phone
-              straight above the page so it fills the frame, and capture each page in order — or upload
-              photos you already took. Auto crop cuts the table away, the Enhance filter whitens shadowed
-              paper, and the trim slider cleans any edge that remains. Check every preview, fix rotation
-              or order, then download one A4 PDF. For an ID card, choose ID card mode and add the front
+              Place the page on a darker, plain surface in good light. Open the camera and capture each
+              page in order — or upload photos you already took. Tap Adjust corners and drag the four
+              handles onto the document corners; perspective correction straightens the angled photo
+              into a flat rectangle. Pick Magic Color, Grayscale or Black &amp; white, set brightness and
+              contrast, retake any blurry page, reorder, name the document, then download one A4 PDF —
+              or save any single page as JPG. For an ID card, choose ID card mode and add the front
               then the back; both sides land on a single page, ready for forms that ask for one file.
             </p>
           </div>

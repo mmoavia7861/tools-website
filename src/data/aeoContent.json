@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "40 tools: PDF, QR code, image, video and card makers"
+        "41 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 40 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 41 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -1279,56 +1279,18 @@
       ],
       [
         "Input",
-        "Phone camera capture or JPG, PNG and WebP photos, up to 50 pages, 25 MB per photo"
+        "Phone camera capture or JPG, PNG and WebP photos, up to 50 pages, 25 MB per photo; draggable corners with perspective correction"
       ],
       [
         "Output",
-        "One A4 PDF; ID card mode pairs front and back on a single page"
+        "One A4 PDF with your document name, or any page as JPG; ID card mode pairs front and back on a single page"
       ],
       [
         "Limit",
-        "Auto crop needs a visible page edge against the surface; text in the PDF is a page picture, not selectable — use OCR PDF for searchable text"
+        "Corner detection needs a visible page edge (drag the handles yourself when it misses); perspective correction straightens shape but cannot sharpen blur; text in the PDF is a page picture, not selectable — use OCR PDF for searchable text"
       ]
     ],
-    "quickAnswer": "To scan a document to PDF for free, open ToolsCresta Scan to PDF, capture each page with your phone camera or upload photos, and download one A4 PDF. The page edge is auto-cropped, the Enhance filter whitens shadowed paper, and ID card mode puts front and back on one page. Scanning runs in your browser, so nothing is uploaded, with no sign up and no watermark."
-  },
-  "/ai-pdf-summarizer/": {
-    "applicationCategory": "BusinessApplication",
-    "facts": [
-      [
-        "Price",
-        "Free"
-      ],
-      [
-        "Sign up",
-        "Not required"
-      ],
-      [
-        "Watermark",
-        "None"
-      ],
-      [
-        "Free limit",
-        "10 AI requests per day (summaries and chat questions together)"
-      ],
-      [
-        "Privacy",
-        "The PDF file stays on your device; text is extracted in the browser and only the excerpts needed for the answer are sent to the AI service. ToolsCresta does not store them"
-      ],
-      [
-        "Input",
-        "One PDF up to 25 MB and 100 pages with selectable text"
-      ],
-      [
-        "Output",
-        "Short, detailed or bullet summary, or chat answers with page citations like [p. 3]; English, Urdu or Roman Urdu"
-      ],
-      [
-        "Limit",
-        "Scanned PDFs need OCR first; very long documents are answered from excerpts across the start, middle and end; AI answers can contain mistakes"
-      ]
-    ],
-    "quickAnswer": "To summarize a PDF with AI for free, open ToolsCresta AI PDF Summarizer, select your PDF, and choose a short, detailed or bullet summary — or chat with the PDF and ask questions. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 AI requests a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first."
+    "quickAnswer": "To scan a document to PDF for free, open ToolsCresta Scan to PDF, capture each page with your phone camera or upload photos, drag the four corners to the page edges, and download one A4 PDF. Perspective correction straightens an angled photo, the Magic Color filter whitens shadowed paper, and ID card mode puts front and back on one page. Scanning runs in your browser, so nothing is uploaded, with no sign up and no watermark."
   },
   "/heic-to-jpg/": {
     "applicationCategory": "MultimediaApplication",
@@ -1347,21 +1309,97 @@
       ],
       [
         "Privacy",
-        "Photos are decoded and converted on your device; they are not uploaded, and EXIF/location data is not copied into the JPG"
+        "Photos are decoded and converted on your device; they are not uploaded, and EXIF/location data is not copied into the output"
       ],
       [
         "Input",
-        "HEIC or HEIF iPhone photos, up to 20 at once, 25 MB each"
+        "HEIC or HEIF iPhone photos, up to 20 at once, 50 MB per photo"
       ],
       [
         "Output",
-        "JPG at the same pixel dimensions, quality you choose, single downloads or one ZIP"
+        "JPG or PNG at the same pixel dimensions, quality you choose for JPG, single downloads or one ZIP, before/after sizes shown"
       ],
       [
         "Limit",
-        "Only the main still photo is converted (a Live Photo video part is not included); a JPG can be larger than the HEIC original because HEIC compresses harder"
+        "Only the main still photo is converted (a Live Photo video part is not included); PNG files are much larger, and a JPG can be larger than the HEIC original because HEIC compresses harder"
       ]
     ],
-    "quickAnswer": "To convert HEIC to JPG for free, select your iPhone HEIC or HEIF photos in ToolsCresta — up to 20 at once — set the JPG quality, and download. Conversion runs in your browser, so photos are not uploaded, dimensions stay the same, and there is no sign up or watermark. The JPG opens on Windows, Android, email and upload forms that reject HEIC."
+    "quickAnswer": "To convert HEIC to JPG for free, select your iPhone HEIC or HEIF photos in ToolsCresta — up to 20 at once, 50 MB per photo — choose JPG or PNG, set the JPG quality, and download. Conversion runs in your browser, so photos are not uploaded, dimensions stay the same, before/after sizes are shown, and there is no sign up or watermark. The JPG opens on Windows, Android, email and upload forms that reject HEIC."
+  },
+  "/ai-summarizer/": {
+    "applicationCategory": "BusinessApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Free limit",
+        "5 summaries per day"
+      ],
+      [
+        "Privacy",
+        "Pasted text, or excerpts extracted from your PDF in your browser, are sent to the AI service only to make the summary; ToolsCresta does not store them and a PDF file stays on your device"
+      ],
+      [
+        "Input",
+        "Pasted text up to 30,000 characters, or one PDF up to 25 MB and 50 pages with selectable text"
+      ],
+      [
+        "Output",
+        "Short, medium or detailed summary in paragraphs, bullet points or simple words, in the language of your input including Roman Urdu; copy or download as text"
+      ],
+      [
+        "Limit",
+        "Scanned PDFs need OCR first; very long documents are summarized from excerpts across the start, middle and end; an AI summary is not a replacement for the original"
+      ]
+    ],
+    "quickAnswer": "To summarize text or a PDF with AI for free, open ToolsCresta AI Summarizer, paste your text or select a PDF, and choose a short, medium or detailed summary in paragraphs, bullet points or simple words. It is free with no sign up, 5 summaries a day, for text up to 30,000 characters or a PDF up to 50 pages; scanned PDFs need OCR first, and your text is not stored."
+  },
+  "/chat-with-pdf/": {
+    "applicationCategory": "BusinessApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Free limit",
+        "10 questions per day"
+      ],
+      [
+        "Privacy",
+        "The PDF file stays on your device; text is extracted in the browser and only the excerpts needed for your question are sent to the AI service. ToolsCresta does not store them"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 100 pages with selectable text"
+      ],
+      [
+        "Output",
+        "Chat answers that come only from your document and cite the page like [p. 3]; English, Urdu or Roman Urdu"
+      ],
+      [
+        "Limit",
+        "Scanned PDFs need OCR first; if the answer is not in the PDF the AI says so instead of guessing; AI answers can contain mistakes"
+      ]
+    ],
+    "quickAnswer": "To chat with a PDF for free, open ToolsCresta Chat with PDF, select your PDF, and ask questions about it. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 questions a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first and your PDF is not stored."
   }
 }

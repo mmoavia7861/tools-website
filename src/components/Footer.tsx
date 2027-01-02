@@ -15,16 +15,16 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
   {
     heading: 'PDF Tools',
     paths: [
-      '/edit-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf',
+      '/scan-to-pdf', '/edit-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/organize-pdf',
       '/compress-pdf', '/crop-pdf', '/add-page-numbers', '/watermark-pdf',
     ],
   },
   {
     heading: 'Convert',
     paths: [
-      '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/scan-to-pdf', '/pdf-to-excel',
+      '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/pdf-to-excel',
       '/excel-to-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf',
-      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf', '/ai-pdf-summarizer',
+      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf',
     ],
   },
   {
@@ -39,6 +39,12 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     paths: [
       '/qr-code-generator', '/background-remover', '/image-compressor',
       '/image-resizer', '/image-converter', '/heic-to-jpg', '/compress-video',
+    ],
+  },
+  {
+    heading: 'AI Tools',
+    paths: [
+      '/ai-summarizer', '/chat-with-pdf', '/ai-card-generator', '/background-remover',
     ],
   },
   {

@@ -11,12 +11,14 @@
  * EXIF/GPS metadata is not copied into the JPG.
  */
 import {
-  IMAGE_MAX_DIMENSION, IMAGE_MAX_FILE_BYTES, IMAGE_MAX_FILES, IMAGE_MAX_PIXELS,
+  IMAGE_MAX_DIMENSION, IMAGE_MAX_FILES, IMAGE_MAX_PIXELS,
   outputName, type ImageJobResult,
 } from './imageTools';
 
 export const HEIC_MAX_FILES = IMAGE_MAX_FILES;
-export const HEIC_MAX_FILE_BYTES = IMAGE_MAX_FILE_BYTES;
+/** Plan limit (PDF 4.1): 50 MB per photo, browser-memory guard only. */
+export const HEIC_MAX_FILE_BYTES = 50 * 1024 * 1024;
+export type HeicOutputFormat = 'jpg' | 'png';
 
 /** HEIF major/compatible brands this tool accepts. */
 const HEIF_BRANDS = new Set([
@@ -59,7 +61,7 @@ export function validateHeicFile(
 ): string | null {
   if (file.size === 0) return `${file.name}: the file is empty.`;
   if (file.size > HEIC_MAX_FILE_BYTES) {
-    return `${file.name}: ${(file.size / 1024 / 1024).toFixed(1)} MB is over the 25 MB limit. The limit exists because decoding happens in your browser's memory, not on a server.`;
+    return `${file.name}: ${(file.size / 1024 / 1024).toFixed(1)} MB is over the 50 MB limit. The limit exists because decoding happens in your browser's memory, not on a server.`;
   }
   const namedHeic = isHeicName(file.name) ||
     file.type === 'image/heic' || file.type === 'image/heif';
@@ -97,10 +99,13 @@ async function decodeHeic(file: File): Promise<ImageBitmap> {
 }
 
 /**
- * Convert one HEIC/HEIF photo to JPG at the same pixel dimensions.
- * Quality is 0.1–1. The file never leaves the device.
+ * Convert one HEIC/HEIF photo to JPG or PNG at the same pixel dimensions.
+ * Quality is 0.1–1 (JPG only; PNG is lossless). The file never leaves
+ * the device.
  */
-export async function convertHeicToJpg(file: File, quality: number): Promise<ImageJobResult> {
+export async function convertHeic(
+  file: File, format: HeicOutputFormat, quality: number,
+): Promise<ImageJobResult> {
   const header = new Uint8Array(await file.slice(0, 64).arrayBuffer());
   const problem = validateHeicFile(file, header);
   if (problem) throw new Error(problem);
@@ -117,28 +122,31 @@ export async function convertHeicToJpg(file: File, quality: number): Promise<Ima
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas is not available in this browser.');
     // JPG has no transparency: flatten onto white, never black.
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (format === 'jpg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
     ctx.drawImage(bitmap, 0, 0);
     const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
         result => {
-          if (!result || result.type !== 'image/jpeg') {
-            reject(new Error('This browser could not write the JPG file.'));
+          const expected = format === 'jpg' ? 'image/jpeg' : 'image/png';
+          if (!result || result.type !== expected) {
+            reject(new Error(`This browser could not write the ${format.toUpperCase()} file.`));
             return;
           }
           resolve(result);
         },
-        'image/jpeg',
+        format === 'jpg' ? 'image/jpeg' : 'image/png',
         Math.min(1, Math.max(0.1, quality)),
       );
     });
     return {
-      name: outputName(file.name, 'jpg', ''),
+      name: outputName(file.name, format, ''),
       blob,
       width: bitmap.width,
       height: bitmap.height,
-      format: 'jpg',
+      format,
       originalSize: file.size,
       originalWidth: bitmap.width,
       originalHeight: bitmap.height,
@@ -146,4 +154,9 @@ export async function convertHeicToJpg(file: File, quality: number): Promise<Ima
   } finally {
     bitmap.close();
   }
+}
+
+/** Back-compatible JPG wrapper. */
+export async function convertHeicToJpg(file: File, quality: number): Promise<ImageJobResult> {
+  return convertHeic(file, 'jpg', quality);
 }

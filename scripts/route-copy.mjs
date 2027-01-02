@@ -460,11 +460,12 @@ export const routeCopy = {
     ]
   },
   '/scan-to-pdf/': {
-    intro: 'Use this scan to PDF tool online free to turn paper documents into a clean PDF with your phone camera or uploaded photos, right in your browser. Capture each page, let auto crop cut the table away from the page edge, clean shadowed paper with the Enhance filter, and download one A4 PDF. ID card mode puts the front and back of a card on a single page for forms that ask for one file. There is no sign up and no watermark, and your scans are never uploaded to a server. Up to 50 pages, 25 MB per photo.',
+    intro: 'Use this scan to PDF tool online free to turn paper documents into a clean PDF with your phone camera or uploaded photos, right in your browser. Capture each page, drag the four corners to the page edges so perspective correction straightens an angled photo, clean shadowed paper with the Magic Color filter, and download one A4 PDF. ID card mode puts the front and back of a card on a single page for forms that ask for one file. There is no sign up and no watermark, and your scans are never uploaded to a server. Up to 50 pages, 25 MB per photo.',
     steps: [
       'Choose Document mode, or ID card mode for front and back on one page.',
       'Open the camera and capture each page straight from above, or upload photos you already took.',
-      'Check every preview: auto crop, Enhance or Black & white filter, rotation, order and edge trim.',
+      'Tap Adjust corners and drag the handles onto the document corners; pick Magic Color, Grayscale or Black & white and set brightness/contrast.',
+      'Retake any blurry page, fix rotation and order, name the document, or save a single page as JPG.',
       'Download the finished A4 PDF and open it to check every page before sending.'
     ],
     uses: [
@@ -474,27 +475,46 @@ export const routeCopy = {
     ],
     detailsHeading: 'Scan documents and ID cards without uploading them',
     details: [
-      'Most scanner apps upload your documents to their cloud. This scanner runs entirely in your browser: camera frames and photos are cropped, enhanced and assembled into the PDF on your own device, which matters for ID cards, certificates and bank papers. Auto crop looks for the page edge against the surface and only crops when the edge is clear — when it is not, the full photo is kept and you can trim the edges yourself, so a page is never silently cut.',
-      'Honest limits: a badly angled photo stays angled, so retake it straight from above for the cleanest result; HEIC photos must be converted to JPG first because most browsers cannot open them; and the PDF holds page pictures, so text is not selectable. Run the finished scan through the free OCR PDF tool when you need searchable text, and compress the PDF afterwards if an upload form limits the file size.'
+      'Most scanner apps upload your documents to their cloud. This scanner runs entirely in your browser: camera frames and photos are cropped, enhanced and assembled into the PDF on your own device, which matters for ID cards, certificates and bank papers. Corner detection looks for the page edge against the surface; when it misses, drag the four numbered handles yourself and perspective correction warps the angled photo into a straight rectangle, so a page is never silently cut.',
+      'Honest limits: perspective correction straightens the page shape but cannot sharpen a blurry or shadow-covered photo, so retake it in better light for the cleanest result; pages live only in the browser tab, so refreshing removes them; HEIC photos must be converted to JPG first because most browsers cannot open them; and the PDF holds page pictures, so text is not selectable. Run the finished scan through the free OCR PDF tool when you need searchable text, and compress the PDF afterwards if an upload form limits the file size.'
     ]
   },
-  '/ai-pdf-summarizer/': {
-    intro: 'Use this AI PDF summarizer online free to summarize a long PDF or chat with it. Upload a PDF up to 25 MB and 100 pages, choose a short, detailed or bullet-point summary — or ask questions and get answers from the document itself, with the page number cited for every important fact, like [p. 3]. Answers can be in English, Urdu or Roman Urdu. There is no sign up and no watermark, and you get 10 free AI requests a day. Your PDF file stays on your device: text is read in your browser and only the excerpts needed for your summary or question are sent to the AI.',
+  '/ai-summarizer/': {
+    intro: 'Use this AI summarizer online free to summarize long text or a PDF. Paste an article, notes or report (up to 30,000 characters), or select a PDF up to 25 MB and 50 pages, then choose a short, medium or detailed summary in paragraphs, bullet points or simple words. The answer comes in the language of your input, including Roman Urdu. There is no sign up, and you get 5 free summaries a day. A PDF file stays on your device: its text is read in your browser and only the excerpts needed are sent to the AI.',
     steps: [
-      'Select or drop your PDF — its text is read in your browser, page by page.',
-      'Choose Summarize for a short, detailed or bullet summary, or Chat with PDF to ask questions.',
-      'Pick the answer language: same as the document, English, Urdu or Roman Urdu.',
-      'Complete the quick verification and read the answer with page citations; copy or download the summary as text.'
+      'Paste your text, or select a PDF — its text is read in your browser, page by page.',
+      'Choose the summary length (short, medium or detailed) and style (paragraph, bullets or simple words).',
+      'Complete the quick verification and press Summarize.',
+      'Read the summary with the before/after word count; copy it or download it as text.'
     ],
     uses: [
-      'Summarize a long report, research paper or contract before a meeting.',
-      'Ask a textbook or lecture PDF questions and see exactly which page answers them.',
-      'Get the key numbers, dates and deadlines out of a notice or agreement.'
+      'Summarize a long article, report or research paper before a meeting.',
+      'Turn lecture notes into bullet points for revision.',
+      'Get a simple-words explanation of a difficult document.'
     ],
-    detailsHeading: 'Summarize and chat with a PDF — answers that cite the page',
+    detailsHeading: 'Summarize text and PDFs — only from what you gave',
     details: [
-      'Unlike a general chatbot, this tool answers only from your document. The browser extracts the text with page markers, and for a question it selects the passages that match your words, so the AI reads the relevant pages instead of guessing. Important facts come with a page citation you can check in the original PDF, and when the answer is not in the document, the AI says so plainly instead of inventing one.',
-      'Honest limits: 10 free AI requests per day, one PDF up to 25 MB and 100 pages, and very long documents are summarized from excerpts across the start, middle and end, so a detail between excerpts can be missed — the page tells you when that happens. Scanned PDFs have no selectable text and cannot be summarized until they are made searchable with the free OCR PDF tool. AI answers can still contain mistakes, so verify important facts on the cited page before acting on them.'
+      'Unlike a general chatbot, this summarizer works only from the text or PDF you provide and adds no outside information. For a PDF, the browser extracts the text with page markers, and important facts can cite the page, like [p. 3], so you can check them in the original. Your text is not stored by ToolsCresta.',
+      'Honest limits: 5 free summaries per day, pasted text up to 30,000 characters, one PDF up to 25 MB and 50 pages, and very long documents are summarized from excerpts across the start, middle and end, so a detail between excerpts can be missed — the page tells you when that happens. Scanned PDFs have no selectable text and need the free OCR PDF tool first. An AI summary is not a replacement for the original; read the original before important decisions.'
+    ]
+  },
+  '/chat-with-pdf/': {
+    intro: 'Use Chat with PDF online free to ask questions about a PDF and get answers from the document itself. Select a PDF up to 25 MB and 100 pages, ask anything — the main point, key dates, what to do next — and every important fact cites its page, like [p. 3]. Answers can be in English, Urdu or Roman Urdu. There is no sign up, and you get 10 free questions a day. Your PDF file stays on your device: text is read in your browser and only the excerpts needed for your question are sent to the AI.',
+    steps: [
+      'Select or drop your PDF — its text is read in your browser, page by page.',
+      'Tap a suggested question or type your own.',
+      'Complete the quick verification and press Ask.',
+      'Read the answer with page citations and verify important facts on the cited page.'
+    ],
+    uses: [
+      'Ask a textbook or lecture PDF questions and see exactly which page answers them.',
+      'Get the key numbers, dates and deadlines out of a notice or agreement.',
+      'Check what a contract or policy actually says before signing.'
+    ],
+    detailsHeading: 'Answers only from your PDF, with the page cited',
+    details: [
+      'Unlike a general chatbot, this tool answers only from your document. The browser extracts the text with page markers and selects the passages that match your question, so the AI reads the relevant pages instead of guessing. When the answer is not in the PDF, it says so plainly instead of inventing one. Your PDF and questions are not stored by ToolsCresta, and the chat history lives only in the page session.',
+      'Honest limits: 10 free questions per day, one PDF up to 25 MB and 100 pages, and very long documents are answered from the excerpts that match your question, so a detail elsewhere can be missed. Scanned PDFs have no selectable text and need the free OCR PDF tool first. AI answers can still contain mistakes, so verify important facts on the cited page before acting on them.'
     ]
   },
   '/edit-pdf/': {
@@ -726,12 +746,12 @@ export const routeCopy = {
     ]
   },
   '/heic-to-jpg/': {
-    intro: 'Convert HEIC to JPG online free, right in your browser. iPhones save photos as HEIC, which Windows, Android and many upload forms cannot open. Select up to 20 HEIC or HEIF photos, set the JPG quality, and download JPGs at the same pixel dimensions — singly or in one ZIP. There is no sign up and no watermark, and your photos are never uploaded to a server.',
+    intro: 'Convert HEIC to JPG online free, right in your browser. iPhones save photos as HEIC, which Windows, Android and many upload forms cannot open. Select up to 20 HEIC or HEIF photos (50 MB per photo), choose JPG or PNG, set the JPG quality, and download at the same pixel dimensions — singly or in one ZIP. There is no sign up and no watermark, and your photos are never uploaded to a server.',
     steps: [
-      'Select up to 20 HEIC or HEIF photos from your iPhone.',
-      'Set the JPG quality — 92% keeps phone photos sharp.',
+      'Select up to 20 HEIC or HEIF photos from your iPhone, 50 MB per photo.',
+      'Choose JPG or PNG and set the JPG quality — 90% keeps phone photos sharp.',
       'Press Convert and wait for each photo to decode in your browser.',
-      'Download each JPG, or all of them in one ZIP, and open one to check it.'
+      'Check the before/after size of each photo, then download singly or all in one ZIP.'
     ],
     uses: [
       'Open iPhone photos on a Windows or Android computer.',
@@ -740,7 +760,7 @@ export const routeCopy = {
     ],
     detailsHeading: 'Why iPhone photos will not open, and what changes',
     details: [
-      'HEIC is the HEIF format with HEVC compression: it stores the same photo in about half the space of JPG, which is why iPhones use it by default. The price is compatibility — many computers, apps and websites still refuse it. Converting to JPG trades a larger file for a photo that opens everywhere, at exactly the same pixel dimensions.',
+      'HEIC is the HEIF format with HEVC compression: it stores the same photo in about half the space of JPG, which is why iPhones use it by default. The price is compatibility — many computers, apps and websites still refuse it. Converting to JPG trades a larger file for a photo that opens everywhere, at exactly the same pixel dimensions; PNG keeps every pixel losslessly but makes much larger files.',
       'Honest limits: only the main still photo is converted, so a Live Photo\'s video part is not included; EXIF and location data are not copied into the JPG, which protects your privacy but means photo apps will not show where it was taken; and a JPG can be larger than the HEIC original because HEIC compresses harder. To stop future HEIC files, open iPhone Settings, Camera, Formats and choose Most Compatible.'
     ]
   },

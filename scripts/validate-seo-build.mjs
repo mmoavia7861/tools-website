@@ -59,11 +59,11 @@ for (const url of urls) {
   for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(block[1]);
   }
-  const toolRoutes = ['/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/compress-pdf/', '/image-to-pdf/', '/scan-to-pdf/', '/ai-pdf-summarizer/', '/edit-pdf/',
+  const toolRoutes = ['/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/compress-pdf/',             '/image-to-pdf/', '/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/edit-pdf/',
     '/background-remover/', '/image-compressor/', '/image-resizer/', '/image-converter/', '/heic-to-jpg/',
     '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
     '/birthday-card-maker/', '/invitation-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
-  assert.equal(toolRoutes.length, 40, 'validator must cover all 40 tools');
+  assert.equal(toolRoutes.length, 41, 'validator must cover all 41 tools');
   // No-JS prerender: real content, headings, FAQ and crawlable links in HTML.
   assert.match(html, /<h1>[^<]+<\/h1>/, route + ' lacks prerendered H1');
   assert.ok((html.match(/<a href="https:\/\/toolscresta\.com\//g) || []).length >= 3,
@@ -120,7 +120,7 @@ assert.match(llms, /support@toolscresta\.com/, 'llms.txt lacks support email');
 assert.match(llmsFull, /support@toolscresta\.com/, 'llms-full.txt lacks support email');
 assert.doesNotMatch(llmsFull, /<html/i, 'llms-full.txt must be plain text, not SPA HTML');
 for (const toolRoute of ['/edit-pdf/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
-  '/image-to-pdf/', '/scan-to-pdf/', '/ai-pdf-summarizer/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
+    '/image-to-pdf/', '/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
   '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/']) {
   assert.ok(llmsFull.includes('https://toolscresta.com' + toolRoute),
     'llms-full.txt missing tool ' + toolRoute);
@@ -130,6 +130,10 @@ for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Goo
   assert.match(robots, new RegExp('User-agent: ' + bot + '\\nAllow:'),
     'robots.txt must explicitly allow ' + bot);
 }
+assert.ok(!urls.some(u => u.includes('/ai-pdf-summarizer/')), 'old combined AI URL must not be in sitemap');
+const oldAi = read('ai-pdf-summarizer/index.html');
+assert.match(oldAi, /rel="canonical" href="https:\/\/toolscresta\.com\/ai-summarizer\//, 'old AI URL canonical must point to /ai-summarizer/');
+assert.match(oldAi, /http-equiv="refresh"[^>]*url=\.\.\/ai-summarizer\//, 'old AI URL must redirect to /ai-summarizer/');
 const homepage = read('index.html');
 const entryJs = [...homepage.matchAll(/<script[^>]+src="([^"]+)"/g)]
   .map(match => match[1])

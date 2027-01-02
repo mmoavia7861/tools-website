@@ -267,13 +267,13 @@ const MARGIN = 36; // 0.5 inch
  * Document mode: one scan per A4 page (landscape scans get landscape pages).
  * ID-card mode: front and back paired on one A4 page, front on top.
  */
-export async function buildScanPdf(pages: ScanPageImage[], mode: ScanMode): Promise<Uint8Array> {
+export async function buildScanPdf(pages: ScanPageImage[], mode: ScanMode, title?: string): Promise<Uint8Array> {
   if (pages.length === 0) throw new Error('Add at least one page before downloading.');
   if (pages.length > SCAN_MAX_PAGES) {
     throw new Error(`One scan can hold up to ${SCAN_MAX_PAGES} pages.`);
   }
   const pdf = await PDFDocument.create();
-  pdf.setTitle(mode === 'id-card' ? 'ID card scan' : 'Scanned document');
+  pdf.setTitle(title?.trim() || (mode === 'id-card' ? 'ID card scan' : 'Scanned document'));
   pdf.setProducer('ToolsCresta Scan to PDF');
 
   if (mode === 'id-card') {
@@ -305,4 +305,160 @@ export async function buildScanPdf(pages: ScanPageImage[], mode: ScanMode): Prom
     }
   }
   return pdf.save();
+}
+
+/** One document corner in normalized 0..1 image coordinates. */
+export interface ScanCorner { x: number; y: number }
+/** Corners in order: top-left, top-right, bottom-right, bottom-left. */
+export type ScanCorners = [ScanCorner, ScanCorner, ScanCorner, ScanCorner];
+
+export const FULL_CORNERS: ScanCorners = [
+  { x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 },
+];
+
+export function cornersFromCrop(crop: CropRect): ScanCorners {
+  return [
+    { x: crop.x, y: crop.y },
+    { x: crop.x + crop.width, y: crop.y },
+    { x: crop.x + crop.width, y: crop.y + crop.height },
+    { x: crop.x, y: crop.y + crop.height },
+  ];
+}
+
+export function clampCorner(corner: ScanCorner): ScanCorner {
+  const clamp = (v: number) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0));
+  return { x: clamp(corner.x), y: clamp(corner.y) };
+}
+
+/** Signed area of the quad; near-zero or self-crossing quads are rejected. */
+export function quadArea(corners: ScanCorners): number {
+  let area = 0;
+  for (let i = 0; i < 4; i++) {
+    const a = corners[i];
+    const b = corners[(i + 1) % 4];
+    area += a.x * b.y - b.x * a.y;
+  }
+  return area / 2;
+}
+
+export function isUsableQuad(corners: ScanCorners): boolean {
+  return Math.abs(quadArea(corners)) > 0.02;
+}
+
+/** Output size for a warped page, from the longer of each pair of edges. */
+export function warpedSize(
+  corners: ScanCorners, sourceWidth: number, sourceHeight: number, maxDimension: number,
+): { width: number; height: number } {
+  const dist = (a: ScanCorner, b: ScanCorner) =>
+    Math.hypot((a.x - b.x) * sourceWidth, (a.y - b.y) * sourceHeight);
+  const w = Math.max(dist(corners[0], corners[1]), dist(corners[3], corners[2]));
+  const h = Math.max(dist(corners[0], corners[3]), dist(corners[1], corners[2]));
+  const scale = Math.min(1, maxDimension / Math.max(w, h, 1));
+  return {
+    width: Math.max(1, Math.round(w * scale)),
+    height: Math.max(1, Math.round(h * scale)),
+  };
+}
+
+// Solve the 8x8 linear system for the homography mapping the unit square
+// (0,0),(1,0),(1,1),(0,1) onto the four corners, via Gaussian elimination.
+function homography(corners: ScanCorners): number[] | null {
+  const src = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  const rows: number[][] = [];
+  for (let i = 0; i < 4; i++) {
+    const [u, v] = src[i];
+    const { x, y } = corners[i];
+    rows.push([u, v, 1, 0, 0, 0, -u * x, -v * x, x]);
+    rows.push([0, 0, 0, u, v, 1, -u * y, -v * y, y]);
+  }
+  for (let col = 0; col < 8; col++) {
+    let pivot = col;
+    for (let r = col + 1; r < 8; r++) {
+      if (Math.abs(rows[r][col]) > Math.abs(rows[pivot][col])) pivot = r;
+    }
+    if (Math.abs(rows[pivot][col]) < 1e-12) return null;
+    [rows[col], rows[pivot]] = [rows[pivot], rows[col]];
+    const div = rows[col][col];
+    for (let c = col; c < 9; c++) rows[col][c] /= div;
+    for (let r = 0; r < 8; r++) {
+      if (r === col) continue;
+      const factor = rows[r][col];
+      for (let c = col; c < 9; c++) rows[r][c] -= factor * rows[col][c];
+    }
+  }
+  return rows.map(row => row[8]);
+}
+
+/**
+ * Perspective correction: warp the quad inside the source photo into a
+ * straight rectangle (bilinear sampling). A tedhi (angled) page becomes a
+ * flat rectangle; pixels outside the source stay white. Pure pixel maths,
+ * unit-tested — the view feeds it canvas pixels.
+ */
+export function warpPerspective(
+  rgba: Uint8ClampedArray, width: number, height: number,
+  corners: ScanCorners, outWidth: number, outHeight: number,
+): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(outWidth * outHeight * 4);
+  for (let i = 0; i < out.length; i += 4) {
+    out[i] = 255; out[i + 1] = 255; out[i + 2] = 255; out[i + 3] = 255;
+  }
+  const h = homography(corners.map(clampCorner) as ScanCorners);
+  if (!h) return out;
+  for (let oy = 0; oy < outHeight; oy++) {
+    const v = outHeight === 1 ? 0 : oy / (outHeight - 1);
+    for (let ox = 0; ox < outWidth; ox++) {
+      const u = outWidth === 1 ? 0 : ox / (outWidth - 1);
+      const denom = h[6] * u + h[7] * v + 1;
+      if (Math.abs(denom) < 1e-12) continue;
+      const sx = ((h[0] * u + h[1] * v + h[2]) / denom) * (width - 1);
+      const sy = ((h[3] * u + h[4] * v + h[5]) / denom) * (height - 1);
+      if (sx < 0 || sy < 0 || sx > width - 1 || sy > height - 1) continue;
+      const x0 = Math.floor(sx);
+      const y0 = Math.floor(sy);
+      const x1 = Math.min(width - 1, x0 + 1);
+      const y1 = Math.min(height - 1, y0 + 1);
+      const fx = sx - x0;
+      const fy = sy - y0;
+      const dst = (oy * outWidth + ox) * 4;
+      for (let channel = 0; channel < 3; channel++) {
+        const top = rgba[(y0 * width + x0) * 4 + channel] * (1 - fx)
+          + rgba[(y0 * width + x1) * 4 + channel] * fx;
+        const bottom = rgba[(y1 * width + x0) * 4 + channel] * (1 - fx)
+          + rgba[(y1 * width + x1) * 4 + channel] * fx;
+        out[dst + channel] = top * (1 - fy) + bottom * fy;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Brightness (-100..100, additive) and contrast (-100..100, around mid
+ * gray) applied in place after the chosen filter.
+ */
+export function applyBrightnessContrast(
+  rgba: Uint8ClampedArray, brightness: number, contrast: number,
+): void {
+  if (!brightness && !contrast) return;
+  const b = Math.max(-100, Math.min(100, brightness)) * 1.28;
+  const c = Math.max(-100, Math.min(100, contrast));
+  const factor = (259 * (c * 1.28 + 255)) / (255 * (259 - c * 1.28));
+  for (let i = 0; i < rgba.length; i += 4) {
+    for (let channel = 0; channel < 3; channel++) {
+      rgba[i + channel] = factor * (rgba[i + channel] + b - 128) + 128;
+    }
+  }
+}
+
+/** Safe download base name from the user's document name. */
+export function sanitizeDocumentName(name: string, fallback = 'scanned-document'): string {
+  const cleaned = name.replace(/\.pdf$/i, '').trim()
+    .replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, '-')
+    .replace(/-+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  return cleaned || fallback;
+}
+
+export function scanPageJpgName(documentName: string, pageIndex: number): string {
+  return `${sanitizeDocumentName(documentName)}-page-${pageIndex + 1}.jpg`;
 }

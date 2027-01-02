@@ -9,8 +9,11 @@ import { formatBytes } from '../utils/pdf';
 import { createZip } from '../utils/splitPdf';
 import type { ImageJobResult } from '../utils/imageTools';
 import {
-  HEIC_MAX_FILES, convertHeicToJpg, uniqueOutputNames, validateHeicFile,
+  HEIC_MAX_FILES, convertHeic, uniqueOutputNames, validateHeicFile,
+  type HeicOutputFormat,
 } from '../utils/heicToJpg';
+import { ToolUnavailable } from '../components/ToolUnavailable';
+import { TOOL_HEIC_ENABLED } from '../data/toolFlags';
 
 interface Result extends ImageJobResult {
   previewUrl: string;
@@ -31,7 +34,8 @@ export const HeicToJpgView: React.FC = () => {
   const [files, setFiles] = useState<File[]>([]);
   const [results, setResults] = useState<Result[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
-  const [quality, setQuality] = useState(92);
+  const [quality, setQuality] = useState(90);
+  const [format, setFormat] = useState<HeicOutputFormat>('jpg');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -90,7 +94,7 @@ export const HeicToJpgView: React.FC = () => {
     // Sequential: decoding 20 phone photos at once would exhaust memory.
     for (const file of files) {
       try {
-        const result = await convertHeicToJpg(file, quality / 100);
+        const result = await convertHeic(file, format, quality / 100);
         output.push({ ...result, previewUrl: URL.createObjectURL(result.blob) });
       } catch (e) {
         problems.push(e instanceof Error ? e.message : `${file.name}: conversion failed.`);
@@ -110,15 +114,17 @@ export const HeicToJpgView: React.FC = () => {
     })));
     saveBlob(
       new Blob([createZip(entries) as unknown as BlobPart], { type: 'application/zip' }),
-      'toolscresta-heic-to-jpg.zip',
+      'toolscresta-heic-converted.zip',
     );
   };
+
+  if (!TOOL_HEIC_ENABLED) return <ToolUnavailable name="HEIC to JPG Converter" />;
 
   return (
     <>
       <SEOHead
-        title="HEIC to JPG Converter Online Free | ToolsCresta"
-        description="Convert HEIC to JPG online free: batch iPhone HEIC and HEIF photos to JPG in your browser, quality control, ZIP download. No sign up, nothing uploaded."
+        title="HEIC to JPG Converter Online Free — No Upload | ToolsCresta"
+        description="Convert iPhone HEIC photos to JPG or PNG free in your browser. No upload, no sign-up, batch conversion with preview, 50 MB per photo."
         canonicalPath="/heic-to-jpg"
         jsonLd={{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'ToolsCresta HEIC to JPG Converter Online Free', applicationCategory: 'MultimediaApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }}
       />
@@ -130,9 +136,9 @@ export const HeicToJpgView: React.FC = () => {
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">HEIC to JPG Converter Online Free</h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600">
-              Convert iPhone HEIC and HEIF photos to JPG that opens everywhere — Windows, Android,
-              email and upload forms. Batch up to {HEIC_MAX_FILES} photos at the same dimensions,
-              with quality control and a ZIP download. Nothing is uploaded.
+              Convert iPhone HEIC and HEIF photos to JPG or PNG that opens everywhere — Windows, Android,
+              email and upload forms. Batch up to {HEIC_MAX_FILES} photos, 50 MB per photo, at the same
+              dimensions, with before/after sizes and a ZIP download. Nothing is uploaded.
             </p>
           </div>
 
@@ -157,7 +163,7 @@ export const HeicToJpgView: React.FC = () => {
               </div>
               <h2 className="mt-4 text-base font-bold text-slate-900">Click to select or drag &amp; drop your HEIC photos</h2>
               <p className="mt-1 text-xs text-slate-500">
-                HEIC or HEIF, up to {HEIC_MAX_FILES} photos, 25 MB each. Converted in your browser — nothing is uploaded.
+                HEIC or HEIF, up to {HEIC_MAX_FILES} photos, 50 MB each. Converted in your browser — nothing is uploaded.
                 The first conversion downloads the free decoder from this site, so it can take a few seconds.
               </p>
             </div>
@@ -192,6 +198,19 @@ export const HeicToJpgView: React.FC = () => {
                 </ul>
 
                 <div>
+                  <p className="text-sm font-bold text-slate-900">Output format</p>
+                  <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Output format">
+                    {(['jpg', 'png'] as HeicOutputFormat[]).map(option => (
+                      <button key={option} type="button" disabled={busy} aria-pressed={format === option}
+                        onClick={() => { setFormat(option); clearResults(); }}
+                        className={`min-h-11 rounded-lg px-4 py-2 text-xs font-semibold ${format === option ? 'bg-blue-600 text-white' : 'border border-slate-300 bg-white text-slate-700 hover:border-blue-500'}`}>
+                        {option.toUpperCase()}{option === 'png' ? ' — lossless, larger file' : ' — smaller, opens everywhere'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {format === 'jpg' && (
+                <div>
                   <label htmlFor="heic-quality" className="block text-sm font-bold text-slate-900">
                     JPG quality: {quality}%
                   </label>
@@ -207,11 +226,12 @@ export const HeicToJpgView: React.FC = () => {
                     className="mt-2 w-full"
                   />
                   <p className="mt-1 text-xs text-slate-500">
-                    92% keeps phone photos looking sharp. Lower quality means a smaller JPG;
+                    90% keeps phone photos looking sharp. Lower quality means a smaller JPG;
                     below about 60% photos start to look soft. A JPG can be larger than the HEIC
                     original — HEIC compresses harder than JPG.
                   </p>
                 </div>
+                )}
 
                 <button
                   type="button"
@@ -221,7 +241,7 @@ export const HeicToJpgView: React.FC = () => {
                 >
                   {busy
                     ? <span>Converting… {done} of {files.length}</span>
-                    : <span>Convert {files.length === 1 ? 'photo' : `${files.length} photos`} to JPG</span>}
+                    : <span>Convert {files.length === 1 ? 'photo' : `${files.length} photos`} to {format.toUpperCase()}</span>}
                 </button>
 
                 <p className="flex items-center gap-2 text-xs text-slate-700 font-medium">
@@ -250,7 +270,7 @@ export const HeicToJpgView: React.FC = () => {
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2 text-emerald-700 text-sm font-bold">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                  <span>{results.length} {results.length === 1 ? 'JPG' : 'JPGs'} ready</span>
+                  <span>{results.length} {results.length === 1 ? format.toUpperCase() : format.toUpperCase() + 's'} ready</span>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-700">
                   {results.map((result, i) => (
@@ -259,8 +279,8 @@ export const HeicToJpgView: React.FC = () => {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold text-slate-900">{result.name}</span>
                         <span className="text-slate-500">
-                          {result.width}×{result.height} · {formatBytes(result.originalSize)} HEIC → {formatBytes(result.blob.size)} JPG
-                          {result.blob.size > result.originalSize ? ' (JPG is larger — HEIC compresses harder)' : ''}
+                          {result.width}×{result.height} · before {formatBytes(result.originalSize)} HEIC → after {formatBytes(result.blob.size)} {format.toUpperCase()}
+                          {result.blob.size > result.originalSize ? ` (${format.toUpperCase()} is larger — HEIC compresses harder)` : ''}
                         </span>
                       </span>
                       <button
@@ -279,7 +299,7 @@ export const HeicToJpgView: React.FC = () => {
                     onClick={() => void downloadZip()}
                     className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 px-6 text-sm font-semibold text-white hover:bg-emerald-700 transition"
                   >
-                    <Download className="h-4 w-4" /><span>Download all {results.length} JPGs (ZIP)</span>
+                    <Download className="h-4 w-4" /><span>Download all {results.length} {format.toUpperCase()}s (ZIP)</span>
                   </button>
                 )}
                 <p className="flex items-center gap-2 text-xs text-slate-500">
@@ -295,14 +315,15 @@ export const HeicToJpgView: React.FC = () => {
           <div className="mt-16 bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-12">
             <h2 className="text-2xl font-bold text-slate-900">How to convert HEIC to JPG</h2>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Select your HEIC or HEIF photos — up to {HEIC_MAX_FILES} at once — set the JPG quality,
-              and press Convert. Each photo is decoded and re-encoded as JPG in your browser at the
-              same pixel dimensions, so nothing is uploaded and there is no sign up or watermark.
-              Download the JPGs one by one or all together in a ZIP. Honest limits: only the main
-              still photo is converted, so a Live Photo's video part is not included; EXIF and
-              location data are not copied into the JPG; and a JPG can be larger than the HEIC
-              original because HEIC compresses harder. To stop an iPhone saving HEIC, open
-              Settings → Camera → Formats and choose Most Compatible.
+              Select your HEIC or HEIF photos — up to {HEIC_MAX_FILES} at once, 50 MB per photo —
+              choose JPG or PNG, set the JPG quality, and press Convert. Each photo is decoded and
+              re-encoded in your browser at the same pixel dimensions, so nothing is uploaded and
+              there is no sign up or watermark. The result list shows the before and after size of
+              every photo; download them one by one or all together in a ZIP. Honest limits: only
+              the main still photo is converted, so a Live Photo's video part is not included; EXIF
+              and location data are not copied into the output; PNG is lossless so files are much
+              larger; and a JPG can be larger than the HEIC original because HEIC compresses harder.
+              To stop an iPhone saving HEIC, open Settings → Camera → Formats and choose Most Compatible.
             </p>
           </div>
         </div>

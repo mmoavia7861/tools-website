@@ -16,7 +16,14 @@ export const AI_PDF_MAX_PAGES = 100;
 export const AI_PDF_MAX_CHARS = 48000;
 /** Below this much extracted text the PDF is treated as scanned/image-only. */
 export const AI_PDF_MIN_CHARS = 200;
-export const AI_PDF_DAILY_LIMIT = 10;
+/** Plan limits (PDF 7.1/7.2): separate tools, separate daily limits. */
+export const AI_SUMMARIZER_DAILY_LIMIT = 5;
+export const CHAT_PDF_DAILY_LIMIT = 10;
+export const AI_SUMMARIZER_MAX_CHARS = 30000;
+export const AI_SUMMARIZER_MAX_PAGES = 50;
+export const CHAT_PDF_MAX_PAGES = 100;
+/** @deprecated combined-tool limit; kept for older imports. */
+export const AI_PDF_DAILY_LIMIT = CHAT_PDF_DAILY_LIMIT;
 
 export interface AiPdfPage { page: number; text: string }
 export interface AiPdfDocument {
@@ -37,13 +44,15 @@ export function cleanPageText(raw: string): string {
     .trim();
 }
 
-export function checkAiPdfLimits(name: string, byteLength: number, pageCount: number): void {
+export function checkAiPdfLimits(
+  name: string, byteLength: number, pageCount: number, maxPages = AI_PDF_MAX_PAGES,
+): void {
   if (byteLength > AI_PDF_MAX_BYTES) {
     throw new Error(`${name}: this PDF is larger than 25 MB. The AI summarizer supports up to 25 MB — compress or split the PDF first.`);
   }
   if (!pageCount) throw new Error(`${name}: this PDF has no pages.`);
-  if (pageCount > AI_PDF_MAX_PAGES) {
-    throw new Error(`${name}: this PDF has ${pageCount} pages. The AI summarizer reads up to ${AI_PDF_MAX_PAGES} pages at a time — split the PDF first, then summarize each part.`);
+  if (pageCount > maxPages) {
+    throw new Error(`${name}: this PDF has ${pageCount} pages. This tool reads up to ${maxPages} pages at a time — split the PDF first, then use each part.`);
   }
 }
 
@@ -52,6 +61,7 @@ export async function extractPdfText(
   name: string,
   bytes: Uint8Array,
   onProgress?: (page: number, totalPages: number) => void,
+  maxPages = AI_PDF_MAX_PAGES,
 ): Promise<AiPdfDocument> {
   const v = validatePdfBytes(bytes, AI_PDF_MAX_BYTES);
   if (!v.valid) throw new Error(`${name}: ${v.error || 'Not a valid PDF file.'}`);
@@ -65,7 +75,7 @@ export async function extractPdfText(
     throw new Error(`${name}: this PDF is damaged or password-protected and cannot be read. Remove the password first, then try again.`);
   }
   try {
-    checkAiPdfLimits(name, bytes.byteLength, doc.numPages);
+    checkAiPdfLimits(name, bytes.byteLength, doc.numPages, maxPages);
     const pages: AiPdfPage[] = [];
     for (let p = 1; p <= doc.numPages; p++) {
       const page = await doc.getPage(p);
@@ -186,4 +196,9 @@ export function chatExcerpts(pages: AiPdfPage[], question: string, maxChars = AI
   }
   const ordered = [...picked.values()].sort((a, b) => a.index - b.index);
   return { text: formatChunks(ordered), complete: false, pagesUsed: [...new Set(ordered.map(c => c.page))] };
+}
+
+export function countWords(text: string): number {
+  const words = text.trim().match(/\S+/g);
+  return words ? words.length : 0;
 }

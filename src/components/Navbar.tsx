@@ -30,8 +30,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
   // instead of one long list that ran past the bottom of the screen.
   const pdfGroups: { heading: string; items: NavItem[] }[] = [
     {
-      heading: 'Organize & Edit',
+      // Plan 3B: Scan to PDF at the top of the PDF menu.
+      heading: 'Scan & Organize',
       items: visible([
+        { label: 'Scan to PDF', path: '/scan-to-pdf', icon: ScanLine },
         { label: 'PDF Editor', path: '/edit-pdf', icon: FileText },
         { label: 'Merge PDF', path: '/merge-pdf', icon: Files },
         { label: 'Split PDF', path: '/split-pdf', icon: Scissors },
@@ -49,7 +51,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
         { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },
         { label: 'Image to PDF', path: '/image-to-pdf', icon: ImagePlus },
-        { label: 'Scan to PDF', path: '/scan-to-pdf', icon: ScanLine },
         { label: 'PDF to Excel', path: '/pdf-to-excel', icon: Table2 },
         { label: 'Excel to PDF', path: '/excel-to-pdf', icon: Table2 },
         { label: 'PDF to PowerPoint', path: '/pdf-to-powerpoint', icon: Presentation },
@@ -58,7 +59,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         { label: 'Extract Images', path: '/extract-images-from-pdf', icon: Images },
         { label: 'HTML to PDF', path: '/html-to-pdf', icon: Code2 },
         { label: 'OCR PDF', path: '/ocr-pdf', icon: ScanText },
-        { label: 'AI PDF Summarizer', path: '/ai-pdf-summarizer', icon: Sparkles },
+        { label: 'AI Summarizer', path: '/ai-summarizer', icon: Sparkles },
+        { label: 'Chat with PDF', path: '/chat-with-pdf', icon: Sparkles },
       ]),
     },
     {
@@ -88,9 +90,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'JPG PNG WebP Converter', path: '/image-converter', icon: RefreshCcw },
     { label: 'HEIC to JPG Converter', path: '/heic-to-jpg', icon: FileImage },
   ]);
+  // Plan 3B categories: AI Tools and Video Tools get their own menus;
+  // an AI tool also stays in its home category (PDF/Image/Card) above.
+  const aiItems = visible([
+    { label: 'AI Summarizer', path: '/ai-summarizer', icon: Sparkles },
+    { label: 'Chat with PDF', path: '/chat-with-pdf', icon: Sparkles },
+    { label: 'AI Card Generator', path: '/ai-card-generator', icon: Wand2 },
+    { label: 'Background Remover', path: '/background-remover', icon: Sparkles },
+  ]);
+  const videoItems = visible([
+    { label: 'Video Compressor', path: '/compress-video', icon: Video },
+  ]);
   const linkItems = visible([
     { label: 'QR Generator', path: '/qr-code-generator', icon: QrCode },
-    { label: 'Video Compressor', path: '/compress-video', icon: Video },
     { label: 'Blog', path: '/blog' },
     { label: 'About', path: '/about' },
   ]);
@@ -284,7 +296,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         <nav ref={navRef} className="hidden xl:flex items-center gap-1" aria-label="Main Navigation">
           {megaMenu()}
           {dropdown('images', 'Image Tools', imageItems)}
-          {linkItems.slice(0, 2).map(item => (
+          {dropdown('video', 'Video Tools', videoItems)}
+          {dropdown('ai', 'AI Tools', aiItems)}
+          {linkItems.slice(0, 1).map(item => (
             <button
               key={item.path}
               type="button"
@@ -295,7 +309,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
             </button>
           ))}
           {dropdown('cards', 'Card Maker', cardItems)}
-          {linkItems.slice(2).map(item => (
+          {linkItems.slice(1).map(item => (
             <button
               key={item.path}
               type="button"
@@ -338,9 +352,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         <div className="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-2 pb-6 shadow-lg">
           {pdfGroups.map(group => mobileSection(`PDF Tools — ${group.heading}`, group.items))}
           {mobileSection('Image Tools', imageItems)}
-          {mobileSection('More Tools', linkItems.slice(0, 2))}
+          {mobileSection('Video Tools', videoItems)}
+          {mobileSection('AI Tools', aiItems)}
+          {mobileSection('More Tools', linkItems.slice(0, 1))}
           {mobileSection('Card Maker', cardItems)}
-          {mobileSection('Explore', linkItems.slice(2))}
+          {mobileSection('Explore', linkItems.slice(1))}
         </div>
       )}
     </header>

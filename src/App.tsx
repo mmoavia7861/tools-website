@@ -19,7 +19,8 @@ const QRGeneratorView = React.lazy(() => import('./views/QRGeneratorView').then(
 const PDFCompressorView = React.lazy(() => import('./views/PDFCompressorView').then(module => ({ default: module.PDFCompressorView })));
 const ImageToPdfView = React.lazy(() => import('./views/ImageToPdfView').then(module => ({ default: module.ImageToPdfView })));
 const ScanToPdfView = React.lazy(() => import('./views/ScanToPdfView').then(module => ({ default: module.ScanToPdfView })));
-const AiPdfSummarizerView = React.lazy(() => import('./views/AiPdfSummarizerView').then(module => ({ default: module.AiPdfSummarizerView })));
+const AiSummarizerView = React.lazy(() => import('./views/AiSummarizerView').then(module => ({ default: module.AiSummarizerView })));
+const ChatWithPdfView = React.lazy(() => import('./views/ChatWithPdfView').then(module => ({ default: module.ChatWithPdfView })));
 const MergePdfView = React.lazy(() => import('./views/MergePdfView').then(module => ({ default: module.MergePdfView })));
 const SplitPdfView = React.lazy(() => import('./views/SplitPdfView').then(module => ({ default: module.SplitPdfView })));
 const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(module => ({ default: module.RotatePdfView })));
@@ -265,8 +266,13 @@ export default function App() {
       return <ScanToPdfView />;
     }
 
-    if (path === '/ai-pdf-summarizer') {
-      return <AiPdfSummarizerView />;
+    // Split per plan 7.1/7.2; the old combined URL redirects (see
+    // public/_redirects + prerendered alias) and canonicalizes here.
+    if (path === '/ai-summarizer' || path === '/ai-pdf-summarizer') {
+      return <AiSummarizerView />;
+    }
+    if (path === '/chat-with-pdf') {
+      return <ChatWithPdfView />;
     }
 
     if (path === '/edit-pdf') {
