@@ -1,0 +1,1 @@
+function e(e){return e===void 0||![`0`,`false`,`off`,`no`].includes(e.trim().toLowerCase())}var t=e(void 0),n=e(void 0);export{t as n,n as t};

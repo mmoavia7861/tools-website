@@ -1,0 +1,1 @@
+function e(e,t){try{(0,window.gtag)?.(`event`,`tool_`+t,{tool_id:e})}catch{}}export{e as t};
