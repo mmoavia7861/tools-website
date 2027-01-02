@@ -58,6 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         { label: 'Extract Images', path: '/extract-images-from-pdf', icon: Images },
         { label: 'HTML to PDF', path: '/html-to-pdf', icon: Code2 },
         { label: 'OCR PDF', path: '/ocr-pdf', icon: ScanText },
+        { label: 'AI PDF Summarizer', path: '/ai-pdf-summarizer', icon: Sparkles },
       ]),
     },
     {

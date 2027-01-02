@@ -3,6 +3,7 @@ import { handleContact } from "./contact.mjs";
 import { InviteState, handleInvite } from "./invite.mjs";
 import { ReviewState, handleReviews } from "./reviews.mjs";
 import { handleChat, chatEnabled, chatLegacy } from "./chat.mjs";
+import { handlePdfAi, pdfAiEnabled } from "./pdf-ai.mjs";
 export { AdminOtpState };
 export { CardRateLimitState };
 export { InviteState };
@@ -854,7 +855,7 @@ export default {
       // Adobe credentials, or provider access tokens in status responses.
       const turnstileSiteKey = typeof env.TURNSTILE_SITE_KEY === "string"
         ? env.TURNSTILE_SITE_KEY.trim() : "";
-      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env) });
+      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env), pdfAiEnabled: pdfAiEnabled(env) });
     }
     if (request.method === "GET" && path === "/api/health") {
       return reply({ success: true, status: "ok", service: "toolscresta-api" });
@@ -878,6 +879,11 @@ export default {
     if (path === "/api/cards/generate-background") return handleCloudflareCardBackground(request, env);
     if (path === "/api/cards/generate-image") return handleImageCard(request, env);
     if (path === "/api/chat" || path === "/api/assistant/chat") return handleChat(request, env, {
+      reply, error, verifyTurnstile, jsonInput, limitRequests, clean, fetchTimed,
+      reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
+      refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),
+    });
+    if (path === "/api/pdf-ai") return handlePdfAi(request, env, {
       reply, error, verifyTurnstile, jsonInput, limitRequests, clean, fetchTimed,
       reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
       refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),

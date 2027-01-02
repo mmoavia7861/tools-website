@@ -398,6 +398,16 @@ export const routeFaqs = {
     {q:'Will the text in my scanned PDF be selectable?',a:'No. A scan is a picture of each page, so text is part of the image. Run the PDF through the free OCR PDF tool to make the text searchable and copyable.'},
     {q:'Can I scan a HEIC photo from my iPhone?',a:'Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first, or capture the page with the camera here, which saves as JPG.'}
   ],
+  '/ai-pdf-summarizer/': [
+    {q:'How do I summarize a PDF with AI for free?',a:'Open this page, select your PDF, choose Short, Detailed or Bullet points, complete the quick verification and press Summarize PDF. The summary appears with page citations and can be copied or downloaded as text. No sign up is needed.'},
+    {q:'Is the AI PDF Summarizer free? What is the limit?',a:'Yes, it is free with no sign up and no watermark. You get 10 free AI requests per day (summaries and chat questions together), one PDF up to 25 MB and 100 pages at a time.'},
+    {q:'Can I chat with my PDF and ask questions?',a:'Yes. Choose Chat with PDF, ask anything about the document, and the AI answers only from the document with the page cited, like [p. 3]. If the answer is not in the document, it says so instead of guessing.'},
+    {q:'Is my PDF uploaded to a server?',a:'Your PDF file stays on your device — text is extracted in your browser. Only the text excerpts needed for your summary or question are sent to the AI service to produce the answer, and ToolsCresta does not store them.'},
+    {q:'Can it summarize a scanned PDF?',a:'Not directly. A scan is a picture of each page with no selectable text, so the tool says so plainly. Run the scan through the free OCR PDF tool first to make it searchable, then summarize that PDF here.'},
+    {q:'Which languages can the summary be in?',a:'The same language as the document, or English, Urdu or Roman Urdu — pick before summarizing or asking. The document itself can be in any language the AI understands.'},
+    {q:'How accurate is the AI summary?',a:'Answers are built only from your document and important facts cite the page, so you can verify them. AI can still make mistakes, and very long documents are summarized from excerpts across the start, middle and end — the page tells you when excerpts were used.'},
+    {q:'What if my PDF is longer than 100 pages?',a:'Split it first with the free Split PDF tool, then summarize each part here. One request reads up to 100 pages and 25 MB.'}
+  ],
   '/edit-pdf/': [
     {
       q: 'Is the PDF Editor free?',
@@ -722,6 +732,7 @@ const safetyFaqs = {
   '/unlock-pdf/': 'Yes. Your PDF is decrypted in your browser on your own device; the file and password are not uploaded. It only works with the correct password.',
   '/pdf-to-jpg/': 'Yes. Your PDF pages are rendered to images in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/image-to-pdf/': 'Yes. Your images are combined into a PDF in your browser on your own device and are not uploaded.',
+  '/ai-pdf-summarizer/': 'Your PDF file stays on your device and its text is extracted in your browser; only the excerpts needed for your summary or question are sent to the AI service, and ToolsCresta does not store them. 10 free AI requests a day, up to 25 MB and 100 pages.',
   '/scan-to-pdf/': 'Yes. Your camera captures and photos are scanned into a PDF in your browser on your own device and are not uploaded. Up to 50 pages, 25 MB per photo.',
   '/edit-pdf/': 'Yes. Your PDF is edited in your browser and is not uploaded or stored. Password-protected PDFs must be unlocked first; the tool never asks for your password.',
   '/background-remover/': 'Yes. Your photo is processed on your device by the downloaded AI model and is never uploaded. The model (about 54MB) downloads from this site on first use and is then cached.',
@@ -751,7 +762,7 @@ const toolNames = {
   '/ocr-pdf/': 'OCR PDF', '/sign-pdf/': 'Sign PDF',
   '/organize-pdf/': 'Organize PDF', '/compress-pdf/': 'Compress PDF',
   '/protect-pdf/': 'Protect PDF', '/unlock-pdf/': 'Unlock PDF',
-  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF', '/scan-to-pdf/': 'Scan to PDF',
+  '/pdf-to-jpg/': 'PDF to JPG', '/image-to-pdf/': 'Image to PDF', '/scan-to-pdf/': 'Scan to PDF', '/ai-pdf-summarizer/': 'AI PDF Summarizer',
   '/edit-pdf/': 'PDF Editor', '/background-remover/': 'Background Remover',
   '/visiting-card-generator/': 'Visiting Card Maker',
   '/ai-card-generator/': 'AI Card Generator',

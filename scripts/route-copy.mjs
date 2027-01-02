@@ -478,6 +478,25 @@ export const routeCopy = {
       'Honest limits: a badly angled photo stays angled, so retake it straight from above for the cleanest result; HEIC photos must be converted to JPG first because most browsers cannot open them; and the PDF holds page pictures, so text is not selectable. Run the finished scan through the free OCR PDF tool when you need searchable text, and compress the PDF afterwards if an upload form limits the file size.'
     ]
   },
+  '/ai-pdf-summarizer/': {
+    intro: 'Use this AI PDF summarizer online free to summarize a long PDF or chat with it. Upload a PDF up to 25 MB and 100 pages, choose a short, detailed or bullet-point summary — or ask questions and get answers from the document itself, with the page number cited for every important fact, like [p. 3]. Answers can be in English, Urdu or Roman Urdu. There is no sign up and no watermark, and you get 10 free AI requests a day. Your PDF file stays on your device: text is read in your browser and only the excerpts needed for your summary or question are sent to the AI.',
+    steps: [
+      'Select or drop your PDF — its text is read in your browser, page by page.',
+      'Choose Summarize for a short, detailed or bullet summary, or Chat with PDF to ask questions.',
+      'Pick the answer language: same as the document, English, Urdu or Roman Urdu.',
+      'Complete the quick verification and read the answer with page citations; copy or download the summary as text.'
+    ],
+    uses: [
+      'Summarize a long report, research paper or contract before a meeting.',
+      'Ask a textbook or lecture PDF questions and see exactly which page answers them.',
+      'Get the key numbers, dates and deadlines out of a notice or agreement.'
+    ],
+    detailsHeading: 'Summarize and chat with a PDF — answers that cite the page',
+    details: [
+      'Unlike a general chatbot, this tool answers only from your document. The browser extracts the text with page markers, and for a question it selects the passages that match your words, so the AI reads the relevant pages instead of guessing. Important facts come with a page citation you can check in the original PDF, and when the answer is not in the document, the AI says so plainly instead of inventing one.',
+      'Honest limits: 10 free AI requests per day, one PDF up to 25 MB and 100 pages, and very long documents are summarized from excerpts across the start, middle and end, so a detail between excerpts can be missed — the page tells you when that happens. Scanned PDFs have no selectable text and cannot be summarized until they are made searchable with the free OCR PDF tool. AI answers can still contain mistakes, so verify important facts on the cited page before acting on them.'
+    ]
+  },
   '/edit-pdf/': {
     intro: 'Edit PDF online free with this browser PDF editor — no download and no sign up needed. It lets you open a PDF, arrange its pages, add blank pages, add text or signature annotations, highlight, stamp, watermark and add page numbers, with undo/redo if you make a mistake. Sign PDF online by adding your signature as an annotation, or add text to PDF pages to fill in notes and labels — including Urdu and emoji text, which is placed as a crisp image so the script renders correctly. Password-protected PDFs cannot be opened; remove the password first. Your edited document downloads as a real PDF you can open in any PDF reader.',
     steps: [

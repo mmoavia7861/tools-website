@@ -19,6 +19,7 @@ const QRGeneratorView = React.lazy(() => import('./views/QRGeneratorView').then(
 const PDFCompressorView = React.lazy(() => import('./views/PDFCompressorView').then(module => ({ default: module.PDFCompressorView })));
 const ImageToPdfView = React.lazy(() => import('./views/ImageToPdfView').then(module => ({ default: module.ImageToPdfView })));
 const ScanToPdfView = React.lazy(() => import('./views/ScanToPdfView').then(module => ({ default: module.ScanToPdfView })));
+const AiPdfSummarizerView = React.lazy(() => import('./views/AiPdfSummarizerView').then(module => ({ default: module.AiPdfSummarizerView })));
 const MergePdfView = React.lazy(() => import('./views/MergePdfView').then(module => ({ default: module.MergePdfView })));
 const SplitPdfView = React.lazy(() => import('./views/SplitPdfView').then(module => ({ default: module.SplitPdfView })));
 const RotatePdfView = React.lazy(() => import('./views/RotatePdfView').then(module => ({ default: module.RotatePdfView })));
@@ -261,6 +262,10 @@ export default function App() {
 
     if (path === '/scan-to-pdf') {
       return <ScanToPdfView />;
+    }
+
+    if (path === '/ai-pdf-summarizer') {
+      return <AiPdfSummarizerView />;
     }
 
     if (path === '/edit-pdf') {
