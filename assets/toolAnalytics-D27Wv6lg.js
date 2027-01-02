@@ -1,0 +1,1 @@
+function e(e){return e===void 0||![`0`,`false`,`off`,`no`].includes(e.trim().toLowerCase())}var t=e(void 0),n=e(void 0);function r(e,t){try{(0,window.gtag)?.(`event`,`tool_`+t,{tool_id:e})}catch{}}export{n,t as r,r as t};
