@@ -14,6 +14,12 @@ const limits = {
   'invitation-maker': '5 invitations/day per user, links expire after 180 days',
   'ai-summarizer': '5 free summaries/day per user, text up to 30,000 characters or PDF up to 50 pages, scanned PDFs need OCR first',
   'chat-with-pdf': '10 free questions/day per user, PDF up to 25 MB and 100 pages, scanned PDFs need OCR first',
+  'magic-eraser': '3 free photos/day per user, photo up to 5 MB, shared free AI quota may pause it until tomorrow',
+  'ai-upscaler': 'Browser Real-ESRGAN model, photo up to 10 MB and 2048 pixels, 2x/4x, first use downloads the 5 MB model',
+  'ai-paraphraser': '10 free uses/day shared with Grammar Checker, up to 2,000 characters',
+  'grammar-checker': '10 free uses/day shared with AI Paraphraser, up to 2,000 characters',
+  'audio-to-text': 'Browser Whisper model, file up to 25 MB and 30 minutes, first use downloads the model (about 40 MB)',
+  'translate-pdf': '2 free PDFs/day per user, up to 10 pages and 20,000 characters, original layout not preserved',
 };
 const lines = tools.map(t =>
   '- ' + t.title + ' | ' + t.description + ' | https://toolscresta.com' + t.path + '/' +

@@ -4,6 +4,10 @@ import { InviteState, handleInvite } from "./invite.mjs";
 import { ReviewState, handleReviews } from "./reviews.mjs";
 import { handleChat, chatEnabled, chatLegacy } from "./chat.mjs";
 import { handlePdfAi, pdfAiEnabled, summarizerEnabled, chatPdfEnabled } from "./pdf-ai.mjs";
+import {
+  handleAiText, handleMagicEraser, handleTranslatePdf,
+  magicEraserEnabled, paraphraserEnabled, grammarEnabled, translatePdfEnabled,
+} from "./phase4-ai.mjs";
 export { AdminOtpState };
 export { CardRateLimitState };
 export { InviteState };
@@ -394,6 +398,21 @@ async function cardRateLimit(env, request, action, limit, scope = "card") {
   if (action === "refund") return { ok: true, remaining: null };
   return limitRequests(request, Math.max(1, limit), 24 * 60 * 60 * 1000)
     ? { ok: true, remaining: null } : { ok: false, remaining: 0 };
+}
+
+// Site-wide daily counter (one shared Durable Object) so Magic Eraser can
+// never eat the whole shared Neurons quota and starve the AI Card Maker.
+async function globalDailyLimit(env, action, limit, scope) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (env.CARD_RATE_LIMIT && typeof env.CARD_RATE_LIMIT.idFromName === "function") {
+    const stub = env.CARD_RATE_LIMIT.get(env.CARD_RATE_LIMIT.idFromName("global:" + scope));
+    const res = await stub.fetch("https://card-rate-limit/" + action, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day, limit, scope }),
+    });
+    return res.json();
+  }
+  return { ok: true, remaining: null };
 }
 
 async function handleAiCardMaker(request, env) {
@@ -855,7 +874,7 @@ export default {
       // Adobe credentials, or provider access tokens in status responses.
       const turnstileSiteKey = typeof env.TURNSTILE_SITE_KEY === "string"
         ? env.TURNSTILE_SITE_KEY.trim() : "";
-      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env), pdfAiEnabled: pdfAiEnabled(env), summarizerEnabled: summarizerEnabled(env), chatPdfEnabled: chatPdfEnabled(env) });
+      return reply({ success: true, ...configured, turnstileSiteKey, pdfServerCompression: false, chatEnabled: chatEnabled(env), chatLegacyGuide: chatLegacy(env), pdfAiEnabled: pdfAiEnabled(env), summarizerEnabled: summarizerEnabled(env), chatPdfEnabled: chatPdfEnabled(env), magicEraserEnabled: magicEraserEnabled(env), paraphraserEnabled: paraphraserEnabled(env), grammarEnabled: grammarEnabled(env), translatePdfEnabled: translatePdfEnabled(env) });
     }
     if (request.method === "GET" && path === "/api/health") {
       return reply({ success: true, status: "ok", service: "toolscresta-api" });
@@ -902,6 +921,31 @@ export default {
           }));
         } : null,
       }, path === "/api/ai/summarize" ? "summarize" : path === "/api/ai/chat-pdf" ? "chat" : undefined);
+    }
+    if (path === "/api/ai/paraphrase" || path === "/api/ai/grammar" ||
+        path === "/api/ai/translate-pdf" || path === "/api/ai/magic-eraser") {
+      const aiCache = typeof caches !== "undefined" ? caches.default : null;
+      const cacheUrl = (key) => "https://toolscresta.com/__ai-cache/" + key;
+      const deps = {
+        reply, error, verifyTurnstile, jsonInput, limitRequests, clean, fetchTimed,
+        reserveDaily: (req, e, scope, limit) => cardRateLimit(e, req, "reserve", limit, scope),
+        refundDaily: (req, e, scope, limit) => cardRateLimit(e, req, "refund", limit, scope),
+        reserveGlobalDaily: (e, scope, limit) => globalDailyLimit(e, "reserve", limit, scope),
+        refundGlobalDaily: (e, scope, limit) => globalDailyLimit(e, "refund", limit, scope),
+        cacheGet: aiCache ? async (key) => {
+          const hit = await aiCache.match(cacheUrl(key));
+          return hit ? await hit.text() : null;
+        } : null,
+        cachePut: aiCache ? async (key, value, ttl) => {
+          await aiCache.put(cacheUrl(key), new Response(value, {
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=" + ttl },
+          }));
+        } : null,
+      };
+      if (path === "/api/ai/paraphrase") return handleAiText(request, env, deps, "paraphrase");
+      if (path === "/api/ai/grammar") return handleAiText(request, env, deps, "grammar");
+      if (path === "/api/ai/translate-pdf") return handleTranslatePdf(request, env, deps);
+      return handleMagicEraser(request, env, deps);
     }
     if (path === "/api/cards/generate") return handleAi(request, env, path);
     if (path === "/api/convert/pdf-to-word" || path === "/api/convert/word-to-pdf")

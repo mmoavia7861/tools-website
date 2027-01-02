@@ -68,8 +68,9 @@ for (const url of urls) {
     '/date-difference-calculator/', '/time-calculator/', '/unit-converter/', '/scientific-calculator/',
     '/fraction-calculator/', '/average-calculator/', '/interest-calculator/', '/password-generator/', '/word-counter/',
     '/video-to-mp3/', '/trim-video/', '/resize-video/', '/video-to-gif/', '/passport-photo-maker/',
-    '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/'];
-  assert.equal(toolRoutes.length, 69, 'validator must cover all 69 tools');
+    '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/',
+    '/magic-eraser/', '/ai-upscaler/', '/ai-paraphraser/', '/grammar-checker/', '/audio-to-text/', '/translate-pdf/'];
+  assert.equal(toolRoutes.length, 75, 'validator must cover all 75 tools');
   // No-JS prerender: real content, headings, FAQ and crawlable links in HTML.
   assert.match(html, /<h1>[^<]+<\/h1>/, route + ' lacks prerendered H1');
   assert.ok((html.match(/<a href="https:\/\/toolscresta\.com\//g) || []).length >= 3,
@@ -129,6 +130,7 @@ for (const toolRoute of ['/edit-pdf/', '/merge-pdf/', '/split-pdf/', '/rotate-pd
     '/image-to-pdf/', '/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
   '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/cgpa-calculator/', '/password-generator/', '/word-counter/',
   '/video-to-mp3/', '/trim-video/', '/resize-video/', '/video-to-gif/', '/passport-photo-maker/', '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/',
+  '/magic-eraser/', '/ai-upscaler/', '/ai-paraphraser/', '/grammar-checker/', '/audio-to-text/', '/translate-pdf/',
   '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/']) {
   assert.ok(llmsFull.includes('https://toolscresta.com' + toolRoute),
     'llms-full.txt missing tool ' + toolRoute);

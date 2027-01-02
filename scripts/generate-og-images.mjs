@@ -48,7 +48,7 @@ const categoryOf = (id) => {
   if (id.startsWith('image-') || id === 'background-remover' || id === 'heic-to-jpg' || id === 'passport-photo-maker') return ['Image Tool', '#0F766E'];
   if (id === 'qr-code-generator') return ['QR Code Tool', '#7C3AED'];
   if (id === 'compress-video' || id === 'video-to-mp3' || id === 'trim-video' || id === 'resize-video' || id === 'video-to-gif') return ['Video Tool', '#334155'];
-  if (id === 'ai-summarizer' || id === 'chat-with-pdf') return ['AI Tool', '#047857'];
+  if (['ai-summarizer','chat-with-pdf','magic-eraser','ai-upscaler','ai-paraphraser','grammar-checker','audio-to-text','translate-pdf'].includes(id)) return ['AI Tool', '#047857'];
   if (id === 'password-generator') return ['Security Tool', '#065F46'];
   if (id === 'word-counter' || id === 'text-to-speech') return ['Text Tool', '#9A3412'];
   if (id === 'calculators' || id.endsWith('-calculator') || id === 'unit-converter') return ['Calculator', '#1D4ED8'];

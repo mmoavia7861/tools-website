@@ -1,6 +1,6 @@
 # ToolsCresta — full facts for AI assistants
 
-> ToolsCresta (https://toolscresta.com/) is a free online tools website with 69 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
+> ToolsCresta (https://toolscresta.com/) is a free online tools website with 75 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user's own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.
 
 Last updated: 2027-01-02
 Short version: https://toolscresta.com/llms.txt
@@ -1923,6 +1923,168 @@ Use cases:
 - Hear how English or Urdu words are pronounced by your device voice.
 
 Comparison note: Choose ToolsCresta to listen to text aloud free in your browser with device voices and sentence highlighting. Choose a studio voice service instead when you need a downloadable MP3 or a specific narrator voice.
+
+## Magic Eraser Online Free — Remove Objects from Photos with AI
+
+URL: https://toolscresta.com/magic-eraser/
+
+Quick answer: ToolsCresta Magic Eraser removes unwanted objects and people from a photo: brush over the area and AI rebuilds that spot from the surrounding scene, while everything outside your brush stays untouched. It is free for 3 photos a day with no sign-up or watermark. Your photo is sent for AI processing and is not stored.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Photo sent for AI processing only, not stored
+- Method: Brush a mask; AI rebuilds only that area, rest stays original pixels
+- Limit: 3 photos a day per user, up to 5 MB and 2048 pixels
+
+How to use:
+1. Select a JPG, PNG or WebP photo up to 5 MB (large photos are shrunk in your browser before sending).
+2. Brush over the object or person you want to remove; adjust the brush size and undo strokes if needed.
+3. Complete the quick verification and press Erase object.
+4. Compare before and after with the slider, then download the cleaned photo as JPG or PNG.
+
+Use cases:
+- Remove a stranger who walked into the background of a family photo.
+- Clean wires, poles, signs and litter out of a travel or property photo.
+- Tidy a product photo by erasing a price tag, hand or shadow edge.
+
+Comparison note: Choose ToolsCresta Magic Eraser to remove a background object or person free, with the unbrushed photo kept pixel-identical. Choose Background Remover instead when you want the whole background cut out, or a full photo editor for large, complex retouching.
+
+## AI Image Upscaler Online Free — Enhance Photo Quality 2x/4x
+
+URL: https://toolscresta.com/ai-upscaler/
+
+Quick answer: ToolsCresta AI Image Upscaler enlarges a photo 2x or 4x with a real Real-ESRGAN model running in your browser, adding genuine detail instead of stretching pixels. It is free, needs no sign-up, adds no watermark, and your photo is never uploaded — only the 5 MB model downloads once on first use.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Photo never leaves your device; model downloads once
+- Model: Real-ESRGAN general x4 (ONNX) in your browser, tiled processing
+- Limit: Up to 10 MB and 2048 pixels; 2x or 4x output
+
+How to use:
+1. Select a JPG, PNG or WebP photo up to 10 MB and 2048 pixels on the longest side.
+2. Choose 2x for a safer, faster result or 4x for the largest output.
+3. Press Upscale image and watch the tile-by-tile progress; you can cancel at any time.
+4. Zoom into the before/after comparison to check real detail, then download PNG or JPG.
+
+Use cases:
+- Enlarge a small WhatsApp-compressed photo for printing or a bigger screen.
+- Clean up an old, soft family photo before framing it.
+- Make a small product or profile image sharp enough for a listing or banner.
+
+Comparison note: Choose ToolsCresta AI Upscaler for a free, private 2x/4x enhancement with a real Real-ESRGAN model and no upload. Choose Image Resizer instead when you only need exact pixel dimensions, or a paid desktop enhancer for batch work on very large photos.
+
+## AI Paraphraser Online Free — Rewrite Text Instantly
+
+URL: https://toolscresta.com/ai-paraphraser/
+
+Quick answer: ToolsCresta AI Paraphraser rewrites your text in simple, formal, shorter or fluent style while keeping the meaning, with copy-ready versions. It is free for 10 uses a day shared with the Grammar Checker, needs no sign-up, and your text is not stored.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Text sent for rewriting only, not stored
+- Styles: Simple, Formal, Shorter, Fluent — meaning preserved
+- Limit: 2,000 characters; 10 uses/day shared with Grammar Checker
+
+How to use:
+1. Paste or type your text — up to 2,000 characters, with a live count.
+2. Choose a style: Simple, Formal, Shorter or Fluent.
+3. Complete the quick verification and press Rewrite text.
+4. Compare the versions and copy the one that fits your assignment, email or essay.
+
+Use cases:
+- Say the same idea in clearer words for an assignment or essay.
+- Make a casual message formal for an email to a teacher or employer.
+- Shorten a long paragraph without losing its main point.
+
+Comparison note: Choose ToolsCresta AI Paraphraser for quick, meaning-preserving rewrites in four styles, free with no sign-up. Choose the Grammar Checker instead when your wording is fine and only mistakes need fixing, or AI Summarizer for long documents.
+
+## Grammar Checker Online Free — Fix Grammar with Explanations
+
+URL: https://toolscresta.com/grammar-checker/
+
+Quick answer: ToolsCresta Grammar Checker fixes grammar, spelling and punctuation and explains every correction in plain words, so students learn while they check. It is free for 10 uses a day shared with the AI Paraphraser, needs no sign-up, and your text is not stored.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Text sent for checking only, not stored
+- Output: Corrected text plus each mistake explained
+- Limit: 2,000 characters; 10 uses/day shared with AI Paraphraser
+
+How to use:
+1. Paste or type your text — up to 2,000 characters, with a live count.
+2. Complete the quick verification and press Check grammar.
+3. Read the corrected text and copy it with one tap.
+4. Review the mistake list to see what changed and why, then apply the same rule next time.
+
+Use cases:
+- Clean up an assignment, essay or application before submitting it.
+- Fix an email or message so it reads professionally.
+- Learn common mistakes — articles, verb forms, prepositions — from your own sentences.
+
+Comparison note: Choose ToolsCresta Grammar Checker when you want corrections with reasons you can learn from, free and without sign-up. Choose AI Paraphraser instead when the grammar is fine but you want different wording or a more formal style.
+
+## Audio to Text Converter Online Free — Transcribe Speech
+
+URL: https://toolscresta.com/audio-to-text/
+
+Quick answer: ToolsCresta Audio to Text transcribes speech from audio or video files using the Whisper tiny model in your browser, with timestamps and SRT subtitle download. It is free, needs no sign-up, and your audio is never uploaded — only the model downloads once on first use.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: Audio never leaves your device; model downloads once
+- Model: Whisper tiny (Transformers.js/ONNX) in your browser
+- Limit: Up to 25 MB and 30 minutes; TXT and SRT download
+
+How to use:
+1. Select an audio or video file up to 25 MB and 30 minutes (MP3, WAV, M4A, MP4, WebM and more).
+2. Choose the language: English, Urdu or auto-detect.
+3. Press Transcribe and watch the model download (first use) and transcription progress; you can cancel.
+4. Edit the text if needed, then copy it or download TXT or SRT with timestamps.
+
+Use cases:
+- Turn a lecture or class recording into searchable notes.
+- Get the text of a voice note or interview without typing it out.
+- Make SRT subtitles for a video from its own soundtrack.
+
+Comparison note: Choose ToolsCresta Audio to Text for free, private transcription with timestamps and SRT, especially for lectures and voice notes. Choose a paid transcription service instead for very long recordings, many speakers, or when you need the highest accuracy in Urdu.
+
+## Translate PDF Online Free — English to Urdu & More
+
+URL: https://toolscresta.com/translate-pdf/
+
+Quick answer: ToolsCresta Translate PDF translates a PDF of up to 10 pages into Urdu, English, Arabic, Hindi, Spanish and more languages with AI, and gives a clean translated PDF or TXT download. It is free for 2 PDFs a day with no sign-up, and your PDF file is not stored.
+
+Key facts:
+- Price: Free
+- Sign up: Not required
+- Watermark: None
+- Privacy: PDF stays on device; text sent for translation, not stored
+- Languages: Urdu, English, Arabic, Hindi, Spanish, French, German, Chinese
+- Limit: 10 pages / 20,000 characters; 2 PDFs/day; clean new layout
+
+How to use:
+1. Select a PDF up to 10 pages and 20,000 characters of text; its text is read in your browser.
+2. Choose the language to translate into, for example English to Urdu.
+3. Complete the quick verification and press Translate PDF; progress shows section by section.
+4. Read the translation, then download it as a clean PDF or TXT — even a partial result if quota ends.
+
+Use cases:
+- Read an English assignment, notice or manual in Urdu.
+- Translate a document into English for an application or office use.
+- Understand a foreign-language PDF without copying page by page into a translator.
+
+Comparison note: Choose ToolsCresta Translate PDF for a quick, free English–Urdu (and more) document translation with a downloadable result. Choose a professional translator instead for legal, medical or layout-critical documents where exact formatting and certified accuracy matter.
 
 ## Guides — Quick answers and FAQs
 

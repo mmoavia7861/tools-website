@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "69 tools: PDF, QR code, image, video and card makers"
+        "75 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 69 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 75 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -2285,6 +2285,186 @@
       [
         "Limit",
         "5,000 characters at a time; no MP3 download is possible from browser speech"
+      ]
+    ]
+  },
+  "/magic-eraser/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Magic Eraser removes unwanted objects and people from a photo: brush over the area and AI rebuilds that spot from the surrounding scene, while everything outside your brush stays untouched. It is free for 3 photos a day with no sign-up or watermark. Your photo is sent for AI processing and is not stored.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Photo sent for AI processing only, not stored"
+      ],
+      [
+        "Method",
+        "Brush a mask; AI rebuilds only that area, rest stays original pixels"
+      ],
+      [
+        "Limit",
+        "3 photos a day per user, up to 5 MB and 2048 pixels"
+      ]
+    ]
+  },
+  "/ai-upscaler/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta AI Image Upscaler enlarges a photo 2x or 4x with a real Real-ESRGAN model running in your browser, adding genuine detail instead of stretching pixels. It is free, needs no sign-up, adds no watermark, and your photo is never uploaded — only the 5 MB model downloads once on first use.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Photo never leaves your device; model downloads once"
+      ],
+      [
+        "Model",
+        "Real-ESRGAN general x4 (ONNX) in your browser, tiled processing"
+      ],
+      [
+        "Limit",
+        "Up to 10 MB and 2048 pixels; 2x or 4x output"
+      ]
+    ]
+  },
+  "/ai-paraphraser/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta AI Paraphraser rewrites your text in simple, formal, shorter or fluent style while keeping the meaning, with copy-ready versions. It is free for 10 uses a day shared with the Grammar Checker, needs no sign-up, and your text is not stored.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Text sent for rewriting only, not stored"
+      ],
+      [
+        "Styles",
+        "Simple, Formal, Shorter, Fluent — meaning preserved"
+      ],
+      [
+        "Limit",
+        "2,000 characters; 10 uses/day shared with Grammar Checker"
+      ]
+    ]
+  },
+  "/grammar-checker/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Grammar Checker fixes grammar, spelling and punctuation and explains every correction in plain words, so students learn while they check. It is free for 10 uses a day shared with the AI Paraphraser, needs no sign-up, and your text is not stored.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Text sent for checking only, not stored"
+      ],
+      [
+        "Output",
+        "Corrected text plus each mistake explained"
+      ],
+      [
+        "Limit",
+        "2,000 characters; 10 uses/day shared with AI Paraphraser"
+      ]
+    ]
+  },
+  "/audio-to-text/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Audio to Text transcribes speech from audio or video files using the Whisper tiny model in your browser, with timestamps and SRT subtitle download. It is free, needs no sign-up, and your audio is never uploaded — only the model downloads once on first use.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Audio never leaves your device; model downloads once"
+      ],
+      [
+        "Model",
+        "Whisper tiny (Transformers.js/ONNX) in your browser"
+      ],
+      [
+        "Limit",
+        "Up to 25 MB and 30 minutes; TXT and SRT download"
+      ]
+    ]
+  },
+  "/translate-pdf/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta Translate PDF translates a PDF of up to 10 pages into Urdu, English, Arabic, Hindi, Spanish and more languages with AI, and gives a clean translated PDF or TXT download. It is free for 2 PDFs a day with no sign-up, and your PDF file is not stored.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "PDF stays on device; text sent for translation, not stored"
+      ],
+      [
+        "Languages",
+        "Urdu, English, Arabic, Hindi, Spanish, French, German, Chinese"
+      ],
+      [
+        "Limit",
+        "10 pages / 20,000 characters; 2 PDFs/day; clean new layout"
       ]
     ]
   }

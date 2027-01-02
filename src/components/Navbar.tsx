@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, ScanLine, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper, Calculator, Percent, GraduationCap, CalendarDays, HeartPulse, Landmark, BadgePercent, Coins, Clock, Ruler, Sigma, Divide, BarChart3, TrendingUp, KeyRound, Type, Search, Music, ImagePlay, IdCard, FileCode2, Volume2,
+  Lock, LockOpen, ImagePlus, ScanLine, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper, Calculator, Percent, GraduationCap, CalendarDays, HeartPulse, Landmark, BadgePercent, Coins, Clock, Ruler, Sigma, Divide, BarChart3, TrendingUp, KeyRound, Type, Search, Music, ImagePlay, IdCard, FileCode2, Volume2, Eraser, Languages, RefreshCcw as RewriteIcon, AudioLines,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -65,6 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         { label: 'Chat with PDF', path: '/chat-with-pdf', icon: Sparkles },
         { label: 'PDF to Text', path: '/pdf-to-text', icon: FileText },
         { label: 'PDF to Markdown', path: '/pdf-to-markdown', icon: FileCode2 },
+        { label: 'Translate PDF', path: '/translate-pdf', icon: Languages },
       ]),
     },
     {
@@ -96,12 +97,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'HEIC to JPG Converter', path: '/heic-to-jpg', icon: FileImage },
     { label: 'Passport Photo Maker', path: '/passport-photo-maker', icon: IdCard },
     { label: 'Image to Text (OCR)', path: '/image-to-text', icon: ScanText },
+    { label: 'Magic Eraser', path: '/magic-eraser', icon: Eraser },
+    { label: 'AI Image Upscaler', path: '/ai-upscaler', icon: Sparkles },
   ]);
   // Plan 3B categories: AI Tools and Video Tools get their own menus;
   // an AI tool also stays in its home category (PDF/Image/Card) above.
   const aiItems = visible([
     { label: 'AI Summarizer', path: '/ai-summarizer', icon: Sparkles },
     { label: 'Chat with PDF', path: '/chat-with-pdf', icon: Sparkles },
+    { label: 'Magic Eraser', path: '/magic-eraser', icon: Eraser },
+    { label: 'AI Image Upscaler', path: '/ai-upscaler', icon: Sparkles },
+    { label: 'AI Paraphraser', path: '/ai-paraphraser', icon: RewriteIcon },
+    { label: 'Grammar Checker', path: '/grammar-checker', icon: PenLine },
+    { label: 'Audio to Text', path: '/audio-to-text', icon: AudioLines },
+    { label: 'Translate PDF', path: '/translate-pdf', icon: Languages },
     { label: 'AI Card Generator', path: '/ai-card-generator', icon: Wand2 },
     { label: 'Background Remover', path: '/background-remover', icon: Sparkles },
   ]);
@@ -111,6 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     { label: 'Trim Video', path: '/trim-video', icon: Scissors },
     { label: 'Resize Video', path: '/resize-video', icon: Scaling },
     { label: 'Video to GIF Maker', path: '/video-to-gif', icon: ImagePlay },
+    { label: 'Audio to Text', path: '/audio-to-text', icon: AudioLines },
   ]);
   const calculatorItems = visible([
     { label: 'All Calculators', path: '/calculators', icon: Calculator },

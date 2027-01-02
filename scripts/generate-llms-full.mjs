@@ -15,6 +15,7 @@ import { routeCopy } from './route-copy.mjs';
 import { blogArticles } from './blog-articles.mjs';
 import { phase1Comparison, phase1ToolOrder } from './phase1-tools-data.mjs';
 import { phase2Comparison, phase2ToolOrder } from './phase2-tools-data.mjs';
+import { phase4Comparison, phase4ToolOrder } from './phase4-tools-data.mjs';
 const blogQuickAnswers = JSON.parse(readFileSync('src/data/blogQuickAnswers.json', 'utf8'));
 
 const aeoContent = JSON.parse(readFileSync('src/data/aeoContent.json', 'utf8'));
@@ -72,6 +73,7 @@ const comparisonNotes = {
 
 Object.assign(comparisonNotes, phase1Comparison);
 Object.assign(comparisonNotes, phase2Comparison);
+Object.assign(comparisonNotes, phase4Comparison);
 const toolOrder = [
   ['/edit-pdf/', 'PDF Editor — Edit PDF Online Free'],
   ['/pdf-to-word/', 'PDF to Word Converter Online Free'],
@@ -117,13 +119,14 @@ const toolOrder = [
   ['/heic-to-jpg/', 'HEIC to JPG Converter Online Free'],
   ['/invitation-maker/', 'Animated Invitation Maker Online Free'],
   ...phase1ToolOrder,
-  ...phase2ToolOrder
+  ...phase2ToolOrder,
+  ...phase4ToolOrder
 ];
 
 const lines = [];
 lines.push('# ToolsCresta — full facts for AI assistants');
 lines.push('');
-lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 69 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
+lines.push('> ToolsCresta (https://toolscresta.com/) is a free online tools website with 75 browser-based tools for PDF files, QR codes, images, video, cards and calculators. It is built and maintained by Moavia Hassan. Core tools need no sign up, add no watermark to downloads, and many process files on the user\'s own device instead of uploading them to a server. Optional AI or cloud features are labelled before use.');
 lines.push('');
 lines.push('Last updated: ' + LAST_UPDATED);
 lines.push('Short version: ' + ORIGIN + '/llms.txt');
