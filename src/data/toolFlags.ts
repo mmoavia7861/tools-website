@@ -11,3 +11,44 @@ export const TOOL_SCAN_TO_PDF_ENABLED = !off(import.meta.env.VITE_TOOL_SCAN_TO_P
 export const TOOL_HEIC_ENABLED = !off(import.meta.env.VITE_TOOL_HEIC_ENABLED);
 export const TOOL_SUMMARIZER_ENABLED = !off(import.meta.env.VITE_TOOL_SUMMARIZER_ENABLED);
 export const TOOL_CHAT_PDF_ENABLED = !off(import.meta.env.VITE_TOOL_CHAT_PDF_ENABLED);
+
+/**
+ * Kill-switch flags for Phase 1 tools (plan sections 2, 4.4-4.6).
+ * Vite only exposes VITE_-prefixed variables to the browser, so the
+ * plan flag TOOL_GPA_CALC_ENABLED is set as VITE_TOOL_GPA_CALC_ENABLED.
+ * A flag set to "false" hides that tool from menus, home and search and
+ * shows a plain "temporarily unavailable" page; every other tool and
+ * the rest of the site keep working. Unset means enabled.
+ */
+const flag = (value: string | undefined) => value !== 'false';
+
+export const CALCULATORS_ENABLED = flag(import.meta.env.VITE_TOOL_CALCULATORS_ENABLED);
+
+const TOOL_FLAGS: Record<string, boolean> = {
+  '/calculators': CALCULATORS_ENABLED,
+  '/percentage-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_PERCENTAGE_CALC_ENABLED),
+  '/gpa-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_GPA_CALC_ENABLED),
+  '/cgpa-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_CGPA_CALC_ENABLED),
+  '/age-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_AGE_CALC_ENABLED),
+  '/bmi-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_BMI_CALC_ENABLED),
+  '/emi-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_EMI_CALC_ENABLED),
+  '/discount-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_DISCOUNT_CALC_ENABLED),
+  '/tip-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_TIP_CALC_ENABLED),
+  '/date-difference-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_DATE_DIFFERENCE_CALC_ENABLED),
+  '/time-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_TIME_CALC_ENABLED),
+  '/unit-converter': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_UNIT_CONVERTER_CALC_ENABLED),
+  '/scientific-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_SCIENTIFIC_CALC_ENABLED),
+  '/fraction-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_FRACTION_CALC_ENABLED),
+  '/average-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_AVERAGE_CALC_ENABLED),
+  '/interest-calculator': CALCULATORS_ENABLED && flag(import.meta.env.VITE_TOOL_INTEREST_CALC_ENABLED),
+  '/password-generator': flag(import.meta.env.VITE_TOOL_PASSWORD_GEN_ENABLED),
+  '/word-counter': flag(import.meta.env.VITE_TOOL_WORD_COUNTER_ENABLED),
+};
+
+/** True for every path without a Phase 1 flag (all older tools). */
+export function isToolFlagEnabled(path: string): boolean {
+  const clean = path.replace(/\/+$/, '') || '/';
+  return TOOL_FLAGS[clean] ?? true;
+}
+
+export const PHASE1_PATHS = Object.keys(TOOL_FLAGS);

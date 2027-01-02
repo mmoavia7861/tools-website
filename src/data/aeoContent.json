@@ -19,14 +19,14 @@
       ],
       [
         "Tools",
-        "41 tools: PDF, QR code, image, video and card makers"
+        "61 tools: PDF, QR code, image, video and card makers"
       ],
       [
         "Built by",
         "Moavia Hassan"
       ]
     ],
-    "quickAnswer": "ToolsCresta is a free online tools website with 41 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
+    "quickAnswer": "ToolsCresta is a free online tools website with 61 browser-based tools for PDF files, QR codes, images, video and cards. Core tools need no sign up, add no watermark to downloads, and many process files on your own device instead of uploading them to a server. Optional AI or cloud features are labelled before use."
   },
   "/ai-card-generator/": {
     "applicationCategory": "DesignApplication",
@@ -1401,5 +1401,651 @@
       ]
     ],
     "quickAnswer": "To chat with a PDF for free, open ToolsCresta Chat with PDF, select your PDF, and ask questions about it. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 questions a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first and your PDF is not stored."
+  },
+  "/pdf-to-text/": {
+    "applicationCategory": "UtilitiesApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "Text is extracted in your browser on your device; the PDF is not uploaded"
+      ],
+      [
+        "Input",
+        "One PDF with selectable text, up to 200 pages and 50 MB; all pages or a range like 1-3, 5"
+      ],
+      [
+        "Output",
+        "Copyable text with a page marker per page, word and character count, and a TXT download"
+      ],
+      [
+        "Limit",
+        "Scanned PDFs have no text layer and need OCR PDF (English and Urdu); password-protected PDFs must be unlocked first"
+      ]
+    ],
+    "quickAnswer": "To extract text from a PDF for free, select your PDF in ToolsCresta PDF to Text Converter, choose all pages or a range like 1-3, 5, and press Extract text. Copy the result or download a TXT file. It runs in your browser so the PDF is not uploaded, with no sign up and no watermark, for PDFs up to 200 pages and 50 MB. Scanned PDFs have no text layer and need the OCR PDF tool instead."
+  },
+  "/fill-pdf-form/": {
+    "applicationCategory": "UtilitiesApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Privacy",
+        "The form is filled in your browser on your device; it is not uploaded"
+      ],
+      [
+        "Input",
+        "One PDF form up to 50 MB, with real AcroForm fields or none at all"
+      ],
+      [
+        "Output",
+        "A filled PDF: form fields flattened into the page plus click-anywhere text, tick marks and dates; preview matches the download"
+      ],
+      [
+        "Limit",
+        "Click-anywhere Urdu is drawn correctly; built-in form fields hold English/Latin text only and refuse Urdu plainly; password-protected forms must be unlocked first"
+      ]
+    ],
+    "quickAnswer": "To fill a PDF form for free, open ToolsCresta Fill PDF Form, select your PDF, and type into its real form fields — or click anywhere on the page to add text, a tick mark or today's date if the form has no fields. Preview the finished PDF and download exactly what you previewed. It runs in your browser so your form is not uploaded, with no sign up, no printing and no watermark, for PDFs up to 50 MB."
+  },
+  "/ai-pdf-summarizer/": {
+    "applicationCategory": "BusinessApplication",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Watermark",
+        "None"
+      ],
+      [
+        "Free limit",
+        "10 AI requests per day (summaries and chat questions together)"
+      ],
+      [
+        "Privacy",
+        "The PDF file stays on your device; text is extracted in the browser and only the excerpts needed for the answer are sent to the AI service. ToolsCresta does not store them"
+      ],
+      [
+        "Input",
+        "One PDF up to 25 MB and 100 pages with selectable text"
+      ],
+      [
+        "Output",
+        "Short, detailed or bullet summary, or chat answers with page citations like [p. 3]; English, Urdu or Roman Urdu"
+      ],
+      [
+        "Limit",
+        "Scanned PDFs need OCR first; very long documents are answered from excerpts across the start, middle and end; AI answers can contain mistakes"
+      ]
+    ],
+    "quickAnswer": "To summarize a PDF with AI for free, open ToolsCresta AI PDF Summarizer, select your PDF, and choose a short, detailed or bullet summary — or chat with the PDF and ask questions. Answers come only from your document and cite the page, in English, Urdu or Roman Urdu. It is free with no sign up, 10 AI requests a day, for PDFs up to 25 MB and 100 pages; scanned PDFs need OCR first."
+  },
+  "/calculators/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "ToolsCresta has 15 free calculators — percentage, GPA, CGPA, age, BMI, EMI, discount, tip, date difference, time, unit converter, scientific, fraction, average and interest. Each one is free, needs no sign-up, and calculates instantly in your browser with the formula and a worked example on the page.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Each calculator shows its own formula on its page, so you can check the maths instead of trusting a black box."
+      ],
+      [
+        "Worked example",
+        "For example, the Percentage Calculator shows that 680 out of 850 marks is 80%, and the CGPA Calculator weights each semester by its credit hours."
+      ],
+      [
+        "Limit",
+        "No currency or tax calculator: live rates and tax slabs change, and a wrong figure would mislead you."
+      ]
+    ]
+  },
+  "/percentage-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "To calculate marks percentage, divide obtained marks by total marks and multiply by 100 — 680 out of 850 is 80%. This free percentage calculator also finds a percent of any number and percentage increase or decrease, instantly in your browser with no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Percentage = (Part ÷ Whole) × 100. Percent of a number: Y × X ÷ 100. Percentage change = ((New − Old) ÷ Old) × 100."
+      ],
+      [
+        "Worked example",
+        "Total marks 850, obtained 680: (680 ÷ 850) × 100 = 80%. A price rising from 2,000 to 2,500 is ((2,500 − 2,000) ÷ 2,000) × 100 = 25% increase."
+      ],
+      [
+        "Limit",
+        "The whole (or old value) cannot be zero, because dividing by zero has no meaningful percentage."
+      ]
+    ]
+  },
+  "/gpa-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "To calculate GPA, multiply each subject’s credit hours by its grade points, add them up, and divide by total credit hours. This free GPA calculator does it live on the 4.0 scale (5.0 and 10 also available) with no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "GPA = Sum(Credit Hours × Grade Points) ÷ Total Credit Hours. On the 4.0 scale: A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, B- = 2.7, C+ = 2.3, C = 2.0, C- = 1.7, D+ = 1.3, D = 1.0, F = 0.0."
+      ],
+      [
+        "Worked example",
+        "Math 3 credits grade A (4.0), English 3 credits grade B+ (3.3), Physics 4 credits grade B (3.0): points = 12 + 9.9 + 12 = 33.9, credits = 10, GPA = 33.9 ÷ 10 = 3.39."
+      ],
+      [
+        "Limit",
+        "Grade points differ between universities; confirm your scale before treating the result as official."
+      ]
+    ]
+  },
+  "/cgpa-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "To calculate CGPA, multiply each semester GPA by that semester’s credit hours, add the results, and divide by total credit hours. This free CGPA calculator does the weighted maths live, with a simple-average mode if you do not know your credits.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "CGPA = Sum(Semester GPA × Semester Credit Hours) ÷ Total Credit Hours. Simple mode: CGPA = average of all semester GPAs."
+      ],
+      [
+        "Worked example",
+        "Semester 1: GPA 3.20, 15 credits. Semester 2: GPA 3.50, 18 credits. Semester 3: GPA 3.39, 16 credits. CGPA = (48 + 63 + 54.24) ÷ 49 = 165.24 ÷ 49 = 3.37."
+      ],
+      [
+        "Limit",
+        "Percentage conversion is only a rough estimate; every university uses its own formula."
+      ]
+    ]
+  },
+  "/age-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "Enter your date of birth to get your exact age in years, months and days, plus total days lived and days until your next birthday. This free age calculator uses real calendar maths and needs no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Age = chosen date − date of birth, counted in calendar years, then months, then days."
+      ],
+      [
+        "Worked example",
+        "Born 15 March 2005, checked on 2 January 2027: age is 21 years, 9 months and 18 days. The next birthday is 15 March 2027."
+      ],
+      [
+        "Limit",
+        "Dates use the Gregorian calendar; a 29 February birthday is counted on 1 March in non-leap years."
+      ]
+    ]
+  },
+  "/bmi-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "BMI is weight in kilograms divided by height in metres squared — 70 kg at 1.75 m gives a BMI of 22.9, in the normal range. This free BMI calculator works in metric and imperial units and shows your healthy weight range.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "BMI = Weight (kg) ÷ (Height (m) × Height (m)). Categories: below 18.5 underweight, 18.5–24.9 normal, 25–29.9 overweight, 30 and above obese."
+      ],
+      [
+        "Worked example",
+        "Weight 70 kg, height 175 cm (1.75 m): BMI = 70 ÷ (1.75 × 1.75) = 70 ÷ 3.0625 = 22.9 — Normal."
+      ],
+      [
+        "Limit",
+        "General information only, not medical advice."
+      ]
+    ]
+  },
+  "/emi-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "EMI is calculated from loan amount, monthly interest rate and number of payments — 1,000,000 at 12% for 5 years is about 22,244 a month. This free EMI calculator shows total interest and a year-by-year schedule with no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the monthly rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly payments."
+      ],
+      [
+        "Worked example",
+        "Loan 1,000,000 at 12% a year for 5 years (60 months): r = 0.01, EMI ≈ 22,244 per month. Total repayment ≈ 1,334,667, of which interest ≈ 334,667."
+      ],
+      [
+        "Limit",
+        "Estimate only — bank fees, insurance and exact terms can differ."
+      ]
+    ]
+  },
+  "/discount-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "A 30% discount on 5,000 saves 1,500 and leaves a final price of 3,500. This free discount calculator works both ways — percent to price, and two prices to percent — instantly in your browser.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Discount amount = Original price × Discount% ÷ 100. Final price = Original price − Discount amount. Reverse: Discount% = ((Original − Final) ÷ Original) × 100."
+      ],
+      [
+        "Worked example",
+        "Price 5,000 with 30% off: saving = 5,000 × 30 ÷ 100 = 1,500, final price = 3,500."
+      ],
+      [
+        "Limit",
+        "Taxes and delivery charges are not included in the sale price."
+      ]
+    ]
+  },
+  "/tip-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "A 10% tip on a 4,000 bill is 400, making 4,400 total — split between 4 people, that is 1,100 each. This free tip calculator splits any bill instantly with no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Tip = Bill × Tip% ÷ 100. Total = Bill + Tip. Per person = Total ÷ Number of people."
+      ],
+      [
+        "Worked example",
+        "Bill 4,000, tip 10%, 4 people: tip = 400, total = 4,400, each person pays 1,100."
+      ],
+      [
+        "Limit",
+        "Local tipping custom varies; the percent is always your choice."
+      ]
+    ]
+  },
+  "/date-difference-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "From 1 January 2027 to 15 March 2027 there are 73 days, or 10 weeks and 3 days. This free date difference calculator also counts working days and needs no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Difference = end date − start date in calendar days. Working days count Monday to Friday, including both the start and end dates."
+      ],
+      [
+        "Worked example",
+        "1 January 2027 to 15 March 2027 is 73 days (2027 is not a leap year) — 10 weeks and 3 days."
+      ],
+      [
+        "Limit",
+        "Public holidays are not removed from working days; they differ by country."
+      ]
+    ]
+  },
+  "/time-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "Adding time means converting to minutes or seconds first: 2 hr 45 min plus 1 hr 30 min equals 4 hr 15 min. This free time calculator adds, subtracts and finds durations between clock times instantly.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Convert everything to seconds, add or subtract, then convert back to hours : minutes : seconds."
+      ],
+      [
+        "Worked example",
+        "2 hours 45 minutes + 1 hour 30 minutes = 4 hours 15 minutes. From 9:00 AM to 5:30 PM is 8 hours 30 minutes."
+      ],
+      [
+        "Limit",
+        "Clock difference assumes the end is the same day, or the next day when it is earlier than the start."
+      ]
+    ]
+  },
+  "/unit-converter/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "5 feet is 152.4 centimetres, 100 kilograms is 220.46 pounds, and 37 °C is 98.6 °F. This free unit converter covers length, weight, temperature, area, volume, speed and data with the factor shown for every answer.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Each unit has a fixed factor to its base unit (for example 1 foot = 0.3048 metres). Temperature uses a formula: Fahrenheit = Celsius × 9 ÷ 5 + 32."
+      ],
+      [
+        "Worked example",
+        "5 feet = 5 × 30.48 = 152.4 cm. 100 kg = 220.46 pounds. 37 °C = 37 × 9 ÷ 5 + 32 = 98.6 °F."
+      ],
+      [
+        "Limit",
+        "No currency conversion: live exchange rates are not guessed."
+      ]
+    ]
+  },
+  "/scientific-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "sin(30°) equals 0.5, the square root of 144 is 12, and 2^10 is 1024. This free scientific calculator handles trig, logs, powers and factorials in degree or radian mode, with a history list and no sign-up.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Standard order of operations: brackets first, then powers and factorials, then multiply/divide, then add/subtract. Trig uses the selected degree or radian mode."
+      ],
+      [
+        "Worked example",
+        "sin(30°) = 0.5. Square root of 144 = 12. 2^10 = 1024."
+      ],
+      [
+        "Limit",
+        "Factorial accepts whole numbers from 0 to 170; results beyond JavaScript number range are reported, not faked."
+      ]
+    ]
+  },
+  "/fraction-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "1/2 + 1/3 equals 5/6 because both fractions are rewritten over denominator 6. This free fraction calculator shows every step, simplifies with the GCD, and gives the decimal and mixed-number forms.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Add/subtract over a common denominator, multiply straight across, divide by flipping the second fraction, then simplify by the greatest common divisor (GCD)."
+      ],
+      [
+        "Worked example",
+        "1/2 + 1/3 = 3/6 + 2/6 = 5/6 ≈ 0.833. 3/4 × 2/5 = 6/20 = 3/10."
+      ],
+      [
+        "Limit",
+        "Denominators cannot be zero; answers are always fully simplified."
+      ]
+    ]
+  },
+  "/average-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "The average of 10, 20, 30 and 40 is 25 — sum 100 divided by count 4 — and the median is also 25. This free average calculator also gives mode, sum, min and max for any pasted list.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Mean = Sum of numbers ÷ Count of numbers. Median is the middle value after sorting; mode is the most repeated value."
+      ],
+      [
+        "Worked example",
+        "Numbers 10, 20, 30, 40: sum = 100, count = 4, mean = 25. Median = (20 + 30) ÷ 2 = 25."
+      ],
+      [
+        "Limit",
+        "Non-numeric words in the list are ignored; check the count matches your list."
+      ]
+    ]
+  },
+  "/interest-calculator/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "Simple interest on 100,000 at 10% for 2 years is 20,000, while yearly compounding gives 21,000 because the second year earns interest on the first year’s interest. This free interest calculator shows both with a year-by-year breakdown.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Numbers you type are calculated in your browser and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Simple Interest = P × R × T ÷ 100. Compound Amount = P × (1 + R ÷ (100 × n))^(n × T), where n is how many times a year interest is added."
+      ],
+      [
+        "Worked example",
+        "Simple: 100,000 at 10% for 2 years earns 100,000 × 10 × 2 ÷ 100 = 20,000, total 120,000. Compound yearly: 100,000 × 1.10² = 121,000, interest 21,000."
+      ],
+      [
+        "Limit",
+        "Estimate only — taxes, fees and exact bank terms can differ."
+      ]
+    ]
+  },
+  "/password-generator/": {
+    "applicationCategory": "SecurityApplication",
+    "quickAnswer": "This password generator creates strong random passwords in your browser using crypto.getRandomValues, with length 8–64 and uppercase, lowercase, number and symbol toggles. Passwords are never sent or stored, and five options are generated at once with copy buttons.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Passwords are generated in your browser with crypto.getRandomValues and are never sent or stored"
+      ],
+      [
+        "Formula",
+        "Strength is estimated as entropy bits = length × log2(character pool size). Longer passwords and larger pools both raise the bits; around 80+ bits is very hard to brute-force."
+      ],
+      [
+        "Worked example",
+        "A 16-character password using all four character types draws from a pool of about 90 characters: 16 × log2(90) ≈ 104 bits of entropy — rated Excellent on this page."
+      ],
+      [
+        "Limit",
+        "No password is unhackable; use a unique password per account and enable two-factor authentication where offered."
+      ]
+    ]
+  },
+  "/word-counter/": {
+    "applicationCategory": "UtilityApplication",
+    "quickAnswer": "Paste text to count words, characters with and without spaces, sentences, paragraphs, reading time and speaking time instantly. This free word counter updates live, shows keyword density, and never sends your text anywhere.",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sign up",
+        "Not required"
+      ],
+      [
+        "Privacy",
+        "Your text is counted in your browser and is never sent or stored"
+      ],
+      [
+        "Formula",
+        "Words are counted as letter/number groups (apostrophes and hyphens inside a word stay joined). Reading time ≈ words ÷ 200 per minute; speaking time ≈ words ÷ 130 per minute."
+      ],
+      [
+        "Worked example",
+        "A 1,000-word essay takes about 5 minutes to read silently (1,000 ÷ 200) and about 7 minutes 42 seconds to speak aloud (1,000 ÷ 130)."
+      ],
+      [
+        "Limit",
+        "Reading and speaking times are estimates; real pace varies by person and text difficulty."
+      ]
+    ]
   }
 }

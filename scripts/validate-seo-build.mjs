@@ -60,10 +60,14 @@ for (const url of urls) {
     JSON.parse(block[1]);
   }
   const toolRoutes = ['/qr-code-generator/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/compress-pdf/',             '/image-to-pdf/', '/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/edit-pdf/',
-    '/background-remover/', '/image-compressor/', '/image-resizer/', '/image-converter/', '/heic-to-jpg/',
+    '/background-remover/', '/image-compressor/', '/image-resizer/', '/image-converter/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/',
     '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/',
-    '/birthday-card-maker/', '/invitation-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/'];
-  assert.equal(toolRoutes.length, 41, 'validator must cover all 41 tools');
+    '/birthday-card-maker/', '/invitation-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
+    '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/cgpa-calculator/', '/age-calculator/',
+    '/bmi-calculator/', '/emi-calculator/', '/discount-calculator/', '/tip-calculator/',
+    '/date-difference-calculator/', '/time-calculator/', '/unit-converter/', '/scientific-calculator/',
+    '/fraction-calculator/', '/average-calculator/', '/interest-calculator/', '/password-generator/', '/word-counter/'];
+  assert.equal(toolRoutes.length, 61, 'validator must cover all 61 tools');
   // No-JS prerender: real content, headings, FAQ and crawlable links in HTML.
   assert.match(html, /<h1>[^<]+<\/h1>/, route + ' lacks prerendered H1');
   assert.ok((html.match(/<a href="https:\/\/toolscresta\.com\//g) || []).length >= 3,
@@ -121,6 +125,7 @@ assert.match(llmsFull, /support@toolscresta\.com/, 'llms-full.txt lacks support 
 assert.doesNotMatch(llmsFull, /<html/i, 'llms-full.txt must be plain text, not SPA HTML');
 for (const toolRoute of ['/edit-pdf/', '/merge-pdf/', '/split-pdf/', '/rotate-pdf/', '/organize-pdf/', '/pdf-to-excel/', '/excel-to-pdf/', '/sign-pdf/', '/ocr-pdf/', '/pdf-to-powerpoint/', '/powerpoint-to-pdf/', '/extract-images-from-pdf/', '/watermark-pdf/', '/add-page-numbers/', '/crop-pdf/', '/html-to-pdf/', '/repair-pdf/', '/compare-pdf/', '/redact-pdf/', '/pdf-to-jpg/', '/protect-pdf/', '/unlock-pdf/', '/pdf-to-word/', '/word-to-pdf/', '/compress-pdf/',
     '/image-to-pdf/', '/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/qr-code-generator/', '/background-remover/', '/compress-video/',
+  '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/cgpa-calculator/', '/password-generator/', '/word-counter/',
   '/visiting-card-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/']) {
   assert.ok(llmsFull.includes('https://toolscresta.com' + toolRoute),
     'llms-full.txt missing tool ' + toolRoute);

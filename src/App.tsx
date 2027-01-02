@@ -14,6 +14,7 @@ const ToolAssistant = React.lazy(() => import('./components/ToolAssistant').then
 const ToolFeedback = React.lazy(() => import('./components/ToolFeedback').then(module => ({ default: module.ToolFeedback })));
 import { HomeView } from './views/HomeView';
 import { canVisitTool, canonicalToolPath, INSTALLED_TOOLS, visibleTools } from './data/toolCatalog';
+import { isToolFlagEnabled } from './data/toolFlags';
 import { usePublicToolCatalog } from './services/siteContent';
 const QRGeneratorView = React.lazy(() => import('./views/QRGeneratorView').then(module => ({ default: module.QRGeneratorView })));
 const PDFCompressorView = React.lazy(() => import('./views/PDFCompressorView').then(module => ({ default: module.PDFCompressorView })));
@@ -28,6 +29,8 @@ const OrganizePdfView = React.lazy(() => import('./views/OrganizePdfView').then(
 const PdfToExcelView = React.lazy(() => import('./views/PdfToExcelView').then(module => ({ default: module.PdfToExcelView })));
 const ExcelToPdfView = React.lazy(() => import('./views/ExcelToPdfView').then(module => ({ default: module.ExcelToPdfView })));
 const SignPdfView = React.lazy(() => import('./views/SignPdfView').then(module => ({ default: module.SignPdfView })));
+const FillPdfFormView = React.lazy(() => import('./views/FillPdfFormView').then(module => ({ default: module.FillPdfFormView })));
+const PdfToTextView = React.lazy(() => import('./views/PdfToTextView').then(module => ({ default: module.PdfToTextView })));
 const OcrPdfView = React.lazy(() => import('./views/OcrPdfView').then(module => ({ default: module.OcrPdfView })));
 const PdfToPowerpointView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PdfToPowerpointView })));
 const PowerpointToPdfView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PowerpointToPdfView })));
@@ -46,6 +49,25 @@ const ImageCompressorView = React.lazy(() => import('./views/ImageToolsViews').t
 const ImageResizerView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageResizerView })));
 const ImageConverterView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageConverterView })));
 const HeicToJpgView = React.lazy(() => import('./views/HeicToJpgView').then(module => ({ default: module.HeicToJpgView })));
+const CalculatorsHubView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.CalculatorsHubView })));
+const PercentageCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.PercentageCalculatorView })));
+const GpaCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.GpaCalculatorView })));
+const CgpaCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.CgpaCalculatorView })));
+const AgeCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.AgeCalculatorView })));
+const BmiCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.BmiCalculatorView })));
+const EmiCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.EmiCalculatorView })));
+const DiscountCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.DiscountCalculatorView })));
+const TipCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.TipCalculatorView })));
+const DateDifferenceCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.DateDifferenceCalculatorView })));
+const TimeCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.TimeCalculatorView })));
+const UnitConverterView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.UnitConverterView })));
+const ScientificCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.ScientificCalculatorView })));
+const FractionCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.FractionCalculatorView })));
+const AverageCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.AverageCalculatorView })));
+const InterestCalculatorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.InterestCalculatorView })));
+const PasswordGeneratorView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.PasswordGeneratorView })));
+const WordCounterView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.WordCounterView })));
+const ToolUnavailableView = React.lazy(() => import('./views/CalculatorViews').then(module => ({ default: module.ToolUnavailableView })));
 const BlogView = React.lazy(() => import('./views/BlogView').then(module => ({ default: module.BlogView })));
 const BlogPostView = React.lazy(() => import('./views/BlogPostView').then(module => ({ default: module.BlogPostView })));
 const AboutView = React.lazy(() => import('./views/AboutView').then(module => ({ default: module.AboutView })));
@@ -77,7 +99,7 @@ const browserPath = () => {
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(browserPath);
   const { tools: catalog, loading: catalogLoading } = usePublicToolCatalog();
-  const liveTools = visibleTools(catalog);
+  const liveTools = visibleTools(catalog).filter(tool => isToolFlagEnabled(tool.path));
   const [enableOptionalUi, setEnableOptionalUi] = useState(false);
 
   // Keep decorative effects and the optional chat assistant out of the initial
@@ -158,6 +180,7 @@ export default function App() {
     // route once a loaded catalog confirms the tool is disabled. Blocking on
     // the catalog fetch caused a "Loading tool availability…" flash and a
     // large layout shift on every tool page.
+    if (!isToolFlagEnabled(path)) return <ToolUnavailableView navigate={navigate} />;
     if (INSTALLED_TOOLS.some(tool => tool.path === canonicalToolPath(path))) {
       if (!catalogLoading && !canVisitTool(catalog, path)) return <NotFoundView navigate={navigate} />;
     }
@@ -200,6 +223,14 @@ export default function App() {
 
     if (path === '/sign-pdf') {
       return <SignPdfView />;
+    }
+
+    if (path === '/fill-pdf-form') {
+      return <FillPdfFormView />;
+    }
+
+    if (path === '/pdf-to-text') {
+      return <PdfToTextView />;
     }
 
     if (path === '/ocr-pdf') {
@@ -299,6 +330,27 @@ export default function App() {
       return <HeicToJpgView />;
     }
 
+    // Phase 1: calculators hub + 15 separate calculator pages, password
+    // generator and word counter — each its own URL for SEO (plan 3B/4.4).
+    if (path === '/calculators') return <CalculatorsHubView navigate={navigate} />;
+    if (path === '/percentage-calculator') return <PercentageCalculatorView navigate={navigate} />;
+    if (path === '/gpa-calculator') return <GpaCalculatorView navigate={navigate} />;
+    if (path === '/cgpa-calculator') return <CgpaCalculatorView navigate={navigate} />;
+    if (path === '/age-calculator') return <AgeCalculatorView navigate={navigate} />;
+    if (path === '/bmi-calculator') return <BmiCalculatorView navigate={navigate} />;
+    if (path === '/emi-calculator') return <EmiCalculatorView navigate={navigate} />;
+    if (path === '/discount-calculator') return <DiscountCalculatorView navigate={navigate} />;
+    if (path === '/tip-calculator') return <TipCalculatorView navigate={navigate} />;
+    if (path === '/date-difference-calculator') return <DateDifferenceCalculatorView navigate={navigate} />;
+    if (path === '/time-calculator') return <TimeCalculatorView navigate={navigate} />;
+    if (path === '/unit-converter') return <UnitConverterView navigate={navigate} />;
+    if (path === '/scientific-calculator') return <ScientificCalculatorView navigate={navigate} />;
+    if (path === '/fraction-calculator') return <FractionCalculatorView navigate={navigate} />;
+    if (path === '/average-calculator') return <AverageCalculatorView navigate={navigate} />;
+    if (path === '/interest-calculator') return <InterestCalculatorView navigate={navigate} />;
+    if (path === '/password-generator') return <PasswordGeneratorView navigate={navigate} />;
+    if (path === '/word-counter') return <WordCounterView navigate={navigate} />;
+
     // One unified Card Maker; each route preselects its tab and keeps its
     // own SEO title/canonical. No card URL is closed or redirected.
     if (path === '/visiting-card-generator' || path === '/visiting-card' || path === '/visiting-card-maker') {
@@ -396,12 +448,12 @@ export default function App() {
         {/* Answer-first Quick answer + facts table on the homepage and tool
             pages (same data as the static HTML/schema; renders nothing on
             blog, legal, admin or unknown routes). */}
-        <React.Suspense fallback={null}><ToolAnswerSection path={currentPath} /></React.Suspense>
+        {isToolFlagEnabled(currentPath) && (<React.Suspense fallback={null}><ToolAnswerSection path={currentPath} /></React.Suspense>)}
         {/* Real feedback + moderated reviews on every tool page. */}
         {(() => {
           const tool = INSTALLED_TOOLS.find(
             item => item.path === canonicalToolPath(currentPath.replace(/\/+$/, '') || '/'));
-          return tool ? (
+          return tool && isToolFlagEnabled(tool.path) ? (
             <ErrorBoundary fallback={null}>
               <React.Suspense fallback={null}>
                 <ToolFeedback toolId={tool.id} toolTitle={tool.title} />

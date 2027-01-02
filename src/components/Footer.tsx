@@ -24,13 +24,13 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     paths: [
       '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/pdf-to-excel',
       '/excel-to-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf',
-      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf',
+      '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf', '/pdf-to-text',
     ],
   },
   {
     heading: 'Security & More',
     paths: [
-      '/sign-pdf', '/protect-pdf', '/unlock-pdf', '/redact-pdf',
+      '/sign-pdf', '/fill-pdf-form', '/protect-pdf', '/unlock-pdf', '/redact-pdf',
       '/compare-pdf', '/repair-pdf',
     ],
   },
@@ -46,6 +46,20 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     paths: [
       '/ai-summarizer', '/chat-with-pdf', '/ai-card-generator', '/background-remover',
     ],
+  },
+  {
+    heading: 'Calculators',
+    paths: [
+      '/calculators', '/percentage-calculator', '/gpa-calculator', '/cgpa-calculator',
+      '/age-calculator', '/bmi-calculator', '/emi-calculator', '/discount-calculator',
+      '/tip-calculator', '/date-difference-calculator', '/time-calculator',
+      '/unit-converter', '/scientific-calculator', '/fraction-calculator',
+      '/average-calculator', '/interest-calculator',
+    ],
+  },
+  {
+    heading: 'Utilities',
+    paths: ['/password-generator', '/word-counter'],
   },
   {
     heading: 'Card Maker',
