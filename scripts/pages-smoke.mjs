@@ -1216,12 +1216,81 @@ trailer<</Root 1 0 R>>
     assert.ok(overflow <= 1, slug + ' overflows a 360px viewport by ' + overflow + 'px');
   }
   await page.setViewportSize({ width: 1365, height: 900 });
+  // Phase 1 calculators + password + word counter at 360px: every page
+  // renders its worked-example result live, with no horizontal scroll and
+  // never a NaN/Infinity answer (plan sections 3B, 4.4-4.6).
+  await page.setViewportSize({ width: 360, height: 800 });
+  const phase1Expectations = [
+    ['calculators', 'Percentage Calculator'],
+    ['percentage-calculator', '80%'],
+    ['gpa-calculator', '3.39'],
+    ['cgpa-calculator', '3.37'],
+    ['bmi-calculator', '22.9'],
+    ['emi-calculator', '22,244'],
+    ['discount-calculator', 'Final price: 3,500'],
+    ['tip-calculator', '1,100 per person'],
+    ['date-difference-calculator', '73 days'],
+    ['time-calculator', '4 hr 15 min'],
+    ['unit-converter', '152.4'],
+    ['scientific-calculator', '0.5'],
+    ['fraction-calculator', '5/6'],
+    ['average-calculator', 'Average: 25'],
+    ['interest-calculator', 'Total: 121,000'],
+    ['password-generator', 'Strength:'],
+    ['word-counter', 'Words'],
+  ];
+  for (const [slug, expected] of phase1Expectations) {
+    await page.goto(rootUrl + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+    await page.locator('#root h1').first().waitFor({ timeout: 25000 });
+    await page.waitForFunction(
+      text => document.querySelector('#root')?.innerText.includes(text),
+      expected, { timeout: 25000 });
+    const bodyText = await page.locator('#root').innerText();
+    assert.ok(!/\bNaN\b|\bInfinity\b/.test(bodyText), slug + ' shows NaN/Infinity');
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(overflow <= 1, slug + ' horizontal overflow at 360px: ' + overflow + 'px');
+  }
+  // Age worked example needs its fixed dates.
+  await page.goto(rootUrl + 'age-calculator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByLabel('Date of birth').fill('2005-03-15');
+  await page.getByLabel('Age on date').fill('2027-01-02');
+  await page.getByText('21 years, 9 months, 18 days').waitFor({ timeout: 25000 });
+  // Invalid input gives a plain message, never NaN.
+  await page.goto(rootUrl + 'percentage-calculator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByLabel(/Whole/).fill('0');
+  await page.getByText(/Enter both numbers/).waitFor({ timeout: 25000 });
+  assert.ok(!(await page.locator('#root').innerText()).includes('NaN'), 'percentage invalid input shows NaN');
+  // Passwords: five options, chosen length, copy buttons present.
+  await page.goto(rootUrl + 'password-generator/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.waitForFunction(() => document.querySelectorAll('#root code').length === 5, null, { timeout: 25000 });
+  const passwordLengths = await page.evaluate(() =>
+    [...document.querySelectorAll('#root code')].map(el => el.textContent.length));
+  assert.deepEqual(passwordLengths, [16, 16, 16, 16, 16]);
+  // Word counter live counts + density from the sample text.
+  await page.goto(rootUrl + 'word-counter/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('button', { name: 'Load sample text' }).click();
+  await page.getByRole('heading', { name: /Keyword density/ }).waitFor({ timeout: 25000 });
+  // Mobile menu: search finds GPA, accordion lists calculators at 44px rows.
+  await page.goto(rootUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await page.getByPlaceholder('Search tools — try GPA…').fill('gpa');
+  await page.getByRole('button', { name: 'GPA Calculator', exact: true }).waitFor({ timeout: 25000 });
+  await page.getByPlaceholder('Search tools — try GPA…').fill('');
+  await page.getByRole('button', { name: 'Calculators', exact: true }).click();
+  const calcRow = page.getByRole('button', { name: 'Percentage Calculator', exact: true });
+  await calcRow.waitFor({ timeout: 25000 });
+  const rowHeight = await calcRow.evaluate(el => el.getBoundingClientRect().height);
+  assert.ok(rowHeight >= 44, 'mobile calculator row under 44px: ' + rowHeight);
+  await page.setViewportSize({ width: 1365, height: 900 });
+  assert.equal(runtimeErrors.length, 0, 'Phase 1 calculator errors: ' + JSON.stringify(runtimeErrors));
+
 
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form', 'calculators', 'percentage-calculator', 'gpa-calculator', 'cgpa-calculator', 'password-generator', 'word-counter']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

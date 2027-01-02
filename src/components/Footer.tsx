@@ -48,6 +48,20 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     ],
   },
   {
+    heading: 'Calculators',
+    paths: [
+      '/calculators', '/percentage-calculator', '/gpa-calculator', '/cgpa-calculator',
+      '/age-calculator', '/bmi-calculator', '/emi-calculator', '/discount-calculator',
+      '/tip-calculator', '/date-difference-calculator', '/time-calculator',
+      '/unit-converter', '/scientific-calculator', '/fraction-calculator',
+      '/average-calculator', '/interest-calculator',
+    ],
+  },
+  {
+    heading: 'Utilities',
+    paths: ['/password-generator', '/word-counter'],
+  },
+  {
     heading: 'Card Maker',
     paths: [
       '/visiting-card-generator', '/wedding-card-maker',

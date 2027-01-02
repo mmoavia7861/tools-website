@@ -1,7 +1,7 @@
 # ToolsCresta
 
 > ToolsCresta is a collection of free online utility tools for QR codes, PDF
-> files, images, videos and cards. Many tools process files directly in the
+> files, images, videos, cards and calculators. Many tools process files directly in the
 > browser; some optional AI or server-assisted features may transmit data for
 > processing, and each tool shows a privacy notice before use. The core
 > browser-based tools are available without a subscription.
@@ -14,7 +14,7 @@ FAQs, use cases and honest comparison notes): https://toolscresta.com/llms-full.
 
 - Entity: ToolsCresta (https://toolscresta.com/), built and maintained by Moavia Hassan (https://toolscresta.com/about/; also https://moaviaseo.com/).
 - Support email: support@toolscresta.com (contact page: https://toolscresta.com/contact/).
-- What it is: 43 free online tools for PDF files, QR codes, images, video and cards, running in the browser.
+- What it is: 61 free online tools for PDF files, QR codes, images, video, cards and calculators, running in the browser.
 - Price: core tools are free, with no subscription, no sign up and no watermark on downloads.
 - Privacy: many tools process files on the user's device and do not upload them. Optional AI or Adobe cloud features transmit data and are labelled before use.
 - Honest limits: OCR PDF reads scanned PDFs in English and Urdu (up to 25 MB and 20 pages; accuracy depends on scan quality, handwriting is not recognised; PDF to Word itself does not offer OCR); the background remover downloads its AI model (about 54MB) on first use; PDF Editor, Merge PDF, Split PDF, Rotate PDF, Organize PDF, Protect PDF, Unlock PDF and Compress PDF accept files up to 25 MB (Merge PDF: up to 20 files, 100 MB in total; Compress PDF: batch up to 10 files, 100 MB in total; Rotate PDF: batch up to 20 files, 100 MB in total; Split PDF, Rotate PDF, Protect PDF and Unlock PDF: up to 500 pages; Organize PDF and PDF to JPG: up to 200 pages); PDF to Word and Word to PDF accept files up to 50 MB; PDF to Text accepts up to 200 pages and 50 MB and needs selectable text (scanned PDFs need OCR); Fill PDF Form accepts up to 50 MB, click-anywhere Urdu is drawn correctly while built-in form fields hold English/Latin text only; Video Compressor accepts files up to 500 MB and encodes in real time.
@@ -66,6 +66,25 @@ FAQs, use cases and honest comparison notes): https://toolscresta.com/llms-full.
 - [Video Compressor](https://toolscresta.com/compress-video/): Compress video online free to reduce video file size — compress supported videos locally in the browser with real output-size feedback.
 - [PDF to Word](https://toolscresta.com/pdf-to-word/): PDF to Word converter online free — convert text-based PDFs to editable DOCX in the browser keeping text position, size, bold, colour and images in place. Scanned PDFs require OCR and are not supported.
 - [Word to PDF](https://toolscresta.com/word-to-pdf/): Word to PDF converter online free — convert DOCX to PDF in the browser keeping headings, colour, tables, images, lists and headers/footers; Urdu/Arabic supported. Exact Word fonts and floating shapes may differ.
+
+- [All Calculators](https://toolscresta.com/calculators/): ToolsCresta has 15 free calculators — percentage, GPA, CGPA, age, BMI, EMI, discount, tip, date difference, time, unit converter, scientific, fraction, average and interest. Each one is free, needs no sign-up, and calculates instantly in your browser with the formula and a worked example on the page.
+- [Percentage Calculator](https://toolscresta.com/percentage-calculator/): To calculate marks percentage, divide obtained marks by total marks and multiply by 100 — 680 out of 850 is 80%. This free percentage calculator also finds a percent of any number and percentage increase or decrease, instantly in your browser with no sign-up.
+- [GPA Calculator](https://toolscresta.com/gpa-calculator/): To calculate GPA, multiply each subject’s credit hours by its grade points, add them up, and divide by total credit hours. This free GPA calculator does it live on the 4.0 scale (5.0 and 10 also available) with no sign-up.
+- [CGPA Calculator](https://toolscresta.com/cgpa-calculator/): To calculate CGPA, multiply each semester GPA by that semester’s credit hours, add the results, and divide by total credit hours. This free CGPA calculator does the weighted maths live, with a simple-average mode if you do not know your credits.
+- [Age Calculator](https://toolscresta.com/age-calculator/): Enter your date of birth to get your exact age in years, months and days, plus total days lived and days until your next birthday. This free age calculator uses real calendar maths and needs no sign-up.
+- [BMI Calculator](https://toolscresta.com/bmi-calculator/): BMI is weight in kilograms divided by height in metres squared — 70 kg at 1.75 m gives a BMI of 22.9, in the normal range. This free BMI calculator works in metric and imperial units and shows your healthy weight range.
+- [EMI / Loan Calculator](https://toolscresta.com/emi-calculator/): EMI is calculated from loan amount, monthly interest rate and number of payments — 1,000,000 at 12% for 5 years is about 22,244 a month. This free EMI calculator shows total interest and a year-by-year schedule with no sign-up.
+- [Discount Calculator](https://toolscresta.com/discount-calculator/): A 30% discount on 5,000 saves 1,500 and leaves a final price of 3,500. This free discount calculator works both ways — percent to price, and two prices to percent — instantly in your browser.
+- [Tip Calculator](https://toolscresta.com/tip-calculator/): A 10% tip on a 4,000 bill is 400, making 4,400 total — split between 4 people, that is 1,100 each. This free tip calculator splits any bill instantly with no sign-up.
+- [Date Difference Calculator](https://toolscresta.com/date-difference-calculator/): From 1 January 2027 to 15 March 2027 there are 73 days, or 10 weeks and 3 days. This free date difference calculator also counts working days and needs no sign-up.
+- [Time Calculator](https://toolscresta.com/time-calculator/): Adding time means converting to minutes or seconds first: 2 hr 45 min plus 1 hr 30 min equals 4 hr 15 min. This free time calculator adds, subtracts and finds durations between clock times instantly.
+- [Unit Converter](https://toolscresta.com/unit-converter/): 5 feet is 152.4 centimetres, 100 kilograms is 220.46 pounds, and 37 °C is 98.6 °F. This free unit converter covers length, weight, temperature, area, volume, speed and data with the factor shown for every answer.
+- [Scientific Calculator](https://toolscresta.com/scientific-calculator/): sin(30°) equals 0.5, the square root of 144 is 12, and 2^10 is 1024. This free scientific calculator handles trig, logs, powers and factorials in degree or radian mode, with a history list and no sign-up.
+- [Fraction Calculator](https://toolscresta.com/fraction-calculator/): 1/2 + 1/3 equals 5/6 because both fractions are rewritten over denominator 6. This free fraction calculator shows every step, simplifies with the GCD, and gives the decimal and mixed-number forms.
+- [Average Calculator](https://toolscresta.com/average-calculator/): The average of 10, 20, 30 and 40 is 25 — sum 100 divided by count 4 — and the median is also 25. This free average calculator also gives mode, sum, min and max for any pasted list.
+- [Interest Calculator](https://toolscresta.com/interest-calculator/): Simple interest on 100,000 at 10% for 2 years is 20,000, while yearly compounding gives 21,000 because the second year earns interest on the first year’s interest. This free interest calculator shows both with a year-by-year breakdown.
+- [Password Generator](https://toolscresta.com/password-generator/): This password generator creates strong random passwords in your browser using crypto.getRandomValues, with length 8–64 and uppercase, lowercase, number and symbol toggles. Passwords are never sent or stored, and five options are generated at once with copy buttons.
+- [Word Counter](https://toolscresta.com/word-counter/): Paste text to count words, characters with and without spaces, sentences, paragraphs, reading time and speaking time instantly. This free word counter updates live, shows keyword density, and never sends your text anywhere.
 
 ## Guides
 

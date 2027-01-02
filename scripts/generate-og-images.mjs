@@ -49,6 +49,9 @@ const categoryOf = (id) => {
   if (id === 'qr-code-generator') return ['QR Code Tool', '#7C3AED'];
   if (id === 'compress-video') return ['Video Tool', '#334155'];
   if (id === 'ai-summarizer' || id === 'chat-with-pdf') return ['AI Tool', '#047857'];
+  if (id === 'password-generator') return ['Security Tool', '#065F46'];
+  if (id === 'word-counter') return ['Text Tool', '#9A3412'];
+  if (id === 'calculators' || id.endsWith('-calculator') || id === 'unit-converter') return ['Calculator', '#1D4ED8'];
   return ['PDF Tool', '#2563EB'];
 };
 
@@ -159,8 +162,8 @@ for (const tool of tools) {
 // Homepage / blog default share image (also per-page, not the old generic JPG).
 writeFileSync(join(outDir, 'home.png'), draw({
   title: 'Free Online Tools',
-  description: `${tools.length} free tools for PDF, QR codes, images, video and cards — in your browser.`,
-  category: 'PDF • QR • Image • Video • Cards',
+  description: `${tools.length} free tools for PDF, QR codes, images, video, cards and calculators — in your browser.`,
+  category: 'PDF • QR • Image • Video • Cards • Calculators',
   accent: '#2563EB'
 }));
 writeFileSync(join(outDir, 'blog.png'), draw({

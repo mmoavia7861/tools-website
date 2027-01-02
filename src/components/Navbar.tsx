@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, ScanLine, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper,
+  Lock, LockOpen, ImagePlus, ScanLine, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper, Calculator, Percent, GraduationCap, CalendarDays, HeartPulse, Landmark, BadgePercent, Coins, Clock, Ruler, Sigma, Divide, BarChart3, TrendingUp, KeyRound, Type, Search,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -18,6 +18,8 @@ type NavItem = { label: string; path: string; icon?: React.ComponentType<{ class
 export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>('Calculators');
+  const [mobileQuery, setMobileQuery] = useState('');
   const navRef = useRef<HTMLElement>(null);
 
   const available = new Map(tools.map(tool => [tool.path, tool]));
@@ -102,6 +104,28 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
   ]);
   const videoItems = visible([
     { label: 'Video Compressor', path: '/compress-video', icon: Video },
+  ]);
+  const calculatorItems = visible([
+    { label: 'All Calculators', path: '/calculators', icon: Calculator },
+    { label: 'Percentage Calculator', path: '/percentage-calculator', icon: Percent },
+    { label: 'GPA Calculator', path: '/gpa-calculator', icon: GraduationCap },
+    { label: 'CGPA Calculator', path: '/cgpa-calculator', icon: GraduationCap },
+    { label: 'Age Calculator', path: '/age-calculator', icon: CalendarDays },
+    { label: 'BMI Calculator', path: '/bmi-calculator', icon: HeartPulse },
+    { label: 'EMI / Loan Calculator', path: '/emi-calculator', icon: Landmark },
+    { label: 'Discount Calculator', path: '/discount-calculator', icon: BadgePercent },
+    { label: 'Tip Calculator', path: '/tip-calculator', icon: Coins },
+    { label: 'Date Difference Calculator', path: '/date-difference-calculator', icon: CalendarDays },
+    { label: 'Time Calculator', path: '/time-calculator', icon: Clock },
+    { label: 'Unit Converter', path: '/unit-converter', icon: Ruler },
+    { label: 'Scientific Calculator', path: '/scientific-calculator', icon: Sigma },
+    { label: 'Fraction Calculator', path: '/fraction-calculator', icon: Divide },
+    { label: 'Average Calculator', path: '/average-calculator', icon: BarChart3 },
+    { label: 'Interest Calculator', path: '/interest-calculator', icon: TrendingUp },
+  ]);
+  const utilityItems = visible([
+    { label: 'Password Generator', path: '/password-generator', icon: KeyRound },
+    { label: 'Word Counter', path: '/word-counter', icon: Type },
   ]);
   const linkItems = visible([
     { label: 'QR Generator', path: '/qr-code-generator', icon: QrCode },
@@ -244,30 +268,59 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
     );
   };
 
-  const mobileSection = (heading: string, items: NavItem[]) => (
-    <div key={heading}>
-      <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 pt-3 pb-1">
-        {heading}
+  // Calculators: two-column dropdown, All Calculators hub first, then the
+  // 15 calculators in plan order — each its own page (plan section 3B).
+  const calculatorsMenu = () => {
+    if (calculatorItems.length === 0) return null;
+    const groupActive = calculatorItems.some(item => item.path === currentPath);
+    const open = openMenu === 'calculators';
+    const half = Math.ceil(calculatorItems.length / 2);
+    return (
+      <div className="relative"
+        onMouseEnter={() => setOpenMenu('calculators')}
+        onMouseLeave={() => setOpenMenu(current => (current === 'calculators' ? null : current))}>
+        <button type="button" aria-haspopup="true" aria-expanded={open}
+          onClick={() => setOpenMenu('calculators')} className={linkClass(groupActive)}>
+          Calculators
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+        {open && (
+          <div className="absolute left-1/2 top-full z-50 w-[34rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-1" role="menu" aria-label="Calculators">
+            <div className="grid grid-cols-2 gap-x-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-900/5">
+              <div>{calculatorItems.slice(0, half).map(menuItem)}</div>
+              <div>{calculatorItems.slice(half).map(menuItem)}</div>
+            </div>
+          </div>
+        )}
       </div>
-      {items.map(item => {
-        const Icon = item.icon;
-        const active = currentPath === item.path;
-        return (
-          <button
-            key={item.path}
-            type="button"
-            onClick={() => handleNav(item.path)}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium ${
-              active ? 'text-blue-600 bg-blue-50 font-semibold' : 'text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            {Icon && <Icon className="h-4 w-4 text-blue-600" />}
-            <span>{item.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
+    );
+  };
+
+  const mobileSection = (heading: string, items: NavItem[]) => {
+    if (items.length === 0) return null;
+    const open = openMobileSection === heading;
+    return (
+      <div key={heading} className="border-b border-slate-100">
+        <button type="button" aria-expanded={open}
+          onClick={() => setOpenMobileSection(open ? null : heading)}
+          className="flex min-h-11 w-full items-center justify-between px-3 py-2 text-left text-sm font-bold text-slate-900">
+          {heading}
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+        {open && items.map(item => {
+          const Icon = item.icon;
+          const active = currentPath === item.path;
+          return (
+            <button key={item.path} type="button" onClick={() => handleNav(item.path)}
+              className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium ${active ? 'bg-blue-50 font-semibold text-blue-600' : 'text-slate-700 hover:bg-slate-50'}`}>
+              {Icon && <Icon className="h-4 w-4 shrink-0 text-blue-600" />}
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
@@ -310,6 +363,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
               {item.label}
             </button>
           ))}
+          {calculatorsMenu()}
+          {utilityItems.length > 0 && dropdown('utilities', 'Utilities', utilityItems)}
           {dropdown('cards', 'Card Maker', cardItems)}
           {linkItems.slice(1).map(item => (
             <button
@@ -351,14 +406,41 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
 
       {/* Mobile menu: grouped sections, scrollable */}
       {mobileMenuOpen && (
-        <div className="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-2 pb-6 shadow-lg">
-          {pdfGroups.map(group => mobileSection(`PDF Tools — ${group.heading}`, group.items))}
-          {mobileSection('Image Tools', imageItems)}
-          {mobileSection('Video Tools', videoItems)}
-          {mobileSection('AI Tools', aiItems)}
-          {mobileSection('More Tools', linkItems.slice(0, 1))}
-          {mobileSection('Card Maker', cardItems)}
-          {mobileSection('Explore', linkItems.slice(1))}
+        <div className="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg">
+          <label className="mb-2 flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-3">
+            <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <span className="sr-only">Search tools</span>
+            <input type="search" value={mobileQuery} placeholder="Search tools — try GPA…"
+              onChange={event => setMobileQuery(event.target.value)}
+              className="min-h-11 w-full bg-transparent text-base text-slate-900 focus:outline-none" />
+          </label>
+          {mobileQuery.trim() ? (
+            <div>
+              {[ ...pdfItems, ...imageItems, ...videoItems, ...aiItems, ...calculatorItems, ...utilityItems, ...cardItems, ...linkItems]
+                .filter(item => item.label.toLowerCase().includes(mobileQuery.trim().toLowerCase()))
+                .map(item => (
+                  <button key={item.path} type="button" onClick={() => handleNav(item.path)}
+                    className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    {item.label}
+                  </button>
+                ))}
+              {[ ...pdfItems, ...imageItems, ...videoItems, ...aiItems, ...calculatorItems, ...utilityItems, ...cardItems, ...linkItems]
+                .every(item => !item.label.toLowerCase().includes(mobileQuery.trim().toLowerCase())) && (
+                <p className="px-3 py-3 text-sm text-slate-500">No tool matches “{mobileQuery.trim()}”.</p>
+              )}
+            </div>
+          ) : (
+            <>
+              {mobileSection('PDF Tools', pdfItems)}
+              {mobileSection('Image Tools', imageItems)}
+              {mobileSection('Video Tools', videoItems)}
+              {mobileSection('AI Tools', aiItems)}
+              {mobileSection('Calculators', calculatorItems)}
+              {mobileSection('Utilities', [...utilityItems, ...linkItems.filter(item => item.path === '/qr-code-generator')])}
+              {mobileSection('Card Maker', cardItems)}
+              {mobileSection('Explore', linkItems.slice(2))}
+            </>
+          )}
         </div>
       )}
     </header>

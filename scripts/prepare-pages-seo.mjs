@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { routeFaqs } from './route-faqs.mjs';
 import { routeCopy } from './route-copy.mjs';
 import { blogArticles } from './blog-articles.mjs';
+import { phase1Routes, phase1Guidance, phase1Related } from './phase1-tools-data.mjs';
 import { join } from 'node:path';
 // AEO answer-first content: the same data file the React ToolAnswerSection
 // renders, so visible Quick answer/facts and structured data never disagree.
@@ -94,7 +95,8 @@ const routes = [
   ['/privacy-policy/', 'Privacy Policy | ToolsCresta', 'Read how ToolsCresta processes tool files, contact messages, cookies, Firebase data and optional AI services.', 'Our policy describes local versus cloud processing, contact data, optional advertising and your choices.'],
   ['/terms/', 'Terms of Service | ToolsCresta', 'Understand the terms governing ToolsCresta online tools, user responsibilities and service limitations.', 'Review the conditions and limitations for using ToolsCresta tools.'],
   ['/acceptable-use/', 'Acceptable Use Policy | ToolsCresta', 'Read guidelines against malware, phishing, unauthorized exploitation and other misuse of ToolsCresta.', 'Review acceptable use requirements that apply to this website.'],
-  ['/copyright-dmca/', 'Copyright and DMCA Information | ToolsCresta', 'Learn how to report a suspected copyright issue involving ToolsCresta website content.', 'Learn how to report concerns about copyrighted content on this site.']
+  ['/copyright-dmca/', 'Copyright and DMCA Information | ToolsCresta', 'Learn how to report a suspected copyright issue involving ToolsCresta website content.', 'Learn how to report concerns about copyrighted content on this site.'],
+  ...phase1Routes,
 ];
 
 const escapeText = str => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -149,6 +151,7 @@ const routeGuidance = {
   '/invitation-maker/': ['Choose an event type and theme, add names, date, venue and optional photos, then preview the animated invitation.', 'Publish the link and send it only to your guests; anyone with the link can open it, and links live 180 days.'],
   '/compress-video/': ['Choose a supported video and set the available size or quality options.', 'Compression depends on browser codecs and device memory. Verify playback and actual output size.'],
 };
+Object.assign(routeGuidance, phase1Guidance);
 // Descriptive internal links: each tool page points to its closest related
 // tools with keyword-rich anchor text instead of a flat all-pages list.
 const relatedTools = {
@@ -218,6 +221,8 @@ const relatedTools = {
   '/about/': ['/edit-pdf/', '/pdf-to-word/', '/qr-code-generator/', '/background-remover/'],
   '/contact/': ['/edit-pdf/', '/pdf-to-word/', '/background-remover/', '/qr-code-generator/']
 };
+Object.assign(relatedTools, phase1Related);
+relatedTools['/'] = [...relatedTools['/'], '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/password-generator/', '/word-counter/'];
 // Deeper static copy for the non-tool pages crawlers and AI assistants read:
 // blog index, About and Contact. Mirrors what the React views show; the About
 // page names the real person behind the site. No invented claims.
@@ -230,15 +235,15 @@ const staticSections = {
   ],
   '/about/': [
     ['Who builds ToolsCresta', [
-      'ToolsCresta is built and maintained by Moavia Hassan. It is a collection of free online tools for PDF files, QR codes, images, video and cards: edit PDF online free, merge PDF files into one, split a PDF into pages, rotate PDF pages, organize PDF pages, protect a PDF with a password, unlock a PDF, convert PDF to Word and Word to PDF, compress PDF and video files, generate QR codes, remove image backgrounds, and design visiting, wedding and birthday cards.',
+      'ToolsCresta is built and maintained by Moavia Hassan. It is a collection of free online tools for PDF files, QR codes, images, video, cards and calculators: edit PDF online free, merge PDF files into one, split a PDF into pages, rotate PDF pages, organize PDF pages, protect a PDF with a password, unlock a PDF, convert PDF to Word and Word to PDF, compress PDF and video files, generate QR codes, remove image backgrounds, design visiting, wedding and birthday cards, calculate percentage, GPA, CGPA, BMI and loan EMI, generate strong passwords and count words.',
       'Most tools process your files directly in your browser on your own device instead of uploading them to a server. Where an optional AI or server-assisted feature exists, the tool says so before you use it, and the privacy policy describes exactly what is transmitted.'
     ]],
     ['Honest limits, stated up front', [
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 43 free tools', [
-      'ToolsCresta currently offers 43 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, Fill PDF Form, PDF to Text Converter, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI Summarizer, Chat with PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
+    ['The 61 free tools', [
+      'ToolsCresta currently offers 61 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, Fill PDF Form, PDF to Text Converter, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI Summarizer, Chat with PDF, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word, Word to PDF, All Calculators, Percentage Calculator, GPA Calculator, CGPA Calculator, Age Calculator, BMI Calculator, EMI / Loan Calculator, Discount Calculator, Tip Calculator, Date Difference Calculator, Time Calculator, Unit Converter, Scientific Calculator, Fraction Calculator, Average Calculator, Interest Calculator, Password Generator and Word Counter.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -393,7 +398,7 @@ for (const [route, title, description, introduction, heading] of routes) {
   const organization = {
     '@type': 'Organization', '@id': canonicalOrigin + '/#organization',
     name: 'ToolsCresta', url: canonicalOrigin + '/',
-    description: 'Free online tools for PDF files, QR codes, images, video and cards that run in your browser.',
+    description: 'Free online tools for PDF files, QR codes, images, video, cards and calculators that run in your browser.',
     logo: canonicalOrigin + '/assets/og-image.jpg',
     email: 'support@toolscresta.com',
     contactPoint: {
@@ -403,7 +408,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     knowsAbout: ['edit PDF online', 'PDF to Word converter', 'Word to PDF converter',
       'free QR code generator', 'remove background from image', 'compress PDF online',
       'JPG to PDF converter', 'merge PDF online', 'split PDF online', 'rotate PDF online', 'protect PDF online', 'unlock PDF online', 'compress video online', 'visiting card maker',
-      'wedding card maker', 'birthday card maker', 'AI card generator', 'image compressor', 'image resizer', 'JPG PNG WebP converter', 'animated invitation maker'],
+      'wedding card maker', 'birthday card maker', 'AI card generator', 'image compressor', 'image resizer', 'JPG PNG WebP converter', 'animated invitation maker', 'percentage calculator', 'GPA calculator', 'CGPA calculator', 'BMI calculator', 'EMI calculator', 'password generator', 'word counter'],
     founder: { '@id': canonicalOrigin + '/#founder' }
   };
   const founder = {
@@ -422,7 +427,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     {
       '@type': route === '/about/' ? 'AboutPage' : 'WebPage',
       '@id': loc + '#webpage', name: title, description, url: loc,
-      dateModified: blogArticles[route] ? blogArticles[route].dateModified : (aeoContent[route] ? '2027-01-01' : '2026-12-20'),
+      dateModified: blogArticles[route] ? blogArticles[route].dateModified : (phase1Routes.some(([path]) => path === route) ? '2027-01-02' : aeoContent[route] ? '2027-01-01' : '2026-12-20'),
       isPartOf: { '@id': canonicalOrigin + '/#website' },
       publisher: { '@id': canonicalOrigin + '/#organization' },
       ...(route === '/about/' ? { about: { '@id': canonicalOrigin + '/#organization' } } : {})
@@ -451,9 +456,12 @@ for (const [route, title, description, introduction, heading] of routes) {
       }))
     });
   }
+  const calculatorRoutes = new Set(phase1Routes.map(([path]) => path));
   const crumbs = route.startsWith('/blog/') && route !== '/blog/'
     ? [['/', 'Home'], ['/blog/', 'Guides'], [route, title.split(' | ')[0]]]
-    : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
+    : calculatorRoutes.has(route) && route !== '/calculators/'
+      ? [['/', 'Home'], ['/calculators/', 'Calculators'], [route, title.split(' | ')[0]]]
+      : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
   const crumbSchema = route === '/' ? '' : '<script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: crumbs.map(([path, name], i) => ({
@@ -605,7 +613,7 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
   '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
   '/image-resizer/', '/image-converter/', '/invitation-maker/']);
-const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/', '/', '/about/']);
+const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/', '/', '/about/', ...phase1Routes.map(([path]) => path)]);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +
