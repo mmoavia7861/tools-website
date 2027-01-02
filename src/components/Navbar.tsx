@@ -4,7 +4,7 @@ import type { ToolEntry } from '../data/toolCatalog';
 import {
   Menu, X, QrCode, FileText, Sparkles, CreditCard, Video, ArrowRight,
   ArrowRightLeft, ChevronDown, Files, Scissors, RotateCw, FileImage,
-  Lock, LockOpen, ImagePlus, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper,
+  Lock, LockOpen, ImagePlus, ScanLine, FileOutput, Heart, Cake, Wand2, LayoutGrid, Table2, PenLine, ScanText, Presentation, Images, Droplets, Hash, Crop, Code2, Wrench, GitCompareArrows, EyeOff, ImageDown, Scaling, RefreshCcw, PartyPopper,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -49,6 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         { label: 'PDF to Word', path: '/pdf-to-word', icon: ArrowRightLeft },
         { label: 'Word to PDF', path: '/word-to-pdf', icon: ArrowRightLeft },
         { label: 'Image to PDF', path: '/image-to-pdf', icon: ImagePlus },
+        { label: 'Scan to PDF', path: '/scan-to-pdf', icon: ScanLine },
         { label: 'PDF to Excel', path: '/pdf-to-excel', icon: Table2 },
         { label: 'Excel to PDF', path: '/excel-to-pdf', icon: Table2 },
         { label: 'PDF to PowerPoint', path: '/pdf-to-powerpoint', icon: Presentation },

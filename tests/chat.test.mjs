@@ -21,8 +21,8 @@ const deps = (geminiText, opts = {}) => ({
 const req = (question) => ({ body: { question, history: [], token: 'x'.repeat(20) }, headers: new Headers() });
 const env = { GEMINI_API_KEY: 'test', TURNSTILE_SECRET: 'test' };
 
-test('tools list comes from registry: 37 tools, all real paths', () => {
-  assert.equal(CHAT_TOOLS.length, 37);
+test('tools list comes from registry: 38 tools, all real paths', () => {
+  assert.equal(CHAT_TOOLS.length, 38);
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/compress-pdf/'));
   assert.ok(CHAT_SYSTEM_PROMPT.includes('STRICT SCOPE'));
 });

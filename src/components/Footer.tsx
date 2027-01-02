@@ -22,7 +22,7 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
   {
     heading: 'Convert',
     paths: [
-      '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/pdf-to-excel',
+      '/pdf-to-word', '/word-to-pdf', '/image-to-pdf', '/scan-to-pdf', '/pdf-to-excel',
       '/excel-to-pdf', '/pdf-to-powerpoint', '/powerpoint-to-pdf',
       '/pdf-to-jpg', '/extract-images-from-pdf', '/html-to-pdf', '/ocr-pdf',
     ],
