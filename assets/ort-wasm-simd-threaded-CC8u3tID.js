@@ -1,0 +1,1 @@
+var e=`/tools-website/assets/ort-wasm-simd-threaded-B7sMQJjL.wasm`;export{e as default};
