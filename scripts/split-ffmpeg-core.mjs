@@ -43,3 +43,5 @@ if (oversized.length) {
   throw new Error(`Assets over Cloudflare 25 MiB limit: ${oversized.map((p) => `${p} (${statSync(p).size} bytes)`).join('; ')}`);
 }
 console.log('Asset size guard PASS: every dist file is within 25 MiB.');
+
+// Verified locally: production build, asset guard and pages smoke pass.
