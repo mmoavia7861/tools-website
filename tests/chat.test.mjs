@@ -21,8 +21,8 @@ const deps = (geminiText, opts = {}) => ({
 const req = (question) => ({ body: { question, history: [], token: 'x'.repeat(20) }, headers: new Headers() });
 const env = { GEMINI_API_KEY: 'test', TURNSTILE_SECRET: 'test' };
 
-test('tools list comes from registry: 69 tools, all real paths', () => {
-  assert.equal(CHAT_TOOLS.length, 69);
+test('tools list comes from registry: 75 tools, all real paths', () => {
+  assert.equal(CHAT_TOOLS.length, 75);
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/pdf-to-text/'));
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/fill-pdf-form/'));
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/compress-pdf/'));
@@ -30,6 +30,8 @@ test('tools list comes from registry: 69 tools, all real paths', () => {
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/passport-photo-maker/'));
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/pdf-to-markdown/'));
   assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/text-to-speech/'));
+  assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/magic-eraser/'));
+  assert.ok(CHAT_SYSTEM_PROMPT.includes('https://toolscresta.com/translate-pdf/'));
   assert.ok(CHAT_SYSTEM_PROMPT.includes('STRICT SCOPE'));
 });
 

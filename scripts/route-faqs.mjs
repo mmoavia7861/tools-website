@@ -13,6 +13,7 @@
  */
 import { PHASE1_TOOLS, phase1Faqs } from './phase1-tools-data.mjs';
 import { PHASE2_TOOLS, phase2Faqs } from './phase2-tools-data.mjs';
+import { PHASE4_TOOLS, phase4Faqs } from './phase4-tools-data.mjs';
 
 export const routeFaqs = {
   '/': [
@@ -822,6 +823,12 @@ const toolNames = {
 };
 Object.assign(routeFaqs, phase1Faqs);
 Object.assign(routeFaqs, phase2Faqs);
+Object.assign(routeFaqs, phase4Faqs);
+for (const tool of PHASE4_TOOLS) {
+  const route = '/' + tool.id + '/';
+  toolNames[route] = tool.name;
+  safetyFaqs[route] = tool.privacy;
+}
 for (const tool of PHASE2_TOOLS) {
   const route = '/' + tool.id + '/';
   toolNames[route] = tool.name;

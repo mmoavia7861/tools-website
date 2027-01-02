@@ -10,6 +10,7 @@ import { routeCopy } from './route-copy.mjs';
 import { blogArticles } from './blog-articles.mjs';
 import { phase1Routes, phase1Guidance, phase1Related } from './phase1-tools-data.mjs';
 import { phase2Routes, phase2Guidance, phase2Related, phase2Categories } from './phase2-tools-data.mjs';
+import { phase4Routes, phase4Guidance, phase4Related, phase4Categories } from './phase4-tools-data.mjs';
 import { join } from 'node:path';
 // AEO answer-first content: the same data file the React ToolAnswerSection
 // renders, so visible Quick answer/facts and structured data never disagree.
@@ -99,6 +100,7 @@ const routes = [
   ['/copyright-dmca/', 'Copyright and DMCA Information | ToolsCresta', 'Learn how to report a suspected copyright issue involving ToolsCresta website content.', 'Learn how to report concerns about copyrighted content on this site.'],
   ...phase1Routes,
   ...phase2Routes,
+  ...phase4Routes,
 ];
 
 const escapeText = str => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -155,6 +157,7 @@ const routeGuidance = {
 };
 Object.assign(routeGuidance, phase1Guidance);
 Object.assign(routeGuidance, phase2Guidance);
+Object.assign(routeGuidance, phase4Guidance);
 // Descriptive internal links: each tool page points to its closest related
 // tools with keyword-rich anchor text instead of a flat all-pages list.
 const relatedTools = {
@@ -226,6 +229,7 @@ const relatedTools = {
 };
 Object.assign(relatedTools, phase1Related);
 Object.assign(relatedTools, phase2Related);
+Object.assign(relatedTools, phase4Related);
 relatedTools['/'] = [...relatedTools['/'], '/calculators/', '/percentage-calculator/', '/gpa-calculator/', '/password-generator/', '/word-counter/', '/video-to-mp3/', '/trim-video/', '/passport-photo-maker/', '/image-to-text/', '/pdf-to-markdown/', '/text-to-speech/'];
 // Deeper static copy for the non-tool pages crawlers and AI assistants read:
 // blog index, About and Contact. Mirrors what the React views show; the About
@@ -431,7 +435,7 @@ for (const [route, title, description, introduction, heading] of routes) {
     {
       '@type': route === '/about/' ? 'AboutPage' : 'WebPage',
       '@id': loc + '#webpage', name: title, description, url: loc,
-      dateModified: blogArticles[route] ? blogArticles[route].dateModified : ((phase1Routes.some(([path]) => path === route) || phase2Routes.some(([path]) => path === route)) ? '2027-01-02' : aeoContent[route] ? '2027-01-01' : '2026-12-20'),
+      dateModified: blogArticles[route] ? blogArticles[route].dateModified : ((phase1Routes.some(([path]) => path === route) || phase2Routes.some(([path]) => path === route) || phase4Routes.some(([path]) => path === route)) ? '2027-01-02' : aeoContent[route] ? '2027-01-01' : '2026-12-20'),
       isPartOf: { '@id': canonicalOrigin + '/#website' },
       publisher: { '@id': canonicalOrigin + '/#organization' },
       ...(route === '/about/' ? { about: { '@id': canonicalOrigin + '/#organization' } } : {})
@@ -466,13 +470,14 @@ for (const [route, title, description, introduction, heading] of routes) {
     'Image Tools': '/#qr-image-video-tools',
     'PDF Tools': '/#pdf-document-tools',
     'Utilities': '/#calculators-everyday-utilities',
+    'AI Tools': '/#ai-tools',
   };
   const crumbs = route.startsWith('/blog/') && route !== '/blog/'
     ? [['/', 'Home'], ['/blog/', 'Guides'], [route, title.split(' | ')[0]]]
     : calculatorRoutes.has(route) && route !== '/calculators/'
       ? [['/', 'Home'], ['/calculators/', 'Calculators'], [route, title.split(' | ')[0]]]
-      : phase2Categories[route]
-        ? [['/', 'Home'], [categoryAnchors[phase2Categories[route]], phase2Categories[route]], [route, title.split(' | ')[0]]]
+      : (phase2Categories[route] || phase4Categories[route])
+        ? [['/', 'Home'], [categoryAnchors[phase2Categories[route] || phase4Categories[route]], phase2Categories[route] || phase4Categories[route]], [route, title.split(' | ')[0]]]
         : [['/', 'Home'], ...(route === '/' ? [] : [[route, title.split(' | ')[0]]])];
   const crumbSchema = route === '/' ? '' : '<script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -626,7 +631,7 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
   '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
   '/image-resizer/', '/image-converter/', '/invitation-maker/']);
-const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/', '/', '/about/', ...phase1Routes.map(([path]) => path), ...phase2Routes.map(([path]) => path)]);
+const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-summarizer/', '/chat-with-pdf/', '/heic-to-jpg/', '/pdf-to-text/', '/fill-pdf-form/', '/', '/about/', ...phase1Routes.map(([path]) => path), ...phase2Routes.map(([path]) => path), ...phase4Routes.map(([path]) => path)]);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +

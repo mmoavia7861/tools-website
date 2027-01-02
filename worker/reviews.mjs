@@ -34,6 +34,8 @@ export const REVIEW_TOOL_IDS = [
   "word-counter",
   "video-to-mp3", "trim-video", "resize-video", "video-to-gif",
   "passport-photo-maker", "image-to-text", "pdf-to-markdown", "text-to-speech",
+  "magic-eraser", "ai-upscaler", "ai-paraphraser", "grammar-checker",
+  "audio-to-text", "translate-pdf",
 ];
 const TOOL_ID_SET = new Set(REVIEW_TOOL_IDS);
 const MAX_PENDING = 500;

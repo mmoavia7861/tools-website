@@ -89,6 +89,13 @@ const PassportPhotoView = React.lazy(() => import('./views/PassportPhotoView').t
 const ImageToTextView = React.lazy(() => import('./views/Phase2TextViews').then(module => ({ default: module.ImageToTextView })));
 const PdfToMarkdownView = React.lazy(() => import('./views/Phase2TextViews').then(module => ({ default: module.PdfToMarkdownView })));
 const TextToSpeechView = React.lazy(() => import('./views/Phase2TextViews').then(module => ({ default: module.TextToSpeechView })));
+// Phase 4 tools (plan 7.3-7.7): each its own lazy chunk and URL.
+const MagicEraserView = React.lazy(() => import('./views/Phase4ImageViews').then(module => ({ default: module.MagicEraserView })));
+const AiUpscalerView = React.lazy(() => import('./views/Phase4ImageViews').then(module => ({ default: module.AiUpscalerView })));
+const AiParaphraserView = React.lazy(() => import('./views/Phase4TextViews').then(module => ({ default: module.AiParaphraserView })));
+const GrammarCheckerView = React.lazy(() => import('./views/Phase4TextViews').then(module => ({ default: module.GrammarCheckerView })));
+const TranslatePdfView = React.lazy(() => import('./views/Phase4TextViews').then(module => ({ default: module.TranslatePdfView })));
+const AudioTranscribeView = React.lazy(() => import('./views/AudioTranscribeView').then(module => ({ default: module.AudioTranscribeView })));
 const AdminView = React.lazy(() => import('./views/AdminView').then(module => ({ default: module.AdminView })));
 import { NotFoundView } from './views/NotFoundView';
 const ToolAnswerSection = React.lazy(() => import('./components/ToolAnswerSection').then(module => ({ default: module.ToolAnswerSection })));
@@ -388,6 +395,15 @@ export default function App() {
     if (path === '/image-to-text') return <ImageToTextView />;
     if (path === '/pdf-to-markdown') return <PdfToMarkdownView />;
     if (path === '/text-to-speech') return <TextToSpeechView />;
+
+    // Phase 4: Magic Eraser, AI Upscaler, Paraphraser, Grammar Checker,
+    // Audio Transcribe, Translate PDF — separate pages (plan 7.3-7.7).
+    if (path === '/magic-eraser') return <MagicEraserView />;
+    if (path === '/ai-upscaler') return <AiUpscalerView />;
+    if (path === '/ai-paraphraser') return <AiParaphraserView />;
+    if (path === '/grammar-checker') return <GrammarCheckerView />;
+    if (path === '/audio-to-text') return <AudioTranscribeView />;
+    if (path === '/translate-pdf') return <TranslatePdfView />;
 
     if (path === '/blog') {
       return <BlogView navigate={navigate} />;

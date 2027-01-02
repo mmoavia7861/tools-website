@@ -20,6 +20,7 @@
  */
 import { phase1RouteCopy } from './phase1-tools-data.mjs';
 import { phase2RouteCopy } from './phase2-tools-data.mjs';
+import { phase4RouteCopy } from './phase4-tools-data.mjs';
 
 export const routeCopy = {
   '/': {
@@ -827,3 +828,4 @@ export const routeCopy = {
 };
 Object.assign(routeCopy, phase1RouteCopy);
 Object.assign(routeCopy, phase2RouteCopy);
+Object.assign(routeCopy, phase4RouteCopy);

@@ -20,6 +20,13 @@ head_sampling_rate = 1
 # AI tool kill-switches (plan 7.1/7.2): set to "0" to pause one tool.
 TOOL_SUMMARIZER_ENABLED = "1"
 TOOL_CHAT_PDF_ENABLED = "1"
+TOOL_MAGIC_ERASER_ENABLED = "1"
+TOOL_PARAPHRASER_ENABLED = "1"
+TOOL_GRAMMAR_CHECKER_ENABLED = "1"
+TOOL_TRANSLATE_PDF_ENABLED = "1"
+# Site-wide Magic Eraser cap/day protecting the shared 10k Neurons quota
+# for the AI Card Maker (each erase is roughly 110 Neurons).
+MAGIC_ERASER_GLOBAL_DAILY_LIMIT = "30"
 ADOBE_OAUTH_SCOPES = "openid,AdobeID,DCAPI,additional_info.projectedProductContext"
 # Verified Resend sending address; non-secret, stable across GitHub deploys.
 OTP_FROM_EMAIL = "security@toolscresta.com"

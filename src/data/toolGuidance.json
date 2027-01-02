@@ -2482,5 +2482,209 @@
         "a": "Your text is spoken by your browser on your own device and is never sent or stored. Up to 5,000 characters at a time."
       }
     ]
+  },
+  "/magic-eraser/": {
+    "steps": [
+      "Select a JPG, PNG or WebP photo up to 5 MB (large photos are shrunk in your browser before sending).",
+      "Brush over the object or person you want to remove; adjust the brush size and undo strokes if needed.",
+      "Complete the quick verification and press Erase object.",
+      "Compare before and after with the slider, then download the cleaned photo as JPG or PNG."
+    ],
+    "faqs": [
+      {
+        "q": "How many photos can I erase for free each day?",
+        "a": "3 photos a day per user. The AI runs on a shared free daily quota, so on a very busy day the tool may pause until tomorrow — all other ToolsCresta tools stay free and unlimited."
+      },
+      {
+        "q": "Is my photo stored?",
+        "a": "No. Your photo is sent only to run the AI erase and is not saved by ToolsCresta. A shrunk copy (under 512 pixels on the AI side) is used for processing; the download is built from your original photo."
+      },
+      {
+        "q": "What works best with Magic Eraser?",
+        "a": "Small or medium objects on an even background — a person against sky, grass, a wall or a road. Brush a little beyond the object edge so the AI has clean background to copy from."
+      },
+      {
+        "q": "Will the rest of my photo change?",
+        "a": "No. Only the area you brushed is replaced; everything outside it is your original photo, unchanged. Use the before/after slider to check before downloading."
+      },
+      {
+        "q": "Why did my erase look blurry or strange?",
+        "a": "The AI invents the hidden background, so complex patterns, text and faces behind the object cannot be recovered exactly. Erase smaller areas at a time, or choose a photo where the background behind the object is simple."
+      },
+      {
+        "q": "Is my file uploaded when I use the Magic Eraser?",
+        "a": "Your photo is sent to Cloudflare Workers AI only to erase the brushed area and is not stored by ToolsCresta. 3 free photos a day; everything outside your brush stays the original photo."
+      }
+    ]
+  },
+  "/ai-upscaler/": {
+    "steps": [
+      "Select a JPG, PNG or WebP photo up to 10 MB and 2048 pixels on the longest side.",
+      "Choose 2x for a safer, faster result or 4x for the largest output.",
+      "Press Upscale image and watch the tile-by-tile progress; you can cancel at any time.",
+      "Zoom into the before/after comparison to check real detail, then download PNG or JPG."
+    ],
+    "faqs": [
+      {
+        "q": "Is this a real AI upscaler or just resizing?",
+        "a": "Real AI. A Real-ESRGAN super-resolution model runs in your browser and reconstructs detail tile by tile. It is not a plain resize and not an img2img redraw, so people still look like themselves."
+      },
+      {
+        "q": "Is my photo uploaded?",
+        "a": "No. The model runs on your device. On first use your browser downloads the model file (about 5 MB) from Hugging Face; your photo is never sent anywhere."
+      },
+      {
+        "q": "Should I choose 2x or 4x?",
+        "a": "Choose 2x for most photos — faster, smaller file, fewer artifacts. Choose 4x when the photo is very small and you need a large print or banner, and check the zoomed comparison before downloading."
+      },
+      {
+        "q": "Why does the first upscale take longer?",
+        "a": "The Real-ESRGAN model and its runtime download once (about 18 MB together) and are then cached by your browser. Later upscales start straight away."
+      },
+      {
+        "q": "What size photo can I upscale?",
+        "a": "Up to 10 MB and 2048 pixels on the longest side, with output capped near 16 megapixels to protect phone memory. Resize a larger photo first with Image Resizer."
+      },
+      {
+        "q": "Is my file uploaded when I use the AI Image Upscaler?",
+        "a": "Your photo is upscaled in your browser on your own device and is not uploaded. First use downloads the Real-ESRGAN model (about 5 MB) from Hugging Face, then it stays cached."
+      }
+    ]
+  },
+  "/ai-paraphraser/": {
+    "steps": [
+      "Paste or type your text — up to 2,000 characters, with a live count.",
+      "Choose a style: Simple, Formal, Shorter or Fluent.",
+      "Complete the quick verification and press Rewrite text.",
+      "Compare the versions and copy the one that fits your assignment, email or essay."
+    ],
+    "faqs": [
+      {
+        "q": "How many free rewrites do I get per day?",
+        "a": "10 free uses a day shared between AI Paraphraser and Grammar Checker. Each rewrite can be up to 2,000 characters."
+      },
+      {
+        "q": "Is my text stored?",
+        "a": "No. Your text is sent only to produce the rewrite and is not saved by ToolsCresta. An identical repeat request may be answered from a short-lived cache so free quota is not spent twice."
+      },
+      {
+        "q": "Which languages work?",
+        "a": "English works best; Urdu and Roman Urdu text is also rewritten in the same language and script you wrote in."
+      },
+      {
+        "q": "Will the meaning change?",
+        "a": "The AI is told to keep facts, numbers and names exactly and change only wording. Read the result before using it, especially for assignments and applications."
+      },
+      {
+        "q": "What is the difference between the styles?",
+        "a": "Simple uses easy words, Formal is polite and professional, Shorter makes it brief, and Fluent keeps the length but fixes awkward flow."
+      },
+      {
+        "q": "Is my file uploaded when I use the AI Paraphraser?",
+        "a": "Your text is sent to the AI service only to rewrite it and is not stored by ToolsCresta. 10 free uses a day shared with Grammar Checker."
+      }
+    ]
+  },
+  "/grammar-checker/": {
+    "steps": [
+      "Paste or type your text — up to 2,000 characters, with a live count.",
+      "Complete the quick verification and press Check grammar.",
+      "Read the corrected text and copy it with one tap.",
+      "Review the mistake list to see what changed and why, then apply the same rule next time."
+    ],
+    "faqs": [
+      {
+        "q": "How many free grammar checks do I get per day?",
+        "a": "10 free uses a day shared between Grammar Checker and AI Paraphraser. Each check can be up to 2,000 characters."
+      },
+      {
+        "q": "Does it explain the mistakes?",
+        "a": "Yes. Along with the corrected text you get a list of each mistake and a plain reason, so you can avoid repeating it."
+      },
+      {
+        "q": "Is my text stored?",
+        "a": "No. Your text is sent only to check it and is not saved by ToolsCresta."
+      },
+      {
+        "q": "Which languages does it support?",
+        "a": "English is checked most accurately. Urdu and Roman Urdu text is also corrected in the same script you wrote in."
+      },
+      {
+        "q": "What if my text has no mistakes?",
+        "a": "The tool tells you it looks correct and returns your text unchanged, instead of making pointless edits."
+      },
+      {
+        "q": "Is my file uploaded when I use the Grammar Checker?",
+        "a": "Your text is sent to the AI service only to check it and is not stored by ToolsCresta. 10 free uses a day shared with AI Paraphraser."
+      }
+    ]
+  },
+  "/audio-to-text/": {
+    "steps": [
+      "Select an audio or video file up to 25 MB and 30 minutes (MP3, WAV, M4A, MP4, WebM and more).",
+      "Choose the language: English, Urdu or auto-detect.",
+      "Press Transcribe and watch the model download (first use) and transcription progress; you can cancel.",
+      "Edit the text if needed, then copy it or download TXT or SRT with timestamps."
+    ],
+    "faqs": [
+      {
+        "q": "Is my audio uploaded to a server?",
+        "a": "No. Whisper runs in your browser on your device. On first use the model downloads from Hugging Face (about 40 MB, then cached); your audio file is never sent anywhere."
+      },
+      {
+        "q": "Can I get subtitles (SRT)?",
+        "a": "Yes. The result includes timestamps per segment, and you can download an .srt file ready for video editors and players, or plain TXT."
+      },
+      {
+        "q": "Does it support Urdu?",
+        "a": "Yes, choose Urdu before transcribing. The small browser model makes more mistakes in Urdu than in English, so check and edit the result — it is fully editable."
+      },
+      {
+        "q": "Why does transcription take time?",
+        "a": "Your device is doing the AI work a server would normally do, which keeps it free and private. Short, clear clips finish quickly; long files on a phone can take minutes. Keep the tab open and screen on."
+      },
+      {
+        "q": "What file size and length are supported?",
+        "a": "Up to 25 MB and 30 minutes per file. Split longer recordings first, for example with Trim Video, then transcribe each part."
+      },
+      {
+        "q": "Is my file uploaded when I use the Audio to Text Converter?",
+        "a": "Your audio is transcribed in your browser on your own device and is not uploaded. First use downloads the Whisper model (about 40 MB) from Hugging Face, then it stays cached."
+      }
+    ]
+  },
+  "/translate-pdf/": {
+    "steps": [
+      "Select a PDF up to 10 pages and 20,000 characters of text; its text is read in your browser.",
+      "Choose the language to translate into, for example English to Urdu.",
+      "Complete the quick verification and press Translate PDF; progress shows section by section.",
+      "Read the translation, then download it as a clean PDF or TXT — even a partial result if quota ends."
+    ],
+    "faqs": [
+      {
+        "q": "Will the layout stay the same?",
+        "a": "No, and the page says so honestly: you receive the translated text in a clean new PDF/TXT with headings and order kept, but original fonts, columns, tables and images are not reproduced."
+      },
+      {
+        "q": "How many pages can I translate for free?",
+        "a": "Up to 10 pages and 20,000 characters per PDF, and 2 free PDFs a day per user. Split a longer document and translate the parts you need most."
+      },
+      {
+        "q": "Is my PDF stored?",
+        "a": "No. The PDF file stays on your device; only its extracted text is sent for translation, and ToolsCresta does not store it."
+      },
+      {
+        "q": "Which languages are supported?",
+        "a": "Urdu, English, Arabic, Hindi, Spanish, French, German and Chinese, in either direction. English to Urdu and Urdu to English are the most used."
+      },
+      {
+        "q": "What if translation stops halfway?",
+        "a": "You can still download the finished part as PDF or TXT. Nothing already translated is lost, and the rest can be done tomorrow when the free limit resets."
+      },
+      {
+        "q": "Is my file uploaded when I use the Translate PDF?",
+        "a": "Your PDF file stays on your device; only its extracted text is sent for translation and is not stored by ToolsCresta. 2 free PDFs a day, up to 10 pages."
+      }
+    ]
   }
 }

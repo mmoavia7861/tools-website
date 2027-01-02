@@ -58,7 +58,8 @@ test('configuration status never exposes API secrets', async () => {
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.deepEqual(await response.json(), {
     success: true, gemini: false, adobe: false, turnstile: false, workersAi: false,
-    turnstileSiteKey: '', pdfServerCompression: false, chatEnabled: true, chatLegacyGuide: false, pdfAiEnabled: true, summarizerEnabled: true, chatPdfEnabled: true
+    turnstileSiteKey: '', pdfServerCompression: false, chatEnabled: true, chatLegacyGuide: false, pdfAiEnabled: true, summarizerEnabled: true, chatPdfEnabled: true,
+    magicEraserEnabled: true, paraphraserEnabled: true, grammarEnabled: true, translatePdfEnabled: true
   });
 });
 

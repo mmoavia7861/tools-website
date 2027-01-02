@@ -54,6 +54,14 @@ const TOOL_FLAGS: Record<string, boolean> = {
   '/image-to-text': flag(import.meta.env.VITE_TOOL_IMAGE_TO_TEXT_ENABLED),
   '/pdf-to-markdown': flag(import.meta.env.VITE_TOOL_PDF_TO_MARKDOWN_ENABLED),
   '/text-to-speech': flag(import.meta.env.VITE_TOOL_TTS_ENABLED),
+  // Phase 4 (plan 7.3-7.7): one flag per tool; AI routes also have
+  // Worker-side flags with the same names.
+  '/magic-eraser': flag(import.meta.env.VITE_TOOL_MAGIC_ERASER_ENABLED),
+  '/ai-upscaler': flag(import.meta.env.VITE_TOOL_UPSCALER_ENABLED),
+  '/ai-paraphraser': flag(import.meta.env.VITE_TOOL_PARAPHRASER_ENABLED),
+  '/grammar-checker': flag(import.meta.env.VITE_TOOL_GRAMMAR_CHECKER_ENABLED),
+  '/audio-to-text': flag(import.meta.env.VITE_TOOL_TRANSCRIBE_ENABLED),
+  '/translate-pdf': flag(import.meta.env.VITE_TOOL_TRANSLATE_PDF_ENABLED),
 };
 
 /** True for every path without a Phase 1/2 flag (all older tools). */

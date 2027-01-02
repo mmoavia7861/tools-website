@@ -1291,7 +1291,7 @@ trailer<</Root 1 0 R>>
   // needs no binary test files and every conversion runs on a real file.
   await page.setViewportSize({ width: 360, height: 800 });
   for (const slug of ['video-to-mp3', 'trim-video', 'resize-video', 'video-to-gif',
-    'passport-photo-maker', 'image-to-text', 'pdf-to-markdown', 'text-to-speech']) {
+    'passport-photo-maker', 'image-to-text', 'pdf-to-markdown', 'text-to-speech', 'magic-eraser', 'ai-upscaler', 'ai-paraphraser', 'grammar-checker', 'audio-to-text', 'translate-pdf']) {
     await page.goto(rootUrl + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
     await page.locator('#root h1').first().waitFor({ timeout: 25000 });
     await page.getByRole('heading', { name: 'Quick answer', exact: true }).waitFor({ timeout: 25000 });
@@ -1533,11 +1533,38 @@ trailer<</Root 1 0 R>>
   if (await stopButton.isEnabled()) await stopButton.click();
   assert.equal(runtimeErrors.length, 0, 'Phase 2 browser errors: ' + JSON.stringify(runtimeErrors));
 
+
+  // Phase 4 tools (plan 7.3-7.7): every page renders at 360px with its
+  // own H1, Quick answer and no horizontal scroll. AI calls themselves
+  // need the live Worker/Turnstile and are covered by worker unit tests;
+  // browser-model inference is smoke-tested separately with real files.
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const [slug, heading] of [
+    ['magic-eraser', 'Magic Eraser'], ['ai-upscaler', 'AI Image Upscaler'],
+    ['ai-paraphraser', 'AI Paraphraser'], ['grammar-checker', 'Grammar Checker'],
+    ['audio-to-text', 'Audio to Text'], ['translate-pdf', 'Translate PDF'],
+  ]) {
+    await page.goto(rootUrl + slug + '/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+    await page.waitForFunction(
+      (h) => document.querySelector('#root')?.innerText.includes(h),
+      heading, { timeout: 25000 });
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(overflow <= 1, slug + ' horizontal overflow at 360px: ' + overflow);
+    await page.waitForFunction(
+      () => document.querySelector('#root')?.innerText.includes('Quick answer'),
+      null, { timeout: 25000 }).catch(() => {
+        throw new Error(slug + ' lacks Quick answer');
+      });
+  }
+  await page.setViewportSize({ width: 1365, height: 900 });
+  assert.equal(runtimeErrors.length, 0, 'Phase 4 browser errors: ' + JSON.stringify(runtimeErrors));
+
   const sitemapResponse = await page.goto(rootUrl + 'sitemap.xml');
   assert.equal(sitemapResponse?.status(), 200);
   const sitemap = await sitemapResponse?.text();
   assert.ok(sitemap?.includes('https://toolscresta.com/privacy-policy/'), 'Primary domain legal page absent from sitemap');
-  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form', 'calculators', 'percentage-calculator', 'gpa-calculator', 'cgpa-calculator', 'password-generator', 'word-counter', 'video-to-mp3', 'trim-video', 'resize-video', 'video-to-gif', 'passport-photo-maker', 'image-to-text', 'pdf-to-markdown', 'text-to-speech']) {
+  for (const slug of ['image-compressor', 'image-resizer', 'image-converter', 'invitation-maker', 'scan-to-pdf', 'ai-summarizer', 'chat-with-pdf', 'heic-to-jpg', 'pdf-to-text', 'fill-pdf-form', 'calculators', 'percentage-calculator', 'gpa-calculator', 'cgpa-calculator', 'password-generator', 'word-counter', 'video-to-mp3', 'trim-video', 'resize-video', 'video-to-gif', 'passport-photo-maker', 'image-to-text', 'pdf-to-markdown', 'text-to-speech', 'magic-eraser', 'ai-upscaler', 'ai-paraphraser', 'grammar-checker', 'audio-to-text', 'translate-pdf']) {
     assert.ok(sitemap?.includes('https://toolscresta.com/' + slug + '/'), slug + ' absent from sitemap');
   }
   assert.ok(!sitemap?.includes('https://ranknova.app'), 'Unverified other domain remains in sitemap');

@@ -39,19 +39,20 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     paths: [
       '/qr-code-generator', '/background-remover', '/image-compressor',
       '/image-resizer', '/image-converter', '/heic-to-jpg', '/passport-photo-maker',
-      '/image-to-text',
+      '/image-to-text', '/magic-eraser', '/ai-upscaler',
     ],
   },
   {
     heading: 'Video Tools',
     paths: [
-      '/compress-video', '/video-to-mp3', '/trim-video', '/resize-video', '/video-to-gif',
+      '/compress-video', '/video-to-mp3', '/trim-video', '/resize-video', '/video-to-gif', '/audio-to-text',
     ],
   },
   {
     heading: 'AI Tools',
     paths: [
-      '/ai-summarizer', '/chat-with-pdf', '/ai-card-generator', '/background-remover',
+      '/ai-summarizer', '/chat-with-pdf', '/magic-eraser', '/ai-upscaler', '/ai-paraphraser',
+      '/grammar-checker', '/audio-to-text', '/translate-pdf', '/ai-card-generator', '/background-remover',
     ],
   },
   {
