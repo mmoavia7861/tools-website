@@ -396,7 +396,7 @@ export const routeFaqs = {
     {q:'Can I put ID card front and back on one page?',a:'Yes. Choose ID card mode, add the front first and the back second, and both sides are placed on a single A4 page. More cards continue on following pages in pairs.'},
     {q:'Which filter should I choose?',a:'Enhance whitens shadowed paper and keeps colour — best for most scans. Black & white gives the sharpest text and smallest file. Grayscale keeps gray tones, and Original leaves the photo untouched.'},
     {q:'Will the text in my scanned PDF be selectable?',a:'No. A scan is a picture of each page, so text is part of the image. Run the PDF through the free OCR PDF tool to make the text searchable and copyable.'},
-    {q:'Can I scan a HEIC photo from my iPhone?',a:'Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first, or capture the page with the camera here, which saves as JPG.'}
+    {q:'Can I scan a HEIC photo from my iPhone?',a:'Not directly — most browsers cannot open HEIC yet, and the tool says so plainly instead of failing silently. Convert the photo to JPG first with the free HEIC to JPG Converter on this site, or capture the page with the camera here, which saves as JPG.'}
   ],
   '/ai-pdf-summarizer/': [
     {q:'How do I summarize a PDF with AI for free?',a:'Open this page, select your PDF, choose Short, Detailed or Bullet points, complete the quick verification and press Summarize PDF. The summary appears with page citations and can be copied or downloaded as text. No sign up is needed.'},
@@ -706,6 +706,13 @@ export const routeFaqs = {
     { q: 'Can I convert several images at once?', a: 'Yes, up to 20 images in one batch, 25 MB each, downloaded singly or in one ZIP.' },
     { q: 'Does converting change the image size in pixels?', a: 'No. Width and height stay exactly the same; use the Image Resizer if you also need different dimensions.' }
   ],
+  '/heic-to-jpg/': [
+    { q: 'How do I convert HEIC to JPG for free?', a: 'Select your HEIC or HEIF photos on this page, set the JPG quality, and press Convert. Each photo is decoded in your browser and downloaded as a JPG at the same dimensions. No sign up and no watermark.' },
+    { q: 'Can I convert several HEIC photos at once?', a: 'Yes, up to 20 photos in one batch, 25 MB each. Download the JPGs one by one or all together in one ZIP.' },
+    { q: 'Will the JPG be the same size and quality as the HEIC?', a: 'Pixel dimensions stay exactly the same. At 92% quality the JPG looks as sharp as the original for normal viewing, but the file can be larger than the HEIC because HEIC compresses harder than JPG.' },
+    { q: 'What happens to a Live Photo?', a: 'Only the main still photo is converted to JPG. The short video part of a Live Photo is not included.' },
+    { q: 'How do I stop my iPhone saving HEIC photos?', a: 'Open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be saved as JPG; existing HEIC photos still need converting here.' }
+  ],
   '/invitation-maker/': [
     { q: 'Who can open my invitation link?', a: 'Anyone with the link can open it, so send it only to your guests. Invitation pages are not indexed by search engines.' },
     { q: 'How long does the invitation link live?', a: 'Links live for 180 days from publishing.' },
@@ -746,6 +753,7 @@ const safetyFaqs = {
   '/image-compressor/': 'Yes. Your images are compressed in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
   '/image-resizer/': 'Yes. Your images are resized in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
   '/image-converter/': 'Yes. Your images are converted in your browser on your own device and are not uploaded. Up to 20 images, 25 MB each.',
+  '/heic-to-jpg/': 'Yes. Your HEIC photos are decoded and converted to JPG in your browser on your own device and are not uploaded; EXIF and location data are not copied into the JPG. Up to 20 photos, 25 MB each. The first conversion downloads the free decoder from this site.',
   '/watermark-pdf/': 'Yes. Your PDF and watermark text or logo are stamped in your browser on your own device and are not uploaded. One PDF up to 25 MB and 200 pages.',
   '/add-page-numbers/': 'Yes. Page numbers are printed in your browser on your own device and the file is not uploaded. One PDF up to 25 MB and 200 pages.',
   '/crop-pdf/': 'Yes. Your PDF is cropped in your browser on your own device and is not uploaded. One PDF up to 25 MB and 200 pages.',
@@ -771,7 +779,7 @@ const toolNames = {
   '/pdf-to-word/': 'PDF to Word', '/word-to-pdf/': 'Word to PDF',
   '/compress-video/': 'Video Compressor',
   '/image-compressor/': 'Image Compressor', '/image-resizer/': 'Image Resizer',
-  '/image-converter/': 'JPG PNG WebP Converter',
+  '/image-converter/': 'JPG PNG WebP Converter', '/heic-to-jpg/': 'HEIC to JPG Converter',
   '/invitation-maker/': 'Animated Invitation Maker',
   '/pdf-to-powerpoint/': 'PDF to PowerPoint',
   '/powerpoint-to-pdf/': 'PowerPoint to PDF',

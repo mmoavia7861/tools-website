@@ -44,6 +44,7 @@ const BackgroundRemoverView = React.lazy(() => import('./views/BackgroundRemover
 const ImageCompressorView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageCompressorView })));
 const ImageResizerView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageResizerView })));
 const ImageConverterView = React.lazy(() => import('./views/ImageToolsViews').then(module => ({ default: module.ImageConverterView })));
+const HeicToJpgView = React.lazy(() => import('./views/HeicToJpgView').then(module => ({ default: module.HeicToJpgView })));
 const BlogView = React.lazy(() => import('./views/BlogView').then(module => ({ default: module.BlogView })));
 const BlogPostView = React.lazy(() => import('./views/BlogPostView').then(module => ({ default: module.BlogPostView })));
 const AboutView = React.lazy(() => import('./views/AboutView').then(module => ({ default: module.AboutView })));
@@ -286,6 +287,10 @@ export default function App() {
 
     if (path === '/image-converter') {
       return <ImageConverterView />;
+    }
+
+    if (path === '/heic-to-jpg') {
+      return <HeicToJpgView />;
     }
 
     // One unified Card Maker; each route preselects its tab and keeps its

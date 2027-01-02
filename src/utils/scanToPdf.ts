@@ -39,7 +39,7 @@ export function validateScanFile(file: { name: string; size: number; type: strin
     return `${file.name}: not an image. Add a JPG, PNG or WebP photo of the document.`;
   }
   if (lower.endsWith('.heic') || lower.endsWith('.heif')) {
-    return `${file.name}: HEIC photos cannot be opened by most browsers yet. Convert it to JPG first.`;
+    return `${file.name}: HEIC photos cannot be opened by most browsers yet. Convert it to JPG first with the free HEIC to JPG Converter on this site.`;
   }
   return null;
 }

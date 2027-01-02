@@ -61,6 +61,7 @@ const routes = [
   ['/compress-video/', 'Compress Video Online Free | ToolsCresta', 'Compress video online free to reduce video file size in your browser, with the output format and real resulting size shown before you save.', 'Reduce video file size online free and verify the real output size before saving.', 'Compress Video Online Free'],
   ['/image-compressor/', 'Image Compressor Online Free | ToolsCresta', 'Compress JPG, PNG and WebP images free in your browser: quality slider or compress to a target size like 100 KB, batch up to 20 images. No sign up, no upload.', 'Compress images online free by quality or to a target size, with real before-and-after sizes.', 'Image Compressor Online Free'],
   ['/image-resizer/', 'Image Resizer Online Free | ToolsCresta', 'Resize JPG, PNG and WebP images free in your browser: exact pixels, percentage, or presets like Instagram 1080x1080. Batch, no sign up, no upload.', 'Resize images online free to exact pixels, a percentage or a preset size.', 'Image Resizer Online Free'],
+  ['/heic-to-jpg/', 'HEIC to JPG Converter Online Free | ToolsCresta', 'Convert HEIC to JPG online free: batch iPhone HEIC and HEIF photos to JPG in your browser, quality control, ZIP download. No sign up, nothing uploaded.', 'Convert iPhone HEIC and HEIF photos to JPG online free.', 'HEIC to JPG Converter Online Free'],
   ['/image-converter/', 'JPG PNG WebP Converter Online Free | ToolsCresta', 'Convert JPG to PNG, PNG to JPG, JPG to WebP and more, free in your browser. Batch up to 20 images, quality control, transparency warning. No sign up, no upload.', 'Convert images between JPG, PNG and WebP online free at the same dimensions.', 'JPG PNG WebP Converter Online Free'],
   ['/invitation-maker/', 'Animated Invitation Maker Online Free | ToolsCresta', 'Animated invitation maker free: wedding, mehndi, walima or birthday invitation link with music, scratch reveal, countdown, map and RSVP.', 'Create a free animated invitation link with music, scratch reveal, countdown, calendar, map and RSVP, then share it on WhatsApp.', 'Animated Invitation Maker Online Free'],
   ['/blog/', 'Free Online Tools Guides and Tutorials | ToolsCresta', 'Guides for free online tools: remove image backgrounds, make wedding cards for WhatsApp, convert PDF to Word, create QR codes and compress PDFs.', 'Practical guides for the free ToolsCresta tools, written with honest limits and real steps.'],
@@ -136,6 +137,7 @@ const routeGuidance = {
   '/word-to-pdf/': ['Convert a DOCX document into a downloadable PDF with headings, colour, tables, images and headers/footers preserved.', 'Exact Word fonts, floating text boxes, shapes and footnotes may differ from the source.'],
   '/image-compressor/': ['Select up to 20 JPG, PNG or WebP images and choose a quality level or a target size in KB.', 'Download JPG or WebP results with real before-and-after sizes; nothing is uploaded.'],
   '/image-resizer/': ['Select up to 20 images and choose exact pixels, a percentage, or a preset such as Instagram 1080x1080.', 'Download resized images singly or in one ZIP; presets fit inside the box without cropping.'],
+  '/heic-to-jpg/': ['Select up to 20 HEIC or HEIF iPhone photos and set the JPG quality.', 'Download JPGs at the same dimensions, singly or in one ZIP. Photos are converted in your browser; EXIF and location data are not copied.'],
   '/image-converter/': ['Select up to 20 JPG, PNG or WebP images and choose the output format.', 'Download converted images at the same dimensions; converting transparency to JPG flattens onto your chosen background color.'],
   '/invitation-maker/': ['Choose an event type and theme, add names, date, venue and optional photos, then preview the animated invitation.', 'Publish the link and send it only to your guests; anyone with the link can open it, and links live 180 days.'],
   '/compress-video/': ['Choose a supported video and set the available size or quality options.', 'Compression depends on browser codecs and device memory. Verify playback and actual output size.'],
@@ -167,14 +169,15 @@ const relatedTools = {
   '/compare-pdf/': ['/edit-pdf/', '/ocr-pdf/', '/merge-pdf/', '/compress-pdf/'],
   '/redact-pdf/': ['/protect-pdf/', '/edit-pdf/', '/sign-pdf/', '/compress-pdf/'],
   '/pdf-to-jpg/': ['/image-to-pdf/', '/split-pdf/', '/compress-pdf/', '/edit-pdf/'],
-  '/image-to-pdf/': ['/scan-to-pdf/', '/image-compressor/', '/image-resizer/', '/image-converter/'],
+  '/image-to-pdf/': ['/scan-to-pdf/', '/heic-to-jpg/', '/image-compressor/', '/image-resizer/', '/image-converter/'],
   '/scan-to-pdf/': ['/ocr-pdf/', '/ai-pdf-summarizer/', '/image-to-pdf/', '/compress-pdf/'],
   '/ai-pdf-summarizer/': ['/ocr-pdf/', '/pdf-to-word/', '/compress-pdf/', '/edit-pdf/'],
   '/edit-pdf/': ['/merge-pdf/', '/pdf-to-word/', '/compress-pdf/', '/image-to-pdf/'],
   '/background-remover/': ['/image-compressor/', '/image-resizer/', '/image-converter/', '/image-to-pdf/'],
   '/image-compressor/': ['/image-resizer/', '/image-converter/', '/background-remover/', '/image-to-pdf/'],
   '/image-resizer/': ['/image-compressor/', '/image-converter/', '/background-remover/', '/image-to-pdf/'],
-  '/image-converter/': ['/image-compressor/', '/image-resizer/', '/background-remover/', '/image-to-pdf/'],
+  '/image-converter/': ['/heic-to-jpg/', '/image-compressor/', '/image-resizer/', '/background-remover/', '/image-to-pdf/'],
+  '/heic-to-jpg/': ['/image-compressor/', '/image-resizer/', '/image-converter/', '/image-to-pdf/'],
   '/invitation-maker/': ['/wedding-card-maker/', '/birthday-card-maker/', '/ai-card-generator/', '/qr-code-generator/'],
   '/visiting-card-generator/': ['/qr-code-generator/', '/ai-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/'],
   '/ai-card-generator/': ['/visiting-card-generator/', '/wedding-card-maker/', '/birthday-card-maker/', '/background-remover/'],
@@ -224,8 +227,8 @@ const staticSections = {
       'ToolsCresta does not invent results. The PDF compressor reports real measured before-and-after sizes and returns already-optimized files unchanged. The background remover downloads its AI model (about 54MB) on first use and then reuses the cached copy. Scanned PDFs need OCR and are not silently converted into broken Word files. Optional AI card features are verified and rate-limited, while the free templates need no account.',
       'The core tools are free with no sign up and no watermark on downloads. If a tool fails on your file, the contact page is the fastest way to report it with the tool name, your browser and what happened.'
     ]],
-    ['The 39 free tools', [
-      'ToolsCresta currently offers 39 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI PDF Summarizer, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
+    ['The 40 free tools', [
+      'ToolsCresta currently offers 40 free tools, all equal and all usable without an account: QR Code Generator, Compress PDF, Merge PDF, Split PDF, Rotate PDF, Organize PDF, PDF to Excel, Excel to PDF, PDF to PowerPoint, PowerPoint to PDF, Extract Images from PDF, Watermark PDF, Add Page Numbers, Crop PDF, HTML to PDF, Repair PDF, Compare PDF, Redact PDF, OCR PDF, Sign PDF, PDF to JPG, Protect PDF, Unlock PDF, Image to PDF, Scan to PDF, AI PDF Summarizer, PDF Editor, Background Remover, Image Compressor, Image Resizer, JPG PNG WebP Converter, HEIC to JPG Converter, Visiting Card Maker, AI Card Generator, Wedding Card Maker, Birthday Card Maker, Animated Invitation Maker, Video Compressor, PDF to Word and Word to PDF.',
       'Each tool page explains what it does, how to use it step by step, and where its limits are. The guides on the blog go deeper on common jobs such as removing an image background, combining JPG photos into one PDF, and making a wedding card sized for WhatsApp.',
       'Questions, bug reports and feature requests are welcome at support@toolscresta.com or through the contact page. Please include the tool name and your browser so problems can be reproduced quickly.'
     ]]
@@ -580,7 +583,7 @@ const changedRoutes20261230 = new Set(['/blog/happy-new-year-2027-wishes-and-car
   '/image-to-pdf/', '/edit-pdf/', '/background-remover/', '/visiting-card-generator/', '/ai-card-generator/',
   '/wedding-card-maker/', '/birthday-card-maker/', '/pdf-to-word/', '/word-to-pdf/', '/compress-video/',
   '/image-resizer/', '/image-converter/', '/invitation-maker/']);
-const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-pdf-summarizer/', '/']);
+const changedRoutes20270102 = new Set(['/scan-to-pdf/', '/ai-pdf-summarizer/', '/heic-to-jpg/', '/']);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([route]) => '  <url><loc>' + escapeText(absoluteUrl(route)) + '</loc><lastmod>' +

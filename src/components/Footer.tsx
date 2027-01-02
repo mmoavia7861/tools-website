@@ -38,7 +38,7 @@ const TOOL_GROUPS: { heading: string; paths: string[] }[] = [
     heading: 'Image & More',
     paths: [
       '/qr-code-generator', '/background-remover', '/image-compressor',
-      '/image-resizer', '/image-converter', '/compress-video',
+      '/image-resizer', '/image-converter', '/heic-to-jpg', '/compress-video',
     ],
   },
   {

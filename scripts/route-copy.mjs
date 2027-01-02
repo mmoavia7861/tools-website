@@ -725,6 +725,25 @@ export const routeCopy = {
       'JPG cannot store a transparent background. When you convert a transparent PNG or WebP to JPG, this tool flattens it onto the background color you pick and warns you first, so edges never turn black by surprise. Choose PNG or WebP output to keep transparency.'
     ]
   },
+  '/heic-to-jpg/': {
+    intro: 'Convert HEIC to JPG online free, right in your browser. iPhones save photos as HEIC, which Windows, Android and many upload forms cannot open. Select up to 20 HEIC or HEIF photos, set the JPG quality, and download JPGs at the same pixel dimensions — singly or in one ZIP. There is no sign up and no watermark, and your photos are never uploaded to a server.',
+    steps: [
+      'Select up to 20 HEIC or HEIF photos from your iPhone.',
+      'Set the JPG quality — 92% keeps phone photos sharp.',
+      'Press Convert and wait for each photo to decode in your browser.',
+      'Download each JPG, or all of them in one ZIP, and open one to check it.'
+    ],
+    uses: [
+      'Open iPhone photos on a Windows or Android computer.',
+      'Upload a photo to a form, portal or email that rejects HEIC.',
+      'Send photos to family or clients whose devices cannot open HEIC.'
+    ],
+    detailsHeading: 'Why iPhone photos will not open, and what changes',
+    details: [
+      'HEIC is the HEIF format with HEVC compression: it stores the same photo in about half the space of JPG, which is why iPhones use it by default. The price is compatibility — many computers, apps and websites still refuse it. Converting to JPG trades a larger file for a photo that opens everywhere, at exactly the same pixel dimensions.',
+      'Honest limits: only the main still photo is converted, so a Live Photo\'s video part is not included; EXIF and location data are not copied into the JPG, which protects your privacy but means photo apps will not show where it was taken; and a JPG can be larger than the HEIC original because HEIC compresses harder. To stop future HEIC files, open iPhone Settings, Camera, Formats and choose Most Compatible.'
+    ]
+  },
   '/invitation-maker/': {
     intro: 'Make an animated invitation link for a wedding, mehndi, walima, birthday or other event: pick a theme, add names, date and venue, choose music, and share one link on WhatsApp. Guests open it to a scratch-to-reveal date, a countdown, a venue map and a private RSVP. No sign up is needed, and the link lives for 180 days.',
     steps: [
