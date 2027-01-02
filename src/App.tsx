@@ -28,6 +28,8 @@ const OrganizePdfView = React.lazy(() => import('./views/OrganizePdfView').then(
 const PdfToExcelView = React.lazy(() => import('./views/PdfToExcelView').then(module => ({ default: module.PdfToExcelView })));
 const ExcelToPdfView = React.lazy(() => import('./views/ExcelToPdfView').then(module => ({ default: module.ExcelToPdfView })));
 const SignPdfView = React.lazy(() => import('./views/SignPdfView').then(module => ({ default: module.SignPdfView })));
+const FillPdfFormView = React.lazy(() => import('./views/FillPdfFormView').then(module => ({ default: module.FillPdfFormView })));
+const PdfToTextView = React.lazy(() => import('./views/PdfToTextView').then(module => ({ default: module.PdfToTextView })));
 const OcrPdfView = React.lazy(() => import('./views/OcrPdfView').then(module => ({ default: module.OcrPdfView })));
 const PdfToPowerpointView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PdfToPowerpointView })));
 const PowerpointToPdfView = React.lazy(() => import('./views/PptToolsViews').then(module => ({ default: module.PowerpointToPdfView })));
@@ -200,6 +202,14 @@ export default function App() {
 
     if (path === '/sign-pdf') {
       return <SignPdfView />;
+    }
+
+    if (path === '/fill-pdf-form') {
+      return <FillPdfFormView />;
+    }
+
+    if (path === '/pdf-to-text') {
+      return <PdfToTextView />;
     }
 
     if (path === '/ocr-pdf') {

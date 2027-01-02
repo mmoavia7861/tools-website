@@ -21,6 +21,7 @@ export const REVIEW_TOOL_IDS = [
   "add-page-numbers", "crop-pdf", "html-to-pdf", "repair-pdf", "compare-pdf",
   "redact-pdf", "ocr-pdf", "sign-pdf", "pdf-to-jpg", "protect-pdf",
   "unlock-pdf", "image-to-pdf", "scan-to-pdf", "ai-summarizer", "chat-with-pdf", "edit-pdf", "background-remover",
+  "fill-pdf-form", "pdf-to-text",
   "image-compressor", "image-resizer", "image-converter", "heic-to-jpg",
   "visiting-card-generator", "ai-card-generator", "wedding-card-maker",
   "birthday-card-maker", "invitation-maker", "compress-video",

@@ -61,12 +61,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate, tools }) 
         { label: 'OCR PDF', path: '/ocr-pdf', icon: ScanText },
         { label: 'AI Summarizer', path: '/ai-summarizer', icon: Sparkles },
         { label: 'Chat with PDF', path: '/chat-with-pdf', icon: Sparkles },
+        { label: 'PDF to Text', path: '/pdf-to-text', icon: FileText },
       ]),
     },
     {
       heading: 'Security & More',
       items: visible([
         { label: 'Sign PDF', path: '/sign-pdf', icon: PenLine },
+        { label: 'Fill PDF Form', path: '/fill-pdf-form', icon: PenLine },
         { label: 'Protect PDF', path: '/protect-pdf', icon: Lock },
         { label: 'Unlock PDF', path: '/unlock-pdf', icon: LockOpen },
         { label: 'Redact PDF', path: '/redact-pdf', icon: EyeOff },
